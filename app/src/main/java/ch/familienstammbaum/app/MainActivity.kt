@@ -815,7 +815,7 @@ class MainActivity : AppCompatActivity() {
             override fun onCreateWindow(view: WebView, isDialog: Boolean, isUserGesture: Boolean, resultMsg: Message): Boolean {
                 val hit = view.hitTestResult
                 val href = hit.extra
-                if (hit.type == WebView.HitTestResult.SRC_ANCHOR_TYPE && href != null && href.contains(':')) {
+                if ((hit.type == WebView.HitTestResult.SRC_ANCHOR_TYPE || hit.type == WebView.HitTestResult.SRC_IMAGE_ANCHOR_TYPE) && href != null && href.contains(':')) {
                     openOutside(Uri.parse(href))
                     return false
                 }

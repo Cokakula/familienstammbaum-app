@@ -11129,7 +11129,7 @@ document.addEventListener('pointerdown', e => {
     try { navigator.vibrate && navigator.vibrate(30); } catch (x) {}
     b.classList.add('calling'); setTimeout(() => b.classList.remove('calling'), 900);
     const a = document.createElement('a'); a.href = 'tel:' + telHref(p.phone); a.dataset.callp = p.id; a.hidden = true;
-    document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);
+    document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000);  /* kein target: öffnet in der App direkt die Telefon-App */
   }, 550);
 });
 document.addEventListener('click', e => {
@@ -13309,13 +13309,15 @@ function localTimeHtml(p) {
 }
 /* Vor einem Anruf in der Nacht kurz nachfragen */
 document.addEventListener('click', e => {
-  const a = e.target.closest && e.target.closest('a[href^="tel:"][data-callp]'); if (!a || a.dataset.nightOk) return;
-  const p = P(a.dataset.callp), t = tzOf(p); if (!t || !t.night || Math.abs(t.diff) < 0.5) return;
+  const a = e.target.closest && e.target.closest('a[href^="tel:"]'); if (!a || a.dataset.nightOk) return;
+  /* Anrufen immer über die eigene Seite öffnen (nicht als neues Fenster): in der Android-App wird ein neues Fenster ohne direkte Berührung blockiert, dann geschah beim Anruf nichts */
+  const p = a.dataset.callp ? P(a.dataset.callp) : null, t = p && tzOf(p);
+  if (!t || !t.night || Math.abs(t.diff) < 0.5) { if (NATIVE) { e.preventDefault(); location.href = a.href; } return; }
   e.preventDefault(); e.stopImmediatePropagation();
   const hm = `${String(t.h).padStart(2, '0')}:${String(t.m).padStart(2, '0')}`;
   confirmDialog({ title: wkL('Dort ist es Nacht', 'Atje është natë', 'It is night there'), text: wkL(`Bei ${callName(p)} in ${t.place} ist es ${hm} Uhr. Trotzdem anrufen?`, `Te ${callName(p)} në ${t.place} ora është ${hm}. Të telefonosh gjithsesi?`, `It is ${hm} for ${callName(p)} in ${t.place}. Call anyway?`), ok: wkL('Anrufen', 'Telefono', 'Call') }).then(v => {
     if (!v || v === '__cancel') return;
-    a.dataset.nightOk = '1'; a.click(); setTimeout(() => { delete a.dataset.nightOk; }, 500);
+    location.href = a.href;
   });
 }, true);
 
