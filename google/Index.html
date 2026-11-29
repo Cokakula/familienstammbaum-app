@@ -2281,6 +2281,72 @@ body.who-open .up-pill{display:none}
 .field.ct-ok input,.field.ct-ok textarea{border-color:var(--accent);background-image:none}
 .ct-sugg{display:block;margin-top:6px;padding:7px 10px;border-radius:10px;border:1px dashed var(--accent);color:var(--ink);font-size:.86rem;text-align:left;width:100%}
 .ct-sugg b{font-weight:700}
+
+/* 93 Familien-Zoom */
+.tree-world.fz-far{opacity:.13}
+.fz{position:absolute;inset:0;pointer-events:none;opacity:0;transition:opacity .2s;z-index:3}
+.fz.on{opacity:1}
+.fz:not(.on) .fz-b{pointer-events:none}
+.fz-ln{position:absolute;left:0;top:0;width:100%;height:100%;overflow:visible}
+.fz-ln line{stroke:var(--love,#D4537E);stroke-opacity:.6;stroke-dasharray:5 5;stroke-linecap:round}
+.fz-b{position:absolute;left:0;top:0;pointer-events:auto;border-radius:50%;border:2.5px solid hsl(var(--fh,150) 50% 45%);background:color-mix(in srgb,hsl(var(--fh,150) 60% 50%) 16%,var(--surface));color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;padding:6px;box-shadow:var(--shadow);font:inherit;cursor:pointer;text-align:center}
+.fz-b[data-none]{border-color:var(--muted);background:var(--surface)}
+.fz-b b{font-size:.86rem;font-weight:700;line-height:1.1;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fz-b small{display:inline-flex;align-items:center;gap:3px;font-size:.78rem;color:var(--muted);font-weight:600}
+.fz-b small .ic{width:13px;height:13px}
+.fz-b.sm b{font-size:.72rem}
+.fz-b.sm small{font-size:.7rem}
+/* 111 Lupe */
+.lupe{position:absolute;left:0;top:0;width:180px;height:180px;border-radius:50%;overflow:hidden;border:3px solid var(--accent);background:var(--bg);box-shadow:0 8px 28px rgba(0,0,0,.28);pointer-events:none;opacity:0;z-index:6;transition:opacity .12s}
+.lupe.on{opacity:1}
+.lupe-in{position:absolute;inset:0}
+.lupe-in .tree-world{position:absolute;left:0;top:0;transform-origin:0 0;opacity:1}
+.lupe-x{position:absolute;left:50%;top:50%;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;border:2px solid var(--accent);opacity:.75}
+.lupe-world .node.lp-hit{outline:3px solid var(--accent);outline-offset:2px;border-radius:16px;background:var(--accent-soft)}
+.lupe-name{position:absolute;left:0;top:0;pointer-events:none;z-index:7;background:var(--surface);color:var(--ink);border-radius:12px;box-shadow:var(--shadow);padding:6px 10px;text-align:center;opacity:0;transition:opacity .12s}
+.lupe-name.on{opacity:1}
+.lupe-name b{display:block;font-size:.92rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lupe-name small{display:block;font-size:.78rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lp-card .lp-ic{flex:none;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:var(--accent-soft);color:var(--accent)}
+.lp-card .lp-ic .ic{width:24px;height:24px}
+.tree-vp.lupe-mode{cursor:crosshair}
+/* 109 Kumbara-Netz */
+.kn-svg{z-index:4}
+.kn-arc{fill:none;stroke:#C8962E;stroke-width:2.6;stroke-dasharray:7 5;stroke-linecap:round}
+.kn-end{fill:#C8962E}
+.kn-t{font:700 13px var(--font-body,system-ui);fill:#8A5A0B;paint-order:stroke;stroke:var(--surface);stroke-width:5px;stroke-linejoin:round}
+[data-theme="dark"] .kn-t{fill:#F0C66A}
+.kn-chip{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:5px;padding:3px 9px 3px 7px;border-radius:12px;background:color-mix(in srgb,#C8962E 16%,var(--surface));border:1.5px solid #C8962E;font-size:12px;font-weight:650;color:var(--ink);white-space:nowrap;pointer-events:none}
+.kn-chip small{font-size:11px;font-weight:500;color:var(--muted)}
+.kn-dot{width:8px;height:8px;border-radius:50%;background:#C8962E;flex:none}
+.sec-btns{display:inline-flex;gap:6px;flex-wrap:wrap}
+/* 103 Verwandtschafts-Raster */
+.rg-pick{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 14px}
+.rg-chip{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 4px 0 4px;border-radius:18px;background:var(--surface);border:1px solid var(--line);font-size:.88rem;font-weight:600}
+.rg-chip > span[translate]{padding-right:6px}
+.rg-x{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:var(--muted);margin-left:-4px}
+.rg-x .ic{width:14px;height:14px}
+.rg-add{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:18px;border:1.5px dashed var(--line);color:var(--accent);font-weight:650;font-size:.86rem;background:none}
+.rg-add .ic{width:16px;height:16px}
+.rg-wrap{overflow-x:auto;margin:0 -4px;padding:0 4px 8px}
+.rg{display:grid;grid-template-columns:minmax(70px,86px) repeat(var(--rgc),minmax(66px,1fr));gap:4px;min-width:min-content}
+.rg-h{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:6px 2px;font-size:.82rem;border-radius:10px;min-width:0}
+.rg-h b{font-weight:700;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rg-h small{font-size:.72rem;color:var(--muted)}
+.rg-row{flex-direction:row;justify-content:flex-start;gap:5px;text-align:left;padding-left:2px}
+.rg-row > span:last-child{display:flex;flex-direction:column;min-width:0}
+.rg-corner{align-items:flex-start;justify-content:flex-end;text-align:left;padding:4px}
+.rg-corner small{line-height:1.2}
+.rg-h.hl{background:var(--accent-soft)}
+.rg-c{display:flex;flex-direction:column;align-items:center;justify-content:center;min-height:60px;padding:6px 3px;border-radius:10px;background:var(--surface);border:1px solid var(--line);text-align:center;font:inherit;color:var(--ink);cursor:pointer;min-width:0}
+.rg-c b{font-size:.95rem;font-weight:750;line-height:1.15;hyphens:auto;overflow-wrap:break-word;max-width:100%}
+.rg-c b.sm{font-size:.84rem}
+.rg-c b.xs{font-size:.74rem}
+.rg-c small{font-size:.73rem;color:var(--muted);line-height:1.2;margin-top:2px;hyphens:auto;overflow-wrap:break-word;max-width:100%}
+.rg-c small.sm{font-size:.66rem}
+.rg-c small.xs{font-size:.64rem}
+.rg-c.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--accent-soft)}
+.rg-self,.rg-none{background:transparent;border-style:dashed;color:var(--muted);cursor:default}
 </style>
 </head>
 <body>
@@ -3909,16 +3975,17 @@ function layoutFamilies(key) {
   const minOff = Math.min(...parts.map(x => x.off));
   const nodes = new Map(), dups = new Set();
   let svg = '', h = 0;
-  const labels = [];
+  const labels = [], fparts = [];
   parts.forEach((x, i) => {
-    const oy = x.off - minOff;
-    x.L.nodes.forEach((n, k) => { const id = String(k).split('#')[0]; let key = id; if (nodes.has(key)) { key = `${id}#${i}`; dups.add(key); } nodes.set(key, { x: n.x + x.dx, y: n.y + oy }); });
+    const oy = x.off - minOff, keys = [];
+    x.L.nodes.forEach((n, k) => { const id = String(k).split('#')[0]; let key = id; if (nodes.has(key)) { key = `${id}#${i}`; dups.add(key); } nodes.set(key, { x: n.x + x.dx, y: n.y + oy }); keys.push(key); });
+    fparts.push({ keys, fam: fm.byId.get(x.root) || null });
     svg += `<g transform="translate(${x.dx},${oy})">${x.L.links.map(d => `<path class="ln" d="${d}"/>`).join('')}${x.L.couples.join('')}</g>`;
     h = Math.max(h, x.L.h + oy);
     const f = fm.byId.get(x.root);
     labels.push({ x: x.dx, y: oy, t: famLabel(f), hue: f ? f.hue : -1 });
   });
-  return { nodes, links: [], couples: [], svgExtra: svg, dups, labels, w: Math.max(NODE_W, dx - GAP), h, rootId: home && nodes.has(home) ? home : parts[0].root, fams: fm, famKey: key };
+  return { nodes, links: [], couples: [], svgExtra: svg, dups, labels, parts: fparts, w: Math.max(NODE_W, dx - GAP), h, rootId: home && nodes.has(home) ? home : parts[0].root, fams: fm, famKey: key };
 }
 /* Nach dem Zeichnen: Farben, hervorgehobene Familie, Hinweis bei doppelten Karten */
 function decorateFamilies(world, lay) {
@@ -6210,6 +6277,18 @@ function kekuleText(rootId) {
  * Wer die App auf diesem Gerät neu einrichtet, sieht die bisherigen Neuheiten nicht (nur spätere).
  */
 const APP_FEATS = [
+  { id: 'lupe', d: '2026-11-29', ic: () => ICN_LUPE,
+    t: ['Lupe im Baum', 'Lupa në trung', 'Magnifier in the tree'],
+    x: ['Im Baum unten «Lupe» antippen und mit dem Finger über den Baum fahren: Die Personen unter dem Finger erscheinen gross. Loslassen öffnet die Person.', 'Në trung prek poshtë «Lupa» dhe lëviz gishtin mbi trung: personat nën gisht shfaqen të mëdhenj. Kur e lëshon, hapet personi.', 'In the tree, tap «Magnifier» at the bottom and move your finger over the tree: the people under your finger appear large. Let go to open the person.'] },
+  { id: 'famzoom', d: '2026-11-29', ok: () => S.people.size >= 8, ic: () => I.people,
+    t: ['Familien als Blasen', 'Familjet si flluska', 'Families as bubbles'],
+    x: ['Im Baum «Familien» weit herauszoomen: Jede Familie wird eine Blase mit der Anzahl Personen, Linien zeigen die Heiraten. Antippen zoomt hinein.', 'Te trungu «Familjet» zvogëlo shumë: çdo familje bëhet një flluskë me numrin e personave, vijat tregojnë martesat. Prek për ta zmadhu.', 'Zoom far out in the «Families» tree: each family becomes a bubble with the number of people, lines show the marriages. Tap to zoom in.'] },
+  { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
+    t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
+    x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'kumbnet', d: '2026-11-29', ok: () => kumbNetAny(), ic: () => I.link,
+    t: ['Kumbara im Baum', 'Kumbarët në trung', 'Godparents in the tree'],
+    x: ['Goldene Bögen zeigen im Baum, wer bei wem Kumbar ist, mit dem Anlass. Ein- und ausschalten im Pinsel-Menü des Baums.', 'Harqe të arta tregojnë në trung kush është kumbar i kujt, me rastin. Ndize ose fike te menyja e penelit në trung.', 'Golden arcs in the tree show who is whose godparent, with the occasion. Switch on and off in the tree\'s brush menu.'] },
   { id: 'push', d: '2026-11-28', ok: () => pushSupported() || pushNeedsHome(), ic: () => BDN_BELL,
     t: ['Mitteilungen auch auf dem iPhone', 'Njoftime edhe në iPhone', 'Notifications on the iPhone too'],
     x: ['Erfahre sofort, wenn jemand Fotos hochlädt oder dich markiert. Verschlüsselt wie alles andere.', 'Mëso menjëherë kur dikush ngarkon foto ose të shënon. E shifruar si gjithçka tjetër.', 'Find out right away when someone uploads photos or tags you. Encrypted like everything else.'] },
@@ -6270,6 +6349,10 @@ async function appNewsGo(id) {
       <div class="dlg-text muted-t">${esc(wkL('Das Foto ist nur auf deinem Handy entschlüsselt, aber auf dem Startbildschirm für alle sichtbar, die aufs Handy schauen.', 'Fotoja shifrohet vetëm në telefonin tënd, por në ekranin kryesor e sheh kushdo që e shikon telefonin.', 'The photo is only decrypted on your phone, but anyone looking at your home screen can see it.'))}</div>
       <div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
     case 'peek': setView('baum'); return;
+    case 'lupe': setView('baum'); setTimeout(() => { if (!S.lupe && S.view === 'baum') lupeToggle(); }, 400); return;
+    case 'famzoom': S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); setTimeout(() => { if (S.view === 'baum') fitTree(true); }, 400); return;
+    case 'relgrid': return openRelGrid();
+    case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
     case 'viewas': return viewAsPick();
@@ -7341,6 +7424,112 @@ function eduYearBanner() {
   kids.sort((a, b) => (eduAge(a.p) || 0) - (eduAge(b.p) || 0));
   const txt = kids.slice(0, 4).map(k => `${callName(k.p)}: ${k.s}`).join(' · ') + (kids.length > 4 ? ' …' : '');
   return `<button type="button" class="round-banner edu-banner" data-act="edu-year"><span class="rb-ic">🎒</span><span class="rb-t"><b>Neues Schuljahr</b><small translate="no">${esc(txt)}</small></span></button>`;
+}
+
+/* ---------- 93 · Familien-Zoom: in der Ansicht «Familien» von weit weg jede Familie als Blase ----------
+ * Unter einer Zoomstufe werden die Personen blass, darüber liegen Blasen pro Familie (Name, Anzahl Personen),
+ * Linien zeigen Heiraten zwischen den Familien. Antippen fährt in die Familie hinein.
+ */
+const FZ_K = 0.38;
+function fzAvail() {
+  const L = S.lay;
+  return S.view === 'baum' && S.treeMode === 'alle' && !S.lupe && !!L && !!L.parts && L.parts.length >= 2 && !(L.famKey != null && L.fams && L.fams.byKey.has(L.famKey));
+}
+function treeMinK() { return fzAvail() ? 0.05 : 0.18; }
+function fzData(lay) {
+  if (lay._fz) return lay._fz;
+  const parts = [];
+  lay.parts.forEach(pt => {
+    const ids = new Set(); let x0 = Infinity, y0 = Infinity, x1 = -Infinity, y1 = -Infinity;
+    pt.keys.forEach(k => {
+      const n = lay.nodes.get(k); if (!n) return;
+      ids.add(String(k).split('#')[0]);
+      x0 = Math.min(x0, n.x); y0 = Math.min(y0, n.y); x1 = Math.max(x1, n.x + NODE_W); y1 = Math.max(y1, n.y + NODE_H);
+    });
+    if (!ids.size) return;
+    /* gezählt wird wie bei den Familien-Knöpfen oben: wer zu dieser Familie gehört, ohne Eingeheiratete */
+    const own = pt.fam ? [...ids].filter(id => lay.fams.byId.get(id) === pt.fam).length : 0;
+    parts.push({ f: pt.fam, ids, x0, y0, x1, y1, cx: (x0 + x1) / 2 + PAD, cy: (y0 + y1) / 2 + PAD, n: own || ids.size });
+  });
+  /* Verbindungen: dieselbe Person in zwei Teilen (eingeheiratet) oder Partner in einem anderen Teil */
+  const where = new Map();
+  parts.forEach((p, j) => p.ids.forEach(id => { if (!where.has(id)) where.set(id, new Set()); where.get(id).add(j); }));
+  const w = new Map(), add = (a, b) => { if (a === b) return; const k = a < b ? `${a}|${b}` : `${b}|${a}`; w.set(k, (w.get(k) || 0) + 1); };
+  where.forEach((set, id) => {
+    const arr = [...set];
+    for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) add(arr[i], arr[j]);
+    ((P(id) || {}).partnerIds || []).forEach(q => {
+      if (!(id < q)) return;
+      const s2 = where.get(q); if (!s2) return;
+      set.forEach(a => s2.forEach(b => { if (!s2.has(a) && !set.has(b)) add(a, b); }));
+    });
+  });
+  lay._fz = { parts, links: [...w].map(([k, n]) => { const [a, b] = k.split('|').map(Number); return { a, b, n }; }), k: null, pos: null };
+  return lay._fz;
+}
+/* Blasen am Bildschirm verteilen, damit sie sich nicht überdecken (pro Zoomstufe einmal) */
+function fzLayout(d, k) {
+  if (d.k === k && d.pos) return d.pos;
+  const pos = d.parts.map(p => ({ x: p.cx * k, y: p.cy * k, r: Math.round(Math.min(64, 30 + 6 * Math.sqrt(p.n))) }));
+  for (let it = 0; it < 60; it++) {
+    let moved = false;
+    for (let i = 0; i < pos.length; i++) for (let j = i + 1; j < pos.length; j++) {
+      const a = pos[i], b = pos[j];
+      let dx = b.x - a.x, dy = b.y - a.y, dist = Math.hypot(dx, dy);
+      const min = a.r + b.r + 10;
+      if (dist >= min) continue;
+      if (dist < 0.01) { dx = 1; dy = 0; dist = 1; }
+      const push = (min - dist) / 2;
+      a.x -= dx / dist * push; a.y -= dy / dist * push; b.x += dx / dist * push; b.y += dy / dist * push;
+      moved = true;
+    }
+    if (!moved) break;
+  }
+  d.k = k; d.pos = pos;
+  return pos;
+}
+function fzSync() {
+  const vp = document.getElementById('treeVp'); if (!vp) return;
+  const world = document.getElementById('treeWorld');
+  const on = fzAvail() && S.T.k < FZ_K;
+  if (world) world.classList.toggle('fz-far', on);
+  let el = document.getElementById('fzLayer');
+  if (!on) { if (el) el.classList.remove('on'); return; }
+  const d = fzData(S.lay);
+  if (!el) { el = document.createElement('div'); el.id = 'fzLayer'; el.className = 'fz'; vp.appendChild(el); }
+  if (el._lay !== S.lay) {
+    el._lay = S.lay;
+    el.innerHTML = `<svg class="fz-ln" aria-hidden="true"></svg>` + d.parts.map((p, j) => {
+      const none = !p.f || p.f.hue < 0;
+      const nm = p.f && p.f.k ? p.f.name : wkL('Ohne Namen', 'Pa mbiemër', 'No surname');
+      const lbl = wkL(`Familie ${nm}: ${p.n} Personen. Antippen zum Hineinzoomen`, `Familja ${nm}: ${p.n} persona. Prek për ta zmadhu`, `${nm} family: ${p.n} people. Tap to zoom in`);
+      return `<button type="button" class="fz-b" data-fz="${j}" style="--fh:${none ? 0 : p.f.hue}"${none ? ' data-none="1"' : ''} aria-label="${esc(lbl)}"><b translate="no">${esc(nm)}</b><small>${I.people}${p.n}</small></button>`;
+    }).join('');
+  }
+  el.classList.add('on');
+  const pos = fzLayout(d, Math.round(S.T.k * 1000) / 1000);
+  const bs = el.querySelectorAll('.fz-b');
+  pos.forEach((q, j) => {
+    const b = bs[j]; if (!b) return;
+    b.style.width = b.style.height = (q.r * 2) + 'px';
+    b.style.transform = `translate(${Math.round(S.T.x + q.x - q.r)}px,${Math.round(S.T.y + q.y - q.r)}px)`;
+    b.classList.toggle('sm', q.r < 40);
+  });
+  el.querySelector('.fz-ln').innerHTML = d.links.map(l => {
+    const a = pos[l.a], b = pos[l.b]; if (!a || !b) return '';
+    return `<line x1="${Math.round(S.T.x + a.x)}" y1="${Math.round(S.T.y + a.y)}" x2="${Math.round(S.T.x + b.x)}" y2="${Math.round(S.T.y + b.y)}" stroke-width="${Math.min(7, 1.5 + l.n)}"/>`;
+  }).join('');
+}
+/* In eine Familie hineinzoomen */
+function fzGo(j) {
+  const d = fzData(S.lay), p = d.parts[j]; if (!p) return;
+  const vp = document.getElementById('treeVp'); if (!vp) return;
+  const r = vp.getBoundingClientRect();
+  const w = p.x1 - p.x0 + 140, h = p.y1 - p.y0 + 140;
+  const k = clamp(Math.min(r.width / w, (r.height - 20) / h), FZ_K + 0.06, 0.9);
+  S.T.k = k; S.T.x = r.width / 2 - p.cx * k; S.T.y = r.height / 2 - p.cy * k;
+  const H = (S.lay.h + PAD * 2) * k; if (H <= r.height) S.T.y = (r.height - H) / 2;
+  applyT(true);
 }
 
 /* ---------- Fotowand am Fest ----------
@@ -9009,7 +9198,7 @@ function kumbarSection(p) {
     return `<button type="button" class="row km-row" data-km="${i}">${q ? avatar(q, 40) : `<span class="av" style="--size:40px">${esc(memberInitials(k.name))}</span>`}<span class="meta"><span class="t" translate="no">${esc(q ? fullName(q) : k.name)}</span><span class="s"><span translate="no">${esc(head(q || { gender: k.g }))}</span> · <span>${esc(kumbarLine(k))}</span></span></span>${I.chevR}</button>`;
   };
   const rowOf = ({ q, k }) => `<button type="button" class="row" data-open="${esc(q.id)}">${avatar(q, 40)}<span class="meta"><span class="t" translate="no">${esc(fullName(q))}</span><span class="s"><span>${esc(p.gender === 'w' ? 'Patin von' : 'Pate von')}</span> · <span>${esc(kumbarLine(k))}</span></span></span>${I.chevR}</button>`;
-  return `<div class="sec-row"><h3 class="section-h">Kumbara · Paten</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-act="kumbar-add">${I.plus} Hinzufügen</button>` : ''}</div>
+  return `<div class="sec-row"><h3 class="section-h">Kumbara · Paten</h3><span class="sec-btns"><button type="button" class="mini-btn" data-act="kumbar-tree">${I.tree} ${esc(wkL('Im Baum', 'Në trung', 'In tree'))}</button>${S.canWrite ? `<button type="button" class="mini-btn" data-act="kumbar-add">${I.plus} Hinzufügen</button>` : ''}</span></div>
     <div class="card list km-card">${mine.map(rowK).join('')}${of.map(rowOf).join('')}</div>`;
 }
 async function kumbarAdd(pid) {
@@ -9043,6 +9232,65 @@ async function kumbarRow(pid, i) {
   const v = await actionSheet(k.pid ? fullName(P(k.pid)) : k.name, opts);
   if (v === 'open') return openPerson(k.pid);
   if (v === 'del') { const list = kumbarsOf(p); list.splice(i, 1); await upd(pid, { kumbars: list }); toast('Entfernt'); }
+}
+
+/* ---------- 109 · Kumbara-Netz: Patenschaften als goldene Bögen im Baum ----------
+ * Pinsel-Menü des Baums → «Kumbara und Paten» (pro Gerät). Bogen vom Kumbar zum Patenkind mit dem Anlass.
+ * Kumbara, die nicht im Stammbaum (oder nicht in dieser Ansicht) sind, stehen als goldenes Schild beim Patenkind.
+ */
+function kumbNetOn() { return LS.get('kumbNet') === '1'; }
+function kumbNetAny() { for (const p of S.people.values()) if (kumbarsOf(p).length) return true; return false; }
+function kumbNetOcc(k) { const kd = kumbarKind(k.k); return uiLang() === 'sq' ? kd[2] : DE(kd[1]); }
+function kumbNetCheck() {
+  if (!kumbNetAny() && !kumbNetOn()) return '';
+  return `<label class="check big-check"><input type="checkbox" data-kn${kumbNetOn() ? ' checked' : ''}> <span>${esc(wkL('Kumbara und Paten', 'Kumbarët', 'Godparents (kumbara)'))}</span><small>${esc(wkL('Goldene Bögen von den Paten zu ihren Patenkindern', 'Harqe të arta nga kumbarët te fëmijët e tyre', 'Golden arcs from godparents to their godchildren'))}</small></label>`;
+}
+/* SVG und Schilder für renderTreeView (Weltkoordinaten, über den Personen) */
+function kumbNetHtml(lay, W, H) {
+  if (!kumbNetOn() || !lay || !lay.nodes) return '';
+  const keyOf = id => { let k2 = null; for (const k of lay.nodes.keys()) { if (String(k).split('#')[0] !== id) continue; if (!(lay.dups && lay.dups.has(k))) return k; if (k2 == null) k2 = k; } return k2; };
+  const ctr = k => { const n = lay.nodes.get(k); return { x: n.x + PAD + NODE_W / 2, y: n.y + PAD + (AV_R ? AV_CY : NODE_H / 2) }; };
+  const rA = (AV_R || 28) + 3;
+  let svg = '', chips = '';
+  const chipN = new Map();
+  S.people.forEach(c => {
+    const list = kumbarsOf(c); if (!list.length) return;
+    const ck = keyOf(c.id); if (ck == null) return;
+    list.forEach(k => {
+      const gk = k.pid ? keyOf(k.pid) : null, occ = kumbNetOcc(k);
+      if (gk != null && gk !== ck) {
+        const a = ctr(gk), b = ctr(ck);
+        const dx = b.x - a.x, dy = b.y - a.y, len = Math.hypot(dx, dy) || 1;
+        const bulge = clamp(len * 0.28, 40, 180);
+        const cx = (a.x + b.x) / 2 - dy / len * bulge, cy = (a.y + b.y) / 2 + dx / len * bulge;
+        const trim = (p, q) => { const ex = q.x - p.x, ey = q.y - p.y, l = Math.hypot(ex, ey) || 1; return { x: p.x + ex / l * rA, y: p.y + ey / l * rA }; };
+        const a2 = trim(a, { x: cx, y: cy }), b2 = trim(b, { x: cx, y: cy });
+        /* Anlass dort an den Bogen schreiben, wo keine Person darunter liegt */
+        const at = t => ({ x: (1 - t) * (1 - t) * a2.x + 2 * (1 - t) * t * cx + t * t * b2.x, y: (1 - t) * (1 - t) * a2.y + 2 * (1 - t) * t * cy + t * t * b2.y });
+        const free = q => { for (const n of lay.nodes.values()) { const x0 = n.x + PAD - 30, y0 = n.y + PAD - 12; if (q.x > x0 && q.x < x0 + NODE_W + 60 && q.y > y0 && q.y < y0 + NODE_H + 24) return false; } return true; };
+        const lp = [0.5, 0.4, 0.6, 0.3, 0.7, 0.22, 0.78].map(at).find(free) || at(0.5);
+        const mx = lp.x, my = lp.y;
+        const g = P(k.pid);
+        svg += `<g class="kn-g" data-kn-of="${esc(c.id)}"><path class="kn-arc" d="M${a2.x.toFixed(1)} ${a2.y.toFixed(1)} Q${cx.toFixed(1)} ${cy.toFixed(1)} ${b2.x.toFixed(1)} ${b2.y.toFixed(1)}"/><circle class="kn-end" cx="${b2.x.toFixed(1)}" cy="${b2.y.toFixed(1)}" r="5"/>`
+          + `<text class="kn-t" x="${mx.toFixed(1)}" y="${(my + 4).toFixed(1)}" text-anchor="middle"><title>${esc(`${fullName(g)} → ${fullName(c)}`)}</title>${esc(occ)}${k.y ? ' ' + esc(String(k.y).slice(0, 4)) : ''}</text></g>`;
+      } else {
+        const n = lay.nodes.get(ck), i = chipN.get(ck) || 0; chipN.set(ck, i + 1);
+        const g = k.pid ? P(k.pid) : null, nm = g ? callName(g) : k.name;
+        const word = kumbarWord(g || { gender: k.g }, uiLang() === 'sq');
+        chips += `<div class="kn-chip" data-kn-of="${esc(c.id)}" style="left:${Math.round(n.x + PAD + NODE_W - 14)}px;top:${Math.round(n.y + PAD - 6 + i * 26)}px"><span class="kn-dot"></span><span translate="no">${esc(word)} ${esc(nm)}</span><small>${esc(occ)}</small></div>`;
+      }
+    });
+  });
+  if (!svg && !chips) return '';
+  return (svg ? `<svg class="tree-svg kn-svg" width="${W}" height="${H}" aria-hidden="true">${svg}</svg>` : '') + chips;
+}
+/* Profil → Kumbara · Paten → «Im Baum zeigen» */
+async function kumbNetShow(id) {
+  LS.set('kumbNet', '1');
+  S.treeMode = 'alle'; LS.set('mode', 'alle'); S.famOnly = null; LS.set('famOnly', '');
+  S.focusId = id; S.centerTarget = id; S.centeredFor = null;
+  await closeLayers(layers.length);
+  setView('baum');
 }
 
 /* ---------- Familienlink: zwei Stammbäume verbinden ----------
@@ -9633,7 +9881,7 @@ function openTreeLook() {
     const st = treeStyle();
     if (S.treeMode === 'leben') {
       L.el.innerHTML = `<div class="dlg-panel"><div class="grab"></div>${ltPickerHtml()}
-        <div class="lts-desc"><label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>${nodeInfoChecks()}</div>
+        <div class="lts-desc"><label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>${nodeInfoChecks()}${kumbNetCheck()}</div>
         <div class="dlg-btns"><button type="button" class="btn primary" data-act="close">Fertig</button></div></div>`;
       return;
     }
@@ -9642,6 +9890,7 @@ function openTreeLook() {
       ${S.treeMode === 'sonne' ? `<p class="hint">In der Sonnen-Ansicht sind die Personen immer rund, ohne Generationen-Bänder.</p>` : ''}
       <label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>
       ${nodeInfoChecks()}
+      ${kumbNetCheck()}
       ${treeBgPicker()}
       <div class="dlg-btns"><button type="button" class="btn primary" data-act="close">Fertig</button></div></div>`;
   };
@@ -9657,6 +9906,7 @@ function openTreeLook() {
     if (e.target.closest('[data-gb]')) { LS.set('genBands', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-nage]')) { LS.set('nodeAge', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
     if (e.target.closest('[data-njob]')) { LS.set('nodeJob', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
+    if (e.target.closest('[data-kn]')) { LS.set('kumbNet', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-lta]')) { LS.set('ltAnim', e.target.checked ? '1' : '0'); renderMain(); }
   });
   pushLayer(L); paint();
@@ -10577,6 +10827,105 @@ function posterPolaroid(c, p, key, x, y, im, fill, dark, home, dup) {
   c.push('Q');
 }
 
+/* ---------- 111 · Lupe im Baum ----------
+ * Der ganze Baum passt auf den Bildschirm. Mit dem Finger über den Baum fahren: Eine runde Lupe über dem Finger
+ * zeigt die Personen darunter gross und lesbar, darunter Name und Verwandtschaft. Loslassen öffnet die Person.
+ */
+const ICN_LUPE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M15.5 15.5l5 5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M8 10.5h5M10.5 8v5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>';
+function lupeToggle() {
+  S.lupe = !S.lupe;
+  const vp = document.getElementById('treeVp'); if (vp) vp.classList.toggle('lupe-mode', S.lupe);
+  if (S.lupe) { S.pathMode = false; S.pathTo = null; S.ttYear = null; S.coreOf = null; if (typeof stopTimePlay === 'function') stopTimePlay(); fitTree(true); }
+  else { lupeHide(); fzSync(); }
+  treeFx();
+}
+function lupePanelHtml() {
+  return `<div class="tp-card lp-card"><div class="tp-row"><span class="lp-ic">${ICN_LUPE}</span><div class="tp-t"><b>${esc(wkL('Lupe', 'Lupa', 'Magnifier'))}</b><small>${esc(wkL('Mit dem Finger über den Baum fahren. Loslassen öffnet die Person.', 'Lëviz gishtin mbi trung. Kur e lëshon, hapet personi.', 'Move your finger over the tree. Let go to open the person.'))}</small></div><button type="button" class="icon-btn sm" data-tp="x" aria-label="${esc(wkL('Lupe beenden', 'Mbyll lupën', 'Close magnifier'))}">${I.close}</button></div></div>`;
+}
+function lupeEls() {
+  const vp = document.getElementById('treeVp'); if (!vp) return null;
+  let L = vp.querySelector('.lupe');
+  if (!L) {
+    L = document.createElement('div'); L.className = 'lupe'; L.setAttribute('aria-hidden', 'true');
+    L.innerHTML = '<div class="lupe-in"></div><i class="lupe-x"></i>';
+    vp.appendChild(L);
+    const t = document.createElement('div'); t.className = 'lupe-name'; t.setAttribute('aria-live', 'polite'); vp.appendChild(t);
+  }
+  return { vp, L, inn: L.querySelector('.lupe-in'), name: vp.querySelector('.lupe-name') };
+}
+function lupeStart(cx, cy) {
+  const e = lupeEls(), w = document.getElementById('treeWorld'); if (!e || !w || !S.lay) return;
+  const c = w.cloneNode(true);
+  c.removeAttribute('id'); c.querySelectorAll('[id]').forEach(x => x.removeAttribute('id'));
+  c.classList.add('lupe-world'); c.classList.remove('fz-far'); c.style.transition = 'none';
+  e.inn.replaceChildren(c);
+  S.lupeKeys = [...S.lay.nodes.keys()]; S.lupeEls = c.querySelectorAll('.node'); S.lupeHit = null;
+  e.L.classList.add('on');
+  lupeAt(cx, cy);
+}
+function lupeHitAt(wx, wy) {
+  let best = null, bd = Infinity;
+  S.lay.nodes.forEach((n, k) => {
+    const x0 = n.x + PAD, y0 = n.y + PAD;
+    if (wx < x0 - 8 || wx > x0 + NODE_W + 8 || wy < y0 - 8 || wy > y0 + NODE_H + 8) return;
+    const d = Math.hypot(wx - (x0 + NODE_W / 2), wy - (y0 + NODE_H / 2));
+    if (d < bd) { bd = d; best = k; }
+  });
+  return best;
+}
+function lupeAt(cx, cy) {
+  const e = lupeEls(); if (!e || !e.L.classList.contains('on') || !S.lay) return;
+  const r = e.vp.getBoundingClientRect();
+  const px = cx - r.left, py = cy - r.top;
+  const wx = (px - S.T.x) / S.T.k, wy = (py - S.T.y) / S.T.k;
+  const R = Math.round(clamp(Math.min(r.width, r.height) * 0.26, 70, 110));
+  /* über dem Finger; ist dort kein Platz, daneben (unter dem Finger wäre sie verdeckt) */
+  let lx = clamp(px, R + 4, r.width - R - 4), ly = py - R - 44, below = false;
+  if (ly < R + 4) {
+    ly = clamp(py, R + 4, Math.max(R + 4, r.height - R - 4));
+    lx = px + R + 46 <= r.width - R - 4 ? px + R + 46 : px - R - 46 >= R + 4 ? px - R - 46 : px;
+    if (lx === px) { ly = py + R + 44; below = true; }
+  }
+  ly = clamp(ly, R + 4, Math.max(R + 4, r.height - R - 4));
+  const kL = clamp(Math.max(S.T.k * 2.5, S.T.k * 1.35, 0.75), 0.75, 1.15);
+  e.L.style.width = e.L.style.height = (R * 2) + 'px';
+  e.L.style.transform = `translate(${Math.round(lx - R)}px,${Math.round(ly - R)}px)`;
+  const inner = e.inn.firstElementChild;
+  if (inner) inner.style.transform = `translate(${R - wx * kL}px,${R - wy * kL}px) scale(${kL})`;
+  const hit = lupeHitAt(wx, wy);
+  if (hit !== S.lupeHit) {
+    const idxOld = S.lupeHit != null ? S.lupeKeys.indexOf(S.lupeHit) : -1;
+    if (idxOld >= 0 && S.lupeEls[idxOld]) S.lupeEls[idxOld].classList.remove('lp-hit');
+    S.lupeHit = hit;
+    const idx = hit != null ? S.lupeKeys.indexOf(hit) : -1;
+    if (idx >= 0 && S.lupeEls[idx]) S.lupeEls[idx].classList.add('lp-hit');
+    if (hit != null) {
+      const id = String(hit).split('#')[0], p = P(id), ref = refId();
+      const rr = ref && ref !== id ? relation(ref, id) : null;
+      e.name.innerHTML = `<b translate="no">${esc(fullName(p))}</b>${id === ref ? `<small>${esc(wkL('Du', 'Ti', 'You'))}</small>` : rr ? `<small translate="no">${esc(relLine(rr))}</small>` : ''}`;
+      e.name.classList.add('on');
+      try { if (navigator.vibrate && !reduced) navigator.vibrate(8); } catch (err) {}
+    } else e.name.classList.remove('on');
+  }
+  const nw = Math.min(240, r.width - 16);
+  e.name.style.width = nw + 'px';
+  const ty = below || ly - R - 50 < 4 ? ly + R + 8 : ly - R - 50;
+  e.name.style.transform = `translate(${Math.round(clamp(lx - nw / 2, 8, r.width - nw - 8))}px,${Math.round(ty)}px)`;
+}
+function lupeHide() {
+  const vp = document.getElementById('treeVp'); if (!vp) return;
+  vp.classList.toggle('lupe-mode', !!S.lupe);
+  const L = vp.querySelector('.lupe'), t = vp.querySelector('.lupe-name');
+  if (L) { L.classList.remove('on'); const i = L.querySelector('.lupe-in'); if (i) i.replaceChildren(); }
+  if (t) t.classList.remove('on');
+  S.lupeEls = null;
+}
+function lupeEnd(open) {
+  const hit = S.lupeHit; S.lupeHit = null;
+  lupeHide();
+  if (open && hit != null) treeTap(String(hit).split('#')[0]);
+}
+
 /* ---------- Menü als Kacheln: Suche, oft Benutztes, 8 Bereiche ----------
  * Die bisherige lange Liste bleibt im Dialog (als «Alle Funktionen als Liste» wählbar) und ist die Quelle
  * für die Einträge der Bereiche: Wer etwas nicht darf, sieht es weder in der Liste noch in den Kacheln.
@@ -10584,7 +10933,7 @@ function posterPolaroid(c, p, key, x, y, im, fill, dark, home, dup) {
 const ICN_GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const MENU_GROUPS = [
   { k: 'disc', n: ['Entdecken', 'Zbulo', 'Discover'], s: ['Fragen, Neuigkeiten, Chronik', 'Pyetje, të reja, kronika', 'Questions, news, chronicle'], ic: () => I.spark,
-    items: ['askq', 'kin', 'viewas', 'welcome', 'news', 'otd', 'chron', 'year', 'fstory', 'stats', 'thennow', 'life', 'ttravel'] },
+    items: ['askq', 'kin', 'relgrid', 'viewas', 'welcome', 'news', 'otd', 'chron', 'year', 'fstory', 'stats', 'thennow', 'life', 'ttravel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnen und Namen', 'Paraardhësit dhe emrat', 'Ancestors and names'], s: ['Ahnentafel, Fis, Lücken', 'Tabela e paraardhësve, fisi, boshllëqet', 'Ancestor chart, Fis, gaps'], ic: () => I.tree,
@@ -10594,13 +10943,13 @@ const MENU_GROUPS = [
   { k: 'fest', n: ['Feste und Kalender', 'Festat dhe kalendari', 'Celebrations and calendar'], s: ['Treffen, Feiertage, Kalender', 'Takime, festa, kalendari', 'Gatherings, holidays, calendar'], ic: () => I.party,
     items: ['mcal', 'events', 'round', 'fest', 'calls', 'hol', 'wichtel'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
-    items: ['words', 'kidbook', 'edu', 'quiz'] },
+    items: ['words', 'kidbook', 'relgrid', 'edu', 'quiz'] },
   { k: 'print', n: ['Ausdrucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
   { k: 'set', n: ['Einstellungen', 'Cilësimet', 'Settings'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'bdn', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -12701,6 +13050,91 @@ async function openReise() {
   return total;
 }
 
+/* ---------- 103 · Verwandtschafts-Raster: wer ist was für wen ----------
+ * 2 bis 5 Personen; jede Zelle zeigt, was die Person der Zeile für die Person der Spalte ist,
+ * auf Kosovarisch und Deutsch bzw. Englisch. Zelle antippen spricht das albanische Wort.
+ */
+const RG_MAX = 5;
+const ICN_RG = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="3.5" width="17" height="17" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="M3.5 9.5h17M9.5 3.5v17M15 9.5v11M9.5 15h11" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>';
+function rgDefault() {
+  const ref = refId() || firstPersonId(); if (!ref) return [];
+  const out = [ref], add = id => { if (id && S.people.has(id) && !out.includes(id) && out.length < 4) out.push(id); };
+  const p = P(ref);
+  const par = parentsOf(p), kids = childrenOf(ref), sibs = siblingsOf(p);
+  add(par[0] && par[0].id);
+  add(kids[0] && kids[0].id);
+  par.forEach(x => parentsOf(x).forEach(g => add(g.id)));
+  add(sibs[0] && sibs[0].id);
+  if (out.length < 3) myPeople(4).forEach(x => add(x.id || x));
+  return out;
+}
+function rgSel() {
+  let v = []; try { v = JSON.parse(LS.get('rgSel') || '[]'); } catch (e) {}
+  v = (Array.isArray(v) ? v : []).filter(id => S.people.has(id)).slice(0, RG_MAX);
+  return v.length >= 2 ? v : rgDefault();
+}
+function rgCell(rowId, colId) {
+  if (rowId === colId) return null;
+  return relation(colId, rowId);
+}
+function rgHtml(sel) {
+  const m = langMode(), cols = sel.length;
+  const head = sel.map(id => `<div class="rg-h rg-col"><span class="rg-av">${avatar(P(id), 34)}</span><small>${esc(wkL('für', 'për', 'to'))}</small><b translate="no">${esc(callName(P(id)))}</b></div>`).join('');
+  const rows = sel.map((rid, ri) => `<div class="rg-h rg-row"><span class="rg-av">${avatar(P(rid), 30)}</span><span><b translate="no">${esc(callName(P(rid)))}</b><small>${esc(wkL('ist', 'është', 'is'))}</small></span></div>` + sel.map((cid, ci) => {
+    if (rid === cid) return `<div class="rg-c rg-self" aria-hidden="true">–</div>`;
+    const r = rgCell(rid, cid);
+    if (!r) return `<div class="rg-c rg-none"><small>${esc(wkL('nicht verwandt', 's\'janë fis', 'not related'))}</small></div>`;
+    const sq = r.sqShort || r.sq, de = r.de;
+    const fit = (t, a, b2) => { const n = Math.max(...String(t).split(/\s+/).map(w => w.length)); return n >= b2 ? ' xs' : n >= a ? ' sm' : ''; };
+    const lbl = wkL(`${callName(P(rid))} ist für ${callName(P(cid))}: ${r.de}, ${sq}`, `${callName(P(rid))} për ${callName(P(cid))} është: ${sq}`, `${callName(P(rid))} is ${callName(P(cid))}'s ${r.de}, ${sq}`);
+    return `<button type="button" class="rg-c" data-rg="${ri}:${ci}" aria-label="${esc(lbl)}"${r.deSide ? ` title="${esc(r.de + ' ' + r.deSide)}"` : ''}>${m !== 'de' ? `<b class="${fit(sq, 8, 10).trim()}" lang="sq" translate="no">${esc(sq)}</b>` : ''}${m !== 'sq' ? `<small class="${fit(de, 10, 12).trim()}" lang="${isEn() ? 'en' : 'de'}" translate="no">${esc(de)}</small>` : ''}</button>`;
+  }).join('')).join('');
+  return `<div class="rg-wrap"><div class="rg" style="--rgc:${cols}"><div class="rg-h rg-corner"><small>${esc(wkL('Zeile ist für Spalte', 'Rreshti për kolonën', 'Row is to column'))}</small></div>${head}${rows}</div></div>`;
+}
+function openRelGrid(start) {
+  let sel = Array.isArray(start) && start.length >= 2 ? start.slice(0, RG_MAX) : rgSel();
+  const L = mkLayer('layer', 'relgrid');
+  const paint = () => {
+    LS.set('rgSel', JSON.stringify(sel));
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'))}</h2></div>
+      <div class="layer-body narrow">
+        <p class="hint">${esc(wkL('Jede Zeile sagt, was diese Person für die Person oben ist. Antippen spricht das albanische Wort.', 'Çdo rresht tregon çka është ky person për personin lart. Prek për ta dëgju fjalën shqip.', 'Each row says what that person is to the person at the top. Tap to hear the Albanian word.'))}</p>
+        <div class="rg-pick">${sel.map(id => `<span class="rg-chip">${avatar(P(id), 26)}<span translate="no">${esc(callName(P(id)))}</span>${sel.length > 2 ? `<button type="button" class="rg-x" data-rgx="${esc(id)}" aria-label="${esc(wkL(`${callName(P(id))} entfernen`, `Hiqe ${callName(P(id))}`, `Remove ${callName(P(id))}`))}">${I.close}</button>` : ''}</span>`).join('')}
+          ${sel.length < RG_MAX ? `<button type="button" class="rg-add" data-act="rg-add">${I.plus}<span>${esc(wkL('Person', 'Person', 'Person'))}</span></button>` : ''}
+          <button type="button" class="rg-add" data-act="rg-pick">${I.people}<span>${esc(wkL('Auswahl ändern', 'Ndrysho zgjedhjen', 'Change selection'))}</span></button></div>
+        ${rgHtml(sel)}
+      </div>`;
+  };
+  L.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act],[data-rg],[data-rgx]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.rgx) { sel = sel.filter(x => x !== b.dataset.rgx); return paint(); }
+    if (b.dataset.act === 'rg-add') {
+      const id = await pickPerson({ title: wkL('Person hinzufügen', 'Shto person', 'Add person'), exclude: new Set(sel) });
+      if (id) { sel = [...sel, id].slice(0, RG_MAX); paint(); }
+      return;
+    }
+    if (b.dataset.act === 'rg-pick') {
+      const ids = await pickPerson({ title: wkL('2 bis 5 Personen wählen', 'Zgjidh 2 deri 5 persona', 'Choose 2 to 5 people'), multi: true, selected: sel });
+      if (Array.isArray(ids) && ids.length >= 2) { sel = ids.slice(0, RG_MAX); paint(); }
+      else if (Array.isArray(ids) && ids.length) toast(wkL('Bitte mindestens 2 Personen wählen.', 'Zgjidh të paktën 2 persona.', 'Please choose at least 2 people.'));
+      return;
+    }
+    if (b.dataset.rg) {
+      const [ri, ci] = b.dataset.rg.split(':').map(Number), r = rgCell(sel[ri], sel[ci]); if (!r) return;
+      L.el.querySelectorAll('.rg-c.on').forEach(x => x.classList.remove('on')); b.classList.add('on');
+      L.el.querySelectorAll('.rg-h.hl').forEach(x => x.classList.remove('hl'));
+      const hs = L.el.querySelectorAll('.rg-col'), rs = L.el.querySelectorAll('.rg-row');
+      if (hs[ci]) hs[ci].classList.add('hl'); if (rs[ri]) rs[ri].classList.add('hl');
+      const sq = r.sqShort || r.sq;
+      const wk = r.key && typeof WORDS === 'object' && WORDS.fam.some(x => x[0] === r.key) ? 'fam.' + r.key : null;
+      act(async () => { stopSpeak(); if (wk) await playWord({ key: wk, sq }); else await speakText('rg:' + sel[ri] + sel[ci], sq, 'sq'); });
+    }
+  });
+  pushLayer(L); paint();
+  L.onClose = () => stopSpeak();
+}
+
 /* ---------- Verwandte nach Beziehung suchen ---------- */
 const REL_GROUPS = {
   eltern: ['vater', 'mutter'], geschwister: ['bruder', 'schwester'], kinder: ['sohn', 'tochter'], enkel: ['enkel'],
@@ -14047,11 +14481,12 @@ function treeFx() {
     dock.addEventListener('click', e => {
       const b = e.target.closest('[data-tt],[data-tp]'); if (!b) return;
       const v = b.dataset.tt || b.dataset.tp;
-      if (v === 'path') { S.pathMode = !S.pathMode; S.pathTo = null; S.coreOf = null; if (S.pathMode) { S.ttYear = null; stopTimePlay(); } return treeFx(); }
-      if (v === 'time') { S.ttYear = S.ttYear == null ? ttDefaultYear() : null; S.coreOf = null; if (S.ttYear != null) { S.pathMode = false; S.pathTo = null; } else stopTimePlay(); return treeFx(); }
+      if (v === 'path') { S.pathMode = !S.pathMode; S.pathTo = null; S.coreOf = null; if (S.pathMode) { S.ttYear = null; stopTimePlay(); if (S.lupe) { S.lupe = false; lupeHide(); } } return treeFx(); }
+      if (v === 'time') { S.ttYear = S.ttYear == null ? ttDefaultYear() : null; S.coreOf = null; if (S.ttYear != null) { S.pathMode = false; S.pathTo = null; if (S.lupe) { S.lupe = false; lupeHide(); } } else stopTimePlay(); return treeFx(); }
       if (v === 'core-open' && S.coreOf) return openPerson(S.coreOf);
       if (v === 'grow') return openGrowTree(treeSubject());
-      if (v === 'x') { S.pathMode = false; S.pathTo = null; S.ttYear = null; S.coreOf = null; stopTimePlay(); return treeFx(); }
+      if (v === 'lupe') return lupeToggle();
+      if (v === 'x') { if (S.lupe) { S.lupe = false; lupeHide(); } S.pathMode = false; S.pathTo = null; S.ttYear = null; S.coreOf = null; stopTimePlay(); return treeFx(); }
       if (v === 'open' && S.pathTo) return openPerson(S.pathTo);
       if (v === 'kin' && S.pathTo) return openKinship(S.pathTo);
       if (v === 'alle') { S.treeMode = 'alle'; S.centeredFor = null; return renderMain(); }
@@ -14059,11 +14494,12 @@ function treeFx() {
     });
     dock.addEventListener('input', e => { if (e.target.matches('.tt-range')) { stopTimePlay(); S.ttYear = +e.target.value; applyTime(); paintTimeHead(); } });
   }
-  tools.innerHTML = `<button type="button" class="tt-b" data-tt="path" aria-pressed="${!!S.pathMode}">${ICN10.route}<span>Mein Weg</span></button><button type="button" class="tt-b" data-tt="time" aria-pressed="${S.ttYear != null}">${I.history}<span>Zeitreise</span></button>${S.treeMode === 'leben' ? `<button type="button" class="tt-b" data-tt="grow">${ICN10.grow}<span>Wachsen</span></button>` : ''}`;
+  tools.innerHTML = `<button type="button" class="tt-b" data-tt="path" aria-pressed="${!!S.pathMode}">${ICN10.route}<span>Mein Weg</span></button><button type="button" class="tt-b" data-tt="time" aria-pressed="${S.ttYear != null}">${I.history}<span>Zeitreise</span></button><button type="button" class="tt-b" data-tt="lupe" aria-pressed="${!!S.lupe}">${ICN_LUPE}<span>${esc(wkL('Lupe', 'Lupa', 'Magnifier'))}</span></button>${S.treeMode === 'leben' ? `<button type="button" class="tt-b" data-tt="grow">${ICN10.grow}<span>Wachsen</span></button>` : ''}`;
   drawPath(); drawCore(); applyTime(); paintPanel();
 }
 function paintPanel() {
   const pn = $('#treePanel'); if (!pn) return;
+  if (S.lupe) { pn.hidden = false; pn.innerHTML = lupePanelHtml(); return; }
   if (S.coreOf && S.coreInfo) {
     const p = P(S.coreOf), c = coreSet(S.coreOf), n = (a, one, many) => a.length ? `<span class="cf-n"><b>${a.length}</b> <span>${a.length === 1 ? one : many}</span></span>` : '';
     pn.hidden = false;
@@ -16479,6 +16915,7 @@ function renderTreeView(main) {
     html += `<button type="button"${lay.gens && lay.gens.has(key) ? ` data-g="${lay.gens.get(key)}"` : ''} class="node${id === home && !dup ? ' home' : ''}${id === S.focusId && !dup ? ' focus' : ''}${dup ? ' dup' : ''}${p.gender === 'w' ? ' ng-w' : p.gender === 'm' ? ' ng-m' : ''}${isDead(p) ? ' dead' : ''}" data-id="${id}" style="left:${pos.x + PAD}px;top:${pos.y + PAD}px;${nodeExtra(p, tst, key)}${lay.anim ? ltSwayVars(lay.anim.sway.get(key)) : ''}" aria-label="${esc(fullName(p))}">${nodeInner(p, tst, dup)}${nodeFxHtml(p, dup)}</button>`;
   });
   if (/class="(heart|cpy)"/.test(loveIn) || lay.svgTop) html += `<svg class="tree-svg tree-love" width="${W}" height="${H}" aria-hidden="true"><g transform="translate(${PAD},${PAD})">${loveIn}${lay.svgTop || ''}</g></svg>`;
+  html += kumbNetHtml(lay, W, H);
   world.innerHTML = html;
   world.classList.toggle('lt-motion', !!ani);
   ltObserve(world);
@@ -16506,6 +16943,7 @@ function applyT(anim) {
   const w = $('#treeWorld'); if (!w) return;
   w.style.transition = anim && !reduced ? 'transform .3s cubic-bezier(.2,.8,.2,1)' : 'none';
   w.style.transform = `translate(${S.T.x}px,${S.T.y}px) scale(${S.T.k})`;
+  fzSync();
 }
 function centerOn(id, k, anim = true) {
   const vp = $('#treeVp'); if (!vp || !S.lay) return;
@@ -16523,12 +16961,12 @@ function fitTree(anim = true) {
   const vp = $('#treeVp'); if (!vp || !S.lay) return;
   const r = vp.getBoundingClientRect();
   const W = S.lay.w + PAD * 2, H = S.lay.h + PAD * 2;
-  const k = clamp(Math.min(r.width / W, (r.height - 20) / H), 0.18, 1);
+  const k = clamp(Math.min(r.width / W, (r.height - 20) / H), treeMinK(), 1);
   S.T.k = k; S.T.x = (r.width - W * k) / 2; S.T.y = Math.max(0, (r.height - H * k) / 2);
   applyT(anim);
 }
 function zoomAt(f, px, py, anim) {
-  const k = clamp(S.T.k * f, 0.18, 2.4);
+  const k = clamp(S.T.k * f, treeMinK(), 2.4);
   const wx = (px - S.T.x) / S.T.k, wy = (py - S.T.y) / S.T.k;
   S.T.k = k; S.T.x = px - wx * k; S.T.y = py - wy * k;
   applyT(anim);
@@ -16559,23 +16997,27 @@ function setTreeMoving(on) {
 function bindTree() {
   const vp = $('#treeVp');
   const pts = new Map();
-  let start = null, moved = false, downNode = null, lpTimer = 0, lpFired = false;
+  let start = null, moved = false, downNode = null, downFz = null, lpTimer = 0, lpFired = false;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  vp.addEventListener('contextmenu', e => { e.preventDefault(); const n = e.target.closest('.node'); if (n && !lpFired) showCore(n.dataset.id); });
+  vp.addEventListener('contextmenu', e => { e.preventDefault(); if (S.lupe) return; const n = e.target.closest('.node'); if (n && !lpFired) showCore(n.dataset.id); });
   vp.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
     try { vp.setPointerCapture(e.pointerId); } catch (err) {}
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     clearTimeout(lpTimer); lpFired = false;
+    downFz = pts.size === 1 ? e.target.closest('.fz-b') : null;
+    if (S.lupe && pts.size === 1 && !downFz) { downNode = null; moved = true; start = { lupe: true }; lupeStart(e.clientX, e.clientY); return; }
+    if (S.lupe && pts.size === 2) { lupeHide(); S.lupeHit = null; }
     if (pts.size === 1) { moved = false; downNode = e.target.closest('.node'); start = { x: e.clientX, y: e.clientY, tx: S.T.x, ty: S.T.y }; if (downNode) { const nd = downNode; lpTimer = setTimeout(() => { if (!moved && pts.size === 1 && downNode === nd) { lpFired = true; showCore(nd.dataset.id); } }, 520); } }
     else if (pts.size === 2) { downNode = null; moved = true; const [a, b] = [...pts.values()]; const r = vp.getBoundingClientRect(); start = { pinch: true, d: dist(a, b) || 1, mx: (a.x + b.x) / 2 - r.left, my: (a.y + b.y) / 2 - r.top, k: S.T.k, tx: S.T.x, ty: S.T.y }; }
   });
   vp.addEventListener('pointermove', e => {
     if (!pts.has(e.pointerId) || !start) return;
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (start.lupe) { lupeAt(e.clientX, e.clientY); return; }
     if (start.pinch && pts.size >= 2) {
       const [a, b] = [...pts.values()]; const r = vp.getBoundingClientRect();
-      const k = clamp(start.k * dist(a, b) / start.d, 0.18, 2.4);
+      const k = clamp(start.k * dist(a, b) / start.d, treeMinK(), 2.4);
       const mx = (a.x + b.x) / 2 - r.left, my = (a.y + b.y) / 2 - r.top;
       const wx = (start.mx - start.tx) / start.k, wy = (start.my - start.ty) / start.k;
       S.T.k = k; S.T.x = mx - wx * k; S.T.y = my - wy * k; setTreeMoving(true); schedT();
@@ -16587,9 +17029,11 @@ function bindTree() {
   });
   const end = e => {
     if (!pts.has(e.pointerId)) return;
+    if (start && start.lupe) { pts.delete(e.pointerId); if (!pts.size) { start = null; lupeEnd(e.type === 'pointerup'); } return; }
     const single = pts.size === 1;
     pts.delete(e.pointerId);
     clearTimeout(lpTimer);
+    if (single && !moved && downFz && e.type === 'pointerup') { const j = +downFz.dataset.fz; downFz = null; fzGo(j); }
     if (single && !moved && downNode && e.type === 'pointerup' && !lpFired) { const id = downNode.dataset.id; downNode = null; treeTap(id); }
     if (lpFired && !pts.size) setTimeout(() => { lpFired = false; }, 50);
     if (pts.size === 1) { const [p] = [...pts.values()]; start = { x: p.x, y: p.y, tx: S.T.x, ty: S.T.y }; }
@@ -16597,7 +17041,7 @@ function bindTree() {
   };
   vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
   vp.addEventListener('wheel', e => { e.preventDefault(); setTreeMoving(true); clearTimeout(wheelT); wheelT = setTimeout(() => setTreeMoving(false), 220); const r = vp.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
-  vp.addEventListener('click', e => { if (e.detail === 0) { const n = e.target.closest('.node'); if (n) treeTap(n.dataset.id); } });
+  vp.addEventListener('click', e => { if (e.detail === 0) { const f = e.target.closest('.fz-b'); if (f) return fzGo(+f.dataset.fz); const n = e.target.closest('.node'); if (n) treeTap(n.dataset.id); } });
   vp.addEventListener('keydown', e => { if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && e.target.closest('.node')) { e.preventDefault(); showCore(e.target.closest('.node').dataset.id); } });
 }
 async function chooseTreePerson() {
@@ -16863,6 +17307,7 @@ function onPersonClick(e, L) {
     case 'greet-rec': return act(() => greetRecord(id));
     case 'ask': return openAsk(id);
     case 'kumbar-add': return act(() => kumbarAdd(id));
+    case 'kumbar-tree': return kumbNetShow(id);
     case 'edu-add': return act(() => eduAdd(id));
     case 'film': return act(() => openLifeFilm(id));
     case 'hoer': return openHoerbuch(id);
@@ -17450,6 +17895,7 @@ async function openTreeMenu() {
     ${t ? `<div class="dlg-sec">Entdecken</div>
       <button type="button" class="opt" data-v="askq">${I.chat}<span>Frag den Stammbaum<small>Fragen stellen, z. B. «Wer hat im Mai Geburtstag?»</small></span></button>
       <button type="button" class="opt" data-v="kin">${I.link}<span>Wie sind wir verwandt?<small>Verwandtschaft zwischen zwei Personen</small></span></button>
+      <button type="button" class="opt" data-v="relgrid">${ICN_RG}<span>${esc(wkL('Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'))}<small>${esc(wkL('Raster mit den Bezeichnungen zwischen mehreren Personen', 'Tabelë me lidhjet mes disa personave', 'Grid of relationship words between several people'))}</small></span></button>
       <button type="button" class="opt" data-v="viewas">${ICN_EYE}<span>Mit den Augen einer anderen Person<small>Alle Bezeichnungen aus ihrer Sicht</small></span></button>
       <button type="button" class="opt" data-v="welcome">${I.people}<span>Wer ist wer<small>Die nächsten Verwandten mit Bild und Bezeichnung</small></span></button>
       ${appNewsMenuRow()}<button type="button" class="opt" data-v="news">${I.spark}<span>Neu im Stammbaum<small>${(() => { const n = newsItems().length; return n ? `${n} ${n === 1 ? 'Änderung' : 'Änderungen'} seit deinem letzten Besuch` : 'Was andere zuletzt ergänzt haben'; })()}</small></span></button>
@@ -17555,6 +18001,7 @@ async function openTreeMenu() {
   if (v === 'life') return openLifelines(refId());
   if (v === 'tour') return tourDialog();
   if (v === 'kin') return openKinship(null);
+  if (v === 'relgrid') return openRelGrid();
   if (v === 'viewas') return viewAsPick();
   if (v === 'askq') return openQuest();
   if (v === 'intv') return act(() => openInterview(null));
