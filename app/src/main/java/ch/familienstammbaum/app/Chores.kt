@@ -111,7 +111,15 @@ object Chores {
             nm.createNotificationChannel(NotificationChannel(CHANNEL, channelName, NotificationManager.IMPORTANCE_DEFAULT))
         }
         val title = o.optString("t")
-        val text = o.optString("b")
+        var text = o.optString("b")
+        /* Gartenarbeit: aktuelles Wetter dazuschreiben (ersetzt die Zeile, die beim letzten Öffnen der App berechnet wurde) */
+        val wx = o.optJSONObject("wx")
+        if (wx != null) {
+            GardenWeather.line(wx, wx.optString("l", "de"))?.let { fresh ->
+                val wl = wx.optString("wl")
+                text = (text.split("\n").filter { it.isNotEmpty() && it != wl } + fresh).joinToString("\n")
+            }
+        }
         val code = (o.optString("id").hashCode() and 0x0FFFFFFF) or 0x40000000
         val open = Intent(c, MainActivity::class.java).apply {
             putExtra(MainActivity.EXTRA_GO, "haus")
