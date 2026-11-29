@@ -2410,6 +2410,69 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .ch-task.now{background:color-mix(in srgb,#3F8F4A 10%,var(--surface))}
 .ch-del{margin:18px auto 8px;display:flex}
 .chores .lbl{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:6px}
+
+/* Jahreszeiten-Bilder und Gartenkalender */
+.sn-img{position:relative;display:block;overflow:hidden;flex:none;border-radius:12px;background:#DCE8D2}
+.sn-img svg{display:block;width:100%;height:100%}
+.sn-img.th{width:48px;height:48px;border-radius:13px;box-shadow:inset 0 0 0 1px rgba(0,0,0,.06)}
+.sn-img.band{width:100%;height:70px;border-radius:16px}
+.sn-ic{position:absolute;right:2px;bottom:2px;width:24px;height:24px;display:grid;place-items:center;font-size:15px;line-height:1;border-radius:50%;background:rgba(255,255,255,.88);box-shadow:0 1px 2px rgba(0,0,0,.18)}
+.ch-banner .sn-img.th{width:44px;height:44px}
+.gi-month,.gy-open{position:relative;display:block;margin:16px 0 8px}
+.gy-open{width:100%;padding:0;border:0;background:none;cursor:pointer;text-align:left;margin:4px 0 10px}
+.gy-open:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:16px}
+.gi-mlbl{position:absolute;left:10px;bottom:8px;max-width:calc(100% - 20px);display:flex;flex-direction:column;padding:5px 11px;border-radius:11px;background:color-mix(in srgb,var(--surface) 90%,transparent);box-shadow:0 1px 3px rgba(0,0,0,.12);line-height:1.2}
+.gi-mlbl b{font-size:.95rem;text-transform:capitalize}
+.gi-mlbl small{color:var(--muted);font-size:.76rem}
+.gi-sum{display:flex;flex-direction:column;gap:3px;margin:4px 0 10px}
+.gi-sum small{color:var(--muted)}
+.gi-note{margin:0 0 8px}
+.gi-row{gap:10px;padding-left:12px}
+.gi-row > input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.gi-row.off .sn-img,.gi-row.off .gi-t{opacity:.45}
+.gi-t{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:4px 0;border:0;background:none;text-align:left;color:inherit;font:inherit;cursor:pointer}
+.gi-t .t{font-weight:600}
+.gi-t .s{color:var(--muted);font-size:.86rem}
+.gi-info{display:inline-block;align-self:flex-start;margin-top:3px;padding:1px 8px;border-radius:9px;font-size:.72rem;font-weight:600;background:var(--bg);color:var(--muted);box-shadow:inset 0 0 0 1px var(--line)}
+.gi-src{color:var(--muted)}
+.gi-dup{display:flex;flex-wrap:wrap;gap:4px 8px;margin:14px 0 4px}
+.gi-dup small{flex-basis:100%;color:var(--muted)}
+.gi-mm{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.ch-tl{flex:1;min-width:0;display:flex;align-items:center;gap:10px;cursor:pointer}
+.gy-p{align-self:flex-start;padding:0;border:0;background:none;font:inherit;font-size:.8rem;font-weight:700;color:var(--accent);cursor:pointer}
+.gy-row .t{font-weight:500}
+.ch-task .meta .t,.ch-task .meta .s,.gi-t .t,.gi-t .s,.ch-row .meta .s{white-space:normal;overflow:visible;text-overflow:clip}
+.ch-gh{flex-wrap:wrap}
+.ch-gh .sec-btns{flex-basis:100%;margin:-2px 0 10px}
+.ch-gh .sec-btns .mini-btn{flex:1 1 auto;justify-content:center}
+.ch-more{justify-content:center;min-height:52px;color:var(--accent);font-weight:600}
+
+/* Haus und Garten teilen, Gartenwetter */
+.ch-share{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin:2px 0 14px}
+.ch-share .cs-t{flex:1;min-width:150px;display:flex;flex-direction:column;gap:2px}
+.ch-share .cs-t small{color:var(--muted);font-size:.8rem;line-height:1.3}
+.ch-share.shared{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
+.cs-av{display:flex;flex:none}
+.cs-av .av{margin-right:-8px;box-shadow:0 0 0 2px var(--surface)}
+.cs-mine{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.cs-mine span{flex:1;min-width:160px}
+.wx-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 4px;padding:8px 6px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.wx-strip.wx-wait{display:block;color:var(--muted);font-size:.84rem;padding:10px 12px}
+.wx-d{display:flex;flex-direction:column;align-items:center;gap:1px;min-width:0;padding:4px 0 6px;border-radius:11px;font-size:.78rem}
+.wx-d b{font-size:.72rem;font-weight:700;color:var(--muted);white-space:nowrap}
+.wx-d:first-child b{color:var(--ink,inherit)}
+.wx-d .wx-i{font-size:20px;line-height:1.2}
+.wx-d small{font-weight:600;white-space:nowrap}
+.wx-d small i{font-style:normal;color:var(--muted);font-weight:500}
+.wx-dot{display:inline-block;width:8px;height:8px;border-radius:50%;background:#C9563F;margin-top:3px}
+.wx-d.ok .wx-dot,.wx-dot.ok{background:#3F8F4A}
+.wx-d.no{background:color-mix(in srgb,#C9563F 7%,transparent)}
+.wx-leg{margin:2px 4px 10px;font-size:.78rem;color:var(--muted);line-height:1.35}
+.wx-leg .wx-dot{margin:0 2px 0 0;vertical-align:1px}
+.wx-note{color:#2F6E39!important;font-weight:600}
+.wx-note.no{color:#A3442F!important}
+:root[data-theme="dark"] .wx-note{color:#8FD09C!important}:root[data-theme="dark"] .wx-note.no{color:#EE9A85!important}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wx-note{color:#8FD09C!important}:root:not([data-theme="light"]) .wx-note.no{color:#EE9A85!important}}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -7227,32 +7290,121 @@ const chL = a => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 function wasteKind(k) { return WASTE_KINDS.find(x => x[0] === k) || WASTE_KINDS[WASTE_KINDS.length - 1]; }
 function wasteName(r) { const k = wasteKind(r.kind); return r.kind === 'own' && r.name ? r.name : chL(k.slice(2)); }
 function gardenPlant(id) { return GARDEN.find(g => g.id === id) || null; }
+/* Pflanze zu einem Eintrag: aus der Liste der App oder eigene (z. B. aus einem übernommenen Kalender) */
+function plantOf(r) {
+  if (!r) return null;
+  if (r.t === 'garden') return gardenPlant(r.plant);
+  if (r.t === 'gown') return { id: r.id, own: true, ic: r.ic || '🌿', n: [r.name, r.name, r.name], t: (r.tasks || []).map(x => [x.id, x.m1, x.d1 || 1, x.m2, x.d2 || 31, x.x, x.x, x.x, x.i ? 1 : 0]) };
+  return null;
+}
+function gardenRecs() { return choresAll().filter(r => (r.t === 'garden' || r.t === 'gown') && plantOf(r)); }
 
-/* ---------- Speichern: privat «Nur ich» ---------- */
+/* ---------- Speichern: privat «Nur ich» oder geteilt mit Partner/Partnerin im gleichen Haushalt ----------
+ * Alles bleibt ein privater Eintrag (eigener Schlüssel nur für die Geräte der beteiligten Personen).
+ * Wer nur ansehen darf, speichert Häkchen auf dem Gerät (und legt sie über die geteilten Einträge). */
 function localChores() { try { return JSON.parse(LS.get('chores') || '[]').filter(c => c && c.id && c.t); } catch (e) { return []; } }
 function choresAll() {
   const out = [...G.chores.values()].filter(c => c && c.t && !LOCKED.has(c.id));
-  localChores().forEach(c => { if (!out.some(x => x.id === c.id)) out.push(Object.assign({ local: true }, c)); });
+  localChores().forEach(c => {
+    const i = out.findIndex(x => x.id === c.id);
+    if (i < 0) { out.push(Object.assign({ local: true }, c)); return; }
+    const g = out[i];   /* nur Häkchen und «später» vom Gerät darüberlegen */
+    out[i] = Object.assign({}, g, { overlay: true, d: [g.d, c.d].filter(Boolean).sort().pop(), done: Object.assign({}, g.done || {}, c.done || {}), snz: Object.assign({}, g.snz || {}, c.snz || {}), by: Object.assign({}, g.by || {}, c.by || {}) });
+  });
   return out;
 }
+/* Einstellungen: geteilte gehen vor eigenen, sonst die zuletzt geänderten */
+function choreSetRec() {
+  const sets = choresAll().filter(c => c.t === 'set');
+  sets.sort((a, b) => ((b.privTo || []).length > 0) - ((a.privTo || []).length > 0) || (b.updatedAt || 0) - (a.updatedAt || 0));
+  return sets[0] || null;
+}
 function choreSettings() {
-  const s = choresAll().find(c => c.t === 'set') || {};
-  return Object.assign({ eve: '19:00', morn: '06:30', gday: 6, gtime: '09:00', shift: 0 }, s);
+  return Object.assign({ eve: '19:00', morn: '06:30', gday: 6, gtime: '09:00', shift: 0, share: [] }, choreSetRec() || {});
+}
+/* Wer zum Haushalt gehört (Personen-IDs, ohne mich): ausgewählte Personen und wer die Einstellungen angelegt hat */
+function choreHousehold() {
+  const me = myPersonId(), r = choreSetRec(); if (!r) return [];
+  const owner = credPerson(r.createdByCred);
+  return [...new Set([...(r.share || []), ...(r.privTo || []), ...(owner ? [owner.id] : [])])].filter(id => id && id !== me && S.people.has(id));
+}
+function choreShareSt() { const ids = choreHousehold(); return ids.length ? { mode: 'sel', ids } : { mode: 'me', ids: [] }; }
+function choreWhoText() {
+  const ids = choreHousehold(); if (!ids.length) return '';
+  const n = ids.map(P).filter(Boolean).map(callName);
+  return n.length > 1 ? n.slice(0, -1).join(', ') + wkL(' und ', ' dhe ', ' and ') + n[n.length - 1] : n[0];
 }
 function saveChore(o) {
-  if (o.local || !S.canWrite) {
-    const list = localChores().filter(c => c.id !== o.id); const n = Object.assign({}, o); delete n.local; list.push(n); LS.set('chores', JSON.stringify(list));
-  } else put('chores', applyPriv(Object.assign({ treeId: S.treeId }, o), { mode: 'me', ids: [] }));
+  const n0 = Object.assign({}, o); delete n0.overlay;
+  if (o.local || o.overlay || !S.canWrite) {
+    const list = localChores().filter(c => c.id !== o.id); const n = Object.assign({}, n0); delete n.local; list.push(n); LS.set('chores', JSON.stringify(list));
+  } else put('chores', applyPriv(Object.assign({ treeId: S.treeId }, n0), choreShareSt()));
   changed(); choresSyncSoon();
 }
+/* Teilen ändern: alle Einträge neu verschlüsseln (eigene Einträge der anderen bleiben für sie lesbar) */
+function choreShareApply(ids) {
+  if (!S.canWrite) return 0;
+  const cur = choreSetRec(); let n = 0;
+  const set = Object.assign({}, cur && !cur.local ? cur : { id: newId(), t: 'set' }, { share: ids }); delete set.overlay;
+  const st = ids.length ? { mode: 'sel', ids } : { mode: 'me', ids: [] };
+  put('chores', applyPriv(Object.assign({ treeId: S.treeId }, set), st)); n++;
+  quietPut = true;
+  try {
+    choresAll().filter(r => r.t !== 'set' && !r.local).forEach(r => { const x = Object.assign({ treeId: S.treeId }, r); delete x.overlay; put('chores', applyPriv(x, st)); n++; });
+  } finally { quietPut = false; }
+  changed(); flushSoon(); choresSyncSoon();
+  return n;
+}
+/* Wer ein Häkchen gesetzt hat: Personen-ID je Schlüssel */
+/* Karte oben in «Haus und Garten»: nur ich / geteilt mit … */
+function choreMine() { const me = myPersonId(); return choresAll().filter(r => r.t !== 'set' && !r.local && !(r.privTo || []).length && mineEntry(r)); }
+function choreShareCard() {
+  const ids = choreHousehold(), who = choreWhoText(), set = choreSetRec();
+  if (!ids.length) return `<div class="card ch-share"><span class="ch-ic">${I.lock || '🔒'}</span><div class="cs-t"><b>${esc(wkL('Nur für dich', 'Vetëm për ty', 'Just for you'))}</b><small>${esc(wkL('Verschlüsselt. Die Familie sieht davon nichts.', 'E shifruar. Familja nuk sheh asgjë.', 'Encrypted. The family sees none of it.'))}</small></div>${S.canWrite ? `<button type="button" class="mini-btn" data-chact="share">${I.people || ''} ${esc(wkL('Mit Partner teilen', 'Ndaje me partnerin', 'Share with partner'))}</button>` : ''}</div>`;
+  const ps = ids.map(P).filter(Boolean);
+  const fromOther = set && !mineEntry(set) && credPerson(set.createdByCred);
+  const mine = fromOther ? choreMine() : [];
+  return `<div class="card ch-share shared"><span class="cs-av">${ps.slice(0, 3).map(p => avatar(p, 34)).join('')}</span><div class="cs-t"><b>${esc(wkL(`Geteilt mit ${who}`, `E ndarë me ${who}`, `Shared with ${who}`))}</b><small>${esc(wkL('Ihr seht beide alles und bekommt beide die Erinnerungen. Verschlüsselt, der Rest der Familie sieht nichts.', 'Të dy shihni gjithçka dhe merrni kujtesat. E shifruar, pjesa tjetër e familjes nuk sheh asgjë.', 'You both see everything and both get the reminders. Encrypted, the rest of the family sees nothing.'))}</small></div>${S.canWrite ? `<button type="button" class="mini-btn" data-chact="share">${esc(wkL('Ändern', 'Ndrysho', 'Change'))}</button>` : ''}
+    ${mine.length ? `<div class="cs-mine"><span>${esc(wkL(`Du hast ${mine.length} eigene Einträge, die nur du siehst.`, `Ke ${mine.length} shënime që i sheh vetëm ti.`, `You have ${mine.length} entries only you can see.`))}</span><button type="button" class="mini-btn primary" data-chact="share-mine">${esc(wkL('Auch teilen', 'Ndaji edhe këto', 'Share them too'))}</button></div>` : ''}
+    ${!S.canWrite ? `<div class="cs-mine"><span>${esc(wkL('Du darfst im Stammbaum nur ansehen. Deine Häkchen bleiben deshalb auf diesem Gerät. Für gemeinsame Häkchen braucht es das Recht «Bearbeiten».', 'Në trung mund vetëm të shikosh. Shënjimet e tua mbeten në këtë pajisje. Për shënjime të përbashkëta duhet e drejta «Ndrysho».', 'You can only view this family tree, so your ticks stay on this device. Shared ticks need the «Edit» right.'))}</span></div>` : ''}</div>`;
+}
+async function choreShareDlg() {
+  const me = myPersonId();
+  let members = new Set(privMembers().map(p => p.id)); members.delete(me);
+  if (!members.size && S.isAdmin && !S.offline) { try { await syncMemberLinks(); } catch (e) { console.warn(e); } members = new Set(privMembers().map(p => p.id)); members.delete(me); }
+  if (!members.size) {
+    await dialog(`<div class="dlg-title">${esc(wkL('Mit Partner teilen', 'Ndaje me partnerin', 'Share with partner'))}</div><div class="dlg-text">${esc(wkL('Die Person muss zuerst in den Stammbaum eingeladen sein und sich in der App selbst eingetragen haben (goldener Rahmen). Einladen geht unter Menü → Mitglieder.', 'Personi duhet së pari të ftohet në trung dhe të jetë regjistruar vetë në aplikacion (korniza e artë). Ftesa: Menyja → Anëtarët.', 'The person must first be invited to the family tree and have signed in to the app (golden frame). Invite them under Menu → Members.'))}</div><div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
+    return;
+  }
+  const cur = choreHousehold();
+  const exclude = new Set([...S.people.keys()].filter(id => !members.has(id)));
+  const ids = await pickPerson({ title: wkL('Mit wem teilst du Haus und Garten?', 'Me kë e ndan shtëpinë dhe kopshtin?', 'Who do you share house and garden with?'), multi: true, selected: cur, exclude });
+  if (!ids) return;
+  const n = choreShareApply(ids);
+  const who = ids.map(P).filter(Boolean).map(callName).join(', ');
+  toast(ids.length ? wkL(`Geteilt mit ${who}`, `E ndarë me ${who}`, `Shared with ${who}`) : wkL('Wieder nur für dich', 'Sërish vetëm për ty', 'Just for you again'));
+  return n;
+}
+function choreShareMine() {
+  const st = choreShareSt(); let n = 0;
+  choreMine().forEach(r => { const x = Object.assign({ treeId: S.treeId }, r); delete x.overlay; put('chores', applyPriv(x, st)); n++; });
+  changed(); choresSyncSoon(); return n;
+}
+function wxLineHtml(t, w) { const wn = wxToday([wxKind(t[5])], w.to); return wn ? `<span class="s wx-note${wn.ok ? '' : ' no'}">${esc(wn.line)}</span>` : ''; }
+function choreToggle(r, k, on) {
+  const done = Object.assign({}, r.done || {}), by = Object.assign({}, r.by || {});
+  if (on) { done[k] = Date.now(); by[k] = myPersonId() || ''; } else { delete done[k]; delete by[k]; }
+  saveChore(Object.assign({}, r, { done, by }));
+}
+function choreByName(r, k) { const pid = r && r.by && r.by[k]; if (!pid || pid === myPersonId()) return ''; const p = P(pid); return p ? callName(p) : ''; }
 function delChore(o) {
   if (o.local || !S.canWrite) LS.set('chores', JSON.stringify(localChores().filter(c => c.id !== o.id)));
   else remove('chores', o.id);
   changed(); choresSyncSoon();
 }
 function saveChoreSettings(patch) {
-  const cur = choresAll().find(c => c.t === 'set');
-  saveChore(Object.assign({}, cur || { id: newId(), t: 'set' }, patch));
+  const cur = choreSetRec();
+  saveChore(Object.assign({}, cur || { id: newId(), t: 'set', share: [] }, patch));
 }
 
 /* ---------- Termine berechnen ---------- */
@@ -7292,7 +7444,9 @@ function rhythmText(r) {
 }
 /* Zeitfenster einer Gartenaufgabe in einem Jahr, verschoben je nach Lage */
 function gardenWindow(t, year, shift) {
-  const s = new Date(year, t[1] - 1, t[2]), e = new Date(year, t[3] - 1, t[4]);
+  const dim = (y, m) => new Date(y, m, 0).getDate();
+  const ye = t[3] * 100 + t[4] < t[1] * 100 + t[2] ? year + 1 : year;   /* z. B. November bis Januar */
+  const s = new Date(year, t[1] - 1, Math.min(t[2], dim(year, t[1]))), e = new Date(ye, t[3] - 1, Math.min(t[4], dim(ye, t[3])));
   s.setDate(s.getDate() + (shift || 0)); e.setDate(e.getDate() + (shift || 0));
   return { from: isoOf(s), to: isoOf(e) };
 }
@@ -7321,27 +7475,46 @@ function choreItems(days) {
     out.push(e);
   });
   const y0 = new Date().getFullYear(), gByDay = new Map();
-  all.filter(r => r.t === 'garden').forEach(r => {
-    const g = gardenPlant(r.plant); if (!g) return;
+  const wxd = wxDays(), loc = wxd && wxLoc();
+  gardenRecs().forEach(r => {
+    const g = plantOf(r);
     [y0, y0 + 1].forEach(y => g.t.forEach(t => {
-      if (gardenDone(r, y, t[0])) return;
+      if (t[8] || gardenDone(r, y, t[0])) return;
       const w = gardenWindow(t, y, set.shift);
       if (w.to < today || w.from > to) return;
       let day = gardenRemindDay(w.from, set.gday);
       if (day > w.to) day = w.from;
       const snz = r.snz && r.snz[y + ':' + t[0]];
       if (snz && snz > day) day = snz;
+      const kind = wxKind(t[5]);
+      /* Wetter: an einen guten Tag verschieben (soweit die Vorhersage reicht); vor angekündigtem Frost früher ans Schützen erinnern */
+      if (wxd && day >= today) {
+        if (kind === 'protect') {
+          const fi = wxd.findIndex(d => d.d >= w.from && d.d <= w.to && d.tn <= -2);
+          if (fi >= 0) { let nd = wxd[Math.max(0, fi - 1)].d; if (nd < w.from) nd = w.from; if (nd < today) nd = today; if (nd < day) day = nd; }
+        } else {
+          const i0 = wxd.findIndex(d => d.d === day);
+          if (i0 >= 0 && !wxRate(wxd, i0, kind).ok) { const b = wxBest(wxd, i0 + 1, w.to, kind); if (b >= 0) day = wxd[b].d; }
+        }
+      }
       if (day < today || day > to) return;   /* schon vorbei: steht als Hinweis oben in der Personenliste */
-      gByDay.set(day + '|' + r.id + '|' + t[0], { r, g, t, y, w, date: day });
+      gByDay.set(day + '|' + r.id + '|' + t[0], { r, g, t, y, w, date: day, kind });
     }));
   });
   const gd = new Map();
   gByDay.forEach(x => { if (!gd.has(x.date)) gd.set(x.date, []); gd.get(x.date).push(x); });
   gd.forEach((xs, date) => {
     const plants = [...new Set(xs.map(x => chL(x.g.n)))];
-    out.push({ kind: 'garden', date, at: chAt(date, set.gtime), icon: xs[0].g.ic,
-      title: wkL(`Garten: ${plants.join(', ')}`, `Kopshti: ${plants.join(', ')}`, `Garden: ${plants.join(', ')}`),
-      lines: xs.map(x => `${x.g.ic} ${chL(x.t.slice(5))}`), xs, keys: xs.map(x => `${x.r.id}#${x.y}:${x.t[0]}`) });
+    const ttl = plants.length > 3 ? wkL(`Garten: ${xs.length} Arbeiten`, `Kopshti: ${xs.length} punë`, `Garden: ${xs.length} tasks`) : wkL(`Garten: ${plants.join(', ')}`, `Kopshti: ${plants.join(', ')}`, `Garden: ${plants.join(', ')}`);
+    const lines = xs.map(x => plants.length > 1 ? `${x.g.ic} ${chL(x.g.n)}: ${chL(x.t.slice(5))}` : `${x.g.ic} ${chL(x.t.slice(5))}`);
+    const kinds = [...new Set(xs.map(x => x.kind))], wto = xs.map(x => x.w.to).sort()[0];
+    const note = wxd ? wxNote(wxd, date, kinds, wto, uiLang()) : null;
+    const cap = note || loc ? 5 : 6;   /* Platz für die Wetterzeile (Mitteilungen zeigen höchstens 6 Zeilen) */
+    const shown = lines.length > cap ? lines.slice(0, cap - 1).concat([wkL(`+ ${lines.length - cap + 1} weitere`, `+ ${lines.length - cap + 1} të tjera`, `+ ${lines.length - cap + 1} more`)]) : lines;
+    out.push({ kind: 'garden', date, at: chAt(date, set.gtime), icon: xs[0].g.ic, season: seasonOf(+date.slice(5, 7)),
+      title: ttl, lines: note ? shown.concat([note.line]) : shown, wxl: note ? note.line : '',
+      wx: loc ? { la: +loc.la, lo: +loc.lo, k: kinds, to: wto, wl: note ? note.line : '' } : null,
+      xs, keys: xs.map(x => `${x.r.id}#${x.y}:${x.t[0]}`) });
   });
   return out.filter(e => e.date <= to).sort((a, b) => a.at - b.at);
 }
@@ -7355,16 +7528,16 @@ function choreDueNow() {
       out.push({ kind: 'waste', r, date: d });
     });
   });
-  const y = new Date().getFullYear();
-  choresAll().filter(r => r.t === 'garden').forEach(r => {
-    const g = gardenPlant(r.plant); if (!g) return;
-    g.t.forEach(t => {
-      if (gardenDone(r, y, t[0])) return;
+  const y0 = new Date().getFullYear();
+  gardenRecs().forEach(r => {
+    const g = plantOf(r);
+    [y0 - 1, y0].forEach(y => g.t.forEach(t => {
+      if (t[8] || gardenDone(r, y, t[0])) return;
       const w = gardenWindow(t, y, set.shift);
       if (today < w.from || today > w.to) return;
       const snz = r.snz && r.snz[y + ':' + t[0]]; if (snz && snz > today) return;
       out.push({ kind: 'garden', r, g, t, y, w });
-    });
+    }));
   });
   return out;
 }
@@ -7381,8 +7554,15 @@ function choreHints() {
     out.push(`<div class="ch-banner"><span class="ch-ic">${wasteKind(ws[0].r.kind)[1]}</span><div class="cb-t"><b>${esc(tom ? wkL(`Morgen ist Abfuhr: ${names}`, `Nesër mblidhen: ${names}`, `Collection tomorrow: ${names}`) : wkL(`Heute ist Abfuhr: ${names}`, `Sot mblidhen: ${names}`, `Collection today: ${names}`))}</b><small>${esc(wkL('Rausstellen nicht vergessen', 'Mos harro ta nxjerrësh jashtë', "Don't forget to put it out"))}</small></div>
       <div class="cb-b"><button type="button" class="mini-btn primary" data-chdone="${esc(ws.map(x => x.r.id + '@' + x.date).join(' '))}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-act="chores">${esc(wkL('Alle Termine', 'Të gjitha', 'All dates'))}</button></div></div>`);
   }
-  due.filter(x => x.kind === 'garden').slice(0, 2).forEach(x => {
-    out.push(`<div class="ch-banner garden"><span class="ch-ic">${x.g.ic}</span><div class="cb-t"><b>${esc(chL(x.g.n))}: ${esc(chL(x.t.slice(5)))}</b><small>${esc(wkL(`Gartenzeit bis ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Koha deri më ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Until ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`))}</small></div>
+  const gd = due.filter(x => x.kind === 'garden');
+  if (gd.length > 2) {
+    const m = +isoOf(new Date()).slice(5, 7), names = [...new Set(gd.map(x => chL(x.g.n)))];
+    const wn = wxToday(gd.map(x => wxKind(x.t[5])), gd.map(x => x.w.to).sort()[0]);
+    out.push(`<div class="ch-banner garden">${seasonImgMonth(m, 'th')}<div class="cb-t"><b>${esc(wkL(`Gartenzeit: ${gd.length} Arbeiten`, `Koha e kopshtit: ${gd.length} punë`, `Garden time: ${gd.length} tasks`))}</b><small translate="no">${esc(names.slice(0, 4).join(', ') + (names.length > 4 ? ' …' : ''))}</small>${wn ? `<small class="wx-note${wn.ok ? '' : ' no'}">${esc(wn.line)}</small>` : ''}</div>
+      <div class="cb-b"><button type="button" class="mini-btn primary" data-act="gyear">${esc(wkL('Ansehen', 'Shiko', 'View'))}</button></div></div>`);
+  }
+  gd.slice(0, gd.length > 2 ? 0 : 2).forEach(x => {
+    out.push(`<div class="ch-banner garden">${seasonImgMonth(+x.w.from.slice(5, 7), 'th', x.g.ic)}<div class="cb-t"><b>${esc(chL(x.g.n))}: ${esc(chL(x.t.slice(5)))}</b><small>${esc(wkL(`Gartenzeit bis ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Koha deri më ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Until ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`))}</small>${(() => { const wn = wxToday([wxKind(x.t[5])], x.w.to); return wn ? `<small class="wx-note${wn.ok ? '' : ' no'}">${esc(wn.line)}</small>` : ''; })()}</div>
       <div class="cb-b"><button type="button" class="mini-btn primary" data-chgdone="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-chlater="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${esc(wkL('In einer Woche', 'Pas një jave', 'In a week'))}</button></div></div>`);
   });
   return out;
@@ -7390,19 +7570,20 @@ function choreHints() {
 function choreWasteDone(keys) {
   String(keys || '').split(/\s+/).filter(Boolean).forEach(k => {
     const [id, d] = k.split('@'); const r = choresAll().find(x => x.id === id); if (!r) return;
-    if (!r.d || r.d < d) saveChore(Object.assign({}, r, { d }));
+    if (!r.d || r.d < d) saveChore(Object.assign({}, r, { d, by: Object.assign({}, r.by || {}, { w: myPersonId() || '' }) }));
   });
 }
 function choreGardenMark(spec, later) {
   const [id, y, tid] = String(spec || '').split('|'); const r = choresAll().find(x => x.id === id); if (!r) return;
   if (later) saveChore(Object.assign({}, r, { snz: Object.assign({}, r.snz || {}, { [y + ':' + tid]: chAddDays(isoOf(new Date()), 7) }) }));
-  else saveChore(Object.assign({}, r, { done: Object.assign({}, r.done || {}, { [y + ':' + tid]: Date.now() }) }));
+  else saveChore(Object.assign({}, r, { done: Object.assign({}, r.done || {}, { [y + ':' + tid]: Date.now() }), by: Object.assign({}, r.by || {}, { [y + ':' + tid]: myPersonId() || '' }) }));
 }
 document.addEventListener('click', e => {
-  const b = e.target && e.target.closest && e.target.closest('[data-chdone],[data-chgdone],[data-chlater],[data-act="chores"]'); if (!b) return;
+  const b = e.target && e.target.closest && e.target.closest('[data-chdone],[data-chgdone],[data-chlater],[data-act="chores"],[data-act="gyear"]'); if (!b) return;
   if (b.closest('.layer.chores')) return;
   e.stopPropagation();
   if (b.dataset.act === 'chores') return openChores();
+  if (b.dataset.act === 'gyear') return openGardenYear();
   if (b.dataset.chdone) { choreWasteDone(b.dataset.chdone); toast(wkL('Erledigt', 'U krye', 'Done')); }
   if (b.dataset.chgdone) { choreGardenMark(b.dataset.chgdone, false); toast(wkL('Erledigt für dieses Jahr', 'U krye për këtë vit', 'Done for this year')); }
   if (b.dataset.chlater) { choreGardenMark(b.dataset.chlater, true); toast(wkL('Erinnerung in einer Woche', 'Kujtesë pas një jave', 'Reminder in a week')); }
@@ -7410,31 +7591,39 @@ document.addEventListener('click', e => {
 }, true);
 
 /* ---------- Ansicht «Haus und Garten» ---------- */
-function choresMenuRow() { return `<button type="button" class="opt" data-v="chores">${ICN_HOUSE}<span>${esc(wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}<small>${esc(wkL('Abfuhr-Termine und Gartenpflege mit Erinnerung, nur für dich', 'Mbledhja e mbeturinave dhe kujdesi për kopshtin, vetëm për ty', 'Waste collection and garden care with reminders, just for you'))}</small></span></button>`; }
+function choresMenuRow() { return `<button type="button" class="opt" data-v="chores">${ICN_HOUSE}<span>${esc(wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}<small>${esc(wkL('Abfuhr-Termine und Gartenpflege mit Erinnerung, für dich oder mit Partner', 'Mbledhja e mbeturinave dhe kujdesi për kopshtin, për ty ose me partnerin', 'Waste collection and garden care with reminders, for you or shared with your partner'))}</small></span></button>`; }
 const ICN_HOUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 20v-4.5c0-1.6 1.1-2.8 2.6-3.2-.2 1.9-1 3.2-2.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
 function openChores() {
   const L = mkLayer('layer chores', 'chores');
   L.live = true;
   L.render = () => {
     const all = choresAll(), set = choreSettings();
-    const waste = all.filter(r => r.t === 'waste'), garden = all.filter(r => r.t === 'garden');
+    const waste = all.filter(r => r.t === 'waste'), garden = gardenRecs();
     const items = choreItems(60).slice(0, 5);
     const today = isoOf(new Date());
     const nextOf = r => { const d = wasteDates(r, today, chAddDays(today, 70)).find(x => !(r.d && r.d >= x)); return d ? `${CH_DAYS()[chDay(d).getDay()].slice(0, 2)} ${fmtDate(d, true).replace(/ \d{4}$/, '')}` : ''; };
-    const gNext = r => { const g = gardenPlant(r.plant); const it = choreItems(400).find(e => e.kind === 'garden' && e.xs.some(x => x.r.id === r.id)); if (!it) return ''; const x = it.xs.find(q => q.r.id === r.id); return `${chL(x.t.slice(5))} · ${fmtDate(it.date, true).replace(/ \d{4}$/, '')}`; };
+    const nextG = new Map(), nextM = new Map(); choreItems(400).forEach(e => { if (e.kind === 'garden') e.xs.forEach(x => { if (!nextG.has(x.r.id)) { nextG.set(x.r.id, `${chL(x.t.slice(5))} · ${fmtDate(e.date, true).replace(/ \d{4}$/, '')}`); nextM.set(x.r.id, +e.date.slice(5, 7)); } }); });
+    const gNext = r => nextG.get(r.id) || '';
+    const shownG = L.allPlants || garden.length <= 8 ? garden : garden.slice(0, 6);
+    const curM = +today.slice(5, 7);
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}</h2></div>
       <div class="layer-body narrow">
-        <p class="hint">${I.lock || ''} ${esc(wkL('Nur für dich sichtbar und verschlüsselt. Die Familie sieht davon nichts.', 'E dukshme vetëm për ty dhe e shifruar. Familja nuk sheh asgjë.', 'Only visible to you and encrypted. The family sees none of it.'))}</p>
-        ${items.length ? `<h3 class="section-h">${esc(wkL('Als Nächstes', 'Në vijim', 'Coming up'))}</h3><div class="card list ch-next">${items.map(e => `<div class="row ch-row"><span class="ch-ic">${e.icon}</span><span class="meta"><span class="t">${esc(e.kind === 'waste' ? e.title.replace(/^[^:]+:\s*/, '') : e.lines.map(l => l.replace(/^\S+\s/, '')).join(' · '))}</span><span class="s">${esc(e.kind === 'waste' ? `${CH_DAYS()[chDay(e.date).getDay()]}, ${fmtDate(e.date, true)}` : `${wkL('Garten', 'Kopshti', 'Garden')} · ${chL(e.xs[0].g.n)} · ${fmtDate(e.date, true)}`)}</span><span class="s ch-when">${esc(wkL('Erinnerung', 'Kujtesa', 'Reminder'))}: ${esc(chWhen(e.at))}</span></span></div>`).join('')}</div>` : ''}
+        ${choreShareCard()}
+        ${items.length ? `<h3 class="section-h">${esc(wkL('Als Nächstes', 'Në vijim', 'Coming up'))}</h3><div class="card list ch-next">${items.map(e => e.kind === 'garden'
+          ? `<button type="button" class="row ch-row" data-act="gyear">${seasonImg(e.season, 'th', e.icon)}<span class="meta"><span class="t">${esc(e.title)}</span><span class="s" translate="no">${esc(e.lines.filter(l => l !== e.wxl).slice(0, 2).map(l => l.replace(/^\S+\s/, '')).join(' · '))}</span>${e.wxl ? `<span class="s wx-note">${esc(e.wxl)}</span>` : ''}<span class="s ch-when">${esc(fmtDate(e.date, true))} · ${esc(wkL('Erinnerung', 'Kujtesa', 'Reminder'))}: ${esc(chWhen(e.at))}</span></span>${I.chevR}</button>`
+          : `<div class="row ch-row"><span class="ch-ic">${e.icon}</span><span class="meta"><span class="t">${esc(e.title.replace(/^[^:]+:\s*/, ''))}</span><span class="s">${esc(`${CH_DAYS()[chDay(e.date).getDay()]}, ${fmtDate(e.date, true)}`)}</span><span class="s ch-when">${esc(wkL('Erinnerung', 'Kujtesa', 'Reminder'))}: ${esc(chWhen(e.at))}</span></span></div>`).join('')}</div>` : ''}
         <div class="sec-row"><h3 class="section-h">${esc(wkL('Abfuhr', 'Mbeturinat', 'Waste collection'))}</h3><button type="button" class="mini-btn" data-chact="waste-add">${I.plus} ${esc(wkL('Hinzufügen', 'Shto', 'Add'))}</button></div>
         ${waste.length ? `<div class="card list">${waste.map(r => `<button type="button" class="row" data-chwaste="${esc(r.id)}"><span class="ch-ic">${wasteKind(r.kind)[1]}</span><span class="meta"><span class="t">${esc(wasteName(r))}</span><span class="s">${esc(rhythmText(r))} · ${esc(r.when === 'morn' ? wkL(`Erinnerung am Morgen um ${set.morn}`, `Kujtesë në mëngjes në ${set.morn}`, `Reminder in the morning at ${set.morn}`) : wkL(`Erinnerung am Vorabend um ${set.eve}`, `Kujtesë një natë më parë në ${set.eve}`, `Reminder the evening before at ${set.eve}`))}</span>${nextOf(r) ? `<span class="s ch-when">${esc(wkL('Nächste', 'E radhës', 'Next'))}: ${esc(nextOf(r))}</span>` : ''}</span>${I.chevR}</button>`).join('')}</div>`
           : `<p class="empty-note">${esc(wkL('Trage ein, wann Hausmüll, Karton, Papier oder Grüngut abgeholt werden. Die App erinnert dich am Vorabend.', 'Shëno kur mblidhen mbeturinat, kartoni, letra ose mbeturinat e kopshtit. Aplikacioni të kujton një natë më parë.', 'Enter when household waste, cardboard, paper or garden waste is collected. The app reminds you the evening before.'))}</p>`}
-        <div class="sec-row"><h3 class="section-h">${esc(wkL('Garten', 'Kopshti', 'Garden'))}</h3><button type="button" class="mini-btn" data-chact="plants">${I.plus} ${esc(wkL('Pflanzen wählen', 'Zgjidh bimët', 'Choose plants'))}</button></div>
-        ${garden.length ? `<div class="card list">${garden.map(r => { const g = gardenPlant(r.plant); if (!g) return ''; const nx = gNext(r); return `<button type="button" class="row" data-chplant="${esc(r.id)}"><span class="ch-ic">${g.ic}</span><span class="meta"><span class="t">${esc(chL(g.n))}</span>${nx ? `<span class="s">${esc(wkL('Als Nächstes', 'Në vijim', 'Next'))}: ${esc(nx)}</span>` : ''}</span>${I.chevR}</button>`; }).join('')}</div>`
+        <div class="sec-row ch-gh"><h3 class="section-h">${esc(wkL('Garten', 'Kopshti', 'Garden'))}</h3><span class="sec-btns"><button type="button" class="mini-btn" data-chact="import">${I.doc || I.plus} ${esc(wkL('Kalender übernehmen', 'Merr kalendarin', 'Import calendar'))}</button><button type="button" class="mini-btn" data-chact="plants">${I.plus} ${esc(wkL('Pflanzen wählen', 'Zgjidh bimët', 'Choose plants'))}</button></span></div>
+        ${garden.length ? wxStrip() : ''}
+        ${garden.length ? `<button type="button" class="gy-open" data-act="gyear">${seasonImgMonth(curM, 'band')}<span class="gi-mlbl"><b>${esc(wkL('Gartenjahr', 'Viti i kopshtit', 'Garden year'))}</b><small>${esc(wkL(`Jetzt: ${seasonName(seasonOf(curM))} · alle Arbeiten nach Monat`, `Tani: ${seasonName(seasonOf(curM))} · të gjitha punët sipas muajve`, `Now: ${seasonName(seasonOf(curM))} · all tasks by month`))}</small></span></button>` : ''}
+        ${garden.length ? `<div class="card list">${shownG.map(r => { const g = plantOf(r); const nx = gNext(r); return `<button type="button" class="row" data-chplant="${esc(r.id)}">${seasonImgMonth(nextM.get(r.id) || curM, 'th', g.ic)}<span class="meta"><span class="t" translate="no">${esc(chL(g.n))}</span>${nx ? `<span class="s">${esc(wkL('Als Nächstes', 'Në vijim', 'Next'))}: <span translate="no">${esc(nx)}</span></span>` : ''}</span>${I.chevR}</button>`; }).join('')}${shownG.length < garden.length ? `<button type="button" class="row ch-more" data-chact="allplants">${esc(wkL(`Alle ${garden.length} Pflanzen anzeigen`, `Shfaq të gjitha ${garden.length} bimët`, `Show all ${garden.length} plants`))}</button>` : ''}</div>`
           : `<p class="empty-note">${esc(wkL('Wähle deine Pflanzen. Die App sagt dir, wann schneiden, düngen oder vor Frost schützen dran ist.', 'Zgjidh bimët e tua. Aplikacioni të thotë kur duhet krasitur, plehëruar ose mbrojtur nga ngrica.', 'Choose your plants. The app tells you when to prune, feed or protect them from frost.'))}</p>`}
         <h3 class="section-h">${esc(wkL('Erinnerungen', 'Kujtesat', 'Reminders'))}</h3>
         <div class="card list">
           ${choreDeliveryRow()}
+          ${wxRow()}
           <button type="button" class="row" data-chact="eve"><span class="ch-ic">🌙</span><span class="meta"><span class="t">${esc(wkL('Am Vorabend um', 'Një natë më parë në', 'Evening before at'))} ${esc(set.eve)}</span><span class="s">${esc(wkL('für Abfuhr «am Vorabend»', 'për mbledhjen «një natë më parë»', 'for collections reminded the evening before'))}</span></span>${I.chevR}</button>
           <button type="button" class="row" data-chact="morn"><span class="ch-ic">☀️</span><span class="meta"><span class="t">${esc(wkL('Am Morgen um', 'Në mëngjes në', 'In the morning at'))} ${esc(set.morn)}</span><span class="s">${esc(wkL('für Abfuhr «am Morgen»', 'për mbledhjen «në mëngjes»', 'for collections reminded in the morning'))}</span></span>${I.chevR}</button>
           <button type="button" class="row" data-chact="gtime"><span class="ch-ic">🌿</span><span class="meta"><span class="t">${esc(wkL('Garten', 'Kopshti', 'Garden'))}: ${esc(CH_DAYS()[set.gday])}, ${esc(set.gtime)}</span><span class="s">${esc(wkL('zu Beginn der passenden Zeit', 'në fillim të kohës së duhur', 'at the start of the right time'))}</span></span>${I.chevR}</button>
@@ -7445,12 +7634,18 @@ function openChores() {
   L.el.addEventListener('click', async e => {
     const b = e.target.closest('[data-act],[data-chact],[data-chwaste],[data-chplant]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.chact === 'share') return act(() => choreShareDlg().then(() => L.render()));
+    if (b.dataset.chact === 'share-mine') { const n = choreShareMine(); toast(wkL(`${n} Einträge geteilt`, `U ndanë ${n} shënime`, `${n} entries shared`)); return L.render(); }
     if (b.dataset.act === 'ch-push') return act(async () => { await pushEnable(); L.render(); });
     if (b.dataset.act === 'ch-server') return pushNeedServer7();
     if (b.dataset.act === 'ch-native') { try { NATIVE.openNotifySettings(); } catch (err) {} return; }
     const v = b.dataset.chact;
     if (v === 'waste-add' || b.dataset.chwaste) return act(() => wasteForm(b.dataset.chwaste || null).then(() => L.render()));
     if (v === 'plants') return act(() => plantPicker().then(() => L.render()));
+    if (v === 'wx') return act(() => wxPlaceDlg().then(() => L.render()));
+    if (v === 'import') return act(() => gardenImport().then(() => L.render()));
+    if (v === 'allplants') { L.allPlants = true; return L.render(); }
+    if (b.dataset.act === 'gyear') return openGardenYear();
     if (b.dataset.chplant) return openPlant(b.dataset.chplant);
     if (v === 'eve' || v === 'morn' || v === 'gtime') {
       const opts = v === 'eve' ? ['17:00', '18:00', '19:00', '20:00', '21:00'] : v === 'morn' ? ['05:30', '06:00', '06:30', '07:00', '07:30'] : ['08:00', '09:00', '10:00', '17:00', '18:00'];
@@ -7539,33 +7734,66 @@ async function plantPicker() {
   choresAll().filter(r => r.t === 'garden' && !want.has(r.plant)).forEach(r => delChore(r));
   v.ids.filter(id => !have.has(id)).forEach(id => saveChore({ id: newId(), t: 'garden', plant: id, done: {} }));
 }
+function chMonthName(m) { return new Date(2026, m - 1, 1).toLocaleDateString(uiLang() === 'sq' ? 'sq' : uiLang() === 'en' ? 'en-GB' : 'de-CH', { month: 'long' }); }
+function chRange(w) { const f = fmtDate(w.from, true).replace(/ \d{4}$/, ''), t = fmtDate(w.to, true).replace(/ \d{4}$/, ''); return `${f} – ${t}`; }
 function openPlant(rid) {
   const L = mkLayer('layer chores', 'chplant');
   L.live = true;
   L.render = () => {
-    const r = choresAll().find(x => x.id === rid); const g = r && gardenPlant(r.plant); if (!g) { closeLayer(L); return; }
+    const r = choresAll().find(x => x.id === rid); const g = plantOf(r); if (!g) { closeLayer(L); return; }
     const set = choreSettings(), y = new Date().getFullYear(), today = isoOf(new Date());
-    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2>${g.ic} ${esc(chL(g.n))}</h2></div>
-      <div class="layer-body narrow"><p class="hint">${esc(wkL(`Pflege im Jahr ${y}. Abhaken, was erledigt ist.`, `Kujdesi në vitin ${y}. Shëno çka ke kry.`, `Care in ${y}. Tick off what is done.`))}</p>
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2 translate="no">${g.ic} ${esc(chL(g.n))}</h2></div>
+      <div class="layer-body narrow"><p class="hint">${esc(wkL(`Pflege im Jahr ${y}. Abhaken, was erledigt ist.`, `Kujdesi në vitin ${y}. Shëno çka ke kry.`, `Care in ${y}. Tick off what is done.`))}${r.src ? ` <span class="gi-src">${esc(wkL('Aus', 'Nga', 'From'))} «${esc(r.src)}»</span>` : ''}</p>
       <div class="card list">${g.t.map(t => { const w = gardenWindow(t, y, set.shift), done = gardenDone(r, y, t[0]), now = today >= w.from && today <= w.to;
-        return `<label class="row ch-task${done ? ' done' : ''}${now ? ' now' : ''}"><input type="checkbox" data-chtask="${esc(t[0])}"${done ? ' checked' : ''}><span class="meta"><span class="t">${esc(chL(t.slice(5)))}</span><span class="s">${esc(`${fmtDate(w.from, true).replace(/ \d{4}$/, '')} – ${fmtDate(w.to, true).replace(/ \d{4}$/, '')}`)}${now ? ` · ${esc(wkL('jetzt', 'tani', 'now'))}` : ''}</span></span></label>`; }).join('')}</div>
+        return `<div class="row ch-task${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(+w.from.slice(5, 7), 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-chtask="${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))} · ${esc(seasonName(seasonOf(+w.from.slice(5, 7))))}${now ? ` · ${esc(wkL('jetzt', 'tani', 'now'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${t[8] ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : now && !done ? wxLineHtml(t, w) : ''}</span></label>${g.own ? `<button type="button" class="icon-btn sm" data-chtdel="${esc(t[0])}" aria-label="${esc(wkL('Arbeit entfernen', 'Hiqe punën', 'Remove task'))}">${I.trash}</button>` : ''}</div>`; }).join('')}</div>
       <button type="button" class="btn danger-t ch-del" data-act="ch-plant-del">${I.trash} ${esc(wkL('Pflanze entfernen', 'Hiqe bimën', 'Remove plant'))}</button></div>`;
   };
   L.el.addEventListener('change', e => {
     const cb = e.target.closest('[data-chtask]'); if (!cb) return;
     const r = choresAll().find(x => x.id === rid); if (!r) return;
-    const y = new Date().getFullYear(), done = Object.assign({}, r.done || {}); const k = y + ':' + cb.dataset.chtask;
-    if (cb.checked) done[k] = Date.now(); else delete done[k];
-    saveChore(Object.assign({}, r, { done })); L.render();
+    choreToggle(r, new Date().getFullYear() + ':' + cb.dataset.chtask, cb.checked); L.render();
   });
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]'); if (!b) return;
+    const b = e.target.closest('[data-act],[data-chtdel]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.chtdel) { const r = choresAll().find(x => x.id === rid); if (r && r.tasks) { const tasks = r.tasks.filter(x => x.id !== b.dataset.chtdel); if (tasks.length) saveChore(Object.assign({}, r, { tasks })); else { delChore(r); closeLayer(L); return; } } L.render(); return; }
     if (b.dataset.act === 'ch-plant-del') { const r = choresAll().find(x => x.id === rid); if (r) delChore(r); closeLayer(L); }
   });
   pushLayer(L); L.render();
 }
-
+/* Gartenjahr: alle Arbeiten nach Monat, ab dem aktuellen Monat, jeder Monat mit einem Bild der Jahreszeit */
+function openGardenYear() {
+  const L = mkLayer('layer chores', 'gyear');
+  L.live = true;
+  L.render = () => {
+    const set = choreSettings(), y0 = new Date().getFullYear(), m0 = new Date().getMonth() + 1, today = isoOf(new Date());
+    const recs = gardenRecs();
+    const months = Array.from({ length: 12 }, (_, k) => { const m = (m0 - 1 + k) % 12 + 1; return { m, y: m0 + k > 12 ? y0 + 1 : y0 }; });
+    const sect = months.map(({ m, y }) => {
+      const rows = [];
+      recs.forEach(r => { const g = plantOf(r); g.t.forEach(t => {
+        const w = gardenWindow(t, y, set.shift); if (+w.from.slice(5, 7) !== m || +w.from.slice(0, 4) !== y) return;
+        const done = gardenDone(r, y, t[0]), now = today >= w.from && today <= w.to;
+        rows.push(`<div class="row ch-task gy-row${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(m, 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-gyt="${esc(r.id)}|${y}|${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><button type="button" class="gy-p" data-chplant="${esc(r.id)}" translate="no">${esc(chL(g.n))}</button><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))}${t[8] ? ` · ${esc(wkL('Hinweis', 'Shënim', 'Note'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${now && !done && !t[8] ? wxLineHtml(t, w) : ''}</span></label></div>`);
+      }); });
+      if (!rows.length) return '';
+      return `<div class="gi-month" id="gy-${m}">${seasonImgMonth(m, 'band')}<span class="gi-mlbl"><b>${esc(chMonthName(m))}${y !== y0 ? ' ' + y : ''}</b><small>${esc(seasonName(seasonOf(m)))} · ${rows.length} ${esc(rows.length === 1 ? wkL('Arbeit', 'punë', 'task') : wkL('Arbeiten', 'punë', 'tasks'))}</small></span></div><div class="card list">${rows.join('')}</div>`;
+    }).join('');
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2>${esc(wkL('Gartenjahr', 'Viti i kopshtit', 'Garden year'))}</h2></div>
+      <div class="layer-body narrow">${wxStrip()}${sect || `<p class="empty-note">${esc(wkL('Noch keine Pflanzen gewählt.', 'Ende s\'ke zgjedh bimë.', 'No plants chosen yet.'))}</p>`}</div>`;
+  };
+  L.el.addEventListener('change', e => {
+    const cb = e.target.closest('[data-gyt]'); if (!cb) return;
+    const [id, y, tid] = cb.dataset.gyt.split('|'); const r = choresAll().find(x => x.id === id); if (!r) return;
+    choreToggle(r, y + ':' + tid, cb.checked); L.render();
+  });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-chplant]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.chplant) { e.preventDefault(); return openPlant(b.dataset.chplant); }
+  });
+  pushLayer(L); L.render();
+}
 /* ---------- Erinnerungen ausliefern ---------- */
 function choreDeliveryRow() {
   const any = choresAll().some(r => r.t === 'waste' || r.t === 'garden');
@@ -7600,36 +7828,43 @@ function choresSyncSoon() { clearTimeout(choresSyncT); choresSyncT = setTimeout(
 /* nach dem Laden und nach jeder Änderung: Android bekommt die Liste, Browser/iPhone: verschlüsselt beim Skript hinterlegen */
 async function choresSync() {
   if (!S.loaded) return;
-  const items = choreItems(45).filter(e => e.at > Date.now() - 60e3);
+  const live = l => withLang(l, () => choreItems(45).filter(e => e.at > Date.now() - 60e3));
   if (NATIVE && NATIVE.saveChores) {
-    try { NATIVE.saveChores(JSON.stringify({ cn: wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'), items: items.map(e => ({ id: e.kind + '|' + e.date + '|' + (e.when || ''), at: e.at, t: `${e.icon} ${e.title}`, b: e.lines.join('\n') })) })); } catch (e) { console.warn(e); }
-    return;
+    const items = live(uiLang());
+    try { NATIVE.saveChores(JSON.stringify({ cn: wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'), items: items.map(e => ({ id: e.kind + '|' + e.date + '|' + (e.when || ''), at: e.at, t: `${e.icon} ${e.title}`, b: e.lines.join('\n'), wx: e.wx ? Object.assign({ l: uiLang() }, e.wx) : null })) })); } catch (e) { console.warn(e); }
   }
-  if (!S.me || S.offline || (S.serverV || 0) < 7 || !pushSupported()) return;
-  const me = myPersonId();
-  const devs = (S.pushSubs || []).filter(s => s.rec && s.rec.vk && (s.cred === S.me.id || (me && s.rec.me && Object.values(s.rec.me).includes(me))));
-  try { const self = await pushSelf(); if (self) { const i = devs.findIndex(x => x.id === self.id); if (i >= 0) devs[i] = self; else devs.push(self); } } catch (e) { console.warn(e); }
-  const sigBase = JSON.stringify(items.map(e => [e.at, e.title, e.lines])) + '|' + devs.map(s => s.id + s.rec.e).join(',');
+  if (!S.me || S.offline || (S.serverV || 0) < 7) return;
+  /* Geräte: meine (wenn dieses Gerät Web-Push kann) und die der Personen, mit denen ich Haus und Garten teile */
+  const me = myPersonId(), hh = new Set(choreHousehold());
+  const ownDev = s => s.cred === S.me.id || (me && s.rec.me && Object.values(s.rec.me).includes(me));
+  const hhDev = s => { const p = credPerson(s.cred); return (p && hh.has(p.id)) || (s.rec.me && Object.values(s.rec.me).some(id => hh.has(id))); };
+  const webHere = !(NATIVE && NATIVE.saveChores) && pushSupported();
+  const devs = (S.pushSubs || []).filter(s => s.rec && s.rec.vk && ((webHere && ownDev(s)) || (!ownDev(s) && hhDev(s))));
+  if (webHere) { try { const self = await pushSelf(); if (self) { const i = devs.findIndex(x => x.id === self.id); if (i >= 0) devs[i] = self; else devs.push(self); } } catch (e) { console.warn(e); } }
+  const byLang = new Map(); const itemsOf = l => { if (!byLang.has(l)) byLang.set(l, live(l)); return byLang.get(l); };
+  const langOf = s => ownDev(s) ? uiLang() : (s.rec.lang === 'sq' || s.rec.lang === 'en' ? s.rec.lang : 'de');
+  const sigBase = devs.map(s => s.id + s.rec.e + '|' + JSON.stringify(itemsOf(langOf(s)).map(e => [e.at, e.title, e.lines, e.wx]))).join(',');
   const sig = await FSC.sha256hex(sigBase);
   const mk = pushKey('chSig'), last = (() => { try { return JSON.parse(LS.get(mk) || '{}'); } catch (e) { return {}; } })();
+  const any = devs.some(s => itemsOf(langOf(s)).length);
   /* nichts einzutragen: beim Skript nichts hinterlegen (und Früheres entfernen) */
-  if (!items.length) {
-    if (last.sig) { for (const s of devs) { try { await api('apiRemindSet', s.id, '', null, []); } catch (e) { console.warn(e); } } LS.set(mk, '{}'); }
+  if (!any) {
+    if (last.sig) { for (const s of (last.devs || []).length ? (S.pushSubs || []).filter(x => last.devs.includes(x.id)) : devs) { try { await api('apiRemindSet', s.id, '', null, []); } catch (e) { console.warn(e); } } LS.set(mk, '{}'); }
     return;
   }
   if (last.sig === sig && Date.now() - (last.at || 0) < 5 * 864e5) return;
   const u = './?g=' + encodeURIComponent(paramOfExec(EXEC)) + '&go=haus';
   for (const s of devs) {
     const rows = [];
-    for (const e of items) {
+    for (const e of itemsOf(langOf(s))) {
       try {
-        const body = await pushEncrypt(FSC.TE.encode(JSON.stringify({ t: `${e.icon} ${e.title}`, lines: e.lines, u, tag: 'fs-haus-' + e.date, at: e.at })), FSC.unb64u(s.rec.p), FSC.unb64u(s.rec.s));
+        const body = await pushEncrypt(FSC.TE.encode(JSON.stringify({ t: `${e.icon} ${e.title}`, lines: e.lines, u, tag: 'fs-haus-' + e.date, at: e.at, wx: e.wx || undefined, l: langOf(s) })), FSC.unb64u(s.rec.p), FSC.unb64u(s.rec.s));
         rows.push({ t: e.at, b: FSC.b64(body) });
       } catch (err) { console.warn(err); }
     }
     await api('apiRemindSet', s.id, s.rec.e, { d: s.rec.vk.d, x: s.rec.vk.x, y: s.rec.vk.y }, rows);
   }
-  LS.set(mk, JSON.stringify({ sig, at: Date.now() }));
+  LS.set(mk, JSON.stringify({ sig, at: Date.now(), devs: devs.map(s => s.id) }));
 }
 
 /* ---------- 91 · Aus den Kontakten übernehmen ----------
@@ -8744,6 +8979,215 @@ function fzFilter(list, q, exact) {
   const a = [], b = [], c = [];
   list.forEach(p => { if (exact(p)) a.push(p); else { const m = fzMatch(p, q); if (m === 2) b.push(p); else if (m === 1) c.push(p); } });
   const out = a.concat(b, c); out.similar = b.length + c.length; return out;
+}
+
+/* ---------- Gartenkalender übernehmen: PDF, Text oder CSV → eigene Pflanzen mit Arbeiten ----------
+ * Erkannt werden Monats-Überschriften («MÄRZ», «November - Januar», «Anfang April»), Tabellen mit Pflanze und Arbeit
+ * und Zeilen wie «Rosen – Hauptschnitt» oder «März;Rosen;schneiden». Vor dem Speichern zeigt die App alles zum Prüfen.
+ * Gelesen wird nur auf dem Gerät; gespeichert wird privat («Nur ich») wie alles in «Haus und Garten».
+ */
+const GI_MONTHS = [
+  [1, ['januar', 'jan', 'jänner', 'jaenner', 'janar', 'january']], [2, ['februar', 'feb', 'febr', 'shkurt', 'february']],
+  [3, ['märz', 'maerz', 'marz', 'mär', 'mrz', 'mars', 'march', 'mar']], [4, ['april', 'apr', 'prill']],
+  [5, ['mai', 'maj', 'may']], [6, ['juni', 'jun', 'qershor', 'june']], [7, ['juli', 'jul', 'korrik', 'july']],
+  [8, ['august', 'aug', 'gusht']], [9, ['september', 'sept', 'sep', 'shtator']], [10, ['oktober', 'okt', 'oct', 'tetor', 'october']],
+  [11, ['november', 'nov', 'nëntor', 'nentor']], [12, ['dezember', 'dez', 'dec', 'dhjetor', 'december']],
+];
+const GI_MON = new Map(); GI_MONTHS.forEach(([m, ws]) => ws.forEach(w => GI_MON.set(w, m)));
+const GI_FILL = new Set(['bis', 'und', 'to', 'and', 'deri', 'dhe', 'ab', 'von', 'from', 'ca', 'etwa', 'im', 'in', 'monat', 'monate', 'oder', 'or', 'ose']);
+const GI_POS = { anfang: 'a', beginn: 'a', fillim: 'a', early: 'a', mitte: 'm', mes: 'm', mid: 'm', ende: 'e', fund: 'e', late: 'e', end: 'e' };
+function giDays(m) { return [31, 29, 31, 30, 31, 30, 31, 31, 30, 31, 30, 31][m - 1] || 31; }
+/* «November - Januar», «Anfang März», «Feb/März» → Zeitfenster; sonst null */
+function giMonthRange(text) {
+  const toks = String(text || '').toLowerCase().replace(/[.,;:()!?]/g, ' ').split(/[\s\-–—\/]+/).filter(Boolean);
+  const ms = []; let pos = null, first = null, lastPos = null;
+  for (const t of toks) {
+    if (GI_MON.has(t)) { const m = GI_MON.get(t); if (!ms.length) first = pos; else lastPos = pos; ms.push(m); pos = null; continue; }
+    if (GI_POS[t]) { pos = GI_POS[t]; continue; }
+    if (GI_FILL.has(t)) continue;
+    return null;
+  }
+  if (!ms.length) return null;
+  const m1 = ms[0], m2 = ms[ms.length - 1];
+  const q2 = ms.length > 1 ? lastPos : first;
+  const d1 = first === 'm' ? 10 : first === 'e' ? 20 : 1;
+  const d2 = q2 === 'a' ? 10 : q2 === 'm' ? 20 : giDays(m2);
+  return { m1, d1, m2, d2 };
+}
+function giIsHeader(cells) {
+  const t = cells.join(' ').toLowerCase().trim();
+  if (t.length > 50) return false;
+  if (/^(pflanzen?|gehölz|bimë|bima|plant|plants|art|sorte)\b/.test(t) && cells.length >= 2) return true;
+  return /^(was (schneiden|tun|machen)\??|arbeit(en)?|tätigkeit|massnahme|maßnahme|pflege|çka duhet|what to do)$/.test(t);
+}
+const GI_INFO_RE = /^(nicht (schneiden|zurückschneiden|kürzen)|stehen lassen|kein(en)? (rück)?schnitt|nicht nötig)/i;
+/* Zeilen ([{cells, xs}]) → Einträge [{plant, task, m1, d1, m2, d2, info}] und Hinweise */
+function giParse(rows) {
+  const out = [], notes = []; let cur = null, pend = null, inNote = false, last = null;
+  const entry = (plant, task, w, tx) => { const e = Object.assign({ plant: plant.replace(/\s+/g, ' ').trim(), task: task.replace(/\s+/g, ' ').trim(), tx }, w); e.info = GI_INFO_RE.test(e.task); out.push(e); last = e; return e; };
+  for (const r of rows) {
+    const cells = (r.cells || []).map(c => String(c).trim()).filter(Boolean); if (!cells.length) continue;
+    const text = cells.join(' ');
+    const mr = giMonthRange(text);
+    if (mr) { cur = mr; pend = null; inNote = false; last = null; continue; }
+    if (/^(merke|hinweis|tipp|achtung|wichtig|note|shënim|kujdes)\b/i.test(text)) { notes.push(text); inNote = true; continue; }
+    if (inNote && cells.length === 1) { notes[notes.length - 1] += ' ' + text; continue; }
+    inNote = false;
+    if (giIsHeader(cells)) { pend = null; continue; }
+    if (cells.length >= 3 && giMonthRange(cells[0])) { entry(cells[1], cells.slice(2).join(' '), giMonthRange(cells[0])); continue; }
+    if (cells.length >= 3 && giMonthRange(cells[cells.length - 1])) { entry(cells[0], cells.slice(1, -1).join(' '), giMonthRange(cells[cells.length - 1])); continue; }
+    if (!cur) continue;
+    if (cells.length >= 2) { entry(cells[0], cells.slice(1).join(' '), cur, r.xs ? r.xs[1] : null); pend = null; continue; }
+    /* eine Zelle: Fortsetzung der vorigen Arbeit (gleiche Spalte), «Pflanze – Arbeit» oder abwechselnd Pflanze / Arbeit */
+    if (last && last.tx != null && r.xs && Math.abs(r.xs[0] - last.tx) < 4) { last.task += ' ' + text; last.info = GI_INFO_RE.test(last.task); continue; }
+    const sp = text.match(/^(.{2,60}?)\s+[–—-]\s+(.+)$/) || text.match(/^([^:]{2,60}):\s+(.+)$/);
+    if (sp) { entry(sp[1], sp[2], cur); pend = null; continue; }
+    if (pend) { entry(pend, text, cur); pend = null; continue; }
+    pend = text;
+  }
+  return { entries: out.filter(e => e.plant && e.task && e.plant.length <= 80), notes };
+}
+function giKey(n) { return String(n || '').toLowerCase().replace(/\(.*?\)/g, ' ').replace(/['"‘’„“`´]/g, '').replace(/\s+/g, ' ').trim(); }
+/* «Blauraute / Bartblume» auf beide Pflanzen verteilen, «Kanzan» und «Kanzan (Zierkirsche)» zusammenführen,
+ * «Rispenhortensien» gilt für alle Rispenhortensien. Einzelne Namen werden nur bei gleichem Namen zusammengelegt. */
+function giGroup(entries) {
+  const names = [...new Set(entries.map(e => e.plant))];
+  const single = names.filter(n => !/\//.test(n));
+  const exact = (k, self) => names.filter(n => n !== self && giKey(n) === k);
+  const part = (p, self) => {
+    const k = giKey(p); if (!k) return [];
+    const ex = exact(k, self); if (ex.length) return ex;
+    const word = names.filter(n => n !== self && /\//.test(n) && giKey(n).split(/\s*\/\s*/).includes(k)); if (word.length) return word;
+    return plural(k, self);
+  };
+  const plural = (k, self) => !/\s/.test(k) && k.length >= 6 ? single.filter(n => { const nk = giKey(n).split(' ')[0]; return n !== self && nk !== k && nk.length >= 5 && k.startsWith(nk) && k.length - nk.length <= 2; }) : [];
+  const exp = [];
+  entries.forEach(e => {
+    const k = giKey(e.plant);
+    if (/\//.test(e.plant)) {
+      const hits = e.plant.split(/\s*\/\s*/).map(p => part(p, e.plant));
+      if (hits.every(h => h.length)) { [...new Set(hits.flat())].forEach(n => exp.push(Object.assign({}, e, { plant: n }))); return; }
+    } else if (!exact(k, e.plant).length) {
+      const pl = plural(k, e.plant);
+      if (pl.length) { pl.forEach(n => exp.push(Object.assign({}, e, { plant: n }))); return; }
+    }
+    exp.push(e);
+  });
+  const groups = new Map();
+  exp.forEach(e => {
+    const k = giKey(e.plant);
+    if (!groups.has(k)) groups.set(k, { name: e.plant, tasks: [] });
+    const g = groups.get(k); if (e.plant.length > g.name.length) g.name = e.plant;
+    if (!g.tasks.some(t => t.task === e.task && t.m1 === e.m1 && t.m2 === e.m2)) g.tasks.push(e);
+  });
+  return [...groups.values()];
+}
+const GI_ICONS = [[/pfingstrose|hibiskus|päonie/i, '🌺'], [/felsenbirne|magnolie|weigelie|kirsch|kanzan/i, '🌸'], [/ros/i, '🌹'], [/hortensie/i, '💠'], [/lavendel/i, '💜'], [/flieder/i, '💜'], [/apfel|malus|äpfel/i, '🍎'], [/birn/i, '🍐'], [/pfirsich|aprikose|nektarin/i, '🍑'], [/kirsch|kanzan/i, '🌸'], [/magnolie|felsenbirne|weigelie/i, '🌸'], [/himbeer|erdbeer/i, '🍓'], [/heidelbeer|johannis|stachelbeer/i, '🫐'], [/trauben|rebe|wein/i, '🍇'], [/gras|pampas|hameln|chinaschilf/i, '🌾'], [/pfingstrose|hibiskus|päonie/i, '🌺'], [/lilie|tulpe/i, '🌷'], [/hecke|buchs|thuja|kirschlorbeer|glanzmispel|liguster/i, '🌳'], [/baum|amber|ahorn|birke/i, '🌳'], [/fetthenne|sedum|funkie|storchschnabel|staude/i, '🌿'], [/feige|olive|zitrone|oleander/i, '🪴'], [/tomate/i, '🍅'], [/rasen/i, '🌱']];
+function giIcon(n) { const x = GI_ICONS.find(([re]) => re.test(n)); return x ? x[1] : '🌿'; }
+/* ---------- Datei lesen ---------- */
+async function giReadFile(file) {
+  const name = file.name || '';
+  if (/\.pdf$/i.test(name) || file.type === 'application/pdf') return pdfRows(await file.arrayBuffer());
+  if (/^image\//.test(file.type)) throw { code: 'user', message: wkL('Fotos kann die App noch nicht lesen. Bitte den Kalender als PDF, Text oder CSV wählen.', 'Fotot aplikacioni ende s\'i lexon. Zgjidh kalendarin si PDF, tekst ose CSV.', 'The app cannot read photos yet. Please choose the calendar as PDF, text or CSV.') };
+  const txt = await file.text();
+  return txt.split(/\r?\n/).map(line => {
+    let cells;
+    if (line.includes('\t')) cells = line.split('\t');
+    else if (/;/.test(line)) cells = line.split(';');
+    else if (/^"/.test(line) || (line.split(',').length >= 3 && giMonthRange(line.split(',')[0]))) cells = line.match(/("([^"]|"")*"|[^,]*)(,|$)/g).map(c => c.replace(/,$/, '').replace(/^"|"$/g, '').replace(/""/g, '"'));
+    else cells = [line];
+    return { cells: cells.map(c => c.trim()).filter(Boolean) };
+  }).filter(r => r.cells.length);
+}
+function giPick() {
+  return new Promise(resolve => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.pdf,.txt,.csv,.tsv,application/pdf,text/plain,text/csv'; inp.id = 'giFile'; inp.style.display = 'none';
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); resolve(f || null); });
+    document.body.appendChild(inp); inp.click();
+    setTimeout(() => { if (document.body.contains(inp) && !inp.files.length) { /* bleibt bis zur Auswahl */ } }, 0);
+  });
+}
+async function gardenImport() {
+  const f = await giPick(); if (!f) return;
+  toast(wkL('Kalender wird gelesen …', 'Kalendari po lexohet …', 'Reading the calendar …'));
+  let rows;
+  try { rows = await giReadFile(f); } catch (e) { if (e && e.code === 'user') { toast(e.message); return; } console.warn(e); rows = []; }
+  const res = giParse(rows);
+  if (!res.entries.length) {
+    await dialog(`<div class="dlg-title">${esc(wkL('Nichts erkannt', 'S\'u gjet asgjë', 'Nothing recognised'))}</div>
+      <div class="dlg-text">${esc(rows.length ? wkL('In der Datei stehen keine Monate mit Pflanzen und Arbeiten, die die App erkennt. Geeignet sind Tabellen mit Monats-Überschriften (z. B. «MÄRZ») und den Spalten Pflanze und Arbeit, oder Zeilen wie «März;Rosen;schneiden».', 'Në skedar nuk ka muaj me bimë dhe punë që aplikacioni i njeh.', 'The file has no months with plants and tasks the app recognises.') : wkL('Die Datei enthält keine lesbare Schrift. Gescannte Kalender (nur Bilder) kann die App noch nicht lesen.', 'Skedari nuk ka shkrim të lexueshëm.', 'The file contains no readable text. Scanned calendars (images only) cannot be read yet.'))}</div>
+      <div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
+    return;
+  }
+  return openGardenImport(f.name.replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').trim(), res);
+}
+/* ---------- Vorschau zum Prüfen ---------- */
+function openGardenImport(src, res) {
+  const items = res.entries.map((e, i) => Object.assign({ i, on: true }, e));
+  const L = mkLayer('layer chores gimport', 'gimport');
+  const monthName = m => new Date(2026, m - 1, 1).toLocaleDateString(uiLang() === 'sq' ? 'sq' : uiLang() === 'en' ? 'en-GB' : 'de-CH', { month: 'long' });
+  const winText = e => e.m1 === e.m2 && e.d1 === 1 && e.d2 >= 28 ? monthName(e.m1) : `${e.d1 > 1 ? e.d1 + '. ' : ''}${monthName(e.m1)} – ${e.d2 < giDays(e.m2) ? e.d2 + '. ' : ''}${monthName(e.m2)}`;
+  const catalogDup = () => { const own = new Set(giGroup(items.filter(x => x.on)).map(g => giKey(g.name))); return choresAll().filter(r => r.t === 'garden').map(r => gardenPlant(r.plant)).filter(g => g && own.has(giKey(g.n[0]))); };
+  let dropCat = true;
+  L.render = () => {
+    const sel = items.filter(x => x.on), groups = giGroup(sel);
+    const byWin = new Map(); items.forEach(e => { const k = `${e.m1}|${e.d1}|${e.m2}|${e.d2}`; if (!byWin.has(k)) byWin.set(k, []); byWin.get(k).push(e); });
+    const dups = catalogDup();
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Kalender übernehmen', 'Merr kalendarin', 'Import calendar'))}</h2></div>
+      <div class="layer-body narrow">
+        <p class="gi-sum"><b>${esc(wkL(`${items.length} Arbeiten für ${giGroup(items).length} Pflanzen erkannt`, `U gjetën ${items.length} punë për ${giGroup(items).length} bimë`, `${items.length} tasks for ${giGroup(items).length} plants recognised`))}</b><small>${esc(wkL('aus', 'nga', 'from'))} «${esc(src)}». ${esc(wkL('Bitte prüfen: Abwählen, was nicht passt, oder antippen zum Ändern.', 'Kontrollo: hiq çka nuk shkon ose prek për ta ndryshu.', 'Please check: untick what does not fit, or tap to edit.'))}</small></p>
+        ${res.notes.map(n => `<p class="hint gi-note">${esc(n)}</p>`).join('')}
+        ${[...byWin.values()].map(list => { const e0 = list[0]; return `<div class="gi-month">${seasonImgMonth(e0.m1, 'band')}<span class="gi-mlbl"><b>${esc(winText(e0))}</b><small>${esc(seasonName(seasonOf(e0.m1)))}</small></span></div>
+          <div class="card list">${list.map(e => `<div class="row gi-row${e.on ? '' : ' off'}"><input type="checkbox" data-gion="${e.i}"${e.on ? ' checked' : ''} aria-label="${esc(e.plant)}">${seasonImgMonth(e.m1, 'th', giIcon(e.plant))}<button type="button" class="gi-t" data-giedit="${e.i}"><span class="t"><span translate="no">${esc(e.plant)}</span></span><span class="s" translate="no">${esc(e.task)}</span>${e.info ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : ''}</button></div>`).join('')}</div>`; }).join('')}
+        ${dups.length ? `<label class="check big-check gi-dup"><input type="checkbox" data-gidrop${dropCat ? ' checked' : ''}> <span>${esc(wkL('Gleiche Pflanzen aus der App-Liste entfernen', 'Hiqi bimët e njëjta nga lista e aplikacionit', 'Remove the same plants from the app list'))}</span><small>${esc(dups.map(g => chL(g.n)).join(', '))}: ${esc(wkL('sonst kommen zwei Erinnerungen', 'përndryshe vijnë dy kujtesa', 'otherwise you get two reminders'))}</small></label>` : ''}
+      </div>
+      <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="gi-save"${sel.length ? '' : ' disabled'}>${esc(wkL(`${sel.length} übernehmen`, `Merr ${sel.length}`, `Import ${sel.length}`))}</button></div>`;
+  };
+  L.el.addEventListener('change', e => {
+    const c = e.target.closest('[data-gion]'); if (c) { items[+c.dataset.gion].on = c.checked; L.render(); return; }
+    if (e.target.closest('[data-gidrop]')) dropCat = e.target.checked;
+  });
+  L.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act],[data-giedit]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.giedit) {
+      const it = items[+b.dataset.giedit];
+      const mopts = sel => Array.from({ length: 12 }, (_, k) => `<option value="${k + 1}"${sel === k + 1 ? ' selected' : ''}>${esc(monthName(k + 1))}</option>`).join('');
+      const v = await dialog(`<div class="dlg-title">${esc(wkL('Arbeit ändern', 'Ndrysho punën', 'Edit task'))}</div>
+        <div class="field"><label for="gi-p">${esc(wkL('Pflanze', 'Bima', 'Plant'))}</label><input id="gi-p" value="${esc(it.plant)}"></div>
+        <div class="field"><label for="gi-x">${esc(wkL('Was tun?', 'Çka duhet bërë?', 'What to do?'))}</label><textarea id="gi-x" rows="2">${esc(it.task)}</textarea></div>
+        <div class="gi-mm"><div class="field"><label for="gi-m1">${esc(wkL('Von', 'Prej', 'From'))}</label><select id="gi-m1">${mopts(it.m1)}</select></div><div class="field"><label for="gi-m2">${esc(wkL('Bis', 'Deri', 'To'))}</label><select id="gi-m2">${mopts(it.m2)}</select></div></div>
+        <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Übernehmen', 'Ruaj', 'Apply'))}</button></div>`, {
+        map: (val, el) => val === 'ok' ? { p: el.querySelector('#gi-p').value.trim(), x: el.querySelector('#gi-x').value.trim(), m1: +el.querySelector('#gi-m1').value, m2: +el.querySelector('#gi-m2').value } : val,
+      });
+      if (v && v.p && v.x) { Object.assign(it, { plant: v.p, task: v.x, m1: v.m1, d1: v.m1 !== it.m1 ? 1 : it.d1, m2: v.m2, d2: v.m2 !== it.m2 ? giDays(v.m2) : it.d2 }); it.info = GI_INFO_RE.test(it.task); L.render(); }
+      return;
+    }
+    if (b.dataset.act === 'gi-save') {
+      const sel = items.filter(x => x.on), gs = giGroup(sel);
+      gardenImportSave(src, gs, dropCat ? catalogDup() : []);
+      await closeLayer(L);
+      toast(wkL(`${sel.length} Arbeiten für ${gs.length} Pflanzen übernommen`, `U morën ${sel.length} punë për ${gs.length} bimë`, `${sel.length} tasks for ${gs.length} plants imported`));
+      choresSyncSoon();
+    }
+  });
+  pushLayer(L); L.render();
+}
+function gardenImportSave(src, groups, dropCatalog) {
+  const own = choresAll().filter(r => r.t === 'gown');
+  let n = 0;
+  groups.forEach(g => {
+    const k = giKey(g.name), old = own.find(r => giKey(r.name) === k);
+    const tasks = (old ? old.tasks.slice() : []);
+    g.tasks.forEach(e => {
+      if (tasks.some(t => t.x === e.task && t.m1 === e.m1 && t.m2 === e.m2)) return;
+      tasks.push({ id: newId().slice(0, 10), x: e.task, m1: e.m1, d1: e.d1, m2: e.m2, d2: e.d2, i: e.info ? 1 : 0 }); n++;
+    });
+    saveChore(Object.assign({}, old || { id: newId(), t: 'gown', name: g.name, ic: giIcon(g.name), src, done: {} }, { tasks }));
+  });
+  (dropCatalog || []).forEach(g => { choresAll().filter(r => r.t === 'garden' && r.plant === g.id).forEach(r => delChore(r)); });
+  return n;
 }
 
 /* ---------- Neu-Effekt und Verlauf in der Pinnwand ----------
@@ -12674,6 +13118,341 @@ function pcardBind(L) {
   }, { passive: true });
 }
 
+/* ---------- Text aus einer PDF-Datei lesen, ganz auf dem Gerät (ohne fremden Dienst) ----------
+ * Für Tabellen und Listen, z. B. einen Schnittkalender. Liefert Zeilen mit Zellen: [{ page, y, cells: ['Rosen', 'Hauptschnitt …'] }].
+ * Unterstützt: FlateDecode, ASCII85, ASCIIHex, Objekt-Ströme, Schriften mit ToUnicode, WinAnsi und /Differences.
+ * Gescannte PDFs (nur Bilder) enthalten keinen Text: dann kommt eine leere Liste.
+ */
+const PDF_WIN = { 128: 0x20AC, 130: 0x201A, 131: 0x192, 132: 0x201E, 133: 0x2026, 134: 0x2020, 135: 0x2021, 136: 0x2C6, 137: 0x2030, 138: 0x160, 139: 0x2039, 140: 0x152, 142: 0x17D, 145: 0x2018, 146: 0x2019, 147: 0x201C, 148: 0x201D, 149: 0x2022, 150: 0x2013, 151: 0x2014, 152: 0x2DC, 153: 0x2122, 154: 0x161, 155: 0x203A, 156: 0x153, 158: 0x17E, 159: 0x178 };
+const PDF_GLYPH = { space: ' ', adieresis: 'ä', odieresis: 'ö', udieresis: 'ü', Adieresis: 'Ä', Odieresis: 'Ö', Udieresis: 'Ü', germandbls: 'ß', ccedilla: 'ç', Ccedilla: 'Ç', edieresis: 'ë', Edieresis: 'Ë', eacute: 'é', egrave: 'è', ecircumflex: 'ê', agrave: 'à', aacute: 'á', acircumflex: 'â', oacute: 'ó', ocircumflex: 'ô', uacute: 'ú', ugrave: 'ù', ucircumflex: 'û', iacute: 'í', icircumflex: 'î', idieresis: 'ï', ntilde: 'ñ', quoteright: '’', quoteleft: '‘', quotedblleft: '“', quotedblright: '”', quotesinglbase: '‚', quotedblbase: '„', endash: '–', emdash: '—', bullet: '•', ellipsis: '…', guillemotleft: '«', guillemotright: '»', degree: '°', hyphen: '-', minus: '−', periodcentered: '·', fi: 'fi', fl: 'fl', Euro: '€', quotesingle: "'", grave: '`' };
+function pdfLatin(bytes) { let s = ''; for (let i = 0; i < bytes.length; i += 32768) s += String.fromCharCode.apply(null, bytes.subarray(i, i + 32768)); return s; }
+function pdfBytes(str) { const b = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) b[i] = str.charCodeAt(i) & 255; return b; }
+/* ---------- kleiner Leser für PDF-Objekte ---------- */
+function pdfLexer(s, pos) {
+  let i = pos || 0;
+  const ws = c => c === 32 || c === 10 || c === 13 || c === 9 || c === 12 || c === 0;
+  const delim = c => '()<>[]{}/%'.indexOf(String.fromCharCode(c)) >= 0;
+  const skip = () => { for (;;) { while (i < s.length && ws(s.charCodeAt(i))) i++; if (s[i] === '%') { while (i < s.length && s[i] !== '\n' && s[i] !== '\r') i++; continue; } break; } };
+  const next = () => {
+    skip(); if (i >= s.length) return null;
+    const c = s[i];
+    if (c === '(') {
+      let depth = 1, out = ''; i++;
+      while (i < s.length && depth) {
+        let ch = s[i++];
+        if (ch === '\\') {
+          const e = s[i++];
+          if (e === 'n') out += '\n'; else if (e === 'r') out += '\r'; else if (e === 't') out += '\t'; else if (e === 'b') out += '\b'; else if (e === 'f') out += '\f';
+          else if (e === '\r') { if (s[i] === '\n') i++; } else if (e === '\n') { /* Zeilenfortsetzung */ }
+          else if (e >= '0' && e <= '7') { let o = e; for (let k = 0; k < 2 && s[i] >= '0' && s[i] <= '7'; k++) o += s[i++]; out += String.fromCharCode(parseInt(o, 8) & 255); }
+          else out += e;
+          continue;
+        }
+        if (ch === '(') depth++;
+        else if (ch === ')') { depth--; if (!depth) break; }
+        out += ch;
+      }
+      return { t: 'str', v: out };
+    }
+    if (c === '<') {
+      if (s[i + 1] === '<') { i += 2; return { t: '<<' }; }
+      const j = s.indexOf('>', i); let h = s.slice(i + 1, j).replace(/[^0-9a-fA-F]/g, ''); i = j + 1;
+      if (h.length % 2) h += '0';
+      let out = ''; for (let k = 0; k < h.length; k += 2) out += String.fromCharCode(parseInt(h.substr(k, 2), 16));
+      return { t: 'str', v: out, hex: true };
+    }
+    if (c === '>' && s[i + 1] === '>') { i += 2; return { t: '>>' }; }
+    if (c === '[' || c === ']' || c === '{' || c === '}') { i++; return { t: c }; }
+    if (c === '/') {
+      let j = i + 1; while (j < s.length && !ws(s.charCodeAt(j)) && !delim(s.charCodeAt(j))) j++;
+      const n = s.slice(i + 1, j).replace(/#([0-9a-fA-F]{2})/g, (_, h) => String.fromCharCode(parseInt(h, 16))); i = j;
+      return { t: 'name', v: n };
+    }
+    let j = i; while (j < s.length && !ws(s.charCodeAt(j)) && !delim(s.charCodeAt(j))) j++;
+    if (j === i) { i++; return next(); }
+    const w = s.slice(i, j); i = j;
+    if (/^[+-]?(\d+\.?\d*|\.\d+)$/.test(w)) return { t: 'num', v: parseFloat(w) };
+    return { t: 'op', v: w };
+  };
+  return { next, get pos() { return i; }, set pos(v) { i = v; } };
+}
+function pdfParseValue(lx) {
+  const tok = lx.next(); if (!tok) return null;
+  return pdfFromTok(tok, lx);
+}
+function pdfFromTok(tok, lx) {
+  if (tok.t === 'num') {
+    const save = lx.pos, a = lx.next();
+    if (a && a.t === 'num') { const b = lx.next(); if (b && b.t === 'op' && b.v === 'R') return { r: tok.v }; }
+    lx.pos = save; return tok.v;
+  }
+  if (tok.t === 'str') return { s: tok.v };
+  if (tok.t === 'name') return { n: tok.v };
+  if (tok.t === '[') { const a = []; for (;;) { const t = lx.next(); if (!t || t.t === ']') break; a.push(pdfFromTok(t, lx)); } return a; }
+  if (tok.t === '<<') { const d = {}; for (;;) { const t = lx.next(); if (!t || t.t === '>>') break; if (t.t !== 'name') continue; d[t.v] = pdfParseValue(lx); } return { d }; }
+  if (tok.t === 'op') return tok.v === 'true' ? true : tok.v === 'false' ? false : tok.v === 'null' ? null : { op: tok.v };
+  return null;
+}
+async function pdfInflate(bytes) {
+  for (const fmt of ['deflate', 'deflate-raw']) {
+    try {
+      const ds = new DecompressionStream(fmt), w = ds.writable.getWriter();
+      w.write(bytes).catch(() => {}); w.close().catch(() => {});
+      const out = new Uint8Array(await new Response(ds.readable).arrayBuffer());
+      if (out.length) return out;
+    } catch (e) { /* nächstes Format */ }
+  }
+  /* abgeschnittene Ströme: so viel wie möglich lesen */
+  try {
+    const ds = new DecompressionStream('deflate'), w = ds.writable.getWriter(); w.write(bytes).catch(() => {}); w.close().catch(() => {});
+    const r = ds.readable.getReader(), parts = []; let n = 0;
+    for (;;) { let x; try { x = await r.read(); } catch (e) { break; } if (x.done) break; parts.push(x.value); n += x.value.length; }
+    const out = new Uint8Array(n); let k = 0; parts.forEach(p => { out.set(p, k); k += p.length; }); return out;
+  } catch (e) { return new Uint8Array(0); }
+}
+function pdfA85(s) {
+  s = s.replace(/\s+/g, ''); const e = s.indexOf('~>'); if (e >= 0) s = s.slice(0, e); if (s.startsWith('<~')) s = s.slice(2);
+  const out = []; let grp = [];
+  for (let i = 0; i < s.length; i++) {
+    const c = s[i];
+    if (c === 'z' && !grp.length) { out.push(0, 0, 0, 0); continue; }
+    grp.push(c.charCodeAt(0) - 33);
+    if (grp.length === 5) { let v = 0; grp.forEach(x => { v = v * 85 + x; }); out.push((v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255); grp = []; }
+  }
+  if (grp.length) { const n = grp.length; while (grp.length < 5) grp.push(84); let v = 0; grp.forEach(x => { v = v * 85 + x; }); const b = [(v >>> 24) & 255, (v >>> 16) & 255, (v >>> 8) & 255, v & 255]; out.push(...b.slice(0, n - 1)); }
+  return new Uint8Array(out);
+}
+async function pdfDecode(dict, raw) {
+  let f = dict.Filter; if (!f) return raw;
+  f = Array.isArray(f) ? f : [f];
+  let b = raw;
+  for (const x of f) {
+    const n = x && x.n;
+    if (n === 'FlateDecode' || n === 'Fl') b = await pdfInflate(b);
+    else if (n === 'ASCII85Decode' || n === 'A85') b = pdfA85(pdfLatin(b));
+    else if (n === 'ASCIIHexDecode' || n === 'AHx') { const h = pdfLatin(b).replace(/[^0-9a-fA-F]/g, ''); const o = new Uint8Array(h.length >> 1); for (let i = 0; i < o.length; i++) o[i] = parseInt(h.substr(i * 2, 2), 16); b = o; }
+    else return null;
+  }
+  return b;
+}
+/* ---------- Datei öffnen ---------- */
+async function pdfOpen(buf) {
+  const bytes = new Uint8Array(buf), raw = pdfLatin(bytes);
+  const objs = new Map();
+  const re = /(\d+)\s+(\d+)\s+obj\b/g; let m;
+  while ((m = re.exec(raw))) {
+    const num = +m[1], start = m.index + m[0].length;
+    let end = raw.indexOf('endobj', start); if (end < 0) end = raw.length;
+    const sIdx = raw.indexOf('stream', start);
+    if (sIdx >= 0 && sIdx < end && raw.slice(start, sIdx).lastIndexOf('>>') >= 0) {
+      let ds = sIdx + 6; if (raw[ds] === '\r') ds++; if (raw[ds] === '\n') ds++;
+      const lx = pdfLexer(raw, start), dict = pdfParseValue(lx);
+      let len = dict && dict.d && typeof dict.d.Length === 'number' ? dict.d.Length : -1;
+      let de = len >= 0 && raw.slice(ds + len, ds + len + 20).indexOf('endstream') >= 0 ? ds + len : raw.indexOf('endstream', ds);
+      if (de < 0) de = end;
+      end = raw.indexOf('endobj', de); if (end < 0) end = raw.length;
+      objs.set(num, { dict: dict && dict.d ? dict.d : {}, data: bytes.subarray(ds, de) });
+      re.lastIndex = end;
+    } else {
+      objs.set(num, { src: raw, at: start });
+      re.lastIndex = end;
+    }
+  }
+  const cache = new Map();
+  const get = v => {
+    if (!v || typeof v !== 'object' || v.r == null) return v;
+    if (cache.has(v.r)) return cache.get(v.r);
+    const o = objs.get(v.r); if (!o) return null;
+    const val = o.dict ? { d: o.dict, stream: o } : pdfParseValue(pdfLexer(o.src, o.at));
+    cache.set(v.r, val); return val;
+  };
+  /* Objekt-Ströme (PDF 1.5) auspacken */
+  for (const [, o] of [...objs]) {
+    if (!o.dict || !o.dict.Type || o.dict.Type.n !== 'ObjStm') continue;
+    const data = await pdfDecode(o.dict, o.data); if (!data) continue;
+    const s = pdfLatin(data), first = o.dict.First || 0, n = o.dict.N || 0, lx = pdfLexer(s, 0), hdr = [];
+    for (let k = 0; k < n; k++) { const a = lx.next(), b = lx.next(); if (!a || !b) break; hdr.push([a.v, b.v]); }
+    hdr.forEach(([num, off]) => { if (!objs.has(num)) objs.set(num, { src: s, at: first + off }); });
+  }
+  const streamBytes = async v => { const o = get(v); if (!o || !o.stream) return null; return pdfDecode(o.d, o.stream.data); };
+  /* Katalog → Seiten in der richtigen Reihenfolge */
+  let root = null;
+  const rm = raw.match(/\/Root\s+(\d+)\s+\d+\s+R/g);
+  if (rm) root = get({ r: +rm[rm.length - 1].match(/(\d+)/)[1] });
+  if (!root || !root.d) for (const [num] of objs) { const v = get({ r: num }); if (v && v.d && v.d.Type && v.d.Type.n === 'Catalog') { root = v; break; } }
+  const pages = [];
+  const walk = (node, inh, depth) => {
+    node = get(node); if (!node || !node.d || depth > 30) return;
+    const d = node.d, res = d.Resources ? d.Resources : inh;
+    if (d.Type && d.Type.n === 'Page' || (!d.Kids && d.Contents)) { pages.push({ d, res }); return; }
+    (get(d.Kids) || []).forEach(k => walk(k, res, depth + 1));
+  };
+  if (root && root.d) walk(root.d.Pages, null, 0);
+  if (!pages.length) for (const [num] of objs) { const v = get({ r: num }); if (v && v.d && v.d.Type && v.d.Type.n === 'Page') pages.push({ d: v.d, res: v.d.Resources }); }
+  return { get, streamBytes, pages };
+}
+/* ---------- Schriften: Codes → Zeichen ---------- */
+async function pdfFont(doc, fref) {
+  const f = doc.get(fref); const d = f && f.d ? f.d : {};
+  const font = { two: false, map: null, enc: {} };
+  if (d.Subtype && d.Subtype.n === 'Type0') font.two = true;
+  if (d.ToUnicode) {
+    const b = await doc.streamBytes(d.ToUnicode);
+    if (b) {
+      const s = pdfLatin(b), map = new Map();
+      const u16 = h => { let o = ''; for (let i = 0; i + 4 <= h.length; i += 4) o += String.fromCharCode(parseInt(h.substr(i, 4), 16)); if (h.length === 2) o = String.fromCharCode(parseInt(h, 16)); return o; };
+      const cs = s.match(/begincodespacerange([\s\S]*?)endcodespacerange/);
+      if (cs) { const h = cs[1].match(/<([0-9a-fA-F]+)>/); if (h) font.two = h[1].length >= 4; }
+      (s.match(/beginbfchar([\s\S]*?)endbfchar/g) || []).forEach(sec => { const re = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]*)>/g; let m; while ((m = re.exec(sec))) map.set(parseInt(m[1], 16), u16(m[2])); });
+      (s.match(/beginbfrange([\s\S]*?)endbfrange/g) || []).forEach(sec => {
+        const re = /<([0-9a-fA-F]+)>\s*<([0-9a-fA-F]+)>\s*(<([0-9a-fA-F]*)>|\[([^\]]*)\])/g; let m;
+        while ((m = re.exec(sec))) {
+          const lo = parseInt(m[1], 16), hi = parseInt(m[2], 16);
+          if (m[4] != null) { const base = m[4]; const last = parseInt(base.slice(-4) || base, 16); const pre = base.length > 4 ? u16(base.slice(0, -4)) : ''; for (let c = lo; c <= hi && c - lo < 65536; c++) map.set(c, pre + String.fromCharCode(last + c - lo)); }
+          else { const arr = (m[5].match(/<([0-9a-fA-F]*)>/g) || []).map(x => u16(x.slice(1, -1))); for (let c = lo; c <= hi; c++) if (arr[c - lo] != null) map.set(c, arr[c - lo]); }
+        }
+      });
+      if (map.size) font.map = map;
+    }
+  }
+  const enc = doc.get(d.Encoding);
+  if (enc && enc.d && Array.isArray(enc.d.Differences)) {
+    let code = 0; enc.d.Differences.forEach(x => { if (typeof x === 'number') code = x; else if (x && x.n) { const g = x.n; font.enc[code++] = PDF_GLYPH[g] || (/^uni[0-9A-F]{4}$/.test(g) ? String.fromCharCode(parseInt(g.slice(3), 16)) : g.length === 1 ? g : ''); } });
+  }
+  /* Zeichenbreiten (in 1/1000 der Schriftgrösse), damit Abstände zwischen Spalten erkennbar sind */
+  font.w = null; font.dw = 556;
+  if (font.two) {
+    const df = doc.get(d.DescendantFonts); const cid = df && df[0] ? doc.get(df[0]) : null; const cd = cid && cid.d ? cid.d : {};
+    font.dw = typeof cd.DW === 'number' ? cd.DW : 1000;
+    const W = doc.get(cd.W);
+    if (Array.isArray(W)) {
+      font.w = new Map();
+      for (let k = 0; k < W.length;) {
+        const c0 = W[k], nx = doc.get(W[k + 1]);
+        if (Array.isArray(nx)) { nx.forEach((w, j) => font.w.set(c0 + j, doc.get(w))); k += 2; }
+        else { const c1 = nx, w = doc.get(W[k + 2]); for (let c = c0; c <= c1 && c - c0 < 65536; c++) font.w.set(c, w); k += 3; }
+      }
+    }
+  } else {
+    const Wd = doc.get(d.Widths), fc = typeof d.FirstChar === 'number' ? d.FirstChar : 0;
+    if (Array.isArray(Wd)) { font.w = new Map(); Wd.forEach((w, j) => font.w.set(fc + j, doc.get(w))); }
+    const fd = doc.get(d.FontDescriptor); if (fd && fd.d && typeof fd.d.MissingWidth === 'number' && fd.d.MissingWidth) font.dw = fd.d.MissingWidth;
+    if (!font.w) font.helv = true;
+  }
+  return font;
+}
+const PDF_HELV = [278, 278, 355, 556, 556, 889, 667, 191, 333, 333, 389, 584, 278, 333, 278, 278, 556, 556, 556, 556, 556, 556, 556, 556, 556, 556, 278, 278, 584, 584, 584, 556, 1015, 667, 667, 722, 722, 667, 611, 778, 722, 278, 500, 667, 556, 833, 722, 778, 667, 778, 722, 667, 611, 722, 667, 944, 667, 667, 611, 278, 278, 278, 469, 556, 333, 556, 556, 500, 556, 556, 278, 556, 556, 222, 222, 500, 222, 833, 556, 556, 556, 556, 333, 500, 278, 556, 500, 722, 500, 500, 500, 334, 260, 334, 584];
+/* Breite eines Textstücks in Textraum-Einheiten (vor der Schriftgrösse), Codes wie im PDF */
+function pdfWidth(font, s, fs, tc, tw) {
+  let w = 0;
+  if (font && font.two) { for (let i = 0; i + 1 < s.length; i += 2) { const c = (s.charCodeAt(i) << 8) | s.charCodeAt(i + 1); const g = font.w && font.w.has(c) ? font.w.get(c) : font.dw; w += g / 1000 * fs + tc; } return w; }
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    const g = font && font.w ? (font.w.has(c) ? font.w.get(c) : font.dw) : (c >= 32 && c <= 126 ? PDF_HELV[c - 32] : 556);
+    w += g / 1000 * fs + tc + (c === 32 ? tw : 0);
+  }
+  return w;
+}
+function pdfDecodeStr(font, s) {
+  let out = '';
+  if (font && font.two) { for (let i = 0; i + 1 < s.length; i += 2) { const c = (s.charCodeAt(i) << 8) | s.charCodeAt(i + 1); out += font.map && font.map.has(c) ? font.map.get(c) : ''; } return out; }
+  for (let i = 0; i < s.length; i++) {
+    const c = s.charCodeAt(i);
+    if (font && font.map && font.map.has(c)) out += font.map.get(c);
+    else if (font && font.enc[c] != null) out += font.enc[c];
+    else out += String.fromCharCode(PDF_WIN[c] || c);
+  }
+  return out;
+}
+/* ---------- Seiteninhalt lesen: Textstücke mit Position und Breite ---------- */
+async function pdfTextItems(buf) {
+  const doc = await pdfOpen(buf), items = [];
+  const mul = (a, b) => [a[0] * b[0] + a[1] * b[2], a[0] * b[1] + a[1] * b[3], a[2] * b[0] + a[3] * b[2], a[2] * b[1] + a[3] * b[3], a[4] * b[0] + a[5] * b[2] + b[4], a[4] * b[1] + a[5] * b[3] + b[5]];
+  for (let pi = 0; pi < doc.pages.length; pi++) {
+    const pg = doc.pages[pi];
+    const res = doc.get(pg.res) || {}; const fonts = doc.get((res.d || {}).Font) || {}; const fontDict = fonts.d || {};
+    const fcache = new Map();
+    const fontOf = async n => { if (!fcache.has(n)) fcache.set(n, await pdfFont(doc, fontDict[n])); return fcache.get(n); };
+    let contents = doc.get(pg.d.Contents); if (!Array.isArray(contents)) contents = [pg.d.Contents];
+    const parts = [];
+    for (const c of contents) { const b = await doc.streamBytes(c); if (b) parts.push(pdfLatin(b)); }
+    const src = parts.join('\n');
+    const lx = pdfLexer(src, 0);
+    let ctm = [1, 0, 0, 1, 0, 0], tm = [1, 0, 0, 1, 0, 0], lm = [1, 0, 0, 1, 0, 0], tl = 0, tc = 0, tw = 0, font = null, fsize = 12;
+    const stack = [], ops = [];
+    const show = (pieces) => {
+      /* pieces: Zeichenketten und Verschiebungen (wie in TJ) */
+      const m0 = mul(tm, ctm), size = fsize * Math.hypot(m0[2], m0[3]) || 10;
+      let txt = '', adv = 0;
+      pieces.forEach(x => {
+        if (typeof x === 'number') { const d = -x / 1000 * fsize; adv += d; if (x < -180) txt += ' '; }
+        else { txt += pdfDecodeStr(font, x); adv += pdfWidth(font, x, fsize, tc, tw); }
+      });
+      const m1 = mul([1, 0, 0, 1, adv, 0], tm), e = mul(m1, ctm);
+      if (txt) items.push({ page: pi, x: m0[4], y: m0[5], x2: e[4], s: txt, size });
+      tm = m1;
+    };
+    for (;;) {
+      const t = lx.next(); if (!t) break;
+      if (t.t !== 'op') { ops.push(pdfFromTok(t, lx)); continue; }
+      const o = t.v, a = ops.splice(0);
+      if (o === 'q') stack.push(ctm.slice());
+      else if (o === 'Q') { if (stack.length) ctm = stack.pop(); }
+      else if (o === 'cm' && a.length >= 6) ctm = mul(a.slice(0, 6), ctm);
+      else if (o === 'BT') { tm = [1, 0, 0, 1, 0, 0]; lm = tm.slice(); }
+      else if (o === 'Tf') { const n = a[0] && a[0].n; fsize = typeof a[1] === 'number' ? a[1] : fsize; font = n ? await fontOf(n) : font; }
+      else if (o === 'Tc') tc = a[0] || 0;
+      else if (o === 'Tw') tw = a[0] || 0;
+      else if (o === 'Tm' && a.length >= 6) { tm = a.slice(0, 6); lm = tm.slice(); }
+      else if (o === 'Td' || o === 'TD') { if (o === 'TD') tl = -a[1]; lm = mul([1, 0, 0, 1, a[0] || 0, a[1] || 0], lm); tm = lm.slice(); }
+      else if (o === 'TL') tl = a[0] || 0;
+      else if (o === 'T*') { lm = mul([1, 0, 0, 1, 0, -tl], lm); tm = lm.slice(); }
+      else if (o === 'Tj' && a[0] && a[0].s != null) show([a[0].s]);
+      else if (o === "'" || o === '"') { if (o === '"') { tw = a[0] || 0; tc = a[1] || 0; } lm = mul([1, 0, 0, 1, 0, -tl], lm); tm = lm.slice(); const s2 = a[a.length - 1]; if (s2 && s2.s != null) show([s2.s]); }
+      else if (o === 'TJ' && Array.isArray(a[0])) show(a[0].map(x => x && x.s != null ? x.s : typeof x === 'number' ? x : 0));
+      else if (o === 'BI') { const e2 = src.indexOf('EI', lx.pos); if (e2 > 0) lx.pos = e2 + 2; }
+    }
+  }
+  return items;
+}
+/* Zeilen mit Zellen. Spalten erkennt man daran, dass Zellen in vielen Zeilen an derselben Stelle beginnen. */
+async function pdfRows(buf) {
+  const items = (await pdfTextItems(buf)).filter(x => x.s && x.s.trim());
+  items.sort((a, b) => a.page - b.page || b.y - a.y || a.x - b.x);
+  const rows = [];
+  items.forEach(it => {
+    const r = rows[rows.length - 1];
+    if (r && r.page === it.page && Math.abs(r.y - it.y) <= Math.max(2, it.size * 0.35)) r.items.push(it);
+    else rows.push({ page: it.page, y: it.y, items: [it] });
+  });
+  rows.forEach(r => r.items.sort((a, b) => a.x - b.x));
+  /* Stellen, an denen in mehreren Zeilen etwas nach einer Lücke beginnt */
+  const cnt = new Map();
+  rows.forEach(r => {
+    const seen = new Set();
+    r.items.forEach((it, k) => {
+      const prev = r.items[k - 1];
+      if (k && it.x - prev.x2 < it.size * 0.2) return;
+      const key = Math.round(it.x / 3); if (seen.has(key)) return; seen.add(key);
+      cnt.set(key, (cnt.get(key) || 0) + 1);
+    });
+  });
+  const need = Math.max(3, Math.ceil(rows.length * 0.08));
+  const isCol = x => { const k = Math.round(x / 3); return [k - 1, k, k + 1].some(q => (cnt.get(q) || 0) >= need); };
+  return rows.map(r => {
+    const cells = []; let cur = null, end = 0;
+    r.items.forEach(it => {
+      const gap = it.x - end;
+      const split = !cur || gap >= it.size * 0.33 || (gap >= it.size * 0.2 && isCol(it.x));
+      if (split) { cur = { x: it.x, s: it.s }; cells.push(cur); }
+      else cur.s += (gap > it.size * 0.12 && !/\s$/.test(cur.s) && !/^\s/.test(it.s) ? ' ' : '') + it.s;
+      end = Math.max(end, it.x2);
+    });
+    const cs = cells.map(c => ({ x: c.x, s: c.s.replace(/\s+/g, ' ').trim() })).filter(c => c.s);
+    return { page: r.page, y: r.y, cells: cs.map(c => c.s), xs: cs.map(c => c.x) };
+  }).filter(r => r.cells.length);
+}
+
 /* ---------- 70 · Vorschau-Blatt im Baum: halbes Blatt statt ganzes Profil ----------
  * Nur auf dem Handy (auf breiten Bildschirmen steht das Profil ohnehin neben dem Baum). Der Baum bleibt bedienbar.
  */
@@ -14099,6 +14878,33 @@ function openRoots() {
   L.live = true; L.render = draw;
   pushLayer(L); draw();
 }
+
+/* ---------- Gezeichnete Bilder zu den Jahreszeiten (für Gartenarbeiten, in der App eingebaut) ---------- */
+const SEASONS = {
+  lw: { n: ['Spätwinter', 'Fundi i dimrit', 'Late winter'], m: [2] },
+  sp: { n: ['Frühling', 'Pranvera', 'Spring'], m: [3, 4] },
+  es: { n: ['Frühsommer', 'Fillimi i verës', 'Early summer'], m: [5, 6] },
+  su: { n: ['Hochsommer', 'Mesi i verës', 'High summer'], m: [7, 8] },
+  au: { n: ['Herbst', 'Vjeshta', 'Autumn'], m: [9, 10] },
+  wi: { n: ['Winter', 'Dimri', 'Winter'], m: [11, 12, 1] },
+};
+function seasonOf(month) { for (const k in SEASONS) if (SEASONS[k].m.includes(+month)) return k; return 'sp'; }
+function seasonName(k) { const s = SEASONS[k] || SEASONS.sp; return s.n[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0]; }
+const SEASON_ART = {
+  lw: '<rect width="120" height="80" fill="#DCE6EE"/><circle cx="96" cy="20" r="9" fill="#F6E7C1"/><path d="M0 52 Q30 44 60 50 T120 46 V80 H0Z" fill="#C9D6DF"/><path d="M0 60 Q40 54 80 60 T120 58 V80 H0Z" fill="#F7F9FB"/><path d="M14 66 q8-3 16 0" stroke="#8C9A6E" stroke-width="3" fill="none" stroke-linecap="round"/><path d="M36 60 V30 M36 44 L26 34 M36 40 L46 28 M26 34 L22 28 M46 28 L50 22 M36 30 L33 22" stroke="#6B5544" stroke-width="2.4" fill="none" stroke-linecap="round"/><path d="M26 34 h4 M46 28 h4" stroke="#fff" stroke-width="2" stroke-linecap="round"/><g fill="none" stroke="#5E8C4A" stroke-width="1.6" stroke-linecap="round"><path d="M78 70 V58 q0-4 3-5"/><path d="M88 71 V57 q0-4-3-5"/><path d="M98 70 V60 q0-3 3-4"/></g><g fill="#fff" stroke="#B9C6CF" stroke-width=".6"><path d="M81 53 q-3 4 0 8 q3-4 0-8Z"/><path d="M85 52 q-3 4 0 8 q3-4 0-8Z"/><path d="M101 56 q-3 4 0 8 q3-4 0-8Z"/></g>',
+  sp: '<rect width="120" height="80" fill="#CFE8F5"/><circle cx="100" cy="16" r="8" fill="#FFE08A"/><path d="M0 56 Q40 48 80 54 T120 50 V80 H0Z" fill="#9ACD6B"/><path d="M0 64 Q50 58 120 64 V80 H0Z" fill="#7DBB57"/><rect x="81" y="38" width="4" height="22" fill="#7A5A43" rx="2"/><g fill="#F7C6D9"><circle cx="76" cy="34" r="9"/><circle cx="90" cy="32" r="9"/><circle cx="83" cy="25" r="9"/></g><g fill="#fff"><circle cx="74" cy="31" r="1.6"/><circle cx="86" cy="24" r="1.6"/><circle cx="93" cy="34" r="1.6"/><circle cx="80" cy="36" r="1.6"/></g><g stroke="#8A6A3A" stroke-width="1.6" fill="none" stroke-linecap="round"><path d="M22 62 L16 42 M24 62 L24 38 M26 62 L33 43"/></g><g fill="#F2C230"><circle cx="16" cy="44" r="2.2"/><circle cx="18" cy="50" r="2.2"/><circle cx="24" cy="40" r="2.2"/><circle cx="23" cy="47" r="2.2"/><circle cx="32" cy="45" r="2.2"/><circle cx="29" cy="51" r="2.2"/><circle cx="20" cy="56" r="2"/></g><g><path d="M50 70 V62" stroke="#4E8F3A" stroke-width="1.6"/><path d="M47 58 q3 6 6 0 l-1.5 2-1.5-3-1.5 3Z" fill="#E4573D"/><path d="M58 71 V63" stroke="#4E8F3A" stroke-width="1.6"/><path d="M55 59 q3 6 6 0 l-1.5 2-1.5-3-1.5 3Z" fill="#F5B731"/></g>',
+  es: '<rect width="120" height="80" fill="#BFE3F7"/><circle cx="18" cy="16" r="9" fill="#FFD25C"/><path d="M0 54 Q60 44 120 54 V80 H0Z" fill="#6DB352"/><path d="M0 66 Q60 60 120 66 V80 H0Z" fill="#5BA244"/><ellipse cx="40" cy="58" rx="22" ry="13" fill="#4E8F3A"/><g fill="#E85D8A"><circle cx="28" cy="54" r="5"/><circle cx="40" cy="49" r="5"/><circle cx="52" cy="55" r="5"/><circle cx="37" cy="61" r="4.5"/></g><g fill="#F7A8C2"><circle cx="28" cy="54" r="2"/><circle cx="40" cy="49" r="2"/><circle cx="52" cy="55" r="2"/></g><path d="M88 70 V52" stroke="#4E8F3A" stroke-width="2"/><g fill="#F28FB0"><circle cx="88" cy="44" r="8"/></g><g fill="#F9C3D6"><circle cx="85" cy="42" r="3.4"/><circle cx="91" cy="45" r="3"/></g><g transform="translate(70 24)"><path d="M0 0 q-7-7-9 1 q4 4 9-1Z" fill="#F39A3B"/><path d="M0 0 q7-7 9 1 q-4 4-9-1Z" fill="#F7B65E"/><path d="M0-3 V4" stroke="#5A4030" stroke-width="1.2"/></g>',
+  su: '<rect width="120" height="80" fill="#A6D8F2"/><rect y="38" width="120" height="14" fill="#FCE7B2"/><circle cx="96" cy="22" r="12" fill="#FFC83D"/><g stroke="#FFC83D" stroke-width="2" stroke-linecap="round"><path d="M96 4 v3 M96 37 v3 M78 22 h3 M111 22 h3 M83 9 l2 2 M107 33 l2 2 M109 9 l-2 2 M85 33 l-2 2"/></g><path d="M0 50 H120 V80 H0Z" fill="#7FAF4F"/><g stroke="#6FA04A" stroke-width="3" stroke-linecap="round"><path d="M4 80 L22 52 M24 80 L36 52 M44 80 L50 52 M64 80 L64 52"/></g><g stroke="#8E6CC9" stroke-width="4" stroke-linecap="round" stroke-dasharray="2 3"><path d="M6 76 L20 54 M26 76 L35 54 M45 76 L49 54 M64 76 V54"/></g><rect x="92" y="46" width="4" height="22" fill="#7A5A43" rx="2"/><circle cx="94" cy="42" r="13" fill="#5E9E45"/><g fill="#F39A3B"><circle cx="88" cy="40" r="2.8"/><circle cx="98" cy="37" r="2.8"/><circle cx="96" cy="47" r="2.8"/><circle cx="102" cy="44" r="2.6"/></g>',
+  au: '<rect width="120" height="80" fill="#F6D7A8"/><circle cx="20" cy="18" r="8" fill="#F5B86A"/><path d="M0 56 Q60 48 120 56 V80 H0Z" fill="#B7893F"/><path d="M0 68 Q60 62 120 68 V80 H0Z" fill="#9C7232"/><rect x="72" y="36" width="5" height="26" fill="#6B4A33" rx="2"/><path d="M74 46 L64 38 M75 42 L86 34" stroke="#6B4A33" stroke-width="2.4" stroke-linecap="round"/><g><circle cx="64" cy="32" r="9" fill="#E07B2E"/><circle cx="76" cy="24" r="10" fill="#C9452B"/><circle cx="88" cy="32" r="9" fill="#E9A93A"/><circle cx="76" cy="34" r="8" fill="#D8612C"/></g><g fill="#E07B2E"><path d="M40 40 q4-4 8 0 q-4 4-8 0Z"/><path d="M100 50 q4-4 8 0 q-4 4-8 0Z" fill="#C9452B"/><path d="M52 22 q4-4 8 0 q-4 4-8 0Z" fill="#E9A93A"/></g><ellipse cx="34" cy="64" rx="10" ry="7" fill="#E8862A"/><path d="M30 58 q4 6 0 12 M38 58 q-4 6 0 12" stroke="#C86E1C" stroke-width="1.2" fill="none"/><path d="M34 57 q1-4 4-4" stroke="#5E7A2E" stroke-width="1.8" fill="none" stroke-linecap="round"/>',
+  wi: '<rect width="120" height="80" fill="#2E4A6B"/><circle cx="96" cy="18" r="8" fill="#F3EFD8"/><circle cx="100" cy="15" r="7" fill="#2E4A6B"/><g fill="#fff"><circle cx="14" cy="12" r="1.2"/><circle cx="40" cy="8" r="1"/><circle cx="62" cy="18" r="1.3"/><circle cx="80" cy="34" r="1"/><circle cx="26" cy="30" r="1"/><circle cx="110" cy="40" r="1.2"/><circle cx="52" cy="34" r="1.1"/></g><path d="M0 58 Q60 48 120 58 V80 H0Z" fill="#EEF3F7"/><path d="M0 68 Q60 64 120 70 V80 H0Z" fill="#DDE7EF"/><g><path d="M40 20 L26 44 H54Z" fill="#2F5D4A"/><path d="M40 30 L22 58 H58Z" fill="#2F5D4A"/><rect x="37" y="58" width="6" height="8" fill="#5A4030"/><path d="M33 31 L40 20 L47 31 L43 29 L40 32 L37 29Z" fill="#fff"/><path d="M28 46 L36 40 L40 44 L44 40 L52 46 L46 44 L40 47 L34 44Z" fill="#fff"/></g><g><path d="M84 52 L76 66 H92Z" fill="#3B6E57"/><path d="M80 59 L84 52 L88 59 L84 57Z" fill="#fff"/></g>',
+};
+/* Bild als SVG; cls bestimmt Grösse (Miniatur oder Band) */
+/* Bild der Jahreszeit, auf Wunsch mit dem Symbol der Pflanze in der Ecke */
+function seasonImg(k, cls, ic) {
+  const a = SEASON_ART[k] || SEASON_ART.sp;
+  return `<span class="sn-img sn-${k} ${cls || ''}" role="img" aria-label="${esc(seasonName(k))}"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a}</svg>${ic ? `<span class="sn-ic" aria-hidden="true">${ic}</span>` : ''}</span>`;
+}
+function seasonImgMonth(m, cls, ic) { return seasonImg(seasonOf(m), cls, ic); }
 
 /* ---------- Geschwister-Reihe: nach Alter nebeneinander, auch als Bild ---------- */
 function sibRow(p) { if (!p) return []; const s = siblingsOf(p); if (!s.length) return []; return [...s, p].sort(byBirth); }
@@ -15764,6 +16570,89 @@ async function sharedAudioOpen(pre) {
 }
 window.__fsAudio = () => { act(sharedAudioOpen); };
 
+/* ---------- Gartenwetter in «Haus und Garten» ----------
+ * Der Ort steht verschlüsselt in den Einstellungen (wie alles in Haus und Garten), nie bei Google.
+ * Die Vorhersage kommt direkt vom Gerät von Open-Meteo (ohne Konto): nur gerundete Koordinaten (etwa 1 km), kein Name.
+ * Regeln für gute Tage: f9_wxrate.js
+ */
+const WX_TTL = 3 * 3600e3;
+function wxLoc() { const w = choreSettings().wx; return w && isFinite(+w.la) && isFinite(+w.lo) ? w : null; }
+function wxKey(w) { return (+w.la).toFixed(2) + ',' + (+w.lo).toFixed(2); }
+function wxCache() { try { return JSON.parse(LS.get('wxc') || 'null'); } catch (e) { return null; } }
+let wxBusy = null;
+/* Tage ab heute aus dem Zwischenspeicher; holt im Hintergrund neu, wenn älter als 3 Stunden */
+function wxDays() {
+  const loc = wxLoc(); if (!loc) return null;
+  const k = wxKey(loc), c = wxCache();
+  if ((!c || c.k !== k || Date.now() - c.at > WX_TTL) && !wxBusy && navigator.onLine !== false && !S.offline) wxBusy = wxFetch(k).finally(() => { wxBusy = null; });
+  if (!c || c.k !== k) return null;
+  const today = isoOf(new Date()), days = (c.days || []).filter(d => d.d >= today);
+  return days.length ? days : null;
+}
+async function wxFetch(k) {
+  try {
+    const [la, lo] = k.split(',');
+    const r = await fetch(wxUrl(la, lo, 16), { credentials: 'omit', referrerPolicy: 'no-referrer', cache: 'no-store' });
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const days = wxParse(await r.json()); if (!days.length) return;
+    const old = wxCache();
+    LS.set('wxc', JSON.stringify({ k, at: Date.now(), days }));
+    if (!old || old.k !== k || JSON.stringify(old.days) !== JSON.stringify(days)) { scheduleRender(); choresSyncSoon(); }
+  } catch (e) { console.warn('Wetter', e); }
+}
+/* Satz zum heutigen Wetter für Arbeiten (Texte in der App-Sprache) */
+function wxToday(kinds, to) { const d = wxDays(); return d ? wxNote(d, isoOf(new Date()), kinds, to, uiLang()) : null; }
+/* Wochenleiste: 7 Tage mit Symbol, Temperatur und Punkt «gut zum Schneiden» */
+function wxStrip(kind) {
+  const days = wxDays(), loc = wxLoc(); if (!loc) return '';
+  if (!days) return `<div class="wx-strip wx-wait"><span>${esc(wkL(`Wetter für ${loc.n} wird geladen …`, `Moti për ${loc.n} po ngarkohet …`, `Loading weather for ${loc.n} …`))}</span></div>`;
+  const k = kind || 'cut';
+  return `<div class="wx-strip" role="list" aria-label="${esc(wkL(`Gartenwetter ${loc.n}`, `Moti i kopshtit ${loc.n}`, `Garden weather ${loc.n}`))}">${days.slice(0, 7).map((d, i) => { const ok = wxRate(days, i, k).ok; return `<div class="wx-d ${ok ? 'ok' : 'no'}" role="listitem" title="${esc(wxSay(days, i, k, uiLang()))}"><b>${esc(i === 0 ? wkL('Heute', 'Sot', 'Today') : wxDow(d.d, uiLang()))}</b><span class="wx-i">${wxIcon(d.c)}</span><small>${wxN(d.tx)}° <i>${wxN(d.tn)}°</i></small><span class="wx-dot" aria-label="${esc(ok ? wkL('gut', 'mirë', 'good') : wkL('besser nicht', 'më mirë jo', 'better not'))}"></span></div>`; }).join('')}</div>
+    <p class="wx-leg"><span class="wx-dot ok"></span> ${esc(wkL(`gut zum Schneiden · ${loc.n}`, `mirë për krasitje · ${loc.n}`, `good for pruning · ${loc.n}`))}${days[0] ? ` · <span>${esc(wxSay(days, 0, k, uiLang()))}</span>` : ''} · <a href="https://open-meteo.com/" target="_blank" rel="noopener">${esc(wkL('Wetterdaten: Open-Meteo', 'Të dhënat e motit: Open-Meteo', 'Weather data: Open-Meteo'))}</a></p>`;
+}
+function wxRow() {
+  const loc = wxLoc();
+  return `<button type="button" class="row" data-chact="wx"><span class="ch-ic">🌦️</span><span class="meta"><span class="t">${esc(loc ? wkL(`Wetter: ${loc.n}`, `Moti: ${loc.n}`, `Weather: ${loc.n}`) : wkL('Wetter berücksichtigen', 'Merr parasysh motin', 'Take weather into account'))}</span><span class="s">${esc(loc ? wkL('Erinnerung an einem guten Tag: kein Frost, kein Regen, keine Hitze', 'Kujtesa në një ditë të mirë: pa ngricë, pa shi, pa vapë', 'Reminder on a good day: no frost, rain or heat') : wkL('Aus. Antippen, um einen Ort zu wählen', 'Joaktiv. Prek për të zgjedhur vendin', 'Off. Tap to choose a place'))}</span></span>${I.chevR}</button>`;
+}
+/* Ort wählen: Suche (Open-Meteo-Ortssuche), eigener Standort oder aus */
+async function wxPlaceDlg() {
+  const cur = wxLoc(); let hits = [];
+  const lang = uiLang();
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('Wetter berücksichtigen', 'Merr parasysh motin', 'Take weather into account'))}</div>
+    <div class="dlg-text">${esc(wkL('Die App sucht für Gartenarbeiten einen passenden Tag: Schneiden nicht bei Frost, Regen oder Hitze, Schützen vor angekündigtem Frost, Pflanzen erst bei frostfreien Nächten.', 'Aplikacioni gjen një ditë të përshtatshme: krasitje jo në ngricë, shi apo vapë, mbrojtje para ngricës, mbjellje vetëm pa ngrica natën.', 'The app picks a suitable day: no pruning in frost, rain or heat, protecting before forecast frost, planting only after frost-free nights.'))}</div>
+    <div class="field"><label for="wx-q">${esc(wkL('Ort oder Postleitzahl', 'Vendi ose kodi postar', 'Place or postcode'))}</label><div class="wx-sr"><input id="wx-q" autocomplete="off" placeholder="${esc(wkL('z. B. Bettingen', 'p.sh. Prishtinë', 'e.g. Bettingen'))}" value="${esc(cur && cur.n !== '📍' ? cur.n : '')}"><button type="button" class="btn" data-v="ok">${esc(wkL('Suchen', 'Kërko', 'Search'))}</button></div></div>
+    <div class="wx-res" id="wx-res"></div>
+    <p class="hint">${I.lock || ''} ${esc(wkL('Der Ort bleibt verschlüsselt bei dir. Für die Vorhersage bekommt der Wetterdienst Open-Meteo nur gerundete Koordinaten (etwa 1 km), ohne Namen. Google sieht nichts davon.', 'Vendi mbetet i shifruar te ti. Shërbimi i motit Open-Meteo merr vetëm koordinata të rrumbullakuara (rreth 1 km), pa emër. Google nuk sheh asgjë.', 'The place stays encrypted with you. The weather service Open-Meteo only gets rounded coordinates (about 1 km), no name. Google sees none of it.'))}</p>
+    <div class="dlg-btns">${'geolocation' in navigator ? `<button type="button" class="btn" data-v="gps">📍 ${esc(wkL('Mein Standort', 'Vendndodhja ime', 'My location'))}</button>` : ''}${cur ? `<button type="button" class="btn" data-v="off">${esc(wkL('Ausschalten', 'Fike', 'Turn off'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button></div>`, {
+    onOpen: el => { const q = el.querySelector('#wx-q'); setTimeout(() => q.focus(), 60); },
+    map: (val, el) => {
+      if (val === 'ok') {
+        const q = el.querySelector('#wx-q').value.trim(), res = el.querySelector('#wx-res'); if (q.length < 2) return undefined;
+        res.innerHTML = `<p class="hint">${esc(wkL('Suche …', 'Po kërkoj …', 'Searching …'))}</p>`;
+        fetch(`https://geocoding-api.open-meteo.com/v1/search?name=${encodeURIComponent(q)}&count=6&language=${lang}&format=json`, { credentials: 'omit', referrerPolicy: 'no-referrer' })
+          .then(r => r.json()).then(j => {
+            hits = (j && j.results) || [];
+            res.innerHTML = hits.length ? hits.map((h, i) => `<button type="button" class="opt" data-v="r${i}"><span>${esc(h.name)}<small>${esc([h.postcodes && h.postcodes[0], h.admin1, h.country].filter(Boolean).join(' · '))}</small></span></button>`).join('')
+              : `<p class="hint">${esc(wkL('Nichts gefunden. Anders schreiben oder die Postleitzahl versuchen.', 'S\'u gjet asgjë. Provo ndryshe ose me kodin postar.', 'Nothing found. Try another spelling or the postcode.'))}</p>`;
+          }).catch(() => { res.innerHTML = `<p class="hint warn">${esc(wkL('Keine Verbindung zum Wetterdienst.', 'Pa lidhje me shërbimin e motit.', 'No connection to the weather service.'))}</p>`; });
+        return undefined;
+      }
+      if (/^r\d+$/.test(val)) { const h = hits[+val.slice(1)]; return h ? { n: h.name, la: Math.round(h.latitude * 100) / 100, lo: Math.round(h.longitude * 100) / 100 } : undefined; }
+      return val === '__cancel' ? null : val;
+    },
+  });
+  if (!v) return;
+  if (v === 'off') { saveChoreSettings({ wx: null }); LS.del ? LS.del('wxc') : LS.set('wxc', ''); toast(wkL('Wetter aus', 'Moti joaktiv', 'Weather off')); return; }
+  let loc = v;
+  if (v === 'gps') {
+    loc = await new Promise(res => navigator.geolocation.getCurrentPosition(p => res({ n: wkL('Mein Standort', 'Vendndodhja ime', 'My location'), la: Math.round(p.coords.latitude * 100) / 100, lo: Math.round(p.coords.longitude * 100) / 100 }), () => res(null), { timeout: 15000, maximumAge: 3600e3 }));
+    if (!loc) { toast(wkL('Standort nicht verfügbar. Bitte den Ort suchen.', 'Vendndodhja s\'është e qasshme. Kërko vendin.', 'Location not available. Please search the place.')); return; }
+  }
+  saveChoreSettings({ wx: loc });
+  toast(wkL(`Wetter für ${loc.n}`, `Moti për ${loc.n}`, `Weather for ${loc.n}`));
+  wxDays();
+}
+
 /* ---------- 61 · Willkommen in der Familie: die wichtigsten Verwandten aus der eigenen Sicht ---------- */
 /* Abstand im Stammbaum (Eltern/Kinder 1, Partner 1.6), wie bei «Wie sind wir verwandt?» */
 function kinDists(a) {
@@ -16265,6 +17154,105 @@ async function whoOnSheet() {
   });
   pushLayer(L); draw();
 }
+
+/* ---------- Gartenwetter: Regeln für gute und schlechte Tage ----------
+ * Ohne Abhängigkeiten: läuft in der App und im Service Worker (Mitteilung prüft das Wetter beim Eintreffen).
+ * Ein Tag: { d: 'JJJJ-MM-TT', tn, tx (°C), p (mm), pp (% Regenrisiko), w (km/h), c (Wettercode) }.
+ * Die gleichen Grenzwerte stehen in der Android-App (Chores.kt).
+ */
+const WX_KINDS = [
+  ['protect', /schütz|schutz|abdeck|vlies|einpack|einwinter|anhäufel|protect|cover|wrap|fleece|mbro|mbul/i],
+  ['plant', /pflanzen\b|einpflanz|setzen|säen|aussaat|aussä|\bsow|planting|plant out|mbill|mbjell/i],
+  ['water', /giess|gieß|wässer|water|ujit/i],
+  ['feed', /düng|fertili|\bfeed|pleh/i],
+  ['mow', /mähen|\bmäh|rasen|\bmow|lawn|kosit/i],
+  ['cut', /schneid|schnitt|auslicht|kürz|stutz|zurück|entfern|\bform|prun|trim|\bcut|shkurt|krasit|pres/i],
+];
+function wxKind(text) { for (const [k, re] of WX_KINDS) if (re.test(text || '')) return k; return 'gen'; }
+const WX_L = l => l === 'sq' ? 1 : l === 'en' ? 2 : 0;
+const WX_DOW = [['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'], ['Di', 'Hë', 'Ma', 'Më', 'En', 'Pr', 'Sh'], ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat']];
+function wxDow(iso, l) { const [y, m, d] = iso.split('-').map(Number); return WX_DOW[WX_L(l)][new Date(y, m - 1, d).getDay()]; }
+const wxN = n => (n = Math.round(n)) < 0 ? '−' + -n : '' + n;
+function wxDayLbl(iso, l) { return `${wxDow(iso, l)} ${+iso.slice(8, 10)}.${+iso.slice(5, 7)}.`; }
+function wxIcon(c) {
+  c = +c;
+  if (c === 0) return '☀️'; if (c <= 2) return '🌤️'; if (c === 3) return '☁️'; if (c === 45 || c === 48) return '🌫️';
+  if (c >= 51 && c <= 57) return '🌦️'; if ((c >= 61 && c <= 67) || (c >= 80 && c <= 82)) return '🌧️';
+  if ((c >= 71 && c <= 77) || c === 85 || c === 86) return '🌨️'; if (c >= 95) return '⛈️'; return '🌤️';
+}
+const WX_FROST_HARD = -5, WX_FROST_DAY = 1, WX_RAIN = 2, WX_RAIN_PP = 70, WX_HEAT = 30, WX_WET = 4, WX_SOON = 4;
+/* Bewertung eines Tages für eine Art von Arbeit: { ok, r: Grund, v: Wert, at: Tag (bei Frost in Sicht) } */
+function wxRate(days, i, kind) {
+  const d = days[i]; if (!d) return { ok: true, r: 'none' };
+  const rain = d.p >= WX_RAIN || (d.pp >= WX_RAIN_PP && d.p >= 0.5);
+  const frostAhead = n => { for (let k = i; k < Math.min(days.length, i + n); k++) if (days[k].tn <= -2) return days[k]; return null; };
+  if (kind === 'protect') { const f = frostAhead(WX_SOON); return f ? { ok: true, r: 'frostsoon', v: wxN(f.tn), at: f.d } : { ok: true, r: 'fine' }; }
+  if (kind === 'water') { const n = days[i + 1]; const wet = d.p + (n ? n.p : 0); return wet >= WX_WET ? { ok: false, r: 'wet', v: Math.round(wet) } : d.tx >= WX_HEAT ? { ok: true, r: 'hot', v: Math.round(d.tx) } : { ok: true, r: 'fine' }; }
+  if (kind === 'plant') {
+    for (let k = i; k < Math.min(days.length, i + 3); k++) if (days[k].tn < 2) return { ok: false, r: 'frost', v: wxN(days[k].tn) };
+    if (d.tx >= WX_HEAT) return { ok: false, r: 'heat', v: Math.round(d.tx) };
+    if (d.p >= 10) return { ok: false, r: 'rain', v: Math.round(d.p) };
+    return { ok: true, r: 'fine' };
+  }
+  if (kind === 'feed') {
+    if (d.p >= 10) return { ok: false, r: 'rain', v: Math.round(d.p) };
+    if (d.tx >= WX_HEAT) return { ok: false, r: 'heat', v: Math.round(d.tx) };
+    if (d.tx <= 4) return { ok: false, r: 'cold', v: wxN(d.tx) };
+    const n = days[i + 1]; if ((d.p >= 1 && d.p < 10) || (n && n.p >= 1 && n.p < 10)) return { ok: true, r: 'drizzle' };
+    return { ok: true, r: 'fine' };
+  }
+  if (kind === 'mow') return d.p >= 1 || d.pp >= 60 ? { ok: false, r: 'rain', v: Math.round(d.p) } : { ok: true, r: 'fine' };
+  if (kind === 'cut') {
+    if (d.tx <= WX_FROST_DAY || d.tn <= WX_FROST_HARD) return { ok: false, r: 'frost', v: wxN(d.tn) };
+    if (rain) return { ok: false, r: 'rain', v: Math.round(d.p) };
+    if (d.tx >= WX_HEAT) return { ok: false, r: 'heat', v: Math.round(d.tx) };
+    return { ok: true, r: 'fine' };
+  }
+  if (d.p >= 10) return { ok: false, r: 'rain', v: Math.round(d.p) };
+  if (d.tx <= 0) return { ok: false, r: 'frost', v: wxN(d.tn) };
+  return { ok: true, r: 'fine' };
+}
+/* Erster guter Tag ab Index i bis zum Datum «to» (Index oder -1) */
+function wxBest(days, i, to, kind) { for (let k = Math.max(0, i); k < days.length && days[k].d <= to; k++) if (wxRate(days, k, kind).ok) return k; return -1; }
+/* Was man nicht tun sollte: deutsch «besser nicht …», albanisch «shtyje …» (verschiebe …), englisch «better not …» */
+const WX_ACT = { cut: ['besser nicht schneiden', 'shtyje krasitjen', 'better not prune'], plant: ['besser nicht pflanzen', 'shtyje mbjelljen', 'better not plant'], water: ['nicht giessen', 'pa ujitje', 'no watering'], feed: ['besser nicht düngen', 'shtyje plehërimin', 'better not feed'], mow: ['besser nicht mähen', 'shtyje kositjen', 'better not mow'], gen: ['keine Gartenarbeit', 'shtyje punën në kopsht', 'no garden work'], protect: ['schützen', 'mbroji', 'protect'] };
+/* Kurzer Satz zum Wetter eines Tages, z. B. «Gutes Gartenwetter: trocken, 3–9 °C» oder «Regen (8 mm): besser nicht schneiden» */
+function wxSay(days, i, kind, l) {
+  const d = days[i]; if (!d) return '';
+  const L = WX_L(l), rt = wxRate(days, i, kind), a = (WX_ACT[kind] || WX_ACT.gen)[L];
+  const t = `${wxN(d.tn)}–${wxN(d.tx)} °C`;
+  const dry = d.p < 0.5 ? ['trocken', 'thatë', 'dry'][L] : d.p < WX_RAIN ? ['kaum Regen', 'pak shi', 'little rain'][L] : ['nass', 'lagësht', 'wet'][L];
+  switch (rt.r) {
+    case 'frostsoon': { const td = rt.at === d.d, nx = days[i + 1] && rt.at === days[i + 1].d;
+      const w = [td ? 'heute' : nx ? 'morgen' : 'am ' + wxDow(rt.at, l), td ? 'sot' : nx ? 'nesër' : 'të ' + wxDow(rt.at, l), td ? 'today' : nx ? 'tomorrow' : 'on ' + wxDow(rt.at, l)][L];
+      return [`Frost angekündigt (${rt.v} °C ${w}): jetzt schützen`, `Paralajmërohet ngricë (${rt.v} °C ${w}): mbroji tani`, `Frost forecast (${rt.v} °C ${w}): protect now`][L]; }
+    case 'wet': return [`Es regnet genug (${rt.v} mm): Giessen nicht nötig`, `Bie mjaft shi (${rt.v} mm): s'ka nevojë për ujitje`, `Enough rain (${rt.v} mm): no need to water`][L];
+    case 'hot': return [`Heiss (${rt.v} °C): am Abend giessen`, `Nxehtë (${rt.v} °C): ujit në mbrëmje`, `Hot (${rt.v} °C): water in the evening`][L];
+    case 'frost': return [`Frost (${rt.v} °C): ${a}`, `Ngricë (${rt.v} °C): ${a}`, `Frost (${rt.v} °C): ${a}`][L];
+    case 'rain': return [`Regen (${rt.v} mm): ${a}`, `Shi (${rt.v} mm): ${a}`, `Rain (${rt.v} mm): ${a}`][L];
+    case 'heat': return [`Hitze (${rt.v} °C): ${a}`, `Vapë (${rt.v} °C): ${a}`, `Heat (${rt.v} °C): ${a}`][L];
+    case 'cold': return [`Zu kalt (${rt.v} °C): Dünger wirkt noch nicht`, `Shumë ftohtë (${rt.v} °C): plehu ende s'vepron`, `Too cold (${rt.v} °C): feed won't work yet`][L];
+    case 'drizzle': return [`Gut zum Düngen: leichter Regen in Sicht, ${t}`, `Mirë për plehërim: shi i lehtë, ${t}`, `Good for feeding: light rain coming, ${t}`][L];
+    default: return [`Gutes Gartenwetter: ${dry}, ${t}`, `Mot i mirë për kopsht: ${dry}, ${t}`, `Good garden weather: ${dry}, ${t}`][L];
+  }
+}
+/* Für eine Mitteilung: Satz für heute und, falls schlecht, der nächste gute Tag */
+function wxNote(days, iso, kinds, to, l) {
+  const i = days.findIndex(d => d.d === iso); if (i < 0) return null;
+  const L = WX_L(l), ks = [...new Set(kinds)].filter(k => k !== 'gen').concat(kinds.includes('gen') || !kinds.length ? ['gen'] : []);
+  const k0 = ks.find(k => !wxRate(days, i, k).ok) || ks[0];
+  const rt = wxRate(days, i, k0), d = days[i];
+  let line = `${wxIcon(d.c)} ${wxSay(days, i, k0, l)}`;
+  if (!rt.ok) { const b = wxBest(days, i + 1, to || '9999', k0); if (b > 0) line += [` · nächster guter Tag: ${wxDayLbl(days[b].d, l)}`, ` · dita e mirë e radhës: ${wxDayLbl(days[b].d, l)}`, ` · next good day: ${wxDayLbl(days[b].d, l)}`][L]; }
+  return { ok: ks.every(k => wxRate(days, i, k).ok), line };
+}
+/* Antwort von Open-Meteo in Tage umwandeln */
+function wxParse(j) {
+  const t = j && j.daily; if (!t || !Array.isArray(t.time)) return [];
+  return t.time.map((d, i) => ({ d, tn: +t.temperature_2m_min[i], tx: +t.temperature_2m_max[i], p: +(t.precipitation_sum[i] || 0), pp: +((t.precipitation_probability_max || [])[i] || 0), w: +((t.wind_speed_10m_max || [])[i] || 0), c: +((t.weather_code || [])[i] || 0) })).filter(x => isFinite(x.tn) && isFinite(x.tx));
+}
+const WX_API = 'https://api.open-meteo.com/v1/forecast';
+function wxUrl(la, lo, n) { return `${WX_API}?latitude=${(+la).toFixed(2)}&longitude=${(+lo).toFixed(2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=${n || 16}`; }
 
 
 /* ---------- Konstanten & Icons ---------- */
@@ -16928,7 +17916,9 @@ function openGlossary() {
 }
 
 /* ---------- Oberfläche auf Shqip (Übersetzung der angezeigten Texte) ---------- */
-function uiLang() { const v = LS.get('ui'); if (v === 'sq' || v === 'de' || v === 'en') return v; return /^sq\b/i.test(navigator.language || '') ? 'sq' : 'de'; }
+let LANG_OVR = null;   /* kurz eine andere Sprache, z. B. für Mitteilungen an Geräte mit anderer App-Sprache */
+function withLang(l, fn) { const o = LANG_OVR; LANG_OVR = l === 'sq' || l === 'en' || l === 'de' ? l : null; try { return fn(); } finally { LANG_OVR = o; } }
+function uiLang() { if (LANG_OVR) return LANG_OVR; const v = LS.get('ui'); if (v === 'sq' || v === 'de' || v === 'en') return v; return /^sq\b/i.test(navigator.language || '') ? 'sq' : 'de'; }
 /* Übersetzungstabellen: Deutsch → Shqip bzw. Deutsch → Englisch */
 function trLit(r) { return r.replace(/\(\.\*\?\)/g, '').replace(/[\\^$]/g, '').length; }
 const TR_TAB = {
