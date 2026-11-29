@@ -1565,6 +1565,21 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .sf-add select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:.95rem}
 .sf-lack{font-size:.84rem;color:var(--muted);padding-left:20px;margin:10px 0 4px;line-height:1.45}
 .sf-src{margin-top:16px}
+/* Ferienplan einer Schule (215) */
+.sf-plan-open{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column}
+.sf-plan-new{margin-top:10px}
+.sfp-who{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.sfp-kid{display:inline-flex;align-items:center;gap:7px;height:38px;padding:0 12px 0 5px;border-radius:19px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.88rem;font-weight:600;color:var(--muted);cursor:pointer}
+.sfp-kid.on{background:var(--accent-soft);border-color:transparent;color:var(--ink)}
+.sfp-kid .av .vbadge{display:none}
+.sfp-sy{padding:10px 14px 4px;font-size:.74rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.sfp-row{display:flex;align-items:center;gap:12px}
+.sfp-row input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.sfp-row.off .meta{opacity:.45}
+.sfp-row.off .t{text-decoration:line-through}
+.sfp-acts{display:flex;gap:8px;margin:10px 0 4px}
+.sfp-acts .btn{flex:1}
+.dlg-err{color:var(--danger,#c0392b);font-size:.85rem;margin:6px 0 0}
 
 /* ---- Geschwister-Reihe ---- */
 .sb-par{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:var(--muted);font-size:.9rem}
@@ -6679,6 +6694,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'sfplan', d: '2026-11-29', ic: () => I.up,
+    t: ['Ferienplan der Schule übernehmen', 'Merr planin e pushimeve të shkollës', 'Add your school’s holiday plan'],
+    x: ['Den Ferienplan der Schule als PDF oder Kalenderdatei wählen: Die App liest ihn auf dem Handy und zeigt im Familienkalender genau diese Ferien, z. B. für Liri statt der Ferien des Kantons.', 'Zgjidh planin e pushimeve të shkollës si PDF ose skedar kalendari: aplikacioni e lexon në telefon dhe në kalendar i tregon pikërisht këto pushime, p.sh. për Lirin në vend të pushimeve të kantonit.', 'Choose the school’s holiday plan as a PDF or calendar file: the app reads it on the phone and the family calendar shows exactly these holidays, e.g. for Liri instead of the canton’s.'] },
   { id: 'sferien', d: '2026-11-29', ic: () => I.cal,
     t: ['Schulferien im Familienkalender', 'Pushimet e shkollës në kalendar', 'School holidays in the family calendar'],
     x: ['Die Schulferien dort, wo die Familie wohnt: Kantone, Bundesländer, Kosovo. Dazu, wann alle gleichzeitig frei haben. Eingebaut, ohne Abfrage im Internet.', 'Pushimet e shkollës aty ku jeton familja: kantonet, landet, Kosova. Plus kur kanë të gjithë pushim njëkohësisht. Brenda aplikacionit, pa kërkim në internet.', 'School holidays where the family lives: cantons, German states, Kosovo. Plus when everyone is off at the same time. Built in, nothing looked up online.'] },
@@ -6761,6 +6779,7 @@ async function appNewsGo(id) {
     case 'styles': return openGlossary();
     case 'patch': return openGlossary();
     case 'sferien': return openMonthCal();
+    case 'sfplan': return openSfSettings();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
@@ -13129,7 +13148,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { mcal: 'kalender ferien schulferien sommerferien pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -16518,7 +16537,13 @@ const SF_SQN = { 'Zürich': 'Cyrih', 'Genf': 'Gjenevë', 'Bern': 'Bernë', 'Luze
 
 let SF_CACHE = null, SF_CITIES = null;
 function sfOn() { return typeof SF_DATA !== 'undefined'; }
+/* Ferienpläne von Schulen (215): Code «P-<id>» */
+function sfPlans() { return [...((S.sfplans && S.sfplans.values()) || [])].sort((a, b) => String(a.name).localeCompare(String(b.name))); }
+function sfPlan(code) { return String(code || '').startsWith('P-') && S.sfplans ? S.sfplans.get(code.slice(2)) || null : null; }
+function sfValid(code) { return !!((sfOn() && SF_DATA[code]) || sfPlan(code)); }
 function sfList(code) {
+  const pl = sfPlan(code);
+  if (pl) return (pl.per || []).map(x => ({ a: x.a, b: x.b, days: Math.round((new Date(x.b + 'T12:00:00') - new Date(x.a + 'T12:00:00')) / 864e5) + 1, n: [x.n || SFP_DE[x.k] || 'Ferien', x.u ? x.n : (SFP_EN[x.k] || SFP_EN.o), x.k || 'o', x.u ? x.n : ''] })).sort((a, b) => a.a.localeCompare(b.a));
   if (!SF_CACHE) SF_CACHE = new Map();
   if (SF_CACHE.has(code)) return SF_CACHE.get(code);
   const out = String((sfOn() && SF_DATA[code]) || '').split(',').map(e => {
@@ -16530,13 +16555,14 @@ function sfList(code) {
 }
 function sfHolName(h) { const [de, en, k, sq] = h.n; const l = uiLang(); return l === 'sq' ? (sq || SF_SQ[k] || SF_SQ.o) : l === 'en' ? en : de; }
 function sfLast(code) { const l = sfList(code); return l.length ? l[l.length - 1].b : ''; }
-function sfRegLand(code) { return SF_LAND[String(code).split('-')[0]] || ''; }
+function sfRegLand(code) { return sfPlan(code) ? '' : SF_LAND[String(code).split('-')[0]] || ''; }
 function sfRegName(code) {
+  const pl = sfPlan(code); if (pl) return pl.name || wkL('Ferienplan', 'Plani i pushimeve', 'Holiday plan');
   const r = sfOn() && SF_REG[code]; if (!r) return code;
   if (code === 'XK' || code === 'LI' || code === 'LU') return landName(r[1]) || r[0];
   const l = uiLang(); return l === 'en' ? (SF_EN[r[0]] || r[0]) : l === 'sq' ? (SF_SQN[r[0]] || r[0]) : r[0];
 }
-function sfRegSub(code) { const iso = sfRegLand(code); if (!iso || code === 'XK' || code === 'LI' || code === 'LU') return ''; return landName(iso); }
+function sfRegSub(code) { if (sfPlan(code)) return wkL('Ferienplan', 'Plani i pushimeve', 'Holiday plan'); const iso = sfRegLand(code); if (!iso || code === 'XK' || code === 'LI' || code === 'LU') return ''; return landName(iso); }
 function sfCities() {
   if (SF_CITIES) return SF_CITIES;
   const list = [];
@@ -16566,10 +16592,11 @@ function sfRegionOf(p) {
 function sfAge(p) { const b = parseIso(p && p.birthDate); if (!b || !b.y) return null; return ageAt(p.birthDate, isoOf(new Date())); }
 /* Überblick über die Wohnorte: Regionen mit Personen und Schulkindern, dazu wer ohne Region bleibt */
 function sfCensus() {
-  const reg = new Map(), noReg = new Map();
+  const reg = new Map(), noReg = new Map(), planOf = new Map();
+  sfPlans().forEach(pl => (pl.who || []).forEach(pid => { if (!planOf.has(pid)) planOf.set(pid, 'P-' + pl.id); }));
   S.people.forEach(p => {
     if (isDead(p)) return;
-    const r = sfRegionOf(p);
+    const r = planOf.get(p.id) || sfRegionOf(p);
     if (r) { const o = reg.get(r) || { n: 0, kids: 0, ppl: [] }; o.n++; o.ppl.push(p); const a = sfAge(p); if (a !== '' && a != null && a >= 4 && a <= 19) o.kids++; reg.set(r, o); return; }
     const w = liveWhere(p); if (!w || !w.iso) return;
     const o = noReg.get(w.iso) || { n: 0, ppl: [] }; o.n++; o.ppl.push(p); noReg.set(w.iso, o);
@@ -16585,7 +16612,7 @@ function sfAuto() {
   const list = mine ? [mine, ...base.filter(x => x !== mine)] : base;
   return list.slice(0, 4);
 }
-function sfCustom() { try { const v = JSON.parse(LS.get('sfReg') || 'null'); return Array.isArray(v) ? v.filter(c => sfOn() && SF_DATA[c]).slice(0, SF_MAX) : null; } catch (e) { return null; } }
+function sfCustom() { try { const v = JSON.parse(LS.get('sfReg') || 'null'); return Array.isArray(v) ? v.filter(sfValid).slice(0, SF_MAX) : null; } catch (e) { return null; } }
 function sfSel() { return sfCustom() || sfAuto(); }
 function sfColor(i) { return SF_COLORS[i % SF_COLORS.length]; }
 function sfOnDay(iso, sel) { const out = []; sel.forEach((c, i) => { const h = sfList(c).find(x => x.a <= iso && iso <= x.b); if (h) out.push({ c, i, h }); }); return out; }
@@ -16649,13 +16676,16 @@ function openSfSettings(onDone) {
   let custom = sfCustom();
   const draw = () => {
     const sel = custom || sfAuto(), { reg, noReg } = sfCensus();
-    const known = [...reg.entries()].sort((a, b) => b[1].n - a[1].n);
+    const known = [...reg.entries()].filter(([c]) => !sfPlan(c)).sort((a, b) => b[1].n - a[1].n);
+    const plans = sfPlans();
     const row = (c, o) => {
       const i = sel.indexOf(c), on = i >= 0, last = sfLast(c);
       const who = o ? `${o.n} ${o.n === 1 ? wkL('Person', 'person', 'person') : wkL('Personen', 'persona', 'people')}${o.kids ? ` · ${o.kids} ${wkL(o.kids === 1 ? 'Schulkind' : 'Schulkinder', o.kids === 1 ? 'nxënës' : 'nxënës', o.kids === 1 ? 'school child' : 'school children')}` : ''}` : (sfRegSub(c) || '');
       return `<label class="row sf-row"><input type="checkbox" data-sfc="${esc(c)}"${on ? ' checked' : ''}${!on && sel.length >= SF_MAX ? ' disabled' : ''}><span class="sf-dot" style="background:${on ? sfColor(i) : 'var(--line)'}"></span><span class="meta"><span class="t" translate="no">${esc(sfRegName(c))}${o && sfRegSub(c) ? ` <small>${esc(sfRegSub(c))}</small>` : ''}</span><span class="s">${esc(who)}${last ? ` · ${esc(wkL('bekannt bis', 'të njohura deri', 'known until'))} <span translate="no">${esc(fmtDate(last.slice(0, 7), true))}</span>` : ''}</span></span>${o ? `<span class="sf-faces">${o.ppl.slice(0, 3).map(p => avatar(p, 26)).join('')}</span>` : ''}</label>`;
     };
-    const extra = sel.filter(c => !reg.has(c));
+    const extra = sel.filter(c => !reg.has(c) && !sfPlan(c));
+    const planRow = pl => { const c = 'P-' + pl.id, i = sel.indexOf(c), on = i >= 0, last = sfLast(c), who = (pl.who || []).map(P).filter(Boolean);
+      return `<div class="row sf-row"><input type="checkbox" data-sfc="${esc(c)}"${on ? ' checked' : ''}${!on && sel.length >= SF_MAX ? ' disabled' : ''} aria-label="${esc(pl.name)}"><span class="sf-dot" style="background:${on ? sfColor(i) : 'var(--line)'}"></span><button type="button" class="meta sf-plan-open" data-sfplan="${esc(pl.id)}"><span class="t" translate="no">${esc(pl.name)}</span><span class="s">${who.length ? esc(wkL('für ', 'për ', 'for ')) + '<span translate="no">' + esc(who.map(callName).join(', ')) + '</span> · ' : ''}${(pl.per || []).length} ${esc(wkL('Ferien', 'pushime', 'holidays'))}${last ? ` · ${esc(wkL('bis', 'deri', 'until'))} <span translate="no">${esc(fmtDate(last.slice(0, 7), true))}</span>` : ''}</span></button>${who.length ? `<span class="sf-faces">${who.slice(0, 3).map(p => avatar(p, 26)).join('')}</span>` : ''}${I.chevR}</div>`; };
     const lacking = [...noReg.entries()].map(([iso, o]) => {
       const country = Object.keys(SF_LAND).find(k => SF_LAND[k] === iso);
       const hasRegions = country && Object.keys(SF_REG).some(c => c.startsWith(country + '-'));
@@ -16670,6 +16700,9 @@ function openSfSettings(onDone) {
         ${known.length ? `<h3 class="section-h">${esc(wkL('Wo die Familie wohnt', 'Ku jeton familja', 'Where the family lives'))}</h3><div class="card list">${known.map(([c, o]) => row(c, o)).join('')}</div>` : ''}
         ${extra.length ? `<h3 class="section-h">${esc(wkL('Selbst gewählt', 'Të zgjedhura vetë', 'Added by you'))}</h3><div class="card list">${extra.map(c => row(c, null)).join('')}</div>` : ''}
         ${lacking ? `<ul class="sf-lack">${lacking}</ul>` : ''}
+        <h3 class="section-h">${esc(wkL('Ferienplan einer Schule', 'Plani i një shkolle', 'A school’s holiday plan'))}</h3>
+        ${plans.length ? `<div class="card list">${plans.map(planRow).join('')}</div>` : `<p class="hint">${esc(wkL('Genauer als der Kanton: den Ferienplan der Schule oder Gemeinde als PDF oder Kalenderdatei wählen, z. B. wenn die Sportferien abweichen.', 'Më saktë se kantoni: zgjidh planin e pushimeve të shkollës ose komunës si PDF ose skedar kalendari, p.sh. kur pushimet e shkurtit dallojnë.', 'More precise than the canton: choose the school’s or municipality’s plan as a PDF or calendar file, e.g. when the February holidays differ.'))}</p>`}
+        ${S.canWrite ? `<button type="button" class="btn ghost block sf-plan-new" data-act="sfp-new">${I.up} ${esc(wkL('Ferienplan übernehmen (PDF, Kalender)', 'Merr planin e pushimeve (PDF, kalendar)', 'Add a holiday plan (PDF, calendar)'))}</button>` : ''}
         <h3 class="section-h">${esc(wkL('Weitere Region', 'Rajon tjetër', 'Another region'))}</h3>
         <div class="card sf-add"><select data-sfadd${sel.length >= SF_MAX ? ' disabled' : ''}><option value="">${esc(sel.length >= SF_MAX ? wkL('Höchstens sechs Regionen', 'Më së shumti gjashtë rajone', 'Six regions at most') : wkL('Kanton, Bundesland oder Land wählen …', 'Zgjidh kantonin, landin ose shtetin …', 'Choose a canton, state or country …'))}</option>${opts}</select></div>
         ${custom ? `<button type="button" class="btn ghost block" data-act="sf-auto">${esc(wkL('Wieder automatisch aus den Wohnorten', 'Sërish automatikisht nga vendbanimet', 'Back to automatic (from where people live)'))}</button>` : `<p class="hint">${esc(wkL('Jetzt automatisch: zuerst dein eigener Wohnort, dann die Orte mit Schulkindern.', 'Tani automatikisht: së pari vendbanimi yt, pastaj vendet me nxënës.', 'Automatic now: your own place first, then the places with school children.'))}</p>`}
@@ -16678,8 +16711,10 @@ function openSfSettings(onDone) {
   };
   const save = list => { custom = list.slice(0, SF_MAX); LS.set('sfReg', JSON.stringify(custom)); draw(); };
   L.el.addEventListener('click', e => {
+    const pb = e.target.closest('[data-sfplan]'); if (pb) return openSfPlan(pb.dataset.sfplan);
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'sfp-new') { sfpImport(); return; }
     if (b.dataset.act === 'sf-auto') { custom = null; LS.set('sfReg', 'null'); draw(); }
   });
   L.el.addEventListener('change', e => {
@@ -16688,7 +16723,8 @@ function openSfSettings(onDone) {
     const a = e.target.closest('[data-sfadd]');
     if (a && a.value) { const sel = (custom || sfAuto()).slice(); if (!sel.includes(a.value)) sel.push(a.value); return save(sel); }
   });
-  L.onClose = () => { if (onDone) onDone(); };
+  const onPl = () => draw(); document.addEventListener('sfplans', onPl);
+  L.onClose = () => { document.removeEventListener('sfplans', onPl); if (onDone) onDone(); };
   pushLayer(L); draw();
 }
 
@@ -16728,6 +16764,358 @@ const SF_NAMES = [["Sommerferien", "Summer holidays", "s"], ["Herbstferien", "Au
 const SF_REG = {"CH-AG": ["Aargau", "CHE"], "CH-AI": ["Appenzell Innerrhoden", "CHE"], "CH-AR": ["Appenzell Ausserrhoden", "CHE"], "CH-BE": ["Bern", "CHE"], "CH-BL": ["Basel-Landschaft", "CHE"], "CH-BS": ["Basel-Stadt", "CHE"], "CH-FR": ["Freiburg", "CHE"], "CH-GE": ["Genf", "CHE"], "CH-GL": ["Glarus", "CHE"], "CH-GR": ["Graubünden", "CHE"], "CH-JU": ["Jura", "CHE"], "CH-LU": ["Luzern", "CHE"], "CH-NE": ["Neuenburg", "CHE"], "CH-NW": ["Nidwalden", "CHE"], "CH-OW": ["Obwalden", "CHE"], "CH-SG": ["St. Gallen", "CHE"], "CH-SH": ["Schaffhausen", "CHE"], "CH-SO": ["Solothurn", "CHE"], "CH-SZ": ["Schwyz", "CHE"], "CH-TG": ["Thurgau", "CHE"], "CH-TI": ["Tessin", "CHE"], "CH-UR": ["Uri", "CHE"], "CH-VD": ["Waadt", "CHE"], "CH-VS-D": ["Oberwallis", "CHE"], "CH-VS-F": ["Unterwallis", "CHE"], "CH-ZG": ["Zug", "CHE"], "CH-ZH": ["Zürich", "CHE"], "DE-BW": ["Baden-Württemberg", "DEU"], "DE-BY": ["Bayern", "DEU"], "DE-BE": ["Berlin", "DEU"], "DE-BB": ["Brandenburg", "DEU"], "DE-HB": ["Bremen", "DEU"], "DE-HH": ["Hamburg", "DEU"], "DE-HE": ["Hessen", "DEU"], "DE-MV": ["Mecklenburg-Vorpommern", "DEU"], "DE-NI": ["Niedersachsen", "DEU"], "DE-NW": ["Nordrhein-Westfalen", "DEU"], "DE-RP": ["Rheinland-Pfalz", "DEU"], "DE-SL": ["Saarland", "DEU"], "DE-SN": ["Sachsen", "DEU"], "DE-ST": ["Sachsen-Anhalt", "DEU"], "DE-SH": ["Schleswig-Holstein", "DEU"], "DE-TH": ["Thüringen", "DEU"], "AT-B": ["Burgenland", "AUT"], "AT-K": ["Kärnten", "AUT"], "AT-NO": ["Niederösterreich", "AUT"], "AT-OO": ["Oberösterreich", "AUT"], "AT-S": ["Salzburg", "AUT"], "AT-ST": ["Steiermark", "AUT"], "AT-T": ["Tirol", "AUT"], "AT-V": ["Vorarlberg", "AUT"], "AT-W": ["Wien", "AUT"], "LI": ["Liechtenstein", "LIE"], "LU": ["Luxemburg", "LUX"], "NL-NO": ["Niederlande Nord", "NLD"], "NL-MI": ["Niederlande Mitte", "NLD"], "NL-ZU": ["Niederlande Süd", "NLD"], "BE-NL": ["Belgien (Flandern)", "BEL"], "BE-FR": ["Belgien (Wallonie, Brüssel)", "BEL"], "BE-DE": ["Belgien (Ostbelgien)", "BEL"], "XK": ["Kosovo", "XKX"]};
 const SF_DATA = {"CH-AG": "250719+23.0,250927+16.1,251220+16.2,260407+13.3,260718+23.0,260926+16.1,261219+13.2,270410+16.3,270717+23.0,271002+16.1,271224+17.2,280408+16.3,280722+23.0,280930+16.1,281227+12.2,290407+16.3,290721+23.0,290929+16.1,291222+16.2,300406+13.3,300720+23.0,300928+16.1,301221+16.2,310405+16.3,310719+23.0,310927+16.1,311220+12.2", "CH-AI": "250705+44.0,251004+16.1,251220+16.2,260213+10.4,260403+17.3,260704+44.0,261003+16.1,261219+16.2,270205+10.4,270410+16.3,270703+44.0,271002+16.1,271218+16.2,280408+16.3,280701+44.0", "CH-AR": "250705+37.0,251004+16.1,251220+16.2,260403+17.3,260704+37.0,261003+16.1,261219+16.2,270410+16.3,270710+37.0,271009+16.1,271218+16.2,280408+16.3,280708+37.0", "CH-BE": "250705+37.0,250920+23.1,251220+16.2,260131+9.5,260403+17.3,260704+37.0,260919+23.1,261225+17.2,270206+9.5,270410+16.3,270703+44.0,270925+23.1,271225+16.2", "CH-BL": "250628+44.0,250927+16.1,251220+16.2,260214+16.6,260328+16.3,260627+44.0,260926+16.1,261219+16.2,270206+16.6,270320+16.3,270703+44.0,271002+16.1,271218+16.2,280226+16.6,280408+16.3,280701+44.0,280930+16.1,281223+16.2,290210+16.6,290324+16.3,290630+44.0,290929+16.1,291222+16.2,300302+16.6,300413+16.3,300629+44.0,300928+16.1,301221+16.2,310222+16.6,310405+16.3,310628+44.0,310927+16.1,311220+16.2", "CH-BS": "250628+44.0,250927+16.1,251220+16.2,260214+16.6,260328+16.3,260627+44.0,260926+16.1,261219+16.2,270206+16.6,270320+16.3,270703+44.0,271002+16.1,271218+16.2,280216+26.6,280408+16.3,280701+44.0,280930+16.1,281223+16.2,290210+16.6,290324+16.3,290630+44.0,290929+16.1,291222+16.2,300302+16.6,300413+16.3,300629+44.0,300928+16.1,301221+16.2,310222+16.6,310405+16.3,310628+44.0,310927+16.1,311220+16.2", "CH-FR": "250704+55.0,251011+16.1,251220+16.2,260214+9.4,260403+17.3,260711+47.0,261010+16.1,261219+16.2,270206+9.4,270326+17.3,270710+47.0,271016+16.1,271218+16.2,280226+9.4,280414+17.3,280708+47.0", "CH-GE": "250628+51.0,251018+9.1,251220+16.2,260221+9.7,260403+17.8,260514+4.9,260627+51.0,261017+9.1,261224+18.2,270213+9.7,270326+17.8,270506+4.9,270703+54.0,271023+9.1,271224+17.2,280219+9.7,280413+11.8,280525+4.9,280701+54.0,281021+9.1,281223+16.2,290217+9.7,290329+11.8,290510+4.9,290630+54.0,291020+9.1,291222+16.2,300223+9.7,300418+11.8,300530+4.9,300629+54.0", "CH-GL": "250628+44.0,251004+16.1,251220+16.2,260124+9.4,260403+17.3,260627+44.0,261003+16.1,261224+18.2,270130+9.4,270401+18.3,270703+44.0,271009+16.1,271224+17.2,280129+9.4,280406+18.3,280701+44.0", "CH-GR": "251004+16.1,251101+9.1,251220+18.2,261010+16.1,261031+9.1,261223+15.2,271009+16.1,271223+14.2,281007+16.1,281223+16.2,291006+16.1,291222+16.2", "CH-JU": "250705+44.0,251004+16.1,251220+16.2,260214+9.10,260403+17.8,260514+4.11,260704+44.0,261003+16.1,261224+18.2,270213+9.10,270326+17.8,270506+4.11,270703+44.0,271009+16.1,271224+17.2,280219+9.10,280414+17.8,280525+4.11,280701+51.0", "CH-LU": "250705+44.0,250927+16.1,251220+16.2,260207+16.6,260403+17.3,260704+44.0,260926+16.1,261219+16.2,270130+16.6,270326+17.3,270703+44.0,270925+16.1,271218+16.2,280219+16.6,280414+17.3,280708+44.0", "CH-NE": "250705+44.0,251004+16.1,251220+16.2,260221+9.4,260403+17.3,260704+44.0,261003+16.1,261219+16.2,270227+9.4,270326+17.3,270703+44.0,271002+16.1,271223+18.2,280226+9.4,280408+16.3,280708+44.0", "CH-NW": "250705+44.0,250927+16.1,251220+16.2,260207+16.4,260403+17.3,260704+44.0,260926+16.1,261219+16.2,270130+16.4,270326+17.3,270703+44.0,270925+16.1,271218+16.2,280219+16.4,280414+17.3,280708+44.0", "CH-OW": "250705+44.0,250927+16.1,251224+14.2,260207+16.4,260403+17.3,260704+44.0,260925+17.1,261224+14.2,270130+16.4,270326+17.3,270703+44.0,270925+16.1,271224+14.2,280219+16.4,280414+17.3,280708+44.0", "CH-SG": "250705+37.0,250927+23.1,251220+16.2,260404+16.3,260704+37.0,260926+23.1,261219+16.2,270410+16.3,270710+37.0,271002+23.1,271218+16.2,280408+16.3,280708+37.0,280930+23.1,281223+16.2,290407+16.3,290707+37.0", "CH-SH": "250705+37.0,250927+23.1,251224+12.2,260124+16.4,260411+16.3,260704+37.0,260926+23.1,261224+11.2,270130+16.4,270417+16.3,270710+37.0,271002+23.1,271224+10.2,280129+16.4,280415+16.3,280708+37.0", "CH-SO": "250705+37.0,250927+23.1,251220+16.2,260131+16.10,260404+16.3,260704+37.0,260926+23.1,261219+16.2,270206+16.10,270402+24.3,270710+37.0,271002+23.1,271225+16.2,280205+16.10,280408+16.3,280708+37.0,280930+23.1,281223+16.2,290203+16.10,290407+16.3,290707+37.0,290929+23.1,291222+16.2,300202+16.10,300406+17.3,300706+37.0,300928+23.1,301221+16.2,310201+16.10,310405+16.3,310705+37.0", "CH-SZ": "250705+44.0,250927+16.1,251220+16.2,260221+9.4,260425+16.3,260704+37.0,260926+16.1,261225+13.2,270227+9.4,270501+16.3,270710+37.0,271002+16.1,271225+13.2", "CH-TG": "250705+37.0,251004+16.1,251220+16.2,260124+9.4,260403+17.3,260514+12.12,260704+37.0,261003+16.1,261219+16.2,270130+9.4,270326+17.3,270710+37.0,271009+16.1,271218+16.2,280129+9.4,280401+17.3,280708+37.0", "CH-TI": "250619+74.0,251101+9.1,251224+14.2,260214+9.4,260403+10.3,260618+74.0,261031+9.1,261224+14.2,270206+9.4,270326+10.3,270617+74.0,271030+9.1,271224+17.2,280226+9.4,280414+10.3,280615+76.0", "CH-UR": "250705+44.0,251004+16.1,251220+18.2,260228+9.4,260502+16.3,260704+44.0,261003+16.1,261224+18.2,270227+9.4,270501+17.3,270703+44.0,271002+16.1,271224+17.2,280219+16.4,280429+16.3", "CH-VD": "250628+51.0,251011+16.1,251220+16.2,260214+9.4,260403+17.3,260627+51.0,261010+16.1,261224+18.2,270206+9.4,270326+17.3,270703+51.0,271009+16.1,271224+17.2,280212+9.4,280414+17.3,280701+51.0", "CH-VS-D": "250628+51.0,251011+16.1,251220+16.2,260221+16.4,260509+9.3,260701+47.0,261010+16.1,261219+16.2", "CH-VS-F": "250619+63.0,251016+11.1,251220+16.2,260214+9.4,260403+10.3,260627+54.0,261015+11.1,261224+18.2,270206+9.4,270326+10.3,270626+54.0,271014+11.1,271223+18.2,280226+9.4,280414+10.3,280624+54.0", "CH-ZG": "250621+58.0,251004+16.1,251220+16.2,260131+16.4,260411+16.3,260514+4.11,260704+44.0,261003+16.1,261219+16.2,270206+16.4,270417+16.3,270506+4.11,270703+44.0,271002+17.1,271218+17.2,280205+16.4,280415+16.3,280525+4.11,280708+44.0,281007+16.1,281223+16.2,290203+16.4,290404+26.3,290510+4.11,290707+44.0,291006+16.1,291222+16.2,300202+16.4,300413+16.3,300530+4.11,300706+44.0", "CH-ZH": "250712+37.0,251004+16.1,251220+16.2,260403+4.8,260418+16.3,260711+37.0,261003+16.1,261219+16.2,270326+4.8,270424+16.3,270717+37.0,271009+16.1,271218+16.2,280414+17.8,280715+37.0,281007+16.1,281223+16.2,290330+4.8,290421+16.3,290714+37.0,291006+16.1,291222+16.2,300419+17.8,300713+37.0,301005+16.1,301221+16.2,310411+17.8,310712+37.0,311004+16.1,311220+16.2", "DE-BW": "250610+13.12,250731+46.0,251025+6.1,251220+17.2,260328+16.8,260526+13.12,260730+46.0,261024+9.1,261223+19.2,270330+6.8,270518+13.12,270729+46.0,271102+6.1,271223+18.2,280418+6.8,280606+13.12,280727+46.0,281028+9.1,281223+16.2,290324+16.8,290522+13.12,290726+46.0,291027+9.1,291222+16.2,300413+16.8,300611+13.12,300725+46.0", "DE-BY": "250610+13.12,250801+46.0,251101+9.1,251220+17.2,260214+9.13,260328+16.8,260526+13.12,260801+45.0,261031+9.1,261224+18.2,270206+9.13,270320+16.8,270518+13.12,270731+45.0,271102+6.1,271224+17.2,280226+9.13,280408+16.8,280606+13.12,280729+45.0,281028+9.1,281223+16.2,290210+9.13,290324+16.8,290522+13.12,290728+45.0,291027+9.1,291222+16.2,300302+9.13,300413+16.8,300611+13.12,300727+45.0", "DE-BE": "250724+46.0,251018+16.1,251220+16.2,260131+9.10,260328+16.8,260709+46.0,261017+16.1,261223+12.2,270130+9.10,270320+16.8,270518+2.12,270701+46.0,271009+16.1,271222+12.2,280129+9.10,280408+16.8,280601+4.12,280701+44.0,280930+16.1,281222+12.2,290127+9.10,290324+16.8,290522+6.12,290630+44.0,290929+16.1,291221+17.2,300202+9.10,300413+16.8,300704+46.0", "DE-BB": "250724+46.0,251018+16.1,251220+16.2,260131+9.10,260328+16.8,260709+46.0,261017+16.1,261223+12.2,270130+9.10,270320+16.8,270701+46.0,271009+16.1,271223+11.2,280129+9.10,280408+16.8,280629+46.0,280930+16.1,281222+12.2,290127+9.10,290324+16.8,290628+46.0,290929+16.1,291221+17.2,300202+9.10,300413+16.8,300704+46.0", "DE-HB": "250703+42.0,251011+16.1,251220+17.2,260131+4.14,260321+18.8,260702+42.0,261010+16.1,261223+19.2,270130+4.14,270320+16.8,270708+42.0,271016+16.1,271223+18.2,280129+4.14,280408+16.8,280720+42.0,281021+16.1,281227+12.2,290201+4.14,290317+18.8,290719+42.0,291004+4.15,291020+16.1,291221+17.2,300131+4.14,300406+18.8,300711+42.0", "DE-HH": "250724+42.0,251018+16.1,251217+19.2,260228+16.13,260509+9.12,260709+42.0,261017+16.1,261219+16.2,270227+16.13,270507+10.12,270701+42.0,271009+16.1,271218+16.2,280304+16.13,280520+9.12,280701+44.0,280930+16.1,281216+16.2,290303+16.13,290511+10.12,290630+44.0,290929+16.1,291221+17.2,300302+16.13,300518+9.12,300704+42.0", "DE-HE": "250705+44.0,251004+16.1,251220+23.2,260328+16.8,260627+44.0,261003+16.1,261223+21.2,270320+16.8,270626+44.0,271002+16.1,271223+20.2,280401+16.8,280701+44.0,281007+16.1,281227+19.2,290329+18.8,290714+44.0,291013+16.1,291222+23.2,300406+17.8,300720+44.0", "DE-MV": "250606+5.12,250726+44.0,251018+9.1,251220+16.2,260207+16.10,260328+12.8,260522+5.12,260711+44.0,261015+11.1,261219+16.2,270206+16.10,270324+12.8,270514+5.12,270703+44.0,271014+11.1,271222+14.2,280205+13.10,280412+12.8,280602+5.12,280624+44.0,281021+9.1,281222+12.2,290203+16.10,290328+12.8,290518+5.12,290616+44.0,291020+9.1,291221+17.2,300202+16.10,300417+12.8,300607+5.12,300629+44.0", "DE-NI": "250703+42.0,251011+16.1,251220+17.2,260131+4.14,260321+18.8,260702+42.0,261010+16.1,261223+19.2,270130+4.14,270320+16.8,270708+42.0,271016+16.1,271223+18.2,280129+4.14,280408+16.8,280720+42.0,281021+16.1,281227+12.2,290201+4.14,290317+18.8,290719+42.0,291004+4.15,291020+16.1,291221+17.2,300131+4.14,300406+18.8,300711+42.0", "DE-NW": "250712+46.0,251011+16.1,251220+18.2,260328+16.8,260718+46.0,261017+16.1,261223+15.2,270320+16.8,270717+46.0,271023+16.1,271224+17.2,280408+16.8,280708+46.0,281021+16.1,281221+18.2,290324+16.8,290630+46.0,291013+16.1,291220+18.2,300413+16.8,300622+46.0", "DE-RP": "250705+44.0,251011+16.1,251220+19.2,260328+16.8,260627+44.0,261003+16.1,261223+19.2,270320+16.8,270626+44.0,271002+16.1,271223+18.2,280408+16.8,280701+44.0,281007+16.1,281221+19.2,290324+16.8,290714+44.0,291020+16.1,291222+19.2,300413+18.8,300720+44.0", "DE-SL": "250705+41.0,251011+16.1,251220+16.2,260214+9.16,260407+13.8,260627+44.0,261003+16.1,261219+13.2,270206+9.16,270330+13.8,270626+44.0,271002+16.1,271218+16.2,280219+11.16,280412+12.8,280701+44.0,281007+16.1,281220+14.2,290210+9.16,290324+16.8,290522+6.12,290714+44.0,291020+16.1,291221+17.2,300223+11.16,300413+16.8,300720+44.0", "DE-SN": "250628+44.0,251004+16.1,251220+16.2,260207+16.10,260403+10.8,260704+44.0,261010+16.1,261223+12.2,270206+16.10,270326+10.8,270515+4.12,270710+44.0,271009+16.1,271223+11.2,280212+16.10,280414+10.8,280722+44.0,281021+16.1,281223+12.2,290203+16.10,290329+11.8,290519+4.12,290721+44.0,291020+16.1,291222+16.2,300216+16.10,300419+10.8,300608+4.12,300713+44.0", "DE-ST": "250628+44.0,251011+16.1,251220+17.2,260131+9.10,260328+9.8,260526+6.12,260704+44.0,261017+16.1,261219+16.2,270130+9.10,270320+9.8,270515+9.12,270710+44.0,271016+9.1,271218+16.2,280205+9.10,280408+16.8,280603+9.12,280722+44.0,281028+9.1,281221+13.2,290203+9.10,290324+9.8,290511+17.12,290721+44.0,291027+9.1,291221+17.2,300202+9.10,300406+16.8,300601+9.12,300713+44.0", "DE-SH": "250726+44.0,251011+20.1,251219+19.2,260326+18.8,260704+44.0,261003+23.1,261219+19.2,270330+13.8,270703+44.0,271002+23.1,271223+18.2,280401+16.8,280624+44.0,281007+24.1,281221+18.2,290323+17.8,290623+44.0,290928+24.1,291221+19.2,300406+16.8,300706+44.0,301005+23.1,301220+18.2,310328+14.8", "DE-TH": "250628+44.0,251004+16.1,251220+16.2,260214+9.10,260407+13.8,260704+44.0,261010+16.1,261223+12.2,270130+9.10,270320+16.8,270710+44.0,271009+16.1,271223+11.2,280205+9.10,280401+16.8,280722+44.0,281021+16.1,281223+16.2,290210+9.10,290324+16.8,290721+44.0,291020+16.1,291222+16.2,300209+9.10,300406+16.8,300713+44.0", "AT-B": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "AT-K": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-NO": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260131+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270130+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280205+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "AT-OO": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260214+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270213+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280219+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-S": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-ST": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260214+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270213+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280219+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-T": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-V": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-W": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260131+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270130+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280205+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "LI": "250705+44.0,251004+16.1,251224+14.2,260214+9.4,260403+17.3,260704+44.0,261003+16.1,261224+14.2", "LU": "250716+61.0,251101+9.18,251220+16.2,260214+9.19,260328+16.8,260523+9.12,260716+61.0,261031+9.18,261219+16.2,270206+9.19,270327+16.8,270529+9.12,270716+61.0", "NL-NO": "250712+44.0,251018+9.1,251220+16.2,260221+9.13,260425+9.20,260704+44.0,261010+9.1,261219+16.2,270220+9.13,270424+9.20,270710+44.0,271016+9.1,271225+16.2,280219+9.13,280429+9.20,280715+44.0,281014+9.1,281223+16.2,290217+9.13,290428+9.20,290721+44.0,291020+9.1,291222+16.2,300216+9.13,300427+9.20,300720+44.0", "NL-MI": "250719+44.0,251018+9.1,251220+16.2,260214+9.13,260425+9.20,260718+44.0,261017+9.1,261219+16.2,270220+9.13,270424+9.20,270717+44.0,271016+9.1,271225+16.2,280226+9.13,280429+9.20,280708+44.0,281021+9.1,281223+16.2,290217+9.13,290428+9.20,290707+44.0,291020+9.1,291222+16.2,300223+9.13,300427+9.20,300713+44.0", "NL-ZU": "250705+44.0,251011+9.1,251220+16.2,260214+9.13,260425+9.20,260711+44.0,261017+9.1,261219+16.2,270213+37.13,270424+9.20,270724+44.0,271023+9.1,271225+16.2,280226+9.13,280429+9.20,280722+44.0,281021+9.1,281223+16.2,290210+37.13,290428+9.20,290714+44.0,291013+9.1,291222+16.2,300223+9.13,300427+9.20,300706+44.0", "BE-NL": "250701+62.0,251025+9.18,251220+16.2,260214+9.19,260404+16.13,260701+62.0,261031+9.18,261219+16.2,270206+9.19,270327+16.13,270701+62.0,271030+9.18,271225+16.2,280226+9.19,280401+17.13,280701+62.0,281028+9.18,281223+16.2,290210+9.19,290331+16.13,290630+65.0", "BE-FR": "250705+51.0,251018+16.18,251220+16.2,260214+16.19,260425+16.13,260704+51.0,261017+16.18,261219+16.2,270220+16.19,270424+16.13", "BE-DE": "250701+62.0,251025+9.18,251220+16.2,260214+9.19,260404+16.8,260701+62.0", "XK": "261028+5.21,261226+16.22,270403+9.23,270624+69.24"};
 const SF_STAND = '2026-11-29';
+
+/* ---------- Ferienplan einer Schule übernehmen (215) ----------
+ * Ein Ferienplan als PDF, Kalenderdatei (.ics) oder Text wird ganz auf dem Gerät gelesen (pdfRows aus f9_pdftext.js).
+ * Erkannt werden Zeiträume wie «Sa, 3. April – So, 25. April 2027», «12.07.2027 bis 13.08.2027», «3.7.–15.8.», «26.–29. März»,
+ * «nga 5 deri më 8 prill 2027», auch in Tabellen mit einer Spalte pro Schuljahr. Fehlt das Jahr, kommt es aus der Überschrift
+ * («Schuljahr 2026/27», «Ferien 2027»), aus der Spalte oder aus dem nächsten passenden Datum.
+ * Gespeichert wird nur Name, Zeiträume und für wen der Plan gilt, verschlüsselt im Stammbaum (Art «sfplans»).
+ */
+const SFP_MON = { januar: 1, jan: 1, janvier: 1, gennaio: 1, janar: 1, january: 1, februar: 2, feb: 2, febr: 2, fevrier: 2, 'février': 2, febbraio: 2, shkurt: 2, february: 2,
+  'märz': 3, maerz: 3, marz: 3, mrz: 3, mars: 3, marzo: 3, march: 3, april: 4, apr: 4, avril: 4, aprile: 4, prill: 4, mai: 5, may: 5, maggio: 5, maj: 5,
+  juni: 6, jun: 6, juin: 6, giugno: 6, qershor: 6, june: 6, juli: 7, jul: 7, juillet: 7, luglio: 7, korrik: 7, july: 7, august: 8, aug: 8, 'août': 8, aout: 8, agosto: 8, gusht: 8,
+  september: 9, sept: 9, sep: 9, septembre: 9, settembre: 9, shtator: 9, oktober: 10, okt: 10, oct: 10, octobre: 10, ottobre: 10, tetor: 10, october: 10,
+  november: 11, nov: 11, novembre: 11, 'nëntor': 11, nentor: 11, dezember: 12, dez: 12, dec: 12, 'décembre': 12, decembre: 12, dicembre: 12, dhjetor: 12, december: 12 };
+const SFP_MONRE = Object.keys(SFP_MON).sort((a, b) => b.length - a.length).map(k => k.replace(/\./g, '\\.')).join('|');
+const SFP_SEP = /[–—-]|\bbis\b|\bau\b|\bal\b|\bderi\b|\bto\b|\bjusqu/;
+const SFP_KINDS = [
+  [/sommer|vacances d.?été|été|estive|estate|\bverë|\bveror|summer/, 's'],
+  [/herbst|automne|autunno|vjesht|autumn|toussaint|allerheiligen/, 'h'],
+  [/weihnacht|neujahr|noël|noel|natale|christmas|krishtlindj|dimër|dimer/, 'w'],
+  [/sport|fasnacht|fastnacht|februar|semesterferien|skiferien|carnaval|carnevale|février|fevrier|febbraio|shkurt|winterferien|winterwoche|winter/, 'f'],
+  [/frühling|fruehling|frühjahr|oster|pâques|paques|printemps|pasqua|primavera|pranver|easter|spring/, 'p'],
+  [/auffahrt|himmelfahrt|ascension|ascensione/, 'a'],
+  [/pfingst|pentecôte|pentecote|pentecoste|rrëshaj|whitsun|pentecost/, 'pf'],
+];
+const SFP_DE = { s: 'Sommerferien', h: 'Herbstferien', w: 'Weihnachtsferien', f: 'Sportferien', p: 'Frühlingsferien', a: 'Auffahrt', pf: 'Pfingstferien', m: 'Maiferien', o: 'Ferien' };
+const SFP_EN = { s: 'Summer holidays', h: 'Autumn holidays', w: 'Christmas holidays', f: 'February holidays', p: 'Spring holidays', a: 'Ascension holidays', pf: 'Whitsun holidays', m: 'May holidays', o: 'School holidays' };
+const SFP_SKIP = /semester\s*:|semester\s*\d|\d\.\s*semester|schuljahr(es)?beginn|unterrichtsbeginn|schulbeginn|unterricht\b|lektion|quartal|prüfung|pruefung|provim|mësim|mesimi|trimester|zeugnis|rentrée|rentree|inizio/;
+
+function sfpKind(text, m1) {
+  const t = String(text || '').toLowerCase();
+  for (const [re, k] of SFP_KINDS) if (re.test(t)) return (k === 'f' && /winter|dimër|dimer/.test(t) && (m1 === 12 || m1 === 1) && !/sport|februar|fasnacht/.test(t)) ? 'w' : k;
+  return '';
+}
+/* Deutscher Name: das Wort aus der Zeile, wenn es ein deutscher Ferienname ist, sonst der Name zur Art */
+function sfpLabel(text, k) {
+  const w = (String(text || '').match(/[A-Za-zÄÖÜäöüß-]*(ferien|woche|brücke|bruecke)\b/i) || [])[0];
+  if (w && w.length > 6 && sfpKind(w)) return w[0].toUpperCase() + w.slice(1);
+  if (k === 'w' && /dimër|dimer|winter|hiver|invern/i.test(String(text || ''))) return 'Winterferien';
+  if (k === 'p' && /oster|pâques|paques|pasqua|easter/i.test(String(text || ''))) return 'Osterferien';
+  return SFP_DE[k] || SFP_DE.o;
+}
+function sfpByMonth(m1, days) { return (m1 === 7 || m1 === 6) && days > 21 ? 's' : m1 === 9 || m1 === 10 ? 'h' : m1 === 12 ? 'w' : m1 === 2 || (m1 === 1 && days < 14) ? 'f' : m1 === 3 || m1 === 4 ? 'p' : m1 === 5 ? 'pf' : m1 === 8 && days > 21 ? 's' : 'o'; }
+function sfpYear(y) { if (y == null || y === '') return null; y = +y; return y < 100 ? 2000 + y : y; }
+function sfpDate(y, m, d) { const t = new Date(y, m - 1, d, 12); return t.getFullYear() === y && t.getMonth() === m - 1 && t.getDate() === d ? isoOf(t) : null; }
+
+/* Datumsangaben einer Zeile mit Position: { d, m, y, at, end } */
+function sfpTokens(line) {
+  const s = String(line || '').toLowerCase().replace(/ /g, ' ');
+  let mask = s;
+  const out = [];
+  const take = (re, fn) => {
+    re.lastIndex = 0; let m;
+    while ((m = re.exec(mask))) { fn(m); mask = mask.slice(0, m.index) + ' '.repeat(m[0].length) + mask.slice(m.index + m[0].length); re.lastIndex = m.index + m[0].length; }
+  };
+  /* 26.–29. März 2027 · 5 deri më 8 prill 2027 · du 3 au 15 août */
+  take(new RegExp(`(?<![\\d.])(\\d{1,2})\\.?\\s*(?:–|—|-|bis|au|al|deri(?:\\s+më)?|to)\\s*(\\d{1,2})\\.?\\s*(${SFP_MONRE})\\b\\.?(?:\\s*(\\d{4}))?`, 'g'), m => {
+    const mo = SFP_MON[m[3]], d1 = +m[1], d2 = +m[2];
+    out.push({ d: d1, m: d1 > d2 ? (mo === 1 ? 12 : mo - 1) : mo, y: m[4] ? (d1 > d2 && mo === 1 ? +m[4] - 1 : +m[4]) : null, at: m.index, end: m.index + 1, sep: true });
+    out.push({ d: d2, m: mo, y: sfpYear(m[4]), at: m.index + 2, end: m.index + m[0].length });
+  });
+  /* 3. April 2027 · 25 avril · 8 janar 2027 */
+  take(new RegExp(`(?<![\\d.])(\\d{1,2})(?:\\.|er)?\\s*(${SFP_MONRE})\\b\\.?(?:\\s*(\\d{4}))?`, 'g'), m => out.push({ d: +m[1], m: SFP_MON[m[2]], y: sfpYear(m[3]), at: m.index, end: m.index + m[0].length }));
+  /* 2027-07-03 */
+  take(/\b(20\d\d)-(\d{1,2})-(\d{1,2})\b/g, m => out.push({ d: +m[3], m: +m[2], y: +m[1], at: m.index, end: m.index + m[0].length }));
+  /* 03.07.2027 · 3.7.27 · 3.7. · 03/07/2027 */
+  take(/(?<![\d.])(\d{1,2})[./](\d{1,2})(?:[./](\d{4}|\d{2}(?!\d))|\.)(?![\d])/g, m => { const mo = +m[2]; if (mo >= 1 && mo <= 12) out.push({ d: +m[1], m: mo, y: sfpYear(m[3]), at: m.index, end: m.index + m[0].length }); });
+  const toks = out.filter(t => t.d >= 1 && t.d <= 31).sort((a, b) => a.at - b.at);
+  toks.masked = mask; return toks;
+}
+/* Schuljahr- oder Jahres-Angaben in einem Text: [{ sy } | { cy }] */
+function sfpYearsIn(text) {
+  const out = []; const t = String(text || '');
+  const re = /(?<!\d)(20\d\d)\s*[/–-]\s*(20\d\d|\d\d)(?!\d)/g; let m;
+  while ((m = re.exec(t))) { const a = +m[1], b = +m[2] < 100 ? 2000 + +m[2] : +m[2]; if (b === a + 1) out.push({ sy: a, at: m.index }); }
+  if (!out.length) { const r3 = /(?<![\d.])([2-5]\d)\s*\/\s*([2-5]\d)(?![\d.])/g; while ((m = r3.exec(t))) if (+m[2] === +m[1] + 1) out.push({ sy: 2000 + +m[1], at: m.index }); }
+  if (!out.length) { const r2 = /(?<![\d./-])(20\d\d)(?![\d./-])/g; while ((m = r2.exec(t))) out.push({ cy: +m[1], at: m.index }); }
+  return out;
+}
+/* Zeilen (aus PDF oder Text) → Zeiträume */
+function sfpParseRows(rows) {
+  const res = []; let ctx = null, cols = null, lastName = '', lastNameAge = 9;
+  const today = isoOf(new Date());
+  rows.forEach(r => {
+    const cells = r.cells || [String(r)];
+    const line = cells.join('  |  ');
+    const low = line.toLowerCase();
+    const toks = sfpTokens(line);
+    /* Kopfzeile mit Jahren pro Spalte */
+    const yearCells = cells.map((c, i) => ({ i, y: sfpYearsIn(c), dates: sfpTokens(c).length })).filter(x => x.y.length === 1 && !x.dates && cells[x.i].length <= 24);
+    if (yearCells.length >= 2 && !toks.length) { cols = yearCells.map(x => ({ x: r.xs ? r.xs[x.i] : x.i, i: x.i, ...x.y[0] })); return; }
+    const ys = sfpYearsIn(toks.masked || line);
+    if (toks.length && ys.length === 1 && ys[0].sy) { ctx = ys[0]; cols = null; }
+    const lineCtx = toks.length && ys.length === 1 && ys[0].cy ? ys[0] : null;
+    if (!toks.length) {
+      if (ys.length === 1 && line.length <= 80) { ctx = ys[0]; cols = null; }
+      const k = sfpKind(low);
+      if (k && line.length <= 60) { lastName = line; lastNameAge = 0; } else lastNameAge++;
+      return;
+    }
+    if (SFP_SKIP.test(low) && !sfpKind(low.replace(SFP_SKIP, ''))) { lastNameAge++; return; }
+    /* Position im Text → Spalte (für Jahre aus der Kopfzeile) */
+    const starts = []; let pos = 0; cells.forEach((c, i) => { starts.push(pos); pos += c.length + 5; });
+    const cellOf = at => { let i = 0; while (i + 1 < starts.length && starts[i + 1] <= at) i++; return i; };
+    const colCtx = at => {
+      if (!cols) return null;
+      const ci = cellOf(at), x = r.xs ? r.xs[ci] : ci;
+      let best = null, bd = 1e9; cols.forEach(c => { const d = Math.abs(c.x - x); if (d < bd) { bd = d; best = c; } });
+      return best;
+    };
+    const nameText = (cells.find(c => !sfpTokens(c).length && sfpKind(c)) || '') || (lastNameAge <= 1 ? lastName : '');
+    for (let i = 0; i + 1 < toks.length; i++) {
+      const t1 = toks[i], t2 = toks[i + 1];
+      const between = line.toLowerCase().slice(t1.end, t2.at);
+      const ok = t1.sep || SFP_SEP.test(between) || (between.replace(/[|\s,]/g, '').length <= 14 && !/\d/.test(between.replace(/\|/g, '')));
+      if (!ok) continue;
+      const c = colCtx(t1.at) || lineCtx || ctx;
+      let y1 = t1.y, y2 = t2.y, guess = false;
+      if (y1 == null && y2 != null) y1 = (t1.m > t2.m) ? y2 - 1 : y2;
+      if (y2 == null && y1 != null) y2 = (t2.m < t1.m) ? y1 + 1 : y1;
+      if (y1 == null) {
+        if (c && c.sy) y1 = t1.m >= 8 ? c.sy : c.sy + 1;
+        else if (c && c.cy) y1 = c.cy;
+        else { guess = true; y1 = +today.slice(0, 4); const e = sfpDate(t2.m < t1.m ? y1 + 1 : y1, t2.m, t2.d); if (e && e < today) y1++; }
+        y2 = t2.m < t1.m ? y1 + 1 : y1;
+      }
+      const a = sfpDate(y1, t1.m, t1.d), b = sfpDate(y2, t2.m, t2.d);
+      if (!a || !b || b < a) continue;
+      const days = Math.round((new Date(b + 'T12:00:00') - new Date(a + 'T12:00:00')) / 864e5) + 1;
+      if (days < 2 || days > 100) continue;
+      /* Name: Text in derselben Zelle vor dem Datum, sonst die Zeile, sonst die Überschrift darüber */
+      const own = cells.length > 1 ? cells[cellOf(t1.at)] : line;
+      const src = sfpKind(own) ? own : sfpKind(nameText) ? nameText : sfpKind(low) ? line : '';
+      const k = (src && sfpKind(src, t1.m)) || sfpByMonth(t1.m, days);
+      res.push({ a, b, k, n: sfpLabel(src, k), g: guess, t1, t2 });
+      i++;
+    }
+    lastNameAge++;
+  });
+  sfpFixGuess(res);
+  return sfpMerge(res.map(({ a, b, k, n }) => ({ a, b, k, n })));
+}
+/* Erratene Jahre an die Nachbarn mit bekanntem Jahr anpassen (Pläne stehen in zeitlicher Reihenfolge) */
+function sfpFixGuess(res) {
+  res.forEach((x, i) => {
+    if (!x.g) return;
+    let p = null, n = null;
+    for (let j = i - 1; j >= 0 && !p; j--) if (!res[j].g) p = res[j];
+    for (let j = i + 1; j < res.length && !n; j++) if (!res[j].g) n = res[j];
+    if (!p && !n) return;
+    const base = +(p || n).a.slice(0, 4);
+    let best = null, bd = 1e12;
+    for (let y = base - 1; y <= base + 1; y++) {
+      const a = sfpDate(y, x.t1.m, x.t1.d), b = sfpDate(x.t2.m < x.t1.m ? y + 1 : y, x.t2.m, x.t2.d); if (!a || !b) continue;
+      if (p && a < p.a) continue; if (n && b > n.b) continue;
+      const d = Math.abs(new Date(a) - new Date((p || n).a)); if (d < bd) { bd = d; best = { a, b }; }
+    }
+    if (best) { x.a = best.a; x.b = best.b; }
+  });
+}
+function sfpMerge(list) {
+  const seen = new Set();
+  return list.filter(x => { const key = x.a + x.b; if (seen.has(key)) return false; seen.add(key); return true; }).sort((x, y) => x.a.localeCompare(y.a));
+}
+/* Kalenderdatei (.ics) */
+function sfpParseIcs(text) {
+  const lines = String(text || '').replace(/\r\n[ \t]/g, '').replace(/\n[ \t]/g, '').split(/\r?\n/);
+  const res = []; let ev = null;
+  const dt = (v, end) => {
+    const m = /(\d{4})(\d{2})(\d{2})(T(\d{2})(\d{2}))?/.exec(v || ''); if (!m) return null;
+    const d = new Date(+m[1], +m[2] - 1, +m[3], 12);
+    if (end && (!m[4] || (m[5] === '00' && m[6] === '00'))) d.setDate(d.getDate() - 1);
+    return isoOf(d);
+  };
+  lines.forEach(l => {
+    if (/^BEGIN:VEVENT/i.test(l)) ev = {};
+    else if (/^END:VEVENT/i.test(l)) {
+      if (ev && ev.a) {
+        const b = ev.b && ev.b >= ev.a ? ev.b : ev.a;
+        const days = Math.round((new Date(b + 'T12:00:00') - new Date(ev.a + 'T12:00:00')) / 864e5) + 1;
+        const name = (ev.n || '').replace(/\\([,;\\])/g, '$1').replace(/\\n/gi, ' ').trim();
+        const k0 = sfpKind(name, +ev.a.slice(5, 7));
+        const isHol = k0 || /ferien|vacances|vacanze|pushim|holiday|schulfrei|frei\b/i.test(name);
+        if (days <= 100 && (isHol || days >= 3) && !SFP_SKIP.test(name.toLowerCase())) {
+          const k = k0 || sfpByMonth(+ev.a.slice(5, 7), days);
+          res.push({ a: ev.a, b, k, n: k0 ? sfpLabel(name, k) : (name.slice(0, 40) || SFP_DE[k]), u: k0 ? 0 : (name ? 1 : 0) });
+        }
+      }
+      ev = null;
+    } else if (ev) {
+      const m = /^([A-Z-]+)(;[^:]*)?:(.*)$/i.exec(l); if (!m) return;
+      const key = m[1].toUpperCase();
+      if (key === 'DTSTART') ev.a = dt(m[3], false);
+      else if (key === 'DTEND') ev.b = dt(m[3], true);
+      else if (key === 'SUMMARY') ev.n = m[3];
+    }
+  });
+  return sfpMerge(res);
+}
+/* Titel des Plans aus dem Dokument oder dem Dateinamen */
+function sfpTitle(rows, fname) {
+  for (const r of (rows || []).slice(0, 10)) {
+    const t = (r.cells || []).join(' ').replace(/\s+/g, ' ').trim();
+    if (t.length >= 4 && t.length <= 60 && /schul|schule|gemeinde|école|ecole|scuola|shkoll|primar|oberstufe|kindergarten|kreisschule/i.test(t) && !sfpTokens(t).length)
+      return t.replace(/\b(20\d\d)(\s*[/–-]\s*(20)?\d\d)?\b/g, '').replace(/\s*[–-]\s*$/, '').replace(/\s{2,}/g, ' ').trim();
+  }
+  return String(fname || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_]+/g, ' ').replace(/\b(20\d\d)(\s*[/–-]\s*(20)?\d\d)?\b/g, '').replace(/\s{2,}/g, ' ').trim() || wkL('Ferienplan', 'Plani i pushimeve', 'Holiday plan');
+}
+async function sfpRead(file) {
+  const name = file.name || '';
+  if (/^image\//.test(file.type)) throw { code: 'user', message: wkL('Fotos kann die App noch nicht lesen. Bitte den Ferienplan als PDF, Kalenderdatei (.ics) oder Text wählen.', 'Fotot aplikacioni ende s\'i lexon. Zgjidh planin si PDF, skedar kalendari (.ics) ose tekst.', 'The app can\'t read photos yet. Please choose the plan as PDF, calendar file (.ics) or text.') };
+  if (/\.pdf$/i.test(name) || file.type === 'application/pdf') { const rows = await pdfRows(await file.arrayBuffer()); return { rows, per: sfpParseRows(rows), title: sfpTitle(rows, name) }; }
+  const txt = await file.text();
+  if (/\.ics$/i.test(name) || /BEGIN:VCALENDAR/i.test(txt)) { const cal = /X-WR-CALNAME[^:]*:(.*)/i.exec(txt); return { rows: [], per: sfpParseIcs(txt), title: (cal && cal[1].trim()) || sfpTitle([], name) }; }
+  const rows = txt.split(/\r?\n/).map(line => ({ cells: (line.includes('\t') ? line.split('\t') : line.includes(';') ? line.split(';') : [line]).map(c => c.trim()).filter(Boolean) })).filter(r => r.cells.length);
+  return { rows, per: sfpParseRows(rows), title: sfpTitle(rows, name) };
+}
+function sfpPick() {
+  return new Promise(resolve => {
+    const inp = document.createElement('input');
+    inp.type = 'file'; inp.accept = '.pdf,.ics,.txt,.csv,.tsv,application/pdf,text/calendar,text/plain,text/csv'; inp.id = 'sfpFile'; inp.style.display = 'none';
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); resolve(f || null); });
+    document.body.appendChild(inp); inp.click();
+  });
+}
+async function sfpImport(into) {
+  if (!S.canWrite) { toast(wkL('Ferienpläne kann nur übernehmen, wer bearbeiten darf.', 'Planet e pushimeve i merr vetëm kush ka të drejtë me ndryshu.', 'Only members who can edit can add holiday plans.')); return null; }
+  const f = await sfpPick(); if (!f) return null;
+  toast(wkL('Ferienplan wird gelesen …', 'Plani po lexohet …', 'Reading the plan …'));
+  let r;
+  try { r = await sfpRead(f); } catch (e) { if (e && e.code === 'user') { toast(e.message); return null; } console.warn(e); r = { rows: [], per: [], title: sfpTitle([], f.name) }; }
+  if (!r.per.length) {
+    await dialog(`<div class="dlg-title">${esc(wkL('Keine Ferien erkannt', 'S\'u gjetën pushime', 'No holidays recognised'))}</div>
+      <div class="dlg-text">${esc(wkL('Die App findet in der Datei keine Zeiträume wie «3. Juli – 15. August 2027» oder «03.07.2027 – 15.08.2027». Gescannte PDFs (nur Bilder) enthalten keinen Text. Du kannst die Ferien auch von Hand eintragen.', 'Aplikacioni s\'gjen periudha si «3 korrik – 15 gusht 2027» ose «03.07.2027 – 15.08.2027». PDF-të e skanuara (veç fotografi) s\'kanë tekst. Mundesh me i shkru pushimet edhe me dorë.', 'The app finds no periods like «3 July – 15 August 2027» or «03.07.2027 – 15.08.2027» in the file. Scanned PDFs (images only) contain no text. You can also enter the holidays by hand.'))}</div>
+      <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">OK</button><button type="button" class="btn primary" data-v="hand">${esc(wkL('Von Hand eintragen', 'Shkruaj me dorë', 'Enter by hand'))}</button></div>`).then(v => { if (v === 'hand' && !into) openSfPlan(null, { title: r.title, per: [], src: f.name }); });
+    return null;
+  }
+  if (into) return { per: r.per, src: f.name };
+  openSfPlan(null, { title: r.title, per: r.per, src: f.name });
+  return null;
+}
+/* ---------- Ferienplan ansehen, prüfen, ändern ---------- */
+function sfpSchoolYear(iso) { const p = parseIso(iso); const y = p.m >= 8 ? p.y : p.y - 1; return `${y}/${String(y + 1).slice(2)}`; }
+function sfpKids() {
+  const now = isoOf(new Date());
+  return [...S.people.values()].filter(p => !isDead(p)).map(p => ({ p, a: sfAge(p) })).filter(x => x.a !== '' && x.a != null && x.a >= 2 && x.a <= 20).sort((x, y) => x.a - y.a).map(x => x.p);
+}
+function openSfPlan(id, fresh) {
+  const old = id ? (S.sfplans && S.sfplans.get(id)) : null;
+  if (id && !old) return;
+  const st = {
+    name: old ? old.name : (fresh.title || ''),
+    who: new Set(old ? (old.who || []) : []),
+    per: (old ? old.per : fresh.per).map(x => Object.assign({ on: true }, x)),
+    src: old ? old.src : fresh.src,
+  };
+  if (!old) { const me = myPersonId(); const mine = me ? sfpKids().filter(p => parentsOf(p).some(q => q.id === me)) : []; mine.forEach(p => st.who.add(p.id)); }
+  const L = mkLayer('layer', 'sfplan');
+  const canW = S.canWrite;
+  const draw = () => {
+    const kids = sfpKids(); st.who.forEach(pid => { const p = P(pid); if (p && !kids.includes(p)) kids.push(p); });
+    const per = st.per.slice().sort((a, b) => a.a.localeCompare(b.a));
+    let lastSy = '';
+    const rows = per.map(x => {
+      const sy = sfpSchoolYear(x.a); const head = sy !== lastSy ? `<div class="sfp-sy">${esc(wkL('Schuljahr', 'Viti shkollor', 'School year'))} <span translate="no">${sy}</span></div>` : ''; lastSy = sy;
+      const i = st.per.indexOf(x);
+      return `${head}<div class="row sfp-row${x.on ? '' : ' off'}"><input type="checkbox" data-sfpon="${i}"${x.on ? ' checked' : ''}${canW ? '' : ' disabled'} aria-label="${esc(x.n)}"><span class="meta"><span class="t" translate="no">${esc(x.u ? x.n : (uiLang() === 'sq' ? SF_SQ[x.k] || x.n : uiLang() === 'en' ? SFP_EN[x.k] || x.n : x.n))}</span><span class="s" translate="no">${esc(sfFmt(x.a, x.b))}</span></span>${canW ? `<button type="button" class="icon-btn" data-sfped="${i}" aria-label="${esc(wkL('Ändern', 'Ndrysho', 'Edit'))}">${I.edit}</button>` : ''}</div>`;
+    }).join('');
+    const n = st.per.filter(x => x.on).length;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>${esc(wkL('Ferienplan', 'Plani i pushimeve', 'Holiday plan'))}</h2></div>
+      <div class="layer-body narrow">
+        ${!old ? `<p class="lead-note">${esc(wkL('Bitte prüfen: Das hat die App im Ferienplan gefunden. Was nicht passt, abwählen oder antippen und ändern.', 'Të lutem kontrollo: kjo është çka gjeti aplikacioni në plan. Çka s\'përshtatet, hiqe ose preke dhe ndryshoje.', 'Please check: this is what the app found in the plan. Untick or tap to change what doesn\'t fit.'))}${st.src ? ` <span class="mu" translate="no">(${esc(st.src)})</span>` : ''}</p>` : ''}
+        <div class="field"><label for="sfp-name">${esc(wkL('Name, z. B. Schule Uster', 'Emri, p.sh. Shkolla në Uster', 'Name, e.g. Uster school'))}</label><input id="sfp-name" value="${esc(st.name)}" autocomplete="off"${canW ? '' : ' disabled'}></div>
+        <h3 class="section-h">${esc(wkL('Gilt für', 'Vlen për', 'Applies to'))}</h3>
+        <div class="sfp-who">${kids.map(p => `<button type="button" class="sfp-kid${st.who.has(p.id) ? ' on' : ''}" data-sfpwho="${esc(p.id)}" aria-pressed="${st.who.has(p.id)}"${canW ? '' : ' disabled'}>${avatar(p, 28)}<span translate="no">${esc(callName(p))}</span></button>`).join('') || `<span class="hint">${esc(wkL('Keine Kinder im Schulalter im Stammbaum.', 'S\'ka fëmijë në moshë shkollore në trung.', 'No school-age children in the tree.'))}</span>`}</div>
+        <p class="hint">${esc(wkL('Für diese Kinder zeigt der Familienkalender den Plan statt der Ferien des Kantons.', 'Për këta fëmijë kalendari tregon planin në vend të pushimeve të kantonit.', 'For these children the family calendar shows this plan instead of the canton’s holidays.'))}</p>
+        <h3 class="section-h">${esc(wkL('Ferien', 'Pushimet', 'Holidays'))} · ${n}</h3>
+        <div class="card list sfp-list">${rows || `<p class="empty-note">${esc(wkL('Noch keine Ferien.', 'Ende pa pushime.', 'No holidays yet.'))}</p>`}</div>
+        ${canW ? `<div class="sfp-acts"><button type="button" class="btn ghost" data-act="sfp-add">${I.plus} ${esc(wkL('Zeitraum', 'Periudhë', 'Period'))}</button><button type="button" class="btn ghost" data-act="sfp-more">${I.up} ${esc(wkL('Weitere Datei', 'Skedar tjetër', 'Another file'))}</button></div>` : ''}
+        <p class="hint">${esc(wkL('Gelesen wird die Datei nur auf diesem Gerät. Gespeichert werden Name und Ferien, verschlüsselt im Stammbaum; die ganze Familie sieht den Plan. Wochenenden am Rand werden dazugezählt.', 'Skedari lexohet veç në këtë pajisje. Ruhen emri dhe pushimet, të koduara në trung; krejt familja e sheh planin. Fundjavat në skaje shtohen.', 'The file is read only on this device. Name and holidays are saved encrypted in the tree; the whole family sees the plan. Adjacent weekends are included.'))}</p>
+      </div>
+      ${canW ? `<div class="layer-foot">${old ? `<button type="button" class="btn ghost danger" data-act="sfp-del">${I.trash}</button>` : ''}<button type="button" class="btn primary" data-act="sfp-save"${n ? '' : ' disabled'}>${esc(old ? wkL('Speichern', 'Ruaj', 'Save') : wkL(`${n} Ferien übernehmen`, `Merr ${n} pushime`, `Add ${n} holidays`))}</button></div>` : ''}`;
+  };
+  const editPer = async i => {
+    const x = i == null ? { a: '', b: '', n: '', k: 'o', on: true, u: 1 } : st.per[i];
+    const r = await dialog(`<div class="dlg-title">${esc(i == null ? wkL('Zeitraum eintragen', 'Shto periudhë', 'Add period') : wkL('Zeitraum ändern', 'Ndrysho periudhën', 'Edit period'))}</div>
+      <div class="dlg-form"><div class="field"><label for="sfp-n">${esc(wkL('Name', 'Emri', 'Name'))}</label><input id="sfp-n" autocomplete="off" placeholder="${esc(wkL('z. B. Sportferien', 'p.sh. Pushimet e shkurtit', 'e.g. February holidays'))}"></div>
+      <div class="field"><label for="sfp-a">${esc(wkL('Erster Ferientag', 'Dita e parë', 'First day'))}</label><input id="sfp-a" inputmode="numeric" placeholder="TT.MM.JJJJ"></div>
+      <div class="field"><label for="sfp-b">${esc(wkL('Letzter Ferientag', 'Dita e fundit', 'Last day'))}</label><input id="sfp-b" inputmode="numeric" placeholder="TT.MM.JJJJ"></div><p class="dlg-err" id="sfp-err" hidden></p></div>
+      <div class="dlg-btns">${i != null ? `<button type="button" class="btn ghost danger" data-v="del">${esc(wkL('Entfernen', 'Hiqe', 'Remove'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">OK</button></div>`, {
+      onOpen: el => { el.querySelector('#sfp-n').value = x.n || ''; el.querySelector('#sfp-a').value = toInput(x.a); el.querySelector('#sfp-b').value = toInput(x.b); },
+      map: (v, el) => {
+        if (v === 'del') return 'del'; if (v !== 'ok') return null;
+        const a = parseDateInput(el.querySelector('#sfp-a').value), b = parseDateInput(el.querySelector('#sfp-b').value || el.querySelector('#sfp-a').value);
+        const err = el.querySelector('#sfp-err');
+        if (!a || !b || a.length !== 10 || b.length !== 10 || b < a) { err.textContent = wkL('Bitte zwei Daten als TT.MM.JJJJ eingeben, das zweite nicht vor dem ersten.', 'Shkruaj dy data si DD.MM.VVVV, e dyta jo para të parës.', 'Please enter two dates as DD.MM.YYYY, the second not before the first.'); err.hidden = false; return undefined; }
+        const n = el.querySelector('#sfp-n').value.trim();
+        return { a, b, n };
+      },
+    });
+    if (!r) return;
+    if (r === 'del') { st.per.splice(i, 1); return draw(); }
+    const days = Math.round((new Date(r.b + 'T12:00:00') - new Date(r.a + 'T12:00:00')) / 864e5) + 1;
+    const k = sfpKind(r.n, +r.a.slice(5, 7)) || sfpByMonth(+r.a.slice(5, 7), days);
+    /* Selbst geschriebener Name bleibt in allen Sprachen so; unverändert bleibt die Übersetzung */
+    const same = i != null && r.n === x.n;
+    const nn = { a: r.a, b: r.b, k: same ? x.k : k, n: r.n || SFP_DE[k], u: same ? x.u : (r.n ? 1 : 0), on: true };
+    if (i == null) st.per.push(nn); else st.per[i] = nn;
+    draw();
+  };
+  const save = async () => {
+    st.name = (L.el.querySelector('#sfp-name').value || '').trim() || wkL('Ferienplan', 'Plani i pushimeve', 'Holiday plan');
+    const per = sfpNorm(st.per.filter(x => x.on));
+    if (!per.length) return;
+    const o = Object.assign({}, old || { id: newId(), treeId: S.treeId }, { name: st.name.slice(0, 60), who: [...st.who].filter(pid => P(pid)), per: per.map(x => ({ a: x.a, b: x.b, k: x.k, n: String(x.n || '').slice(0, 40), u: x.u ? 1 : 0 })), src: st.src || '' });
+    put('sfplans', o); changed();
+    const cust = sfCustom(); if (cust && !cust.includes('P-' + o.id) && cust.length < SF_MAX) LS.set('sfReg', JSON.stringify([...cust, 'P-' + o.id]));
+    toast(wkL(`Ferienplan «${o.name}» gespeichert`, `Plani «${o.name}» u ruajt`, `Holiday plan «${o.name}» saved`));
+    closeLayer(L);
+  };
+  L.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act],[data-sfped],[data-sfpwho]'); if (!b) return;
+    if (b.dataset.sfpwho) { const pid = b.dataset.sfpwho; st.name = L.el.querySelector('#sfp-name').value; if (st.who.has(pid)) st.who.delete(pid); else st.who.add(pid); return draw(); }
+    if (b.dataset.sfped != null) { st.name = L.el.querySelector('#sfp-name').value; return editPer(+b.dataset.sfped); }
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (a === 'sfp-add') { st.name = L.el.querySelector('#sfp-name').value; return editPer(null); }
+    if (a === 'sfp-more') { st.name = L.el.querySelector('#sfp-name').value; const r = await sfpImport(true); if (r) { const have = new Set(st.per.map(x => x.a + x.b)); r.per.forEach(x => { if (!have.has(x.a + x.b)) st.per.push(Object.assign({ on: true }, x)); }); draw(); toast(wkL(`${r.per.length} Ferien gelesen`, `${r.per.length} pushime u lexuan`, `${r.per.length} holidays read`)); } return; }
+    if (a === 'sfp-save') return save();
+    if (a === 'sfp-del') {
+      if (!await confirmDialog({ title: wkL(`Ferienplan «${old.name}» löschen?`, `Me fshi planin «${old.name}»?`, `Delete holiday plan «${old.name}»?`), text: wkL('Er kommt in den Papierkorb (30 Tage).', 'Shkon në kosh (30 ditë).', 'It goes to the bin (30 days).'), ok: wkL('Löschen', 'Fshije', 'Delete'), danger: true })) return;
+      trash('sfplans', old.id); changed(); closeLayer(L);
+    }
+  });
+  L.onClose = () => document.dispatchEvent(new Event('sfplans'));
+  L.el.addEventListener('change', e => { const c = e.target.closest('[data-sfpon]'); if (c) { st.name = L.el.querySelector('#sfp-name').value; st.per[+c.dataset.sfpon].on = c.checked; draw(); } });
+  pushLayer(L); draw();
+}
+/* Wochenenden am Rand dazunehmen, Überschneidungen zusammenlegen */
+function sfpNorm(list) {
+  const out = [];
+  list.map(x => {
+    const a = new Date(x.a + 'T12:00:00'), b = new Date(x.b + 'T12:00:00');
+    if (a.getDay() === 1) a.setDate(a.getDate() - 2); else if (a.getDay() === 0) a.setDate(a.getDate() - 1);
+    if (b.getDay() === 5) b.setDate(b.getDate() + 2); else if (b.getDay() === 6) b.setDate(b.getDate() + 1);
+    return Object.assign({}, x, { a: isoOf(a), b: isoOf(b) });
+  }).sort((x, y) => x.a.localeCompare(y.a)).forEach(x => {
+    const last = out[out.length - 1];
+    if (last && x.a <= last.b) { if (x.b > last.b) last.b = x.b; return; }
+    out.push(x);
+  });
+  return out;
+}
 
 /* ---------- Geschwister-Reihe: nach Alter nebeneinander, auch als Bild ---------- */
 function sibRow(p) { if (!p) return []; const s = siblingsOf(p); if (!s.length) return []; return [...s, p].sort(byBirth); }
@@ -19260,8 +19648,8 @@ const ART = `<svg class="art" viewBox="0 0 260 170" aria-hidden="true">
 </svg>`;
 
 /* ---------- Zustand ---------- */
-const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'chores'];
-const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), chores: new Map(), links: {} };
+const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'chores', 'sfplans'];
+const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), chores: new Map(), sfplans: new Map(), links: {} };
 const TRASH = new Map();   /* gelöschte Einträge (30 Tage wiederherstellbar): id -> { kind, o } */
 const TRASH_DAYS = 30;
 const S = {
@@ -19947,8 +20335,8 @@ function saveSession(x) { LS.set('sess', JSON.stringify(Object.assign({ exec: EX
 function clearSession() { try { localStorage.removeItem('stammbaum.sess'); } catch (e) {} S.auth = ''; try { NATIVE && NATIVE.clearSession && NATIVE.clearSession(); } catch (e) {} idb.clear(); }
 
 /* Änderungen werden sofort angezeigt und kurz danach verschlüsselt an Google geschickt */
-const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z', chores: 'q' };
-const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks', q: 'chores' };
+const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z', chores: 'q', sfplans: 'u' };
+const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks', q: 'chores', u: 'sfplans' };
 const Q = { put: new Map(), del: new Set(), blobs: new Set() };
 function hasPending() { return Q.put.size > 0 || Q.del.size > 0 || Q.blobs.size > 0; }
 function myName() { return (S.me && (S.me.name || (myPersonId() && callName(P(myPersonId()))))) || ''; }
@@ -19981,7 +20369,7 @@ function rebuild() {
   S.trees = G.trees;
   S.people = new Map([...G.people].filter(([, p]) => p.treeId === tid));
   S.photos = new Map([...G.photos].filter(([, p]) => p.treeId === tid));
-  for (const k of ['stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks']) S[k] = new Map([...G[k]].filter(([, p]) => p.treeId === tid));
+  for (const k of ['stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'sfplans']) S[k] = new Map([...G[k]].filter(([, p]) => p.treeId === tid));
   markSeen();
 }
 function changed() { rebuild(); scheduleRender(); flushSoon(); flSoon(); }
@@ -23520,6 +23908,7 @@ function trashLabel(e) {
   if (e.kind === 'stories') return { t: (o.text || 'Sprachaufnahme').slice(0, 60), s: 'Erinnerung', av: `<span class="av" style="--size:44px">${I.text}</span>` };
   if (e.kind === 'docs') return { t: o.title || o.name || 'Dokument', s: 'Dokument', av: `<span class="av" style="--size:44px">${I.doc}</span>` };
   if (e.kind === 'events') return { t: o.title || 'Familientreffen', s: 'Familientreffen', av: `<span class="av" style="--size:44px">${I.cal}</span>` };
+  if (e.kind === 'sfplans') return { t: o.name || 'Ferienplan', s: 'Ferienplan', av: `<span class="av" style="--size:44px">${I.cal}</span>` };
   if (e.kind === 'recipes') return { t: o.title || 'Rezept', s: 'Rezept', av: o.photo && o.photo.thumb ? `<span class="av trash-ph" style="--size:44px">${imgTag(o.photo.thumb)}</span>` : `<span class="av" style="--size:44px">${I.book}</span>` };
   if (e.kind === 'posts') return { t: (o.text || 'Beitrag').slice(0, 60), s: 'Pinnwand', av: o.photo && o.photo.thumb ? `<span class="av trash-ph" style="--size:44px">${imgTag(o.photo.thumb)}</span>` : `<span class="av" style="--size:44px">${I.board}</span>` };
   return { t: o.name || 'Eintrag', s: '', av: '' };
