@@ -12503,7 +12503,7 @@ const MENU_GROUPS = [
   { k: 'neu', n: ['Neu und Pinnwand', 'Të reja dhe muri', 'News and board'], s: ['Was ist neu, Beiträge, Rückblick', 'Çka ka të re, postime, retrospektivë', 'What\'s new, posts, review'], ic: () => I.spark,
     items: ['news', 'pin', 'otd', 'chron', 'year', 'appnews'] },
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
-    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'fis', 'fstory', 'stats', 'ttravel'] },
+    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
     items: ['ask', 'mg', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
@@ -12513,7 +12513,7 @@ const MENU_GROUPS = [
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
     items: ['ahnen', 'fan', 'intv', 'gaps', 'names', 'namelex', 'dupes', 'flink', 'health'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
-    items: ['words', 'kidbook', 'quiz', 'edu', 'relgrid'] },
+    items: ['words', 'kidbook', 'quiz', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
@@ -17970,6 +17970,7 @@ const I = {
   play: sv('<path d="M8 5.5v13l10.5-6.5z"/>'),
   stop: sv('<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'),
   book: sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>'),
+  cap: sv('<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5v4.8c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.8"/><path d="M22 9.5V15"/>'),
   spark: sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'),
   cal: sv('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
   poster: sv('<rect x="4" y="3" width="16" height="18" rx="2"/><circle cx="12" cy="8" r="2"/><circle cx="8" cy="15" r="2"/><circle cx="16" cy="15" r="2"/><path d="M12 10v2.5M8 13v-.5h8v.5"/>'),
@@ -20354,7 +20355,7 @@ async function openTreeMenu() {
       ${S.canWrite ? `<button type="button" class="opt" data-v="intv">${I.people}<span>Interview: Vorfahren<small>Mit den Grosseltern Generation für Generation zurück, direkt in den Stammbaum</small></span></button>` : ''}
       <button type="button" class="opt" data-v="pin">${I.board}<span>Pinnwand<small>Kurze Neuigkeiten mit Foto für die ganze Familie</small></span></button>
       <button type="button" class="opt" data-v="mcal">${I.cal}<span>Familienkalender<small>Monat für Monat: Geburtstage, Hochzeiten, Gedenktage</small></span></button>
-      <button type="button" class="opt" data-v="edu"><span class="edu-ic opt-ic" aria-hidden="true">🎒</span><span>Schule und Ausbildung<small>Wer in welcher Klasse ist, Lehre, Studium</small></span></button>
+      <button type="button" class="opt" data-v="edu">${I.cap}<span>Schule und Ausbildung<small>Wer in welcher Klasse ist, Lehre, Studium</small></span></button>
       <button type="button" class="opt" data-v="events">${I.cal}<span>Familientreffen<small>${(() => { const e2 = upcomingEvents(365)[0]; return e2 ? esc(e2.title + ' · ' + fmtDate(e2.date, true)) : 'Treffen planen, wer kommt, wer was mitbringt'; })()}</small></span></button>
       <button type="button" class="opt" data-v="round">${I.party}<span>Runde Feste<small>Runde Geburtstage und Hochzeitsjubiläen</small></span></button>
       <button type="button" class="opt" data-v="sky">${I.candle}<span>Sternenhimmel<small>Die Verstorbenen als Sterne, Kerzen lassen sie leuchten</small></span></button>
