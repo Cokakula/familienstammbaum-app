@@ -1531,6 +1531,40 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .mc-pair{display:flex;flex:none}.mc-pair .av+.av{margin-left:-12px}
 .mc-ic{background:var(--accent-soft)!important;color:var(--accent);font-size:1.3rem}
 .mc-ic .flag{height:18px;margin:0}
+/* Schulferien im Familienkalender (198) */
+.f-sf i{background:#1F9E89}
+.mc-sf{position:absolute;left:5px;right:5px;bottom:2px;display:flex;gap:2px;pointer-events:none}
+.mc-sf i{flex:1;height:4px;border-radius:2px}
+.mc-cell.hsf{padding-bottom:8px}
+.mc-cell.sfall{background:rgba(229,154,31,.16)}
+.mc-cell.sfall.sel{background:var(--accent-soft)}
+.sf-box{margin:10px 2px 2px}
+.sf-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:.84rem}
+.sf-leg{display:inline-flex;align-items:center;gap:7px;font-weight:650}
+.sf-leg i{width:16px;height:5px;border-radius:3px;flex:none}
+.sf-leg small{font-weight:500;color:var(--muted)}
+.sf-edit{margin-left:auto;width:36px;height:36px;border-radius:18px;display:grid;place-items:center;background:var(--surface-2);color:var(--muted);border:0}
+.sf-edit .ic{width:18px;height:18px}
+.sf-common{margin-top:10px;padding:10px 12px;border-radius:16px;background:var(--surface-2);display:flex;flex-direction:column;gap:7px}
+.sf-common > b{font-size:.84rem;font-weight:700}
+.sf-go{display:flex;justify-content:space-between;align-items:center;gap:10px;padding:9px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font:inherit;font-weight:700;font-size:.92rem;text-align:left;color:var(--ink);cursor:pointer}
+.sf-go small{font-weight:500;color:var(--muted);font-size:.78rem;text-align:right}
+.sf-ic{background:color-mix(in srgb,var(--sf) 18%,transparent)!important;color:var(--sf)!important}
+.sf-ic .ic{width:22px;height:22px}
+.sf-none{font-size:.86rem;color:var(--muted);margin:0 0 8px}
+.sf-row{display:flex;align-items:center;gap:10px;cursor:pointer}
+.sf-row input{width:20px;height:20px;flex:none;accent-color:var(--accent)}
+.sf-row .t small{font-weight:500;color:var(--muted);font-size:.78rem}
+.sf-row .meta .s{white-space:normal;overflow:visible;text-overflow:clip}
+.sf-row .meta .t{white-space:normal}
+.sf-dot{width:12px;height:12px;border-radius:50%;flex:none}
+.sf-faces{display:flex;flex:none;margin-left:auto}
+.sf-faces .av+.av{margin-left:-9px}
+.sf-faces .av{box-shadow:0 0 0 2px var(--surface)!important}
+.sf-add{padding:10px}
+.sf-add select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);padding:0 12px;font:inherit;font-size:.95rem}
+.sf-lack{font-size:.84rem;color:var(--muted);padding-left:20px;margin:10px 0 4px;line-height:1.45}
+.sf-src{margin-top:16px}
 
 /* ---- Geschwister-Reihe ---- */
 .sb-par{display:flex;align-items:center;gap:10px;margin:2px 0 12px;color:var(--muted);font-size:.9rem}
@@ -6645,6 +6679,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'sferien', d: '2026-11-29', ic: () => I.cal,
+    t: ['Schulferien im Familienkalender', 'Pushimet e shkollës në kalendar', 'School holidays in the family calendar'],
+    x: ['Die Schulferien dort, wo die Familie wohnt: Kantone, Bundesländer, Kosovo. Dazu, wann alle gleichzeitig frei haben. Eingebaut, ohne Abfrage im Internet.', 'Pushimet e shkollës aty ku jeton familja: kantonet, landet, Kosova. Plus kur kanë të gjithë pushim njëkohësisht. Brenda aplikacionit, pa kërkim në internet.', 'School holidays where the family lives: cantons, German states, Kosovo. Plus when everyone is off at the same time. Built in, nothing looked up online.'] },
   { id: 'patch', d: '2026-11-29', ic: () => I.people,
     t: ['Patchwork und Adoption', 'Familje të përziera dhe birësim', 'Blended families and adoption'],
     x: ['Bei jedem Elternteil «adoptiert» oder «Pflegekind», bei Paaren «geschieden» oder «getrennt» mit Jahr. Im Baum mit eigenen Linien, dazu Ex-Frau, Pflegevater, 2. Ehe und verwitwet.', 'Te çdo prind «i birësuar» ose «në kujdestari», te çiftet «të ndarë» me vit. Në trung me vija të veta, plus ish-gruja, babai kujdestar, martesa e dytë dhe e ve.', 'For each parent «adopted» or «foster child», for couples «divorced» or «separated» with the year. Own lines in the tree, plus ex-wife, foster father, second marriage and widowed.'] },
@@ -6723,6 +6760,7 @@ async function appNewsGo(id) {
     case 'nightstand': return openNightstand(false);
     case 'styles': return openGlossary();
     case 'patch': return openGlossary();
+    case 'sferien': return openMonthCal();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
@@ -7229,8 +7267,8 @@ async function maybeAskBdn() {
 }
 
 /* ---------- Familienkalender in der App: Monatsraster mit Profilbildern ---------- */
-const MCAL_KINDS = [['bday', 'Geburtstage'], ['wed', 'Hochzeiten'], ['mem', 'Gedenktage'], ['hol', 'Feiertage'], ['ev', 'Treffen']];
-function mcalFilter() { try { const v = JSON.parse(LS.get('mcalF') || 'null'); if (v && typeof v === 'object') return v; } catch (e) {} return { bday: 1, wed: 1, mem: 1, hol: 1, ev: 1 }; }
+const MCAL_KINDS = [['bday', 'Geburtstage'], ['wed', 'Hochzeiten'], ['mem', 'Gedenktage'], ['hol', 'Feiertage'], ['ev', 'Treffen'], ['sf', 'Schulferien']];
+function mcalFilter() { try { const v = JSON.parse(LS.get('mcalF') || 'null'); if (v && typeof v === 'object') { if (!('sf' in v)) v.sf = 1; return v; } } catch (e) {} return { bday: 1, wed: 1, mem: 1, hol: 1, ev: 1, sf: 1 }; }
 function mcalEntries(y, m) {
   const out = new Map(), F = mcalFilter();
   const add = (iso, e, yy = y) => {
@@ -7272,28 +7310,32 @@ function openMonthCal(start) {
   const L = mkLayer('layer', 'mcal');
   const draw = () => {
     const ent = mcalEntries(y, m), F = mcalFilter(), sq = uiLang() === 'sq';
+    const sfs = F.sf && typeof sfOn === 'function' && sfOn() ? sfSel() : null, sfAt = iso => (sfs && sfs.length ? sfOnDay(iso, sfs) : []);
     const first = new Date(y, m - 1, 1), days = new Date(y, m, 0).getDate(), lead = (first.getDay() + 6) % 7;
     if (!sel || sel > days) sel = (now.getFullYear() === y && now.getMonth() + 1 === m) ? now.getDate() : ([...ent.keys()].sort((a, b) => a - b)[0] || 1);
     let cells = '';
     for (let i = 0; i < lead; i++) cells += '<span class="mc-cell empty"></span>';
     for (let d = 1; d <= days; d++) {
-      const iso = `${y}-${pad(m)}-${pad(d)}`, list = ent.get(d) || [];
-      cells += `<button type="button" class="mc-cell${iso === todayIso ? ' today' : ''}${d === sel ? ' sel' : ''}${list.length ? ' has' : ''}${(lead + d - 1) % 7 >= 5 ? ' we' : ''}" data-day="${d}" aria-label="${d}. ${esc(MON()[m - 1])}${list.length ? ', ' + list.length : ''}"><span class="mc-n" translate="no">${d}</span>${list.length ? mcalCellFaces(list) : ''}</button>`;
+      const iso = `${y}-${pad(m)}-${pad(d)}`, list = ent.get(d) || [], on = sfAt(iso);
+      cells += `<button type="button" class="mc-cell${iso === todayIso ? ' today' : ''}${d === sel ? ' sel' : ''}${list.length ? ' has' : ''}${on.length ? ' hsf' : ''}${on.length > 1 && on.length === sfs.length ? ' sfall' : ''}${(lead + d - 1) % 7 >= 5 ? ' we' : ''}" data-day="${d}" aria-label="${d}. ${esc(MON()[m - 1])}${list.length ? ', ' + list.length : ''}${on.length ? ', ' + esc(on.map(o => sfHolName(o.h) + ' ' + sfRegName(o.c)).join(', ')) : ''}"><span class="mc-n" translate="no">${d}</span>${list.length ? mcalCellFaces(list) : ''}${on.length ? sfCellBars(on) : ''}</button>`;
     }
-    const selList = ent.get(sel) || [];
+    const selList = ent.get(sel) || [], selSf = sfAt(`${y}-${pad(m)}-${pad(sel)}`);
     const total = [...ent.values()].reduce((a, l) => a + l.length, 0);
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Familienkalender</h2>${(y !== now.getFullYear() || m !== now.getMonth() + 1) ? `<button type="button" class="chip" data-act="today">Heute</button>` : ''}</div>
       <div class="layer-body narrow">
         <div class="mc-head"><button type="button" class="icon-btn" data-act="prev" aria-label="Vorheriger Monat">${I.back}</button><div class="mc-title" translate="no"><b>${esc(MON()[m - 1].replace(/^./, c => c.toUpperCase()))}</b> ${y}</div><button type="button" class="icon-btn" data-act="next" aria-label="Nächster Monat">${I.chevR}</button></div>
-        <div class="mc-filter" role="group">${MCAL_KINDS.map(([k, t]) => `<button type="button" class="mc-f f-${k}" data-f="${k}" aria-pressed="${!!F[k]}"><i></i><span>${t}</span></button>`).join('')}</div>
+        <div class="mc-filter" role="group">${MCAL_KINDS.map(([k, t]) => `<button type="button" class="mc-f f-${k}" data-f="${k}" aria-pressed="${!!F[k]}"><i></i><span>${k === 'sf' ? esc(wkL('Schulferien', 'Pushimet e shkollës', 'School holidays')) : t}</span></button>`).join('')}</div>
         <div class="card mc-grid" data-grid><div class="mc-wd" translate="no">${(sq ? WD_SQ : isEn() ? WD_EN : WD_DE).map(w => `<span>${w}</span>`).join('')}</div><div class="mc-days">${cells}</div></div>
+        ${sfs ? sfBlockHtml(y, m, sfs) : ''}
         <h3 class="section-h" translate="no">${isEn() ? sel : sel + '.'} ${esc(MON()[m - 1])}${(() => { const wd = new Date(y, m - 1, sel).getDay(); return ' · ' + esc(WD_LONG[uiLang()][wd]); })()}</h3>
-        ${selList.length ? `<div class="card list">${selList.map(mcalRow).join('')}</div>` : `<p class="empty-note">${total ? 'An diesem Tag ist nichts eingetragen.' : 'In diesem Monat ist nichts eingetragen.'}</p>`}
+        ${selList.length || selSf.length ? `<div class="card list">${selList.map(mcalRow).join('')}${sfDayRows(selSf)}</div>` : `<p class="empty-note">${total ? 'An diesem Tag ist nichts eingetragen.' : 'In diesem Monat ist nichts eingetragen.'}</p>`}
       </div>`;
   };
   const go = dm => { m += dm; if (m < 1) { m = 12; y--; } if (m > 12) { m = 1; y++; } sel = 0; draw(); const g = L.el.querySelector('[data-grid]'); if (g && !reduced) g.animate([{ opacity: 0, transform: `translateX(${dm * 24}px)` }, { opacity: 1, transform: 'none' }], { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' }); };
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-act],[data-day],[data-f],[data-open],[data-ev]'); if (!b) return;
+    const b = e.target.closest('[data-act],[data-day],[data-f],[data-open],[data-ev],[data-sfgo]'); if (!b) return;
+    if (b.dataset.act === 'sf-set') return openSfSettings(() => draw());
+    if (b.dataset.sfgo) { const p = parseIso(b.dataset.sfgo); if (p) { y = p.y; m = p.m; sel = p.d; draw(); } return; }
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.act === 'prev') return go(-1);
     if (b.dataset.act === 'next') return go(1);
@@ -13087,7 +13129,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { mcal: 'kalender ferien schulferien sommerferien pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -16429,6 +16471,227 @@ function openRoots() {
   pushLayer(L); draw();
 }
 
+/* ---------- Schulferien im Familienkalender (198) ----------
+ * Die Ferien sind in der App eingebaut (f9_sfdata.js, erzeugt mit tools/mk_sfdata.py). Welche Regionen gezeigt werden,
+ * ergibt sich aus den Wohnorten im Stammbaum (Kanton, Bundesland, Kosovo …); die Auswahl lässt sich pro Gerät ändern.
+ * Es wird nichts im Internet abgefragt und nichts zusätzlich gespeichert ausser der Auswahl auf diesem Gerät.
+ */
+const SF_SQ = { s: 'Pushimet verore', h: 'Pushimet vjeshtore', w: 'Pushimet dimërore', f: 'Pushimet e shkurtit', p: 'Pushimet pranverore', a: 'Pushimi i Ngjitjes', pf: 'Pushimet e Rrëshajëve', m: 'Pushimet e majit', o: 'Pushime shkollore' };
+const SF_COLORS = ['#1F9E89', '#E59A1F', '#8A63D2', '#E0567A', '#3B82D6', '#7A9A2E'];
+const SF_MAX = 6;
+/* Städte von «Unsere Reise» → Region */
+const SF_CITY_REG = {
+  'Zürich': 'CH-ZH', 'Winterthur': 'CH-ZH', 'Uster': 'CH-ZH', 'Dübendorf': 'CH-ZH', 'Dietikon': 'CH-ZH', 'Wetzikon': 'CH-ZH', 'Kloten': 'CH-ZH', 'Bülach': 'CH-ZH', 'Wädenswil': 'CH-ZH', 'Horgen': 'CH-ZH',
+  'Schlieren': 'CH-ZH', 'Opfikon': 'CH-ZH', 'Wallisellen': 'CH-ZH', 'Regensdorf': 'CH-ZH', 'Adliswil': 'CH-ZH', 'Thalwil': 'CH-ZH', 'Effretikon': 'CH-ZH', 'Volketswil': 'CH-ZH',
+  'Bern': 'CH-BE', 'Biel': 'CH-BE', 'Thun': 'CH-BE', 'Langenthal': 'CH-BE', 'Burgdorf': 'CH-BE', 'Ostermundigen': 'CH-BE', 'Köniz': 'CH-BE', 'Steffisburg': 'CH-BE', 'Interlaken': 'CH-BE',
+  'Basel': 'CH-BS', 'Liestal': 'CH-BL', 'Pratteln': 'CH-BL', 'Luzern': 'CH-LU', 'Emmen': 'CH-LU', 'Kriens': 'CH-LU', 'Zug': 'CH-ZG', 'Schwyz': 'CH-SZ', 'Glarus': 'CH-GL',
+  'St. Gallen': 'CH-SG', 'Wil': 'CH-SG', 'Rapperswil': 'CH-SG', 'Gossau': 'CH-SG', 'Rorschach': 'CH-SG', 'Buchs': 'CH-SG', 'Herisau': 'CH-AR', 'Chur': 'CH-GR',
+  'Aarau': 'CH-AG', 'Baden': 'CH-AG', 'Wohlen': 'CH-AG', 'Brugg': 'CH-AG', 'Lenzburg': 'CH-AG', 'Zofingen': 'CH-AG', 'Wettingen': 'CH-AG', 'Spreitenbach': 'CH-AG',
+  'Olten': 'CH-SO', 'Solothurn': 'CH-SO', 'Grenchen': 'CH-SO', 'Schaffhausen': 'CH-SH', 'Frauenfeld': 'CH-TG', 'Arbon': 'CH-TG', 'Kreuzlingen': 'CH-TG',
+  'Lausanne': 'CH-VD', 'Yverdon': 'CH-VD', 'Montreux': 'CH-VD', 'Renens': 'CH-VD', 'Nyon': 'CH-VD', 'Genf': 'CH-GE', 'Vernier': 'CH-GE', 'Fribourg': 'CH-FR',
+  'Neuchâtel': 'CH-NE', 'La Chaux-de-Fonds': 'CH-NE', 'Delémont': 'CH-JU', 'Lugano': 'CH-TI', 'Bellinzona': 'CH-TI', 'Locarno': 'CH-TI',
+  'Sion': 'CH-VS-F', 'Monthey': 'CH-VS-F', 'Martigny': 'CH-VS-F', 'Sierre': 'CH-VS-F', 'Visp': 'CH-VS-D',
+  'Berlin': 'DE-BE', 'Hamburg': 'DE-HH', 'Bremen': 'DE-HB', 'München': 'DE-BY', 'Nürnberg': 'DE-BY', 'Augsburg': 'DE-BY', 'Regensburg': 'DE-BY', 'Ingolstadt': 'DE-BY', 'Würzburg': 'DE-BY', 'Rosenheim': 'DE-BY', 'Kempten': 'DE-BY',
+  'Köln': 'DE-NW', 'Düsseldorf': 'DE-NW', 'Dortmund': 'DE-NW', 'Essen': 'DE-NW', 'Duisburg': 'DE-NW', 'Bochum': 'DE-NW', 'Wuppertal': 'DE-NW', 'Bielefeld': 'DE-NW', 'Bonn': 'DE-NW', 'Münster': 'DE-NW', 'Aachen': 'DE-NW',
+  'Frankfurt': 'DE-HE', 'Wiesbaden': 'DE-HE', 'Offenbach': 'DE-HE', 'Darmstadt': 'DE-HE', 'Kassel': 'DE-HE', 'Mainz': 'DE-RP', 'Saarbrücken': 'DE-SL',
+  'Stuttgart': 'DE-BW', 'Karlsruhe': 'DE-BW', 'Mannheim': 'DE-BW', 'Freiburg im Breisgau': 'DE-BW', 'Ulm': 'DE-BW', 'Heilbronn': 'DE-BW', 'Pforzheim': 'DE-BW', 'Reutlingen': 'DE-BW', 'Konstanz': 'DE-BW', 'Singen': 'DE-BW',
+  'Lörrach': 'DE-BW', 'Ravensburg': 'DE-BW', 'Friedrichshafen': 'DE-BW', 'Heidelberg': 'DE-BW', 'Göppingen': 'DE-BW', 'Esslingen': 'DE-BW', 'Ludwigsburg': 'DE-BW', 'Sindelfingen': 'DE-BW', 'Böblingen': 'DE-BW', 'Tübingen': 'DE-BW',
+  'Hannover': 'DE-NI', 'Braunschweig': 'DE-NI', 'Kiel': 'DE-SH', 'Leipzig': 'DE-SN', 'Dresden': 'DE-SN',
+  'Wien': 'AT-W', 'Graz': 'AT-ST', 'Linz': 'AT-OO', 'Wels': 'AT-OO', 'Salzburg': 'AT-S', 'Innsbruck': 'AT-T', 'Bregenz': 'AT-V', 'Dornbirn': 'AT-V', 'Feldkirch': 'AT-V', 'Klagenfurt': 'AT-K', 'Villach': 'AT-K', 'St. Pölten': 'AT-NO',
+  'Amsterdam': 'NL-NO', 'Rotterdam': 'NL-MI', 'Brüssel': 'BE-FR', 'Antwerpen': 'BE-NL', 'Luxemburg': 'LU',
+};
+/* Weitere Orte nur für die Ferien (Hauptorte ohne eigene Stadt in der Liste) */
+const SF_EXTRA = {
+  'Appenzell': [47.3313, 9.4098, 'CH-AI'], 'Stans': [46.958, 8.366, 'CH-NW'], 'Sarnen': [46.8962, 8.2454, 'CH-OW'], 'Altdorf': [46.8804, 8.6444, 'CH-UR'], 'Brig': [46.3159, 7.9877, 'CH-VS-D'],
+  'Naters': [46.3246, 7.9887, 'CH-VS-D'], 'Zermatt': [46.0207, 7.7491, 'CH-VS-D'], 'Einsiedeln': [47.1285, 8.7474, 'CH-SZ'], 'Freienbach': [47.2054, 8.7584, 'CH-SZ'], 'Weinfelden': [47.5667, 9.1, 'CH-TG'],
+  'Vaduz': [47.141, 9.5209, 'LI'], 'Schaan': [47.165, 9.509, 'LI'], 'Potsdam': [52.3906, 13.0645, 'DE-BB'], 'Schwerin': [53.6355, 11.4012, 'DE-MV'], 'Rostock': [54.0924, 12.0991, 'DE-MV'],
+  'Magdeburg': [52.1205, 11.6276, 'DE-ST'], 'Halle': [51.4969, 11.9688, 'DE-ST'], 'Erfurt': [50.9848, 11.0299, 'DE-TH'], 'Lübeck': [53.8655, 10.6866, 'DE-SH'], 'Osnabrück': [52.2799, 8.0472, 'DE-NI'],
+  'Eisenstadt': [47.8456, 16.5233, 'AT-B'], 'Utrecht': [52.0907, 5.1214, 'NL-MI'], 'Den Haag': [52.0705, 4.3007, 'NL-MI'], 'Eindhoven': [51.4416, 5.4697, 'NL-ZU'], 'Groningen': [53.2194, 6.5665, 'NL-NO'],
+  'Liège': [50.6326, 5.5797, 'BE-FR'], 'Gent': [51.0543, 3.7174, 'BE-NL'], 'Eupen': [50.6285, 6.0344, 'BE-DE'],
+};
+const SF_LAND = { CH: 'CHE', DE: 'DEU', AT: 'AUT', NL: 'NLD', BE: 'BEL', LI: 'LIE', LU: 'LUX', XK: 'XKX' };
+const SF_EN = { 'Zürich': 'Zurich', 'Genf': 'Geneva', 'Luzern': 'Lucerne', 'Waadt': 'Vaud', 'Tessin': 'Ticino', 'Neuenburg': 'Neuchâtel', 'Freiburg': 'Fribourg', 'Graubünden': 'Grisons',
+  'Oberwallis': 'Upper Valais', 'Unterwallis': 'Lower Valais', 'Bayern': 'Bavaria', 'Wien': 'Vienna', 'Niederösterreich': 'Lower Austria', 'Oberösterreich': 'Upper Austria', 'Kärnten': 'Carinthia', 'Steiermark': 'Styria', 'Tirol': 'Tyrol',
+  'Niederlande Nord': 'Netherlands North', 'Niederlande Mitte': 'Netherlands Central', 'Niederlande Süd': 'Netherlands South', 'Belgien (Flandern)': 'Belgium (Flanders)', 'Belgien (Wallonie, Brüssel)': 'Belgium (Wallonia, Brussels)', 'Belgien (Ostbelgien)': 'Belgium (East Belgium)' };
+const SF_SQN = { 'Zürich': 'Cyrih', 'Genf': 'Gjenevë', 'Bern': 'Bernë', 'Luzern': 'Lucernë', 'Wien': 'Vjenë', 'Bayern': 'Bavari', 'Tessin': 'Ticino', 'Waadt': 'Vaud', 'Niederlande Nord': 'Holanda Veri', 'Niederlande Mitte': 'Holanda Qendrore', 'Niederlande Süd': 'Holanda Jugu',
+  'Belgien (Flandern)': 'Belgjika (Flandra)', 'Belgien (Wallonie, Brüssel)': 'Belgjika (Valonia, Brukseli)', 'Belgien (Ostbelgien)': 'Belgjika Lindore' };
+
+let SF_CACHE = null, SF_CITIES = null;
+function sfOn() { return typeof SF_DATA !== 'undefined'; }
+function sfList(code) {
+  if (!SF_CACHE) SF_CACHE = new Map();
+  if (SF_CACHE.has(code)) return SF_CACHE.get(code);
+  const out = String((sfOn() && SF_DATA[code]) || '').split(',').map(e => {
+    const m = /^(\d\d)(\d\d)(\d\d)\+(\d+)\.(\d+)$/.exec(e); if (!m) return null;
+    const a = new Date(2000 + +m[1], +m[2] - 1, +m[3], 12), b = new Date(a); b.setDate(b.getDate() + +m[4] - 1);
+    return { a: isoOf(a), b: isoOf(b), days: +m[4], n: SF_NAMES[+m[5]] || ['Schulferien', 'School holidays', 'o'] };
+  }).filter(Boolean);
+  SF_CACHE.set(code, out); return out;
+}
+function sfHolName(h) { const [de, en, k, sq] = h.n; const l = uiLang(); return l === 'sq' ? (sq || SF_SQ[k] || SF_SQ.o) : l === 'en' ? en : de; }
+function sfLast(code) { const l = sfList(code); return l.length ? l[l.length - 1].b : ''; }
+function sfRegLand(code) { return SF_LAND[String(code).split('-')[0]] || ''; }
+function sfRegName(code) {
+  const r = sfOn() && SF_REG[code]; if (!r) return code;
+  if (code === 'XK' || code === 'LI' || code === 'LU') return landName(r[1]) || r[0];
+  const l = uiLang(); return l === 'en' ? (SF_EN[r[0]] || r[0]) : l === 'sq' ? (SF_SQN[r[0]] || r[0]) : r[0];
+}
+function sfRegSub(code) { const iso = sfRegLand(code); if (!iso || code === 'XK' || code === 'LI' || code === 'LU') return ''; return landName(iso); }
+function sfCities() {
+  if (SF_CITIES) return SF_CITIES;
+  const list = [];
+  const add = (n, la, lo, r) => { const k = pnorm(n).replace(/[^a-z0-9]+/g, ' ').trim(); if (k) list.push({ n, k, la, lo, r }); };
+  for (const [n, r] of Object.entries(SF_CITY_REG)) { const c = typeof REISE_CITIES !== 'undefined' && REISE_CITIES[n]; add(n, c ? c[0] : null, c ? c[1] : null, r); (c && c[2] ? c[2].split(' ') : []).filter(a => a.length > 3).forEach(a => add(a, c[0], c[1], r)); }
+  for (const [n, [la, lo, r]] of Object.entries(SF_EXTRA)) add(n, la, lo, r);
+  list.push(...[['zuerich', 'CH-ZH'], ['geneve', 'CH-GE'], ['bienne', 'CH-BE'], ['sitten', 'CH-VS-F'], ['freiburg', 'CH-FR'], ['neuenburg', 'CH-NE']].map(([k, r]) => ({ n: k, k, la: null, lo: null, r })));
+  list.sort((a, b) => b.k.length - a.k.length);
+  return (SF_CITIES = list);
+}
+/* Region einer Person aus Wohnort, Adresse oder Kartenpunkt (null, wenn unbekannt) */
+function sfRegionOf(p) {
+  if (!p || !sfOn()) return null;
+  const w = liveWhere(p); if (!w) return null;
+  const iso = w.iso || '';
+  if (iso === 'XKX') return 'XK'; if (iso === 'LIE') return 'LI'; if (iso === 'LUX') return 'LU';
+  const t = ' ' + pnorm([p.livePlace, p.address, w.place].filter(Boolean).join(' ')).replace(/[^a-z0-9]+/g, ' ') + ' ';
+  for (const c of sfCities()) if (t.includes(' ' + c.k + ' ') && (!iso || sfRegLand(c.r) === iso) && SF_DATA[c.r]) return c.r;
+  const g = geoPair(p.addressGeo);
+  if (g) {
+    let best = null, bd = 35;
+    for (const c of sfCities()) { if (c.la == null || (iso && sfRegLand(c.r) !== iso) || !SF_DATA[c.r]) continue; const d = reiseDist({ lat: g[0], lng: g[1] }, { lat: c.la, lng: c.lo }); if (d < bd) { bd = d; best = c.r; } }
+    if (best) return best;
+  }
+  return null;
+}
+function sfAge(p) { const b = parseIso(p && p.birthDate); if (!b || !b.y) return null; return ageAt(p.birthDate, isoOf(new Date())); }
+/* Überblick über die Wohnorte: Regionen mit Personen und Schulkindern, dazu wer ohne Region bleibt */
+function sfCensus() {
+  const reg = new Map(), noReg = new Map();
+  S.people.forEach(p => {
+    if (isDead(p)) return;
+    const r = sfRegionOf(p);
+    if (r) { const o = reg.get(r) || { n: 0, kids: 0, ppl: [] }; o.n++; o.ppl.push(p); const a = sfAge(p); if (a !== '' && a != null && a >= 4 && a <= 19) o.kids++; reg.set(r, o); return; }
+    const w = liveWhere(p); if (!w || !w.iso) return;
+    const o = noReg.get(w.iso) || { n: 0, ppl: [] }; o.n++; o.ppl.push(p); noReg.set(w.iso, o);
+  });
+  return { reg, noReg };
+}
+/* Auswahl ohne eigene Einstellung: eigene Region zuerst, dann wo Schulkinder wohnen (sonst wo die meisten wohnen) */
+function sfAuto() {
+  const { reg } = sfCensus();
+  const withKids = [...reg.entries()].filter(([, o]) => o.kids > 0);
+  const base = (withKids.length ? withKids : [...reg.entries()]).sort((a, b) => (b[1].kids - a[1].kids) || (b[1].n - a[1].n)).map(x => x[0]);
+  const me = P(myPersonId()), mine = me && sfRegionOf(me);
+  const list = mine ? [mine, ...base.filter(x => x !== mine)] : base;
+  return list.slice(0, 4);
+}
+function sfCustom() { try { const v = JSON.parse(LS.get('sfReg') || 'null'); return Array.isArray(v) ? v.filter(c => sfOn() && SF_DATA[c]).slice(0, SF_MAX) : null; } catch (e) { return null; } }
+function sfSel() { return sfCustom() || sfAuto(); }
+function sfColor(i) { return SF_COLORS[i % SF_COLORS.length]; }
+function sfOnDay(iso, sel) { const out = []; sel.forEach((c, i) => { const h = sfList(c).find(x => x.a <= iso && iso <= x.b); if (h) out.push({ c, i, h }); }); return out; }
+function sfFmt(a, b) {
+  const x = parseIso(a), y = parseIso(b); if (!x || !y) return '';
+  const showY = y.y !== new Date().getFullYear() || x.y !== y.y;
+  if (x.y === y.y && x.m === y.m) return `${uiLang() === 'de' ? x.d + '.' : x.d}–${dayMonth(y.d, y.m)}${showY ? ' ' + y.y : ''}`;
+  return `${dayMonth(x.d, x.m)}${x.y !== y.y ? ' ' + x.y : ''} – ${dayMonth(y.d, y.m)}${showY ? ' ' + y.y : ''}`;
+}
+function sfIcon() { return sv('<circle cx="12" cy="12" r="4"/><path d="M12 2.5V5M12 19v2.5M2.5 12H5M19 12h2.5M5.3 5.3l1.8 1.8M16.9 16.9l1.8 1.8M5.3 18.7l1.8-1.8M16.9 7.1l1.8-1.8"/>'); }
+function sfDaysTxt(n) { return wkL(`${n} ${n === 1 ? 'Tag' : 'Tage'}`, `${n} ${n === 1 ? 'ditë' : 'ditë'}`, `${n} ${n === 1 ? 'day' : 'days'}`); }
+function sfWeeksTxt(n) { const w = Math.round(n / 7); return n >= 12 ? wkL(`${w} Wochen`, `${w} javë`, `${w} weeks`) : sfDaysTxt(n); }
+/* Zeiten, in denen alle gewählten Regionen gleichzeitig Ferien haben (ab heute, so weit die Daten reichen) */
+function sfCommon(sel, from) {
+  if (sel.length < 2) return { full: [], best: null, until: '' };
+  const until = sel.map(sfLast).filter(Boolean).sort()[0] || '';
+  const full = [], part = [];
+  let run = null;
+  const d = new Date((from || isoOf(new Date())) + 'T12:00:00');
+  for (let i = 0; i < 800; i++) {
+    const iso = isoOf(d); if (!until || iso > until) break;
+    const on = sel.filter(c => sfList(c).some(h => h.a <= iso && iso <= h.b));
+    const key = on.length >= 2 ? on.join('|') : '';
+    if (run && run.key !== key) { (run.n === sel.length ? full : part).push(run); run = null; }
+    if (key && !run) run = { key, n: on.length, a: iso, b: iso, days: 0, regs: on };
+    if (run) { run.b = iso; run.days++; }
+    d.setDate(d.getDate() + 1);
+  }
+  if (run) (run.n === sel.length ? full : part).push(run);
+  const good = full.filter(r => r.days >= 3);
+  const best = good.length ? null : part.filter(r => r.days >= 3).sort((a, b) => (b.n - a.n) || (b.days - a.days))[0] || null;
+  return { full: good, best, until };
+}
+/* ---------- Anzeige im Familienkalender ---------- */
+function sfCellBars(on) { return on.length ? `<span class="mc-sf" aria-hidden="true">${on.map(o => `<i style="background:${sfColor(o.i)}"></i>`).join('')}</span>` : ''; }
+function sfDayRows(on) {
+  return on.map(o => `<button type="button" class="row" data-act="sf-set"><span class="av mc-ic sf-ic" style="--size:42px;--sf:${sfColor(o.i)}">${sfIcon()}</span><span class="meta"><span class="t" translate="no">${esc(sfHolName(o.h))}</span><span class="s" translate="no">${esc(sfRegName(o.c))} · ${esc(sfFmt(o.h.a, o.h.b))}</span></span></button>`).join('');
+}
+function sfBlockHtml(y, m, sel) {
+  if (!sel.length) {
+    return `<div class="sf-box"><p class="sf-none">${esc(wkL('Für die Schulferien fehlt der Wohnort (Kanton, Bundesland oder Land). Wähle die Ferien selbst.', 'Për pushimet e shkollës mungon vendbanimi (kantoni, landi ose shteti). Zgjidhi vetë pushimet.', 'To show school holidays, the app needs a place of residence (canton, state or country). Choose the holidays yourself.'))}</p><button type="button" class="chip" data-act="sf-set">${esc(wkL('Ferien wählen', 'Zgjidh pushimet', 'Choose holidays'))}</button></div>`;
+  }
+  const end = `${y}-${pad(m)}-${pad(new Date(y, m, 0).getDate())}`;
+  const legend = sel.map((c, i) => { const gap = sfLast(c) && sfLast(c) < end; return `<span class="sf-leg"><i style="background:${sfColor(i)}"></i><span translate="no">${esc(sfRegName(c))}</span>${gap ? `<small>${esc(wkL('noch nicht bekannt', 'ende pa u ditur', 'not known yet'))}</small>` : ''}</span>`; }).join('');
+  let common = '';
+  if (sel.length >= 2) {
+    const r = sfCommon(sel);
+    if (r.full.length) {
+      common = `<div class="sf-common"><b>${esc(wkL('Alle haben frei', 'Të gjithë kanë pushim', 'Everyone is off'))}</b>${r.full.slice(0, 3).map(x => `<button type="button" class="sf-go" data-sfgo="${x.a}"><span translate="no">${esc(sfFmt(x.a, x.b))}</span><small>${esc(sfWeeksTxt(x.days))}</small></button>`).join('')}</div>`;
+    } else if (r.best) {
+      common = `<div class="sf-common"><b>${esc(wkL('Nie alle gleichzeitig. Am meisten zusammen:', 'Kurrë të gjithë njëkohësisht. Më së shumti bashkë:', 'Never everyone at once. Most in common:'))}</b><button type="button" class="sf-go" data-sfgo="${r.best.a}"><span translate="no">${esc(sfFmt(r.best.a, r.best.b))}</span><small>${esc(r.best.regs.map(sfRegName).join(', '))} · ${esc(sfWeeksTxt(r.best.days))}</small></button></div>`;
+    } else if (r.until) {
+      common = `<div class="sf-common"><b>${esc(wkL('Bis', 'Deri', 'Until'))} <span translate="no">${esc(fmtDate(r.until, true))}</span> ${esc(wkL('haben nie alle gleichzeitig frei.', 'nuk kanë kurrë të gjithë pushim njëkohësisht.', 'no time when everyone is off.'))}</b></div>`;
+    }
+  }
+  return `<div class="sf-box"><div class="sf-legend">${legend}<button type="button" class="sf-edit" data-act="sf-set" aria-label="${esc(wkL('Ferien wählen', 'Zgjidh pushimet', 'Choose holidays'))}">${I.edit}</button></div>${common}</div>`;
+}
+/* ---------- Auswahl ---------- */
+function openSfSettings(onDone) {
+  const L = mkLayer('layer', 'sfset');
+  let custom = sfCustom();
+  const draw = () => {
+    const sel = custom || sfAuto(), { reg, noReg } = sfCensus();
+    const known = [...reg.entries()].sort((a, b) => b[1].n - a[1].n);
+    const row = (c, o) => {
+      const i = sel.indexOf(c), on = i >= 0, last = sfLast(c);
+      const who = o ? `${o.n} ${o.n === 1 ? wkL('Person', 'person', 'person') : wkL('Personen', 'persona', 'people')}${o.kids ? ` · ${o.kids} ${wkL(o.kids === 1 ? 'Schulkind' : 'Schulkinder', o.kids === 1 ? 'nxënës' : 'nxënës', o.kids === 1 ? 'school child' : 'school children')}` : ''}` : (sfRegSub(c) || '');
+      return `<label class="row sf-row"><input type="checkbox" data-sfc="${esc(c)}"${on ? ' checked' : ''}${!on && sel.length >= SF_MAX ? ' disabled' : ''}><span class="sf-dot" style="background:${on ? sfColor(i) : 'var(--line)'}"></span><span class="meta"><span class="t" translate="no">${esc(sfRegName(c))}${o && sfRegSub(c) ? ` <small>${esc(sfRegSub(c))}</small>` : ''}</span><span class="s">${esc(who)}${last ? ` · ${esc(wkL('bekannt bis', 'të njohura deri', 'known until'))} <span translate="no">${esc(fmtDate(last.slice(0, 7), true))}</span>` : ''}</span></span>${o ? `<span class="sf-faces">${o.ppl.slice(0, 3).map(p => avatar(p, 26)).join('')}</span>` : ''}</label>`;
+    };
+    const extra = sel.filter(c => !reg.has(c));
+    const lacking = [...noReg.entries()].map(([iso, o]) => {
+      const country = Object.keys(SF_LAND).find(k => SF_LAND[k] === iso);
+      const hasRegions = country && Object.keys(SF_REG).some(c => c.startsWith(country + '-'));
+      return `<li><span translate="no">${esc(landName(iso) || iso)}</span>: ${o.n} ${o.n === 1 ? wkL('Person', 'person', 'person') : wkL('Personen', 'persona', 'people')} – ${esc(hasRegions ? wkL('Ort fehlt, Kanton oder Bundesland unten wählen', 'mungon vendi, zgjidh kantonin ose landin më poshtë', 'town missing, pick the canton or state below') : wkL('für dieses Land sind noch keine Ferien in der App', 'për këtë shtet ende s’ka pushime në aplikacion', 'no holidays for this country in the app yet'))}</li>`;
+    }).join('');
+    const groups = {};
+    Object.keys(SF_REG).forEach(c => { const iso = sfRegLand(c); (groups[iso] = groups[iso] || []).push(c); });
+    const opts = Object.entries(groups).map(([iso, list]) => `<optgroup label="${esc(landName(iso) || iso)}">${list.filter(c => !sel.includes(c)).sort((a, b) => sfRegName(a).localeCompare(sfRegName(b))).map(c => `<option value="${esc(c)}">${esc(sfRegName(c))}</option>`).join('')}</optgroup>`).join('');
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>${esc(wkL('Schulferien', 'Pushimet e shkollës', 'School holidays'))}</h2></div>
+      <div class="layer-body narrow">
+        <p class="lead-note">${esc(wkL('Der Familienkalender zeigt die Schulferien dort, wo die Familie wohnt. Wählen kannst du bis zu sechs Regionen. Die Ferien sind in der App eingebaut, es wird nichts im Internet abgefragt.', 'Kalendari i familjes i tregon pushimet e shkollës aty ku jeton familja. Mund të zgjedhësh deri në gjashtë rajone. Pushimet janë brenda aplikacionit, nuk kërkohet asgjë në internet.', 'The family calendar shows the school holidays where the family lives. You can pick up to six regions. The holidays are built into the app; nothing is looked up online.'))}</p>
+        ${known.length ? `<h3 class="section-h">${esc(wkL('Wo die Familie wohnt', 'Ku jeton familja', 'Where the family lives'))}</h3><div class="card list">${known.map(([c, o]) => row(c, o)).join('')}</div>` : ''}
+        ${extra.length ? `<h3 class="section-h">${esc(wkL('Selbst gewählt', 'Të zgjedhura vetë', 'Added by you'))}</h3><div class="card list">${extra.map(c => row(c, null)).join('')}</div>` : ''}
+        ${lacking ? `<ul class="sf-lack">${lacking}</ul>` : ''}
+        <h3 class="section-h">${esc(wkL('Weitere Region', 'Rajon tjetër', 'Another region'))}</h3>
+        <div class="card sf-add"><select data-sfadd${sel.length >= SF_MAX ? ' disabled' : ''}><option value="">${esc(sel.length >= SF_MAX ? wkL('Höchstens sechs Regionen', 'Më së shumti gjashtë rajone', 'Six regions at most') : wkL('Kanton, Bundesland oder Land wählen …', 'Zgjidh kantonin, landin ose shtetin …', 'Choose a canton, state or country …'))}</option>${opts}</select></div>
+        ${custom ? `<button type="button" class="btn ghost block" data-act="sf-auto">${esc(wkL('Wieder automatisch aus den Wohnorten', 'Sërish automatikisht nga vendbanimet', 'Back to automatic (from where people live)'))}</button>` : `<p class="hint">${esc(wkL('Jetzt automatisch: zuerst dein eigener Wohnort, dann die Orte mit Schulkindern.', 'Tani automatikisht: së pari vendbanimi yt, pastaj vendet me nxënës.', 'Automatic now: your own place first, then the places with school children.'))}</p>`}
+        <p class="hint sf-src">${esc(wkL('Quellen: OpenHolidays (ODbL), kantonale Ferienpläne, Kosovo: Schulkalender des Bildungsministeriums (Klassen 1 bis 8). Stand', 'Burimet: OpenHolidays (ODbL), planet kantonale të pushimeve, Kosova: kalendari shkollor i MASHT-it (klasat 1 deri 8). Gjendja', 'Sources: OpenHolidays (ODbL), cantonal holiday plans, Kosovo: school calendar of the Ministry of Education (grades 1 to 8). As of'))} <span translate="no">${esc(fmtDate(SF_STAND, true))}</span>. ${esc(wkL('Ohne Gewähr; massgebend ist der Ferienplan der Schule. Die Ränder sind auf das Wochenende ergänzt.', 'Pa garanci; vendimtar është plani i shkollës. Fundjavat në skaje janë shtuar.', 'No guarantee; your school’s plan is what counts. Adjacent weekends are included.'))}</p>
+      </div>`;
+  };
+  const save = list => { custom = list.slice(0, SF_MAX); LS.set('sfReg', JSON.stringify(custom)); draw(); };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'sf-auto') { custom = null; LS.set('sfReg', 'null'); draw(); }
+  });
+  L.el.addEventListener('change', e => {
+    const c = e.target.closest('[data-sfc]');
+    if (c) { const sel = (custom || sfAuto()).slice(); const k = c.dataset.sfc; if (c.checked) { if (!sel.includes(k)) sel.push(k); } else sel.splice(sel.indexOf(k), 1); return save(sel); }
+    const a = e.target.closest('[data-sfadd]');
+    if (a && a.value) { const sel = (custom || sfAuto()).slice(); if (!sel.includes(a.value)) sel.push(a.value); return save(sel); }
+  });
+  L.onClose = () => { if (onDone) onDone(); };
+  pushLayer(L); draw();
+}
+
 /* ---------- Gezeichnete Bilder zu den Jahreszeiten (für Gartenarbeiten, in der App eingebaut) ---------- */
 const SEASONS = {
   lw: { n: ['Spätwinter', 'Fundi i dimrit', 'Late winter'], m: [2] },
@@ -16455,6 +16718,16 @@ function seasonImg(k, cls, ic) {
   return `<span class="sn-img sn-${k} ${cls || ''}" role="img" aria-label="${esc(seasonName(k))}"><svg viewBox="0 0 120 80" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${a}</svg>${ic ? `<span class="sn-ic" aria-hidden="true">${ic}</span>` : ''}</span>`;
 }
 function seasonImgMonth(m, cls, ic) { return seasonImg(seasonOf(m), cls, ic); }
+
+/* ---------- Schulferien: eingebaute Daten (erzeugt mit tools/mk_sfdata.py, nicht von Hand ändern) ----------
+ * Quelle: OpenHolidays API (openholidaysapi.org), Open Database License (ODbL); Ergänzungen 2027/28 für einzelne Kantone aus den kantonalen
+ * Ferienplänen (Stand November 2026); Kosovo: Schulkalender 2026/27 des MASHT (Klassen 1 bis 8).
+ * Pro Region: «JJMMTT+Tage.Name», Wochenenden am Rand schon dazugezählt. Es wird nichts im Internet abgefragt.
+ */
+const SF_NAMES = [["Sommerferien", "Summer holidays", "s"], ["Herbstferien", "Autumn holidays", "h"], ["Weihnachtsferien", "Christmas holidays", "w"], ["Frühlingsferien", "Spring holidays", "p"], ["Sportferien", "Sports holidays", "f"], ["Februarwoche", "February week", "f"], ["Fasnachtsferien", "Carnival holidays", "f"], ["Februarferien", "February holidays", "f"], ["Osterferien", "Easter holidays", "p"], ["Auffahrtsbrücke", "Ascension Bridge", "a"], ["Winterferien", "Winter break", "f"], ["Auffahrtsferien", "Ascension", "a"], ["Pfingstferien", "Whitsun holidays", "pf"], ["Frühjahrsferien", "Spring Holidays", "p"], ["Halbjahresferien", "Mid-Year Holidays", "f"], ["Tage nach dem 3. Oktober", "Days after the 3 of October", "o"], ["Fastnachtsferien", "Carnival Holidays", "f"], ["Semesterferien", "Semester Holidays", "f"], ["Allerheiligenferien", "All Saints Day Holidays", "h"], ["Karnevalsferien", "Carnival Holidays", "f"], ["Maiferien", "May Holidays", "m"], ["Herbstferien", "Autumn holidays", "h", "Pushimi vjeshtor"], ["Winterferien", "Winter holidays", "w", "Pushimi dimëror"], ["Frühlingsferien", "Spring holidays", "p", "Pushimi pranveror"], ["Sommerferien", "Summer holidays", "s", "Pushimi veror"]];
+const SF_REG = {"CH-AG": ["Aargau", "CHE"], "CH-AI": ["Appenzell Innerrhoden", "CHE"], "CH-AR": ["Appenzell Ausserrhoden", "CHE"], "CH-BE": ["Bern", "CHE"], "CH-BL": ["Basel-Landschaft", "CHE"], "CH-BS": ["Basel-Stadt", "CHE"], "CH-FR": ["Freiburg", "CHE"], "CH-GE": ["Genf", "CHE"], "CH-GL": ["Glarus", "CHE"], "CH-GR": ["Graubünden", "CHE"], "CH-JU": ["Jura", "CHE"], "CH-LU": ["Luzern", "CHE"], "CH-NE": ["Neuenburg", "CHE"], "CH-NW": ["Nidwalden", "CHE"], "CH-OW": ["Obwalden", "CHE"], "CH-SG": ["St. Gallen", "CHE"], "CH-SH": ["Schaffhausen", "CHE"], "CH-SO": ["Solothurn", "CHE"], "CH-SZ": ["Schwyz", "CHE"], "CH-TG": ["Thurgau", "CHE"], "CH-TI": ["Tessin", "CHE"], "CH-UR": ["Uri", "CHE"], "CH-VD": ["Waadt", "CHE"], "CH-VS-D": ["Oberwallis", "CHE"], "CH-VS-F": ["Unterwallis", "CHE"], "CH-ZG": ["Zug", "CHE"], "CH-ZH": ["Zürich", "CHE"], "DE-BW": ["Baden-Württemberg", "DEU"], "DE-BY": ["Bayern", "DEU"], "DE-BE": ["Berlin", "DEU"], "DE-BB": ["Brandenburg", "DEU"], "DE-HB": ["Bremen", "DEU"], "DE-HH": ["Hamburg", "DEU"], "DE-HE": ["Hessen", "DEU"], "DE-MV": ["Mecklenburg-Vorpommern", "DEU"], "DE-NI": ["Niedersachsen", "DEU"], "DE-NW": ["Nordrhein-Westfalen", "DEU"], "DE-RP": ["Rheinland-Pfalz", "DEU"], "DE-SL": ["Saarland", "DEU"], "DE-SN": ["Sachsen", "DEU"], "DE-ST": ["Sachsen-Anhalt", "DEU"], "DE-SH": ["Schleswig-Holstein", "DEU"], "DE-TH": ["Thüringen", "DEU"], "AT-B": ["Burgenland", "AUT"], "AT-K": ["Kärnten", "AUT"], "AT-NO": ["Niederösterreich", "AUT"], "AT-OO": ["Oberösterreich", "AUT"], "AT-S": ["Salzburg", "AUT"], "AT-ST": ["Steiermark", "AUT"], "AT-T": ["Tirol", "AUT"], "AT-V": ["Vorarlberg", "AUT"], "AT-W": ["Wien", "AUT"], "LI": ["Liechtenstein", "LIE"], "LU": ["Luxemburg", "LUX"], "NL-NO": ["Niederlande Nord", "NLD"], "NL-MI": ["Niederlande Mitte", "NLD"], "NL-ZU": ["Niederlande Süd", "NLD"], "BE-NL": ["Belgien (Flandern)", "BEL"], "BE-FR": ["Belgien (Wallonie, Brüssel)", "BEL"], "BE-DE": ["Belgien (Ostbelgien)", "BEL"], "XK": ["Kosovo", "XKX"]};
+const SF_DATA = {"CH-AG": "250719+23.0,250927+16.1,251220+16.2,260407+13.3,260718+23.0,260926+16.1,261219+13.2,270410+16.3,270717+23.0,271002+16.1,271224+17.2,280408+16.3,280722+23.0,280930+16.1,281227+12.2,290407+16.3,290721+23.0,290929+16.1,291222+16.2,300406+13.3,300720+23.0,300928+16.1,301221+16.2,310405+16.3,310719+23.0,310927+16.1,311220+12.2", "CH-AI": "250705+44.0,251004+16.1,251220+16.2,260213+10.4,260403+17.3,260704+44.0,261003+16.1,261219+16.2,270205+10.4,270410+16.3,270703+44.0,271002+16.1,271218+16.2,280408+16.3,280701+44.0", "CH-AR": "250705+37.0,251004+16.1,251220+16.2,260403+17.3,260704+37.0,261003+16.1,261219+16.2,270410+16.3,270710+37.0,271009+16.1,271218+16.2,280408+16.3,280708+37.0", "CH-BE": "250705+37.0,250920+23.1,251220+16.2,260131+9.5,260403+17.3,260704+37.0,260919+23.1,261225+17.2,270206+9.5,270410+16.3,270703+44.0,270925+23.1,271225+16.2", "CH-BL": "250628+44.0,250927+16.1,251220+16.2,260214+16.6,260328+16.3,260627+44.0,260926+16.1,261219+16.2,270206+16.6,270320+16.3,270703+44.0,271002+16.1,271218+16.2,280226+16.6,280408+16.3,280701+44.0,280930+16.1,281223+16.2,290210+16.6,290324+16.3,290630+44.0,290929+16.1,291222+16.2,300302+16.6,300413+16.3,300629+44.0,300928+16.1,301221+16.2,310222+16.6,310405+16.3,310628+44.0,310927+16.1,311220+16.2", "CH-BS": "250628+44.0,250927+16.1,251220+16.2,260214+16.6,260328+16.3,260627+44.0,260926+16.1,261219+16.2,270206+16.6,270320+16.3,270703+44.0,271002+16.1,271218+16.2,280216+26.6,280408+16.3,280701+44.0,280930+16.1,281223+16.2,290210+16.6,290324+16.3,290630+44.0,290929+16.1,291222+16.2,300302+16.6,300413+16.3,300629+44.0,300928+16.1,301221+16.2,310222+16.6,310405+16.3,310628+44.0,310927+16.1,311220+16.2", "CH-FR": "250704+55.0,251011+16.1,251220+16.2,260214+9.4,260403+17.3,260711+47.0,261010+16.1,261219+16.2,270206+9.4,270326+17.3,270710+47.0,271016+16.1,271218+16.2,280226+9.4,280414+17.3,280708+47.0", "CH-GE": "250628+51.0,251018+9.1,251220+16.2,260221+9.7,260403+17.8,260514+4.9,260627+51.0,261017+9.1,261224+18.2,270213+9.7,270326+17.8,270506+4.9,270703+54.0,271023+9.1,271224+17.2,280219+9.7,280413+11.8,280525+4.9,280701+54.0,281021+9.1,281223+16.2,290217+9.7,290329+11.8,290510+4.9,290630+54.0,291020+9.1,291222+16.2,300223+9.7,300418+11.8,300530+4.9,300629+54.0", "CH-GL": "250628+44.0,251004+16.1,251220+16.2,260124+9.4,260403+17.3,260627+44.0,261003+16.1,261224+18.2,270130+9.4,270401+18.3,270703+44.0,271009+16.1,271224+17.2,280129+9.4,280406+18.3,280701+44.0", "CH-GR": "251004+16.1,251101+9.1,251220+18.2,261010+16.1,261031+9.1,261223+15.2,271009+16.1,271223+14.2,281007+16.1,281223+16.2,291006+16.1,291222+16.2", "CH-JU": "250705+44.0,251004+16.1,251220+16.2,260214+9.10,260403+17.8,260514+4.11,260704+44.0,261003+16.1,261224+18.2,270213+9.10,270326+17.8,270506+4.11,270703+44.0,271009+16.1,271224+17.2,280219+9.10,280414+17.8,280525+4.11,280701+51.0", "CH-LU": "250705+44.0,250927+16.1,251220+16.2,260207+16.6,260403+17.3,260704+44.0,260926+16.1,261219+16.2,270130+16.6,270326+17.3,270703+44.0,270925+16.1,271218+16.2,280219+16.6,280414+17.3,280708+44.0", "CH-NE": "250705+44.0,251004+16.1,251220+16.2,260221+9.4,260403+17.3,260704+44.0,261003+16.1,261219+16.2,270227+9.4,270326+17.3,270703+44.0,271002+16.1,271223+18.2,280226+9.4,280408+16.3,280708+44.0", "CH-NW": "250705+44.0,250927+16.1,251220+16.2,260207+16.4,260403+17.3,260704+44.0,260926+16.1,261219+16.2,270130+16.4,270326+17.3,270703+44.0,270925+16.1,271218+16.2,280219+16.4,280414+17.3,280708+44.0", "CH-OW": "250705+44.0,250927+16.1,251224+14.2,260207+16.4,260403+17.3,260704+44.0,260925+17.1,261224+14.2,270130+16.4,270326+17.3,270703+44.0,270925+16.1,271224+14.2,280219+16.4,280414+17.3,280708+44.0", "CH-SG": "250705+37.0,250927+23.1,251220+16.2,260404+16.3,260704+37.0,260926+23.1,261219+16.2,270410+16.3,270710+37.0,271002+23.1,271218+16.2,280408+16.3,280708+37.0,280930+23.1,281223+16.2,290407+16.3,290707+37.0", "CH-SH": "250705+37.0,250927+23.1,251224+12.2,260124+16.4,260411+16.3,260704+37.0,260926+23.1,261224+11.2,270130+16.4,270417+16.3,270710+37.0,271002+23.1,271224+10.2,280129+16.4,280415+16.3,280708+37.0", "CH-SO": "250705+37.0,250927+23.1,251220+16.2,260131+16.10,260404+16.3,260704+37.0,260926+23.1,261219+16.2,270206+16.10,270402+24.3,270710+37.0,271002+23.1,271225+16.2,280205+16.10,280408+16.3,280708+37.0,280930+23.1,281223+16.2,290203+16.10,290407+16.3,290707+37.0,290929+23.1,291222+16.2,300202+16.10,300406+17.3,300706+37.0,300928+23.1,301221+16.2,310201+16.10,310405+16.3,310705+37.0", "CH-SZ": "250705+44.0,250927+16.1,251220+16.2,260221+9.4,260425+16.3,260704+37.0,260926+16.1,261225+13.2,270227+9.4,270501+16.3,270710+37.0,271002+16.1,271225+13.2", "CH-TG": "250705+37.0,251004+16.1,251220+16.2,260124+9.4,260403+17.3,260514+12.12,260704+37.0,261003+16.1,261219+16.2,270130+9.4,270326+17.3,270710+37.0,271009+16.1,271218+16.2,280129+9.4,280401+17.3,280708+37.0", "CH-TI": "250619+74.0,251101+9.1,251224+14.2,260214+9.4,260403+10.3,260618+74.0,261031+9.1,261224+14.2,270206+9.4,270326+10.3,270617+74.0,271030+9.1,271224+17.2,280226+9.4,280414+10.3,280615+76.0", "CH-UR": "250705+44.0,251004+16.1,251220+18.2,260228+9.4,260502+16.3,260704+44.0,261003+16.1,261224+18.2,270227+9.4,270501+17.3,270703+44.0,271002+16.1,271224+17.2,280219+16.4,280429+16.3", "CH-VD": "250628+51.0,251011+16.1,251220+16.2,260214+9.4,260403+17.3,260627+51.0,261010+16.1,261224+18.2,270206+9.4,270326+17.3,270703+51.0,271009+16.1,271224+17.2,280212+9.4,280414+17.3,280701+51.0", "CH-VS-D": "250628+51.0,251011+16.1,251220+16.2,260221+16.4,260509+9.3,260701+47.0,261010+16.1,261219+16.2", "CH-VS-F": "250619+63.0,251016+11.1,251220+16.2,260214+9.4,260403+10.3,260627+54.0,261015+11.1,261224+18.2,270206+9.4,270326+10.3,270626+54.0,271014+11.1,271223+18.2,280226+9.4,280414+10.3,280624+54.0", "CH-ZG": "250621+58.0,251004+16.1,251220+16.2,260131+16.4,260411+16.3,260514+4.11,260704+44.0,261003+16.1,261219+16.2,270206+16.4,270417+16.3,270506+4.11,270703+44.0,271002+17.1,271218+17.2,280205+16.4,280415+16.3,280525+4.11,280708+44.0,281007+16.1,281223+16.2,290203+16.4,290404+26.3,290510+4.11,290707+44.0,291006+16.1,291222+16.2,300202+16.4,300413+16.3,300530+4.11,300706+44.0", "CH-ZH": "250712+37.0,251004+16.1,251220+16.2,260403+4.8,260418+16.3,260711+37.0,261003+16.1,261219+16.2,270326+4.8,270424+16.3,270717+37.0,271009+16.1,271218+16.2,280414+17.8,280715+37.0,281007+16.1,281223+16.2,290330+4.8,290421+16.3,290714+37.0,291006+16.1,291222+16.2,300419+17.8,300713+37.0,301005+16.1,301221+16.2,310411+17.8,310712+37.0,311004+16.1,311220+16.2", "DE-BW": "250610+13.12,250731+46.0,251025+6.1,251220+17.2,260328+16.8,260526+13.12,260730+46.0,261024+9.1,261223+19.2,270330+6.8,270518+13.12,270729+46.0,271102+6.1,271223+18.2,280418+6.8,280606+13.12,280727+46.0,281028+9.1,281223+16.2,290324+16.8,290522+13.12,290726+46.0,291027+9.1,291222+16.2,300413+16.8,300611+13.12,300725+46.0", "DE-BY": "250610+13.12,250801+46.0,251101+9.1,251220+17.2,260214+9.13,260328+16.8,260526+13.12,260801+45.0,261031+9.1,261224+18.2,270206+9.13,270320+16.8,270518+13.12,270731+45.0,271102+6.1,271224+17.2,280226+9.13,280408+16.8,280606+13.12,280729+45.0,281028+9.1,281223+16.2,290210+9.13,290324+16.8,290522+13.12,290728+45.0,291027+9.1,291222+16.2,300302+9.13,300413+16.8,300611+13.12,300727+45.0", "DE-BE": "250724+46.0,251018+16.1,251220+16.2,260131+9.10,260328+16.8,260709+46.0,261017+16.1,261223+12.2,270130+9.10,270320+16.8,270518+2.12,270701+46.0,271009+16.1,271222+12.2,280129+9.10,280408+16.8,280601+4.12,280701+44.0,280930+16.1,281222+12.2,290127+9.10,290324+16.8,290522+6.12,290630+44.0,290929+16.1,291221+17.2,300202+9.10,300413+16.8,300704+46.0", "DE-BB": "250724+46.0,251018+16.1,251220+16.2,260131+9.10,260328+16.8,260709+46.0,261017+16.1,261223+12.2,270130+9.10,270320+16.8,270701+46.0,271009+16.1,271223+11.2,280129+9.10,280408+16.8,280629+46.0,280930+16.1,281222+12.2,290127+9.10,290324+16.8,290628+46.0,290929+16.1,291221+17.2,300202+9.10,300413+16.8,300704+46.0", "DE-HB": "250703+42.0,251011+16.1,251220+17.2,260131+4.14,260321+18.8,260702+42.0,261010+16.1,261223+19.2,270130+4.14,270320+16.8,270708+42.0,271016+16.1,271223+18.2,280129+4.14,280408+16.8,280720+42.0,281021+16.1,281227+12.2,290201+4.14,290317+18.8,290719+42.0,291004+4.15,291020+16.1,291221+17.2,300131+4.14,300406+18.8,300711+42.0", "DE-HH": "250724+42.0,251018+16.1,251217+19.2,260228+16.13,260509+9.12,260709+42.0,261017+16.1,261219+16.2,270227+16.13,270507+10.12,270701+42.0,271009+16.1,271218+16.2,280304+16.13,280520+9.12,280701+44.0,280930+16.1,281216+16.2,290303+16.13,290511+10.12,290630+44.0,290929+16.1,291221+17.2,300302+16.13,300518+9.12,300704+42.0", "DE-HE": "250705+44.0,251004+16.1,251220+23.2,260328+16.8,260627+44.0,261003+16.1,261223+21.2,270320+16.8,270626+44.0,271002+16.1,271223+20.2,280401+16.8,280701+44.0,281007+16.1,281227+19.2,290329+18.8,290714+44.0,291013+16.1,291222+23.2,300406+17.8,300720+44.0", "DE-MV": "250606+5.12,250726+44.0,251018+9.1,251220+16.2,260207+16.10,260328+12.8,260522+5.12,260711+44.0,261015+11.1,261219+16.2,270206+16.10,270324+12.8,270514+5.12,270703+44.0,271014+11.1,271222+14.2,280205+13.10,280412+12.8,280602+5.12,280624+44.0,281021+9.1,281222+12.2,290203+16.10,290328+12.8,290518+5.12,290616+44.0,291020+9.1,291221+17.2,300202+16.10,300417+12.8,300607+5.12,300629+44.0", "DE-NI": "250703+42.0,251011+16.1,251220+17.2,260131+4.14,260321+18.8,260702+42.0,261010+16.1,261223+19.2,270130+4.14,270320+16.8,270708+42.0,271016+16.1,271223+18.2,280129+4.14,280408+16.8,280720+42.0,281021+16.1,281227+12.2,290201+4.14,290317+18.8,290719+42.0,291004+4.15,291020+16.1,291221+17.2,300131+4.14,300406+18.8,300711+42.0", "DE-NW": "250712+46.0,251011+16.1,251220+18.2,260328+16.8,260718+46.0,261017+16.1,261223+15.2,270320+16.8,270717+46.0,271023+16.1,271224+17.2,280408+16.8,280708+46.0,281021+16.1,281221+18.2,290324+16.8,290630+46.0,291013+16.1,291220+18.2,300413+16.8,300622+46.0", "DE-RP": "250705+44.0,251011+16.1,251220+19.2,260328+16.8,260627+44.0,261003+16.1,261223+19.2,270320+16.8,270626+44.0,271002+16.1,271223+18.2,280408+16.8,280701+44.0,281007+16.1,281221+19.2,290324+16.8,290714+44.0,291020+16.1,291222+19.2,300413+18.8,300720+44.0", "DE-SL": "250705+41.0,251011+16.1,251220+16.2,260214+9.16,260407+13.8,260627+44.0,261003+16.1,261219+13.2,270206+9.16,270330+13.8,270626+44.0,271002+16.1,271218+16.2,280219+11.16,280412+12.8,280701+44.0,281007+16.1,281220+14.2,290210+9.16,290324+16.8,290522+6.12,290714+44.0,291020+16.1,291221+17.2,300223+11.16,300413+16.8,300720+44.0", "DE-SN": "250628+44.0,251004+16.1,251220+16.2,260207+16.10,260403+10.8,260704+44.0,261010+16.1,261223+12.2,270206+16.10,270326+10.8,270515+4.12,270710+44.0,271009+16.1,271223+11.2,280212+16.10,280414+10.8,280722+44.0,281021+16.1,281223+12.2,290203+16.10,290329+11.8,290519+4.12,290721+44.0,291020+16.1,291222+16.2,300216+16.10,300419+10.8,300608+4.12,300713+44.0", "DE-ST": "250628+44.0,251011+16.1,251220+17.2,260131+9.10,260328+9.8,260526+6.12,260704+44.0,261017+16.1,261219+16.2,270130+9.10,270320+9.8,270515+9.12,270710+44.0,271016+9.1,271218+16.2,280205+9.10,280408+16.8,280603+9.12,280722+44.0,281028+9.1,281221+13.2,290203+9.10,290324+9.8,290511+17.12,290721+44.0,291027+9.1,291221+17.2,300202+9.10,300406+16.8,300601+9.12,300713+44.0", "DE-SH": "250726+44.0,251011+20.1,251219+19.2,260326+18.8,260704+44.0,261003+23.1,261219+19.2,270330+13.8,270703+44.0,271002+23.1,271223+18.2,280401+16.8,280624+44.0,281007+24.1,281221+18.2,290323+17.8,290623+44.0,290928+24.1,291221+19.2,300406+16.8,300706+44.0,301005+23.1,301220+18.2,310328+14.8", "DE-TH": "250628+44.0,251004+16.1,251220+16.2,260214+9.10,260407+13.8,260704+44.0,261010+16.1,261223+12.2,270130+9.10,270320+16.8,270710+44.0,271009+16.1,271223+11.2,280205+9.10,280401+16.8,280722+44.0,281021+16.1,281223+16.2,290210+9.10,290324+16.8,290721+44.0,291020+16.1,291222+16.2,300209+9.10,300406+16.8,300713+44.0", "AT-B": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "AT-K": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-NO": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260131+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270130+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280205+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "AT-OO": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260214+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270213+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280219+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-S": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-ST": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260214+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270213+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280219+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-T": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-V": "250607+3.12,250705+65.0,251025+9.1,251224+14.2,260207+9.17,260328+10.8,260523+3.12,260711+65.0,261027+6.1,261224+14.2,270206+9.17,270320+10.8,270515+3.12,270710+65.0,271027+5.1,271224+14.2,280212+9.17,280408+10.8,280603+3.12,280708+65.0,281027+5.1,281223+16.2", "AT-W": "250607+3.12,250628+65.0,251025+9.1,251224+14.2,260131+9.17,260328+10.8,260523+3.12,260704+65.0,261027+6.1,261224+14.2,270130+9.17,270320+10.8,270515+3.12,270703+65.0,271027+5.1,271224+14.2,280205+9.17,280408+10.8,280603+3.12,280701+65.0,281027+5.1,281223+16.2", "LI": "250705+44.0,251004+16.1,251224+14.2,260214+9.4,260403+17.3,260704+44.0,261003+16.1,261224+14.2", "LU": "250716+61.0,251101+9.18,251220+16.2,260214+9.19,260328+16.8,260523+9.12,260716+61.0,261031+9.18,261219+16.2,270206+9.19,270327+16.8,270529+9.12,270716+61.0", "NL-NO": "250712+44.0,251018+9.1,251220+16.2,260221+9.13,260425+9.20,260704+44.0,261010+9.1,261219+16.2,270220+9.13,270424+9.20,270710+44.0,271016+9.1,271225+16.2,280219+9.13,280429+9.20,280715+44.0,281014+9.1,281223+16.2,290217+9.13,290428+9.20,290721+44.0,291020+9.1,291222+16.2,300216+9.13,300427+9.20,300720+44.0", "NL-MI": "250719+44.0,251018+9.1,251220+16.2,260214+9.13,260425+9.20,260718+44.0,261017+9.1,261219+16.2,270220+9.13,270424+9.20,270717+44.0,271016+9.1,271225+16.2,280226+9.13,280429+9.20,280708+44.0,281021+9.1,281223+16.2,290217+9.13,290428+9.20,290707+44.0,291020+9.1,291222+16.2,300223+9.13,300427+9.20,300713+44.0", "NL-ZU": "250705+44.0,251011+9.1,251220+16.2,260214+9.13,260425+9.20,260711+44.0,261017+9.1,261219+16.2,270213+37.13,270424+9.20,270724+44.0,271023+9.1,271225+16.2,280226+9.13,280429+9.20,280722+44.0,281021+9.1,281223+16.2,290210+37.13,290428+9.20,290714+44.0,291013+9.1,291222+16.2,300223+9.13,300427+9.20,300706+44.0", "BE-NL": "250701+62.0,251025+9.18,251220+16.2,260214+9.19,260404+16.13,260701+62.0,261031+9.18,261219+16.2,270206+9.19,270327+16.13,270701+62.0,271030+9.18,271225+16.2,280226+9.19,280401+17.13,280701+62.0,281028+9.18,281223+16.2,290210+9.19,290331+16.13,290630+65.0", "BE-FR": "250705+51.0,251018+16.18,251220+16.2,260214+16.19,260425+16.13,260704+51.0,261017+16.18,261219+16.2,270220+16.19,270424+16.13", "BE-DE": "250701+62.0,251025+9.18,251220+16.2,260214+9.19,260404+16.8,260701+62.0", "XK": "261028+5.21,261226+16.22,270403+9.23,270624+69.24"};
+const SF_STAND = '2026-11-29';
 
 /* ---------- Geschwister-Reihe: nach Alter nebeneinander, auch als Bild ---------- */
 function sibRow(p) { if (!p) return []; const s = siblingsOf(p); if (!s.length) return []; return [...s, p].sort(byBirth); }
