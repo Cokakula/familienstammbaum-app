@@ -105,4 +105,6 @@
     <string name="person_link_setup">Dieser Link öffnet eine Person im Stammbaum. Richte zuerst den Stammbaum mit deinem Einladungslink ein.</string>
     <string name="person_link_other">Dieser Link gehört zu einem anderen Stammbaum.</string>
     <string name="audio_failed">Die Sprachnachricht konnte nicht übernommen werden (höchstens 16 MB).</string>
+    <string name="cam_denied">Ohne Kamera-Erlaubnis kann die App den Code des Computers nicht scannen. Du kannst ihn auch eintippen.</string>
+    <string name="pair_setup">Dieser Code verbindet einen Computer mit deinem Stammbaum. Richte zuerst den Stammbaum auf diesem Handy ein.</string>
 </resources>

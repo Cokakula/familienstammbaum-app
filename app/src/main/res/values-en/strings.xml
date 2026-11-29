@@ -104,4 +104,6 @@
     <string name="person_link_setup">This link opens a person in the family tree. First set up the family tree with your invitation link.</string>
     <string name="person_link_other">This link belongs to a different family tree.</string>
     <string name="audio_failed">The voice message could not be taken over (16 MB at most).</string>
+    <string name="cam_denied">Without camera permission the app cannot scan the computer\'s code. You can type it in instead.</string>
+    <string name="pair_setup">This code connects a computer to your family tree. First set up the family tree on this phone.</string>
 </resources>

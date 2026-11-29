@@ -75,6 +75,7 @@ class MainActivity : AppCompatActivity() {
         const val ACTION_SETUP = "ch.familienstammbaum.app.SETUP"
         /** Die App zeigt die Webversion an: immer derselbe Stand wie im Browser */
         private const val WEB_HOST = "cokakula.github.io"
+        private val PAIR_LINK = Regex("""#(?:[^#]*&)?pc=([A-Za-z0-9_-]{80,100})""")
         private const val START_URL = "https://$WEB_HOST/familienstammbaum-app/"
         /** Nur einmal nach dem Update: bisherigen Zugang aus der früher eingebauten Oberfläche übernehmen */
         private const val ASSET_HOST = "appassets.androidplatform.net"
@@ -94,6 +95,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var prompt: BiometricPrompt
 
     @Volatile private var pendingPerson: String? = null
+    @Volatile private var pendingPair: String? = null
     @Volatile private var pendingAudio: String? = null
     @Volatile private var pendingBackup = false
     @Volatile private var pendingNews: String? = null
@@ -157,6 +159,15 @@ class MainActivity : AppCompatActivity() {
         pendingWebPerm = null
         if (req != null) {
             if (granted) req.grant(arrayOf(PermissionRequest.RESOURCE_AUDIO_CAPTURE)) else { req.deny(); Toast.makeText(this, Lang.ctx(this).getString(R.string.mic_denied), Toast.LENGTH_LONG).show() }
+        }
+    }
+
+    /* Kamera nur zum Scannen des Codes beim «Computer verbinden» */
+    private val askCam = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        val req = pendingWebPerm
+        pendingWebPerm = null
+        if (req != null) {
+            if (granted) req.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE)) else { req.deny(); Toast.makeText(this, Lang.ctx(this).getString(R.string.cam_denied), Toast.LENGTH_LONG).show() }
         }
     }
 
@@ -349,6 +360,13 @@ class MainActivity : AppCompatActivity() {
                 Toast.makeText(this, Lang.ctx(this).getString(R.string.no_link_in_text), Toast.LENGTH_LONG).show()
             }
             Intent.ACTION_VIEW -> {
+                /* Code eines Computers mit der Kamera-App gescannt: …/familienstammbaum-app/#pc=<Schlüssel> */
+                val ds = intent.dataString.orEmpty()
+                val pc = PAIR_LINK.find(ds)?.groupValues?.get(1)
+                if (pc != null && Uri.parse(ds).host == WEB_HOST) {
+                    if (Prefs.exec(this) == null) { Toast.makeText(this, Lang.ctx(this).getString(R.string.pair_setup), Toast.LENGTH_LONG).show(); showSetup(); return }
+                    pendingPair = pc; showWeb(true); return
+                }
                 val link = intent.dataString?.let { Links.extract(it) }
                 if (link != null) { if (!openPersonLink(link)) useLink(link); return }
                 if (initial || web.visibility != View.VISIBLE) { if (Prefs.exec(this) != null) showWeb(initial) else showSetup() }
@@ -553,6 +571,8 @@ class MainActivity : AppCompatActivity() {
             Prefs.pending(ctx)?.let { o.put("link", it) }
             pendingPerson?.let { o.put("person", it) }
             pendingPerson = null
+            pendingPair?.let { o.put("pair", it) }
+            pendingPair = null
             if (pendingAudio != null) o.put("audio", true)
             if (pendingBackup) { o.put("backup", true); pendingBackup = false }
             pendingNews?.let { o.put("news", it) }
@@ -637,6 +657,7 @@ class MainActivity : AppCompatActivity() {
             Thread { try { respond(id, true, Net.post(url, body)) } catch (e: Exception) { respond(id, false, e.message ?: "Fehler") } }.start()
         }
         @JavascriptInterface fun httpAny(): Boolean = true
+        @JavascriptInterface fun cameraOk(): Boolean = true
         @JavascriptInterface fun shareText(text: String) { if (!ours()) return;
             runOnUiThread {
                 internalNav = true
@@ -812,17 +833,24 @@ class MainActivity : AppCompatActivity() {
                 return true
             }
 
-            /* Mikrofon nur für die eigene Webseite, nach Rückfrage bei Android */
+            /* Mikrofon (Sprachaufnahmen) oder Kamera (Code scannen) nur für die eigene Webseite, nach Rückfrage bei Android */
             override fun onPermissionRequest(request: PermissionRequest) {
                 runOnUiThread {
                     val audio = PermissionRequest.RESOURCE_AUDIO_CAPTURE
-                    if (request.origin.host != WEB_HOST || !request.resources.contains(audio)) { request.deny(); return@runOnUiThread }
-                    if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.RECORD_AUDIO) == PackageManager.PERMISSION_GRANTED) {
-                        request.grant(arrayOf(audio))
+                    val video = PermissionRequest.RESOURCE_VIDEO_CAPTURE
+                    val res = request.resources
+                    if (request.origin.host != WEB_HOST) { request.deny(); return@runOnUiThread }
+                    val (perm, grant) = when {
+                        res.contains(audio) && !res.contains(video) -> Manifest.permission.RECORD_AUDIO to audio
+                        res.contains(video) && !res.contains(audio) -> Manifest.permission.CAMERA to video
+                        else -> { request.deny(); return@runOnUiThread }
+                    }
+                    if (ContextCompat.checkSelfPermission(this@MainActivity, perm) == PackageManager.PERMISSION_GRANTED) {
+                        request.grant(arrayOf(grant))
                     } else {
                         pendingWebPerm?.deny()
                         pendingWebPerm = request
-                        askMic.launch(Manifest.permission.RECORD_AUDIO)
+                        if (grant == video) askCam.launch(perm) else askMic.launch(perm)
                     }
                 }
             }
