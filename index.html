@@ -2582,6 +2582,32 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 :root[data-style="bento"] .seg6{border:0;background:var(--surface);border-radius:20px}
 :root[data-style="bento"] .seg6 button[aria-pressed="true"]{background:var(--ink);color:var(--bg)}
 :root[data-style="bento"] .seg6 button[aria-pressed="true"] .ic{color:var(--bg)}
+
+/* Menü: oben suchen und «Oft benutzt», darunter Bereiche zum Aufklappen, Sprache und Stammbaum unten */
+.mn-quick{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 16px}
+.mn-quick .mn-chip{width:100%;min-width:0;justify-content:flex-start;border-radius:14px;padding:11px 12px;white-space:normal;text-align:left;line-height:1.2;min-height:52px}
+.mn-quick .mn-chip span{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mn-acc{display:flex;flex-direction:column;gap:8px;margin:0 0 18px}
+.mn-ag{border-radius:16px;background:var(--surface);box-shadow:0 0 0 1px var(--line);overflow:hidden;scroll-margin:12px}
+.mn-ag.open{box-shadow:0 0 0 1.5px var(--accent)}
+.mn-ah{display:flex;align-items:center;gap:12px;width:100%;min-height:64px;padding:12px 14px;border:0;background:none;color:var(--ink);font:inherit;text-align:left;cursor:pointer}
+.mn-ah>.ic{width:24px;height:24px;color:var(--accent);flex:none}
+.mn-at{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.mn-at b{font-size:1rem;line-height:1.2}
+.mn-at small{font-size:.78rem;color:var(--muted);line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mn-chev{flex:none;display:grid;place-items:center}.mn-chev .ic{width:20px;height:20px;color:var(--muted);transition:transform .2s}
+.mn-ag.open .mn-chev .ic{transform:rotate(180deg)}
+.mn-ah .mn-badge{position:static;flex:none}.mn-ah .mn-dot{flex:none}
+.mn-ai{display:grid;grid-template-columns:1fr 1fr;gap:6px;padding:0 10px 12px}
+.mn-ai[hidden]{display:none}
+.mn-ai .opt{display:flex;align-items:center;gap:8px;min-height:54px;margin:0;padding:9px 10px;border-radius:12px;background:var(--surface-2);font-size:.88rem;line-height:1.2;text-align:left}
+.mn-ai .opt span{min-width:0;overflow-wrap:anywhere}
+.mn-ai .opt .ic,.mn-ai .opt .opt-ic{flex:none;width:20px;height:20px;color:var(--accent)}
+.mn-ai .mn-badge{position:static;margin-left:auto}
+.mn-foot{margin:0 0 8px}
+.mn-foot .mn-tree{margin:0 0 10px}
+.mn-tree-r{display:flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;font-size:.86rem;flex:none}
+.mn-foot .lang-sw{margin:0 0 10px;max-width:none}
 /* Nachttisch-Modus */
 .layer.ns{background:#0d0f0e;color:#f1efe8;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ns-wrap{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));transition:transform 2s ease}
@@ -12483,22 +12509,24 @@ function lupeEnd(open) {
  */
 const ICN_GEAR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 2.8v2.6M12 18.6v2.6M21.2 12h-2.6M5.4 12H2.8M18.5 5.5l-1.8 1.8M7.3 16.7l-1.8 1.8M18.5 18.5l-1.8-1.8M7.3 7.3 5.5 5.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="12" r="6.6" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
 const MENU_GROUPS = [
-  { k: 'disc', n: ['Entdecken', 'Zbulo', 'Discover'], s: ['Fragen, Neuigkeiten, Chronik', 'Pyetje, të reja, kronika', 'Questions, news, chronicle'], ic: () => I.spark,
-    items: ['askq', 'kin', 'relgrid', 'viewas', 'welcome', 'news', 'otd', 'chron', 'year', 'fstory', 'stats', 'thennow', 'life', 'ttravel'] },
+  { k: 'neu', n: ['Neu und Pinnwand', 'Të reja dhe muri', 'News and board'], s: ['Was ist neu, Beiträge, Rückblick', 'Çka ka të re, postime, retrospektivë', 'What\'s new, posts, review'], ic: () => I.spark,
+    items: ['news', 'pin', 'otd', 'chron', 'year'] },
+  { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
+    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'fis', 'fstory', 'stats', 'ttravel'] },
+  { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
+    items: ['ask', 'mg', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
+  { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
+    items: ['mcal', 'events', 'chores', 'calls', 'bdn', 'round', 'fest', 'hol', 'wichtel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'graves', 'htour'] },
-  { k: 'anc', n: ['Ahnen und Namen', 'Paraardhësit dhe emrat', 'Ancestors and names'], s: ['Ahnentafel, Fis, Lücken', 'Tabela e paraardhësve, fisi, boshllëqet', 'Ancestor chart, Fis, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'fis', 'names', 'namelex', 'gaps', 'dupes', 'dupph', 'flink', 'health'] },
-  { k: 'mem', n: ['Erinnerungen', 'Kujtimet', 'Memories'], s: ['Erzählen, Morgengruss, Pinnwand', 'Tregime, përshëndetja e mëngjesit, muri', 'Stories, morning greeting, board'], ic: () => I.mic,
-    items: ['pin', 'ask', 'mg', 'recipes', 'sky', 'nightstand'] },
-  { k: 'fest', n: ['Feste und Kalender', 'Festat dhe kalendari', 'Celebrations and calendar'], s: ['Treffen, Feiertage, Kalender', 'Takime, festa, kalendari', 'Gatherings, holidays, calendar'], ic: () => I.party,
-    items: ['mcal', 'events', 'round', 'fest', 'calls', 'chores', 'hol', 'wichtel'] },
+  { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'names', 'namelex', 'dupes', 'flink', 'health'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
-    items: ['words', 'kidbook', 'relgrid', 'edu', 'quiz'] },
-  { k: 'print', n: ['Ausdrucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
+    items: ['words', 'kidbook', 'quiz', 'edu', 'relgrid'] },
+  { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
-  { k: 'set', n: ['Einstellungen', 'Cilësimet', 'Settings'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
-    items: ['glossary', 'bdn', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
+  { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
+    items: ['glossary', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
 const MENU_KEYS = { nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
@@ -12544,15 +12572,22 @@ function menuTilesInit(el) {
   const t = curTree();
   const trees = [...list.querySelectorAll('.opt[data-v^="tree:"], .opt[data-v="new"]')].map(b => b.outerHTML).join('');
   const chips = menuTop(avail).map(v => { const b = src(v); return b ? `<button type="button" class="mn-chip" data-v="${esc(v)}">${(b.querySelector('svg, .opt-ic') || { outerHTML: '' }).outerHTML}<span>${esc(titleOf(b))}</span></button>` : ''; }).join('');
-  box.innerHTML = `${langSwitch('v')}
+  const subOf = g => { const t = g.list.slice(0, 3).map(v => v === 'bkmenu' ? wkL('Sicherung', 'Kopja rezervë', 'Backup') : (src(v) ? titleOf(src(v)) : '')).filter(Boolean); return t.join(' · ') + (g.list.length > 3 ? ` · +${g.list.length - 3}` : ''); };
+  box.innerHTML = `
     <div class="mn-home">
-      ${t ? `<button type="button" class="mn-tree" data-mtree aria-expanded="false"><span><b translate="no">${esc(t.name || 'Ohne Namen')}</b><small>${wkL('Stammbaum wechseln oder neu anlegen', 'Ndrysho trungun ose krijo të ri', 'Switch family tree or create one')}</small></span>${I.chevD}</button>
-      <div class="mn-trees" hidden>${trees}</div>` : `<div class="mn-trees">${trees}</div>`}
-      <label class="mn-search">${I.search}<input type="search" placeholder="${esc(wkL('Was suchst du? z. B. Poster, Sicherung', 'Çka po kërkon? p.sh. poster, kopje', 'What are you looking for? e.g. poster, backup'))}" aria-label="${esc(wkL('Im Menü suchen', 'Kërko në menu', 'Search the menu'))}" autocomplete="off" enterkeyhint="search"></label>
+      <label class="mn-search">${I.search}<input type="search" placeholder="${esc(wkL('Was suchst du? z. B. Poster, Sicherung', 'Çka po kërkon? p.sh. poster, kopje', 'What are you looking for? e.g. poster, backup'))}" aria-label="${esc(wkL('Funktion suchen', 'Kërko funksionin', 'Search features'))}"></label>
       <div class="mn-res" hidden></div>
       <div class="mn-main">
-        ${chips ? `<div class="dlg-sec mn-sec">${wkL('Oft benutzt', 'Të përdorura shpesh', 'Used often')}</div><div class="mn-chips">${chips}</div>` : ''}
-        <div class="mn-grid">${groups.map((g, i) => `<button type="button" class="mn-tile mn-t${i + 1}" data-mg="${g.k}">${g.ic()}<b>${esc(ml(g.n))}</b><small>${esc(ml(g.s))}</small>${g.k === 'disc' && nNews ? `<i class="mn-badge">${nNews}</i>` : ''}${g.k === 'set' && avail.has('backup') && backupDue() ? '<i class="mn-dot"></i>' : ''}</button>`).join('')}</div>
+        ${chips ? `<div class="dlg-sec mn-sec">${wkL('Oft benutzt', 'Të përdorura shpesh', 'Used often')}</div><div class="mn-quick">${chips}</div>` : ''}
+        <div class="dlg-sec mn-sec">${wkL('Alle Bereiche', 'Të gjitha pjesët', 'All sections')}</div>
+        <div class="mn-acc">${groups.map(g => `<div class="mn-ag" data-ag="${g.k}"><button type="button" class="mn-ah" data-mg="${g.k}" aria-expanded="false">${g.ic()}<span class="mn-at"><b>${esc(ml(g.n))}</b><small>${esc(subOf(g))}</small></span>${g.k === 'neu' && nNews ? `<i class="mn-badge">${nNews}</i>` : ''}${g.k === 'set' && backupDue() ? '<i class="mn-dot"></i>' : ''}<span class="mn-chev">${I.chevD}</span></button>
+          <div class="mn-ai" hidden>${g.list.map(v => item(v, v === 'news' && nNews ? `<i class="mn-badge">${nNews}</i>` : '')).join('')}</div></div>`).join('')}</div>
+        <div class="mn-foot">
+          ${t ? `<button type="button" class="mn-tree" data-mtree aria-expanded="false"><span><small>${wkL('Stammbaum', 'Trungu', 'Family tree')}</small><b translate="no">${esc(t.name || 'Ohne Namen')}</b></span><span class="mn-tree-r">${wkL('Wechseln', 'Ndrysho', 'Switch')}${I.chevD}</span></button>
+          <div class="mn-trees" hidden>${trees}</div>` : `<div class="mn-trees">${trees}</div>`}
+          <div class="dlg-sec mn-sec">${wkL('Sprache', 'Gjuha', 'Language')}</div>
+          ${langSwitch('v')}
+        </div>
         <div class="storage">${I.check} ${wkL('Ende-zu-Ende-verschlüsselt', 'I enkriptuar skaj më skaj', 'End-to-end encrypted')}</div>
         <button type="button" class="mn-switch" data-mview="list">${I.menu}<span>${wkL('Alle Funktionen als Liste', 'Të gjitha funksionet si listë', 'All features as a list')}</span></button>
         <button type="button" class="opt muted" data-v="__cancel">${wkL('Schliessen', 'Mbyll', 'Close')}</button>
@@ -12585,7 +12620,14 @@ function menuTilesInit(el) {
   q.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); e.stopPropagation(); const f = res.querySelector('[data-v]'); if (f && !res.hidden) f.click(); } });
   el.addEventListener('click', e => {
     const b = e.target.closest('[data-mg],[data-mback],[data-mtree],[data-mview]'); if (!b) return;
-    if (b.dataset.mg) return showGroup(b.dataset.mg);
+    if (b.dataset.mg) {
+      const ag = b.closest('.mn-ag'); if (!ag) return showGroup(b.dataset.mg);
+      const open = b.getAttribute('aria-expanded') !== 'true';
+      box.querySelectorAll('.mn-ag').forEach(x => { const h = x.querySelector('.mn-ah'), it = x.querySelector('.mn-ai'); h.setAttribute('aria-expanded', 'false'); it.hidden = true; x.classList.remove('open'); });
+      if (open) { b.setAttribute('aria-expanded', 'true'); ag.querySelector('.mn-ai').hidden = false; ag.classList.add('open'); S.mnOpen = b.dataset.mg; requestAnimationFrame(() => { try { ag.scrollIntoView({ block: 'nearest', behavior: reduced ? 'auto' : 'smooth' }); } catch (err) {} }); }
+      else S.mnOpen = null;
+      return;
+    }
     if (b.hasAttribute('data-mback')) return back();
     if (b.hasAttribute('data-mtree')) { const tr = box.querySelector('.mn-trees'); tr.hidden = !tr.hidden; b.setAttribute('aria-expanded', String(!tr.hidden)); return; }
     if (b.dataset.mview) { LS.set('menuView', b.dataset.mview); root.dataset.view = b.dataset.mview; back(); if (panel) panel.scrollTop = 0; }
