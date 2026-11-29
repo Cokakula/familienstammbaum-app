@@ -2490,6 +2490,80 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .gin-note{font-size:.88rem;color:var(--muted)}
 .gin-wx{margin:4px 2px 0}
 .gin-foot{margin-top:14px}
+
+/* ---------- Stile 118, 120, 121, 125 (über den Farben, darum mit hoher Gewichtung) ---------- */
+.st-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px}
+.st-b{display:flex;flex-direction:column;align-items:flex-start;gap:2px;padding:8px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);text-align:left;color:var(--ink)}
+.st-b[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
+.st-prev{position:relative;display:block;width:100%;height:58px;border-radius:9px;background:var(--sb);overflow:hidden;margin-bottom:4px;border:1px solid rgba(0,0,0,.06)}
+.st-prev b{position:absolute;left:10px;top:6px;font-size:24px;font-weight:500;color:var(--sa)}
+.st-prev i{position:absolute;right:10px;height:6px;border-radius:3px;background:var(--sa);opacity:.85}
+.st-prev i:nth-of-type(1){top:14px;width:42px}.st-prev i:nth-of-type(2){top:26px;width:30px;opacity:.45}.st-prev i:nth-of-type(3){top:38px;width:36px;opacity:.25}
+.st-galerie .st-prev b{color:#F4F4F2}.st-galerie .st-prev i{background:#E8C27A}
+.st-n{font-weight:600;font-size:.9rem}.st-b small{font-size:.74rem;color:var(--muted);line-height:1.25}
+.st-off{opacity:.55}
+
+/* 118 · Papier und Serif */
+:root:not(#_)[data-style="papier"]{--bg:#F5F0E6;--surface:#FBF8F1;--surface-2:#F1EADC;--ink:#2A241D;--muted:#76695A;--line:#E2D7C3;--accent:#8B5E34;--accent-ink:#FFFFFF;--accent-soft:#EEE1CB;--warm:#8B5E34;--warm-soft:#F0E2CA;--branch:#C6B395;--av-s:24%;--av-l:84%;--shadow:none;--font-display:"Fraunces",Georgia,serif;--r:10px}
+:root:not(#_)[data-style="papier"][data-theme="dark"]{--bg:#1A1714;--surface:#231F1B;--surface-2:#2B2621;--ink:#EFE7DA;--muted:#AE9F8E;--line:#3A332C;--accent:#DDAE74;--accent-ink:#1A1714;--accent-soft:#3A2D20;--warm:#DDAE74;--warm-soft:#3A2D20;--branch:#6E5F4E;--av-s:20%;--av-l:28%}
+@media (prefers-color-scheme: dark){:root:not(#_)[data-style="papier"]:not([data-theme="light"]){--bg:#1A1714;--surface:#231F1B;--surface-2:#2B2621;--ink:#EFE7DA;--muted:#AE9F8E;--line:#3A332C;--accent:#DDAE74;--accent-ink:#1A1714;--accent-soft:#3A2D20;--warm:#DDAE74;--warm-soft:#3A2D20;--branch:#6E5F4E;--av-s:20%;--av-l:28%}}
+:root[data-style="papier"] .card{box-shadow:none;border:1px solid var(--line)}
+:root[data-style="papier"] .section-h{font-family:var(--font-display);font-style:italic;font-weight:400;font-size:1.02rem;text-transform:none;letter-spacing:0;color:var(--muted)}
+:root[data-style="papier"] .tabs{background:var(--bg)}
+:root[data-style="papier"] .tabs button[aria-current="page"] .pill{background:transparent;box-shadow:inset 0 -2px 0 var(--accent);border-radius:0}
+:root[data-style="papier"] .btn,:root[data-style="papier"] .mini-btn,:root[data-style="papier"] .chip{border-radius:10px}
+:root[data-style="papier"] .tree-title span,:root[data-style="papier"] .hero h1{font-weight:500;letter-spacing:-.01em}
+
+/* 120 · Dunkle Galerie (immer dunkel) */
+:root:not(#_)[data-style="galerie"]{--bg:#0E0E0F;--surface:#18181A;--surface-2:#202023;--ink:#F4F4F2;--muted:#9C9C98;--line:#2A2A2D;--accent:#E8C27A;--accent-ink:#1A1408;--accent-soft:#2D2718;--warm:#E8C27A;--warm-soft:#2D2718;--branch:#4A4A4E;--av-s:10%;--av-l:26%;--shadow:none;--font-display:"Instrument Serif",Georgia,serif;--r:16px;color-scheme:dark}
+:root[data-style="galerie"] .card{box-shadow:none;border:1px solid var(--line)}
+:root[data-style="galerie"] .tree-title span{font-size:1.75rem;font-weight:400}
+:root[data-style="galerie"] .hero h1{font-size:2.4rem;font-weight:400}
+:root[data-style="galerie"] .section-h{letter-spacing:.12em;font-weight:600;color:#8A8A86}
+:root[data-style="galerie"] .tabs{background:#0E0E0F;border-top-color:#1E1E20}
+:root[data-style="galerie"] .tabs button[aria-current="page"]{color:var(--ink)}
+:root[data-style="galerie"] .tabs button[aria-current="page"] .pill{background:#26262A}
+:root[data-style="galerie"] .btn{border-color:#34343A}
+
+/* 121 · Kosovo modern: Nachtblau und Gold */
+:root:not(#_)[data-style="kosovo"]{--bg:#F6F5F1;--surface:#FFFFFF;--surface-2:#F0EEE7;--ink:#0E2147;--muted:#5C6885;--line:#E2E0D6;--accent:#0E2147;--accent-ink:#FFFFFF;--accent-soft:#E3E8F3;--warm:#A9822C;--warm-soft:#F4ECD8;--branch:#AFB7CC;--av-s:30%;--av-l:88%;--shadow:0 1px 0 rgba(14,33,71,.05),0 2px 10px rgba(14,33,71,.05);--font-display:"Fraunces",Georgia,serif;--r:12px}
+:root:not(#_)[data-style="kosovo"][data-theme="dark"]{--bg:#091226;--surface:#101B35;--surface-2:#15223F;--ink:#EEF1F8;--muted:#9EA9C6;--line:#22304F;--accent:#D9B45A;--accent-ink:#0A1328;--accent-soft:#1D2A47;--warm:#D9B45A;--warm-soft:#2C2A22;--branch:#3C4C70;--av-s:30%;--av-l:26%}
+@media (prefers-color-scheme: dark){:root:not(#_)[data-style="kosovo"]:not([data-theme="light"]){--bg:#091226;--surface:#101B35;--surface-2:#15223F;--ink:#EEF1F8;--muted:#9EA9C6;--line:#22304F;--accent:#D9B45A;--accent-ink:#0A1328;--accent-soft:#1D2A47;--warm:#D9B45A;--warm-soft:#2C2A22;--branch:#3C4C70;--av-s:30%;--av-l:26%}}
+:root[data-style="kosovo"] .top{box-shadow:inset 0 -2px 0 var(--warm)}
+:root[data-style="kosovo"] .section-h{color:var(--warm)}
+:root[data-style="kosovo"] .tree-title span{font-weight:500;letter-spacing:-.01em}
+:root[data-style="kosovo"] .tabs button[aria-current="page"] .pill{background:var(--accent-soft);box-shadow:inset 0 -2px 0 var(--warm)}
+
+/* 125 · Bento: Kacheln */
+:root:not(#_)[data-style="bento"]{--bg:#EFEDE8;--surface:#FFFFFF;--surface-2:#F6F5F2;--ink:#1E2320;--muted:#6C726C;--line:#E2DFD8;--accent:#1E2320;--accent-ink:#FFFFFF;--accent-soft:#DDE6D5;--warm:#7A5A2E;--warm-soft:#EDE3D2;--branch:#B9BDB5;--av-s:14%;--av-l:86%;--shadow:none;--font-display:"Inter Tight",system-ui,sans-serif;--r:22px;--bt-a:#DDE6D5;--bt-b:#ECE2D3;--bt-c:#E3E6EC}
+:root:not(#_)[data-style="bento"][data-theme="dark"]{--bg:#141614;--surface:#1E211E;--surface-2:#252925;--ink:#EEF0EC;--muted:#9EA59E;--line:#2D312D;--accent:#DDE6D5;--accent-ink:#141614;--accent-soft:#2A3328;--warm:#D9B98A;--warm-soft:#2E2820;--branch:#454B45;--av-s:10%;--av-l:28%;--bt-a:#233027;--bt-b:#2E2820;--bt-c:#22262E}
+@media (prefers-color-scheme: dark){:root:not(#_)[data-style="bento"]:not([data-theme="light"]){--bg:#141614;--surface:#1E211E;--surface-2:#252925;--ink:#EEF0EC;--muted:#9EA59E;--line:#2D312D;--accent:#DDE6D5;--accent-ink:#141614;--accent-soft:#2A3328;--warm:#D9B98A;--warm-soft:#2E2820;--branch:#454B45;--av-s:10%;--av-l:28%;--bt-a:#233027;--bt-b:#2E2820;--bt-c:#22262E}}
+:root[data-style="bento"] .card{box-shadow:none}
+:root[data-style="bento"] .tree-title span,:root[data-style="bento"] .hero h1{font-weight:600;letter-spacing:-.025em}
+:root[data-style="bento"] .section-h{text-transform:none;letter-spacing:-.01em;font-size:1rem;font-weight:700;color:var(--ink)}
+:root[data-style="bento"] .tabs{margin:0 10px max(8px,env(safe-area-inset-bottom));padding-bottom:0;border:0;border-radius:26px;background:var(--surface)}
+:root[data-style="bento"] .tabs button[aria-current="page"] .pill{background:var(--ink);color:var(--bg)}
+:root[data-style="bento"] .mp-wrap{background:var(--surface);border-radius:22px;padding:6px 12px 8px}
+:root[data-style="bento"] .hstack .hs-track{display:grid;grid-template-columns:1fr 1fr;gap:10px;overflow:visible;height:auto!important;scroll-snap-type:none;margin:0;padding:0}
+:root[data-style="bento"] .hstack .hs-item{flex:none;width:auto;min-width:0;align-self:stretch}
+:root[data-style="bento"] .hstack .hs-item>*{height:100%;border-radius:22px!important;box-shadow:none!important}
+:root[data-style="bento"] .hstack .hs-item:first-child{grid-column:1/-1}
+:root[data-style="bento"] .hstack .hs-item:first-child>*{--ink:#F1EFEA;--muted:#B3B8B0;--surface:#1E2320;--surface-2:#2A302C;--line:#3A403C;--accent:#DDE6D5;--accent-ink:#1E2320;--accent-soft:#2F3A31;background:#1E2320;color:#F1EFEA}
+:root[data-style="bento"] .hstack .hs-item:nth-child(3n+2)>*{--surface:var(--bt-a);background:var(--bt-a)}
+:root[data-style="bento"] .hstack .hs-item:nth-child(3n+3)>*{--surface:var(--bt-b);background:var(--bt-b)}
+:root[data-style="bento"] .hstack .hs-item:nth-child(3n+4)>*{--surface:var(--bt-c);background:var(--bt-c)}
+:root[data-style="bento"] .hstack .hs-item:last-child:nth-child(even){grid-column:1/-1}
+:root[data-style="bento"] .hstack .hs-foot{display:none}
+.bento{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:6px 0 12px}
+.bt-tile{min-height:108px;border-radius:22px;padding:12px 14px;display:flex;flex-direction:column;justify-content:space-between;gap:6px;text-align:left;background:var(--surface);color:var(--ink);position:relative;overflow:hidden;border:0;background-size:cover;background-position:center}
+.bt-tile small{font-size:.78rem;font-weight:600;color:var(--muted)}
+.bt-tile b{font-family:var(--font-display);font-size:1.08rem;font-weight:600;line-height:1.2;letter-spacing:-.015em;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.bt-dark{background:var(--ink);color:var(--bg)}.bt-dark small{color:color-mix(in srgb,var(--bg) 70%,transparent)}
+.bt-av{position:absolute;right:12px;top:10px}
+.bt-photo{background-color:#C9B8A3;color:#2A2118}.bt-photo small{color:#5E4E3C}
+.bt-photo.has-img::before{content:"";position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,0) 35%,rgba(0,0,0,.6))}
+.bt-photo.has-img small,.bt-photo.has-img b{position:relative;color:#fff}
+.bt-a{background:var(--bt-a)}.bt-b{background:var(--bt-b)}
 /* Nachttisch-Modus */
 .layer.ns{background:#0d0f0e;color:#f1efe8;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ns-wrap{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));transition:transform 2s ease}
@@ -6457,6 +6531,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'styles', d: '2026-11-29', ic: () => ICN_GEAR,
+    t: ['Neue Stile für die App', 'Stile të reja për aplikacionin', 'New styles for the app'],
+    x: ['Papier und Serif, Dunkle Galerie, Kosovo modern oder Bento mit Kacheln für den Tag. Unter Sprache & Darstellung → Stil.', 'Letër dhe serif, Galeria e errët, Kosova moderne ose Bento me pllaka për ditën. Te Gjuha dhe pamja → Stili.', 'Paper and serif, Dark gallery, Kosovo modern or Bento with tiles for your day. Under Language & appearance → Style.'] },
   { id: 'nightstand', d: '2026-11-29', ok: () => nsPhone(), ic: () => ICN_NS,
     t: ['Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'],
     x: ['Handy laden und quer hinlegen: grosse Uhr, wechselnde Familienfotos und was morgen ist. Nachts nur eine schwache rote Uhr.', 'Karikoje telefonin dhe shtrije: orë e madhe, foto të familjes që ndërrohen dhe çka ka nesër. Natën vetëm një orë e kuqe e zbehtë.', 'Charge your phone and lay it sideways: a large clock, changing family photos and what is on tomorrow. At night just a faint red clock.'] },
@@ -6527,6 +6604,7 @@ async function appNewsGo(id) {
     case 'famzoom': S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); setTimeout(() => { if (S.view === 'baum') fitTree(true); }, 400); return;
     case 'relgrid': return openRelGrid();
     case 'nightstand': return openNightstand(false);
+    case 'styles': return openGlossary();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
@@ -11225,7 +11303,7 @@ const PALETTES = [
 function palette() { const v = LS.get('pal'); return PALETTES.some(p => p[0] === v) ? v : 'gruen'; }
 function lookMode() { const v = LS.get('look'); return v === 'light' || v === 'dark' ? v : 'auto'; }
 function applyLook() {
-  const r = document.documentElement, pal = palette(), m = lookMode();
+  const r = document.documentElement, pal = palette(), m = typeof appStyle === 'function' && appStyle() === 'galerie' ? 'dark' : lookMode();
   if (pal === 'gruen') r.removeAttribute('data-pal'); else r.setAttribute('data-pal', pal);
   if (m === 'auto') r.removeAttribute('data-theme'); else r.setAttribute('data-theme', m);
   const dark = m === 'dark' || (m === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
@@ -11237,13 +11315,14 @@ function bindLookSettings(box) {
   if (!box) return;
   const paint = () => {
     const pal = palette(), m = lookMode();
-    box.innerHTML = `<div class="field" style="margin-top:4px"><span class="lbl">Farbe</span>
+    box.innerHTML = `${stylePickerHtml()}<div class="field${appStyle() !== 'std' ? ' st-off' : ''}" style="margin-top:4px"><span class="lbl">Farbe</span>
         <div class="pal-grid" role="group">${PALETTES.map(([k, n, a, b]) => `<button type="button" class="pal-b" data-pal="${k}" aria-pressed="${pal === k}"><span class="pal-sw${k === 'tradita' ? ' trad' : ''}" style="--pa:${a};--pb:${b}"></span><span translate="${k === 'shqiperia' || k === 'tradita' ? 'no' : 'yes'}">${esc(n)}</span></button>`).join('')}</div></div>
       <div class="field" style="margin-top:4px"><span class="lbl">Hell oder dunkel</span>
         <div class="segctl seg3" role="group" data-lookmode>${[['auto', 'Wie das Handy'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([v, t]) => `<button type="button" data-look="${v}" aria-pressed="${m === v}">${t}</button>`).join('')}</div></div>`;
   };
   box.addEventListener('click', e => {
-    const b = e.target.closest('[data-pal],[data-look]'); if (!b) return;
+    const b = e.target.closest('[data-pal],[data-look],[data-appstyle]'); if (!b) return;
+    if (b.dataset.appstyle) { setAppStyle(b.dataset.appstyle); paint(); return; }
     if (b.dataset.pal) {
       LS.set('pal', b.dataset.pal);
       if (b.dataset.pal === 'nacht' && lookMode() === 'auto') LS.set('look', 'dark');
@@ -16179,6 +16258,68 @@ function openStory(slides) {
   st.raf = requestAnimationFrame(tick);
 }
 
+/* ---------- Stil der App (Vorschläge 118, 120, 121, 125) ----------
+ * Ein Stil legt Farben, Schriften, Rundungen und einige Bausteine fest (Kopfzeile, Karten, Navigation).
+ * «Standard» lässt alles wie bisher und nutzt die gewählte Farbe. Pro Gerät gespeichert.
+ */
+const APP_STYLES = [
+  ['std', ['Standard', 'Standard', 'Standard'], ['Wie bisher, mit der gewählten Farbe', 'Si më parë, me ngjyrën e zgjedhur', 'As before, with the chosen colour'], '#2B5A4C', '#ECF0ED', '"Young Serif",Georgia,serif'],
+  ['papier', ['Papier und Serif', 'Letër dhe serif', 'Paper and serif'], ['Warm, wie ein Familienbuch', 'I ngrohtë, si një libër familjeje', 'Warm, like a family book'], '#8B5E34', '#F5F0E6', '"Fraunces",Georgia,serif'],
+  ['galerie', ['Dunkle Galerie', 'Galeria e errët', 'Dark gallery'], ['Fotos zuerst, edel dunkel', 'Fotot së pari, e errët dhe elegante', 'Photos first, elegant dark'], '#E8C27A', '#0F0F10', '"Instrument Serif",Georgia,serif'],
+  ['kosovo', ['Kosovo modern', 'Kosova moderne', 'Kosovo modern'], ['Nachtblau und Gold', 'Blu nate dhe ar', 'Midnight blue and gold'], '#0E2147', '#F6F5F1', '"Fraunces",Georgia,serif'],
+  ['bento', ['Bento', 'Bento', 'Bento'], ['Kacheln für den Tag', 'Pllaka për ditën', 'Tiles for your day'], '#1E2320', '#EFEDE8', '"Inter Tight",system-ui,sans-serif'],
+];
+const STYLE_FONTS = { papier: 'Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400', kosovo: 'Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400', galerie: 'Instrument+Serif:ital@0;1', bento: 'Inter+Tight:wght@400;500;600;700' };
+function appStyle() { const v = LS.get('appStyle'); return APP_STYLES.some(s => s[0] === v) ? v : 'std'; }
+function loadStyleFont(k) {
+  const f = STYLE_FONTS[k]; if (!f || document.querySelector(`link[data-sf="${k}"]`)) return;
+  const l = document.createElement('link'); l.rel = 'stylesheet'; l.dataset.sf = k; l.href = `https://fonts.googleapis.com/css2?family=${f}&display=swap`; document.head.appendChild(l);
+}
+function applyStyle() {
+  const k = appStyle(), r = document.documentElement;
+  if (k === 'std') r.removeAttribute('data-style'); else { r.setAttribute('data-style', k); loadStyleFont(k); }
+  applyLook();
+}
+function setAppStyle(k) { LS.set('appStyle', k); applyStyle(); scheduleRender(); }
+function stylePickerHtml() {
+  const cur = appStyle(), L = uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0;
+  return `<div class="field" style="margin-top:4px"><span class="lbl">${esc(wkL('Stil', 'Stili', 'Style'))}</span>
+    <div class="st-grid" role="group">${APP_STYLES.map(([k, n, d, a, bg, font]) => `<button type="button" class="st-b st-${k}" data-appstyle="${k}" aria-pressed="${cur === k}"><span class="st-prev" style="--sa:${a};--sb:${bg}"><b style="font-family:${font}">Aa</b><i></i><i></i><i></i></span><span class="st-n">${esc(n[L])}</span><small>${esc(d[L])}</small></button>`).join('')}</div>
+    ${cur !== 'std' ? `<p class="gl-note">${esc(wkL('Die Farbe unten gilt nur beim Stil «Standard».', 'Ngjyra më poshtë vlen vetëm te stili «Standard».', 'The colour below only applies to the «Standard» style.'))}${cur === 'galerie' ? ' ' + esc(wkL('«Dunkle Galerie» ist immer dunkel.', '«Galeria e errët» është gjithmonë e errët.', '«Dark gallery» is always dark.')) : ''}</p>` : ''}</div>`;
+}
+/* Bento: Kacheln für den Tag oben in der Personenliste */
+function bentoTiles() {
+  if (appStyle() !== 'bento' || !S.loaded) return '';
+  const tiles = [], today = isoOf(new Date());
+  /* 1 · Heute: Geburtstag oder der nächste */
+  const bd = upcomingBirthdays(60).filter(x => x.p.id === myPersonId() || bdnWanted(x.p, x.age))[0];
+  if (bd) tiles.push(`<button type="button" class="bt-tile bt-dark" data-bento="p:${esc(bd.p.id)}"><small>${esc(bd.days === 0 ? wkL('Heute', 'Sot', 'Today') : bd.days === 1 ? wkL('Morgen', 'Nesër', 'Tomorrow') : wkL(`In ${bd.days} Tagen`, `Pas ${bd.days} ditësh`, `In ${bd.days} days`))}</small><span class="bt-av">${avatar(bd.p, 40)}</span><b translate="no">${esc(wkL(`${callName(bd.p)} wird ${bd.age}`, `${callName(bd.p)} mbush ${bd.age}`, `${callName(bd.p)} turns ${bd.age}`))}</b></button>`);
+  else tiles.push(`<div class="bt-tile bt-dark"><small>${esc(wkL('Heute', 'Sot', 'Today'))}</small><b>${esc(new Date().toLocaleDateString(uiLang() === 'sq' ? 'sq' : uiLang() === 'en' ? 'en-GB' : 'de-CH', { weekday: 'long', day: 'numeric', month: 'long' }))}</b></div>`);
+  /* 2 · Fotos: Anzahl, neue und das neueste als Hintergrund (falls schon auf dem Gerät) */
+  const ph = [...S.photos.values()].filter(x => x.treeId === S.treeId && !x._del && !isPriv(x)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  const since = S.prevSeen && S.prevSeen.get(S.treeId), nNew = since ? ph.filter(x => (x.createdAt || 0) > since && byOther(x)).length : 0;
+  const bg = ph[0] && (IMG.get(ph[0].thumb) || '');
+  tiles.push(`<button type="button" class="bt-tile bt-photo${bg ? ' has-img' : ''}" data-bento="fotos"${bg ? ` style="background-image:url('${bg}')"` : ''}><small>${esc(wkL('Fotos', 'Fotot', 'Photos'))}</small><b>${ph.length ? ph.length : esc(wkL('Noch keine', 'Ende asnjë', 'None yet'))}${nNew ? ` · ${esc(wkL(`${nNew} neu`, `${nNew} të reja`, `${nNew} new`))}` : ''}</b></button>`);
+  /* 3 · Haus und Garten: das Nächste */
+  let nx = null; try { nx = choreItems(14)[0] || null; } catch (e) {}
+  tiles.push(`<button type="button" class="bt-tile bt-a" data-bento="haus"><small>${esc(nx ? (nx.date === today ? wkL('Heute', 'Sot', 'Today') : nx.date === chAddDays(today, 1) ? wkL('Morgen', 'Nesër', 'Tomorrow') : fmtDate(nx.date, true).replace(/ \d{4}$/, '')) : wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}</small><b translate="no">${esc(nx ? nx.title.replace(/^[^:]+:\s*/, '') : wkL('Abfuhr und Garten eintragen', 'Shto mbeturinat dhe kopshtin', 'Add waste and garden'))}</b></button>`);
+  /* 4 · Treffen oder Pinnwand */
+  const ev = eventsSorted().find(e => (e.date || '') >= today);
+  const posts = [...S.posts.values()].filter(x => x.treeId === S.treeId).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if (ev) tiles.push(`<button type="button" class="bt-tile bt-b" data-bento="ev:${esc(ev.id)}"><small>${esc(evWhen(ev))}</small><b translate="no">${esc(ev.title || '')}</b></button>`);
+  else tiles.push(`<button type="button" class="bt-tile bt-b" data-bento="pin"><small>${esc(wkL('Pinnwand', 'Muri', 'Board'))}</small><b translate="no">${esc(posts[0] ? String(posts[0].text || '').slice(0, 60) || wkL('Neuer Beitrag', 'Postim i ri', 'New post') : wkL('Etwas teilen', 'Ndaj diçka', 'Share something'))}</b></button>`);
+  return `<div class="bento">${tiles.join('')}</div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-bento]'); if (!b) return;
+  const v = b.dataset.bento;
+  if (v.startsWith('p:')) return openPerson(v.slice(2));
+  if (v === 'fotos') return setView('fotos');
+  if (v === 'pin') return setView('pinnwand');
+  if (v === 'haus') return openChores();
+  if (v.startsWith('ev:')) { try { return openEvent(v.slice(3)); } catch (err) { return setView('pinnwand'); } }
+});
+
 /* ---------- 5 · Suche im Baum: Name tippen, der Baum fährt zur Person und hebt sie hervor ---------- */
 function treeFindOpen() {
   const wrap = document.querySelector('.tree-wrap'); if (!wrap) return;
@@ -18423,7 +18564,7 @@ applyFont();
 function gframeOn() { return LS.get('gframe') !== '0'; }
 function applyGframe() { document.documentElement.classList.toggle('gframe', gframeOn()); }
 applyGframe();
-applyLook();
+applyStyle();
 applyAppIcon();
 applyFontFam();
 applySimple();
@@ -19275,7 +19416,7 @@ function renderPeopleList() {
   let html = askHintRow() + relChipsHtml() + sideLegend();
   if (!q) {
     /* 89 · «Meine Leute», dann 87 · alle Hinweise als Stapel (das Wichtigste zuerst) */
-    html += myPeopleRow() + hintStack([greetBanner(), callsBanner(), ...choreHints(), newsBanner(), candleBanner(), termsBanner(), eventsBanner(), roundBanner(), wichtelBanner(), onThisDayBanner(), holBanner(), eduYearBanner(), yearBanner(), welcomeBanner(), mgBanner(), appNewsCard(), pushCard(), apkUpdBanner(), backupBanner(), bkCheckBanner(), installBanner()]);
+    html += bentoTiles() + myPeopleRow() + hintStack([greetBanner(), callsBanner(), ...choreHints(), newsBanner(), candleBanner(), termsBanner(), eventsBanner(), roundBanner(), wichtelBanner(), onThisDayBanner(), holBanner(), eduYearBanner(), yearBanner(), welcomeBanner(), mgBanner(), appNewsCard(), pushCard(), apkUpdBanner(), backupBanner(), bkCheckBanner(), installBanner()]);
     const b = upcomingBirthdays(45).filter(x => x.p.id === myPersonId() || bdnWanted(x.p, x.age)).slice(0, 10);
     if (b.length) html += `<div class="sec-row"><h2 class="section-h">Nächste Geburtstage</h2><button type="button" class="mini-btn bdn-mini" data-act="bdn" aria-label="Geburtstags-Erinnerungen">${BDN_BELL}</button></div><div class="bday-row">${b.map(x => `<button type="button" class="bday${x.days === 0 ? ' today' : ''}${isRoundAge(x.age) ? ' round' : ''}" data-open="${x.p.id}">${avatar(x.p, 40)}<span class="when">${x.days === 0 ? 'Heute 🎉' : x.days === 1 ? 'Morgen' : `in ${x.days} Tagen`}</span><span class="bn">${esc(fullName(x.p))}</span><span class="bs">${isRoundAge(x.age) ? '🎉 ' : ''}wird ${x.age} · ${esc(x.label)}</span></button>`).join('')}</div>`;
   }
