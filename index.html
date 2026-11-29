@@ -2347,6 +2347,69 @@ body.who-open .up-pill{display:none}
 .rg-c small.xs{font-size:.64rem}
 .rg-c.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset;background:var(--accent-soft)}
 .rg-self,.rg-none{background:transparent;border-style:dashed;color:var(--muted);cursor:default}
+
+/* Neu-Effekt: leuchtet, bis man es einmal antippt */
+@keyframes glowP{0%{box-shadow:0 0 0 0 rgba(232,163,23,.6)}70%{box-shadow:0 0 0 11px rgba(232,163,23,0)}100%{box-shadow:0 0 0 0 rgba(232,163,23,0)}}
+@keyframes glowS{0%,100%{transform:scale(1)}50%{transform:scale(1.12)}}
+.row.glow,.card.post.glow,.pn-news.glow{position:relative;background:color-mix(in srgb,#E8A317 10%,var(--surface));box-shadow:inset 0 0 0 2px rgba(232,163,23,.75);animation:glowP 1.9s ease-out infinite;z-index:1;content-visibility:visible}
+.row.glow::after,.card.post.glow::after,.pn-news.glow::after,#phGrid .glow::after,.node.glow::after{content:var(--glow-txt,"Neu");position:absolute;top:6px;right:38px;background:#E8A317;color:#3A2600;font-size:11px;font-weight:800;line-height:1;padding:3px 7px;border-radius:9px;letter-spacing:.02em;pointer-events:none;box-shadow:0 1px 3px rgba(0,0,0,.18)}
+.card.post.glow::after{right:12px;top:10px}
+#phGrid .glow{position:relative;outline:3px solid #E8A317;outline-offset:-3px;animation:glowP 1.9s ease-out infinite;z-index:1}
+#phGrid .glow::after{top:5px;right:5px}
+.node.glow > .av{animation:glowP 1.9s ease-out infinite;box-shadow:0 0 0 3px #E8A317}
+.node.glow::after{top:-10px;right:auto;left:50%;transform:translateX(-50%)}
+.mp.glow .av{animation:glowP 1.9s ease-out infinite;outline:3px solid #E8A317;outline-offset:1px}
+#tabs [data-tab].glow{position:relative}
+#tabs [data-tab].glow .ic{animation:glowS 1.4s ease-in-out infinite;color:#C98A0A}
+#tabs [data-tab].glow::after{content:"";position:absolute;top:6px;left:calc(50% + 9px);width:10px;height:10px;border-radius:50%;background:#E8A317;box-shadow:0 0 0 2px var(--surface);animation:glowP 1.9s ease-out infinite}
+@media (prefers-reduced-motion:reduce){.glow,.glow .av,.glow .ic,.glow::after,#tabs [data-tab].glow::after,#tabs [data-tab].glow .ic{animation:none!important}}
+html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important}
+/* Pinnwand: Verlauf */
+.pin-seg{margin:2px 0 12px}
+.pn-news{display:flex;align-items:center;gap:12px;width:100%;text-align:left;padding:12px 14px;margin:0 0 10px;border-radius:16px;color:var(--ink);font:inherit;cursor:pointer}
+.pn-news > .ic{flex:none;width:18px;height:18px;color:var(--muted)}
+.pnn-ic{background:var(--accent-soft);color:var(--accent);display:grid;place-items:center;font-size:20px}
+.pnn-ic .ic{width:21px;height:21px}
+.pnn-m{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.pnn-t{font-size:.94rem;font-weight:600;line-height:1.3}
+.pnn-m small{font-size:.8rem;color:var(--muted)}
+.pnn-th{display:flex;gap:5px;margin-top:6px}
+.pnn-th > span{width:54px;height:54px;border-radius:9px;overflow:hidden;background:var(--line);flex:none;display:grid;place-items:center}
+.pnn-th img{width:100%;height:100%;object-fit:cover}
+.pnn-more{font-size:.82rem;font-weight:700;color:var(--muted)}
+.pnn-av{display:flex;margin-top:6px}
+.pnn-av .av{margin-right:-6px;box-shadow:0 0 0 2px var(--surface)}
+.pin-more{display:block;margin:6px auto 18px}
+
+/* Haus und Garten */
+.ch-banner{display:flex;flex-wrap:wrap;align-items:center;gap:10px;padding:12px 14px;margin:4px 0 12px;border-radius:16px;background:color-mix(in srgb,#8A6A2E 12%,var(--surface))}
+.ch-banner.garden{background:color-mix(in srgb,#3F8F4A 13%,var(--surface))}
+.ch-banner .cb-t{flex:1;min-width:150px;display:flex;flex-direction:column}
+.ch-banner .cb-t small{color:var(--muted)}
+.ch-banner .cb-b{display:flex;flex-wrap:wrap;gap:6px;width:100%}
+.ch-ic{flex:none;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;font-size:22px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+.chores .row .ch-ic{background:var(--bg)}
+.ch-when{font-size:.78rem!important}
+.ch-kinds,.ch-plants{display:flex;flex-wrap:wrap;gap:7px;margin:4px 0 12px}
+.ch-kind input,.ch-plant input{position:absolute;opacity:0;pointer-events:none}
+.ch-kind span{display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 12px;border-radius:18px;border:1.5px solid var(--line);background:var(--surface);font-size:.88rem;font-weight:600;cursor:pointer}
+.ch-kind input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ch-kind input:focus-visible + span,.ch-plant input:focus-visible ~ span{outline:2px solid var(--accent);outline-offset:2px}
+.ch-plants{display:grid;grid-template-columns:1fr 1fr;gap:8px;max-height:52vh;overflow:auto}
+.ch-plant{position:relative;display:flex;align-items:center;gap:8px;padding:9px 10px;border-radius:12px;border:1.5px solid var(--line);background:var(--surface);font-size:.86rem;font-weight:600;line-height:1.2;cursor:pointer}
+.ch-plant:has(input:checked){border-color:var(--accent);background:var(--accent-soft)}
+.ch-pi{font-size:22px;flex:none}
+.ch-seg{display:flex;gap:6px}
+.ch-seg label{flex:1}
+.ch-seg input{position:absolute;opacity:0;pointer-events:none}
+.ch-seg span{display:flex;align-items:center;justify-content:center;height:40px;border-radius:12px;border:1.5px solid var(--line);font-weight:600;font-size:.88rem;cursor:pointer}
+.ch-seg input:checked + span{border-color:var(--accent);background:var(--accent-soft);color:var(--accent)}
+.ch-task{cursor:pointer}
+.ch-task input{width:22px;height:22px;flex:none;accent-color:var(--accent)}
+.ch-task.done .t{text-decoration:line-through;color:var(--muted)}
+.ch-task.now{background:color-mix(in srgb,#3F8F4A 10%,var(--surface))}
+.ch-del{margin:18px auto 8px;display:flex}
+.chores .lbl{display:block;font-size:.84rem;font-weight:600;color:var(--muted);margin-bottom:6px}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -3366,7 +3429,7 @@ async function graveQrPdf(p, link) {
  */
 const PRIV = new Map();      // Eintrag-ID -> { raw: Schlüssel, pw: { Zugang: verpackter Schlüssel } }
 const LOCKED = new Map();    // Eintrag-ID -> { kind, o }: private Einträge, die dieses Gerät nicht öffnen kann
-const PRIV_KINDS = new Set(['stories', 'docs', 'calls', 'gifts', 'health']);
+const PRIV_KINDS = new Set(['stories', 'docs', 'calls', 'gifts', 'health', 'chores']);
 function isPriv(o) { return !!(o && Array.isArray(o.privTo)); }
 function credPerson(cred) {
   if (!cred) return null;
@@ -7059,6 +7122,516 @@ async function personPhotoImgs(p, max) {
   return out;
 }
 
+/* ---------- Haus und Garten: Abfuhr-Termine und Gartenpflege mit Erinnerung ----------
+ * Persönlich: als privater Eintrag «Nur ich» gespeichert (wer nur ansehen darf: nur auf diesem Gerät).
+ * Erinnerungen: Android-App als Mitteilung auf dem Handy; Browser und iPhone über das eigene Google-Skript
+ * (ab Version 7): Die Mitteilungen werden auf dem Gerät für die eigenen Geräte verschlüsselt hinterlegt,
+ * das Skript verschickt sie zur Zeit und kann sie nicht lesen.
+ */
+const WASTE_KINDS = [
+  ['haus', '🗑️', 'Hausmüll', 'Mbeturinat e shtëpisë', 'Household waste'],
+  ['karton', '📦', 'Karton', 'Kartoni', 'Cardboard'],
+  ['papier', '📰', 'Papier', 'Letra', 'Paper'],
+  ['gruen', '🍂', 'Grüngut / Gartenabfall', 'Mbeturinat e kopshtit', 'Garden waste'],
+  ['glas', '🍾', 'Glas', 'Qelqi', 'Glass'],
+  ['metall', '🥫', 'Altmetall', 'Metali', 'Scrap metal'],
+  ['sperr', '🛋️', 'Sperrgut', 'Mbeturinat e mëdha', 'Bulky waste'],
+  ['own', '♻️', 'Andere', 'Tjetër', 'Other'],
+];
+const CH_RHYTHMS = [
+  ['w1', 'Jede Woche', 'Çdo javë', 'Every week'],
+  ['w2', 'Alle 2 Wochen', 'Çdo 2 javë', 'Every 2 weeks'],
+  ['w3', 'Alle 3 Wochen', 'Çdo 3 javë', 'Every 3 weeks'],
+  ['w4', 'Alle 4 Wochen', 'Çdo 4 javë', 'Every 4 weeks'],
+  ['m1', 'Jeden 1. im Monat', 'Të parin e çdo muaji', 'First of the month'],
+  ['m2', 'Jeden 2. im Monat', 'Të dytin e çdo muaji', 'Second of the month'],
+  ['m3', 'Jeden 3. im Monat', 'Të tretin e çdo muaji', 'Third of the month'],
+  ['m4', 'Jeden 4. im Monat', 'Të katërtin e çdo muaji', 'Fourth of the month'],
+  ['mL', 'Jeden letzten im Monat', 'Të fundit e çdo muaji', 'Last of the month'],
+];
+/* Gartenpflege, Zeitfenster für das Schweizer Mittelland: [Aufgabe, Monat von, Tag von, Monat bis, Tag bis, de, sq, en] */
+const GARDEN = [
+  { id: 'rosen', ic: '🌹', n: ['Rosen', 'Trëndafilat', 'Roses'], t: [
+    ['schnitt', 3, 15, 4, 30, 'Rosen zurückschneiden, wenn die Forsythien blühen', 'Krasit trëndafilat kur lulëzon forsythia', 'Prune the roses when the forsythia flowers'],
+    ['dueng1', 4, 1, 4, 30, 'Rosen düngen', 'Plehëro trëndafilat', 'Feed the roses'],
+    ['dueng2', 6, 15, 7, 15, 'Zweites Mal düngen (letztmals bis Mitte Juli)', 'Plehëro për herë të dytë (deri në mes të korrikut)', 'Feed a second time (last by mid-July)'],
+    ['verbl', 6, 1, 9, 15, 'Verblühtes regelmässig abschneiden', 'Prit rregullisht lulet e thara', 'Deadhead regularly'],
+    ['winter', 11, 1, 11, 30, 'Winterschutz: Erde oder Kompost um die Basis anhäufeln', 'Mbroje nga dimri: mbulo bazën me dhe ose kompost', 'Winter protection: mound soil or compost around the base']] },
+  { id: 'hortensien', ic: '💠', n: ['Hortensien', 'Hortenziat', 'Hydrangeas'], t: [
+    ['schnitt', 3, 1, 4, 15, 'Alte Blütenstände bis zum ersten Knospenpaar abschneiden', 'Prit lulet e vjetra deri te çifti i parë i sythave', 'Cut old flower heads down to the first pair of buds'],
+    ['dueng', 5, 1, 5, 31, 'Hortensien düngen', 'Plehëro hortenziat', 'Feed the hydrangeas'],
+    ['wasser', 7, 1, 8, 31, 'Bei Hitze täglich giessen', 'Ujiti çdo ditë kur bën vapë', 'Water daily in hot weather'],
+    ['winter', 11, 1, 11, 30, 'Hortensien im Topf vor Frost schützen', 'Mbroji hortenziat në vazo nga ngrica', 'Protect potted hydrangeas from frost']] },
+  { id: 'lavendel', ic: '💜', n: ['Lavendel', 'Livando', 'Lavender'], t: [
+    ['form', 4, 1, 4, 30, 'Um etwa ein Drittel zurückschneiden, nicht ins alte Holz', 'Shkurtoje për një të tretën, jo në drurin e vjetër', 'Cut back by about a third, not into old wood'],
+    ['bluete', 8, 1, 8, 31, 'Nach der Blüte die Blütenstiele abschneiden', 'Pas lulëzimit prit kërcejtë e luleve', 'Cut off the flower stems after flowering']] },
+  { id: 'obst', ic: '🍎', n: ['Apfel- und Birnbäume', 'Mollët dhe dardhat', 'Apple and pear trees'], t: [
+    ['winter', 2, 1, 3, 15, 'Winterschnitt an frostfreien Tagen', 'Krasitja e dimrit në ditë pa ngricë', 'Winter pruning on frost-free days'],
+    ['sommer', 7, 1, 8, 31, 'Sommerschnitt: senkrechte Wassertriebe entfernen', 'Krasitja e verës: hiq degët e reja vertikale', 'Summer pruning: remove upright water shoots'],
+    ['ernte', 9, 1, 10, 31, 'Äpfel und Birnen ernten', 'Vjel mollët dhe dardhat', 'Harvest apples and pears'],
+    ['leim', 10, 1, 10, 31, 'Leimringe gegen den Frostspanner anbringen', 'Vendos unaza ngjitëse kundër vemjeve', 'Put on grease bands against winter moth'],
+    ['kalk', 12, 1, 12, 31, 'Stamm weiss anstreichen gegen Frostrisse', 'Lyej trungun me gëlqere kundër plasaritjeve nga ngrica', 'Whitewash the trunk against frost cracks']] },
+  { id: 'steinobst', ic: '🍒', n: ['Kirsche und Zwetschge', 'Qershia dhe kumbulla', 'Cherry and plum'], t: [
+    ['netz', 6, 1, 6, 15, 'Netz gegen Vögel spannen', 'Vendos rrjetë kundër zogjve', 'Put up a net against birds'],
+    ['schnitt', 8, 1, 9, 15, 'Nach der Ernte schneiden (nicht im Winter)', 'Krasit pas vjeljes (jo në dimër)', 'Prune after the harvest (not in winter)']] },
+  { id: 'beeren', ic: '🍇', n: ['Johannis- und Stachelbeeren', 'Rrush frëngu dhe kulumbria', 'Currants and gooseberries'], t: [
+    ['mulch', 4, 15, 5, 15, 'Mulchen und Kompost geben', 'Mbulo me mulç dhe jep kompost', 'Mulch and add compost'],
+    ['schnitt', 8, 1, 9, 15, 'Nach der Ernte alte Triebe bodennah entfernen', 'Pas vjeljes hiq degët e vjetra afër tokës', 'After the harvest remove old shoots near the ground']] },
+  { id: 'himbeeren', ic: '🍓', n: ['Himbeeren', 'Mjedrat', 'Raspberries'], t: [
+    ['herbst', 2, 15, 3, 15, 'Herbsthimbeeren: alle Ruten bodennah abschneiden', 'Mjedrat e vjeshtës: prit të gjitha kërcejtë afër tokës', 'Autumn raspberries: cut all canes to the ground'],
+    ['sommer', 8, 1, 8, 31, 'Sommerhimbeeren: abgetragene Ruten bodennah abschneiden', 'Mjedrat e verës: prit kërcejtë që kanë dhënë fryte', 'Summer raspberries: cut fruited canes to the ground']] },
+  { id: 'hecke', ic: '🌳', n: ['Hecke', 'Gardhi i gjallë', 'Hedge'], t: [
+    ['schnitt1', 6, 25, 7, 20, 'Hecke schneiden (nach der Brutzeit)', 'Prit gardhin (pas folezimit të zogjve)', 'Trim the hedge (after the nesting season)'],
+    ['schnitt2', 9, 1, 9, 30, 'Zweiter Heckenschnitt', 'Prerja e dytë e gardhit', 'Second hedge trim']] },
+  { id: 'rasen', ic: '🌱', n: ['Rasen', 'Livadhi', 'Lawn'], t: [
+    ['start', 4, 1, 4, 30, 'Erster Schnitt und Frühjahrsdünger', 'Kositja e parë dhe plehu i pranverës', 'First mow and spring feed'],
+    ['vert', 4, 15, 5, 15, 'Vertikutieren und kahle Stellen nachsäen', 'Kruaj livadhin dhe mbill vendet bosh', 'Scarify and reseed bare patches'],
+    ['sommer', 6, 15, 7, 15, 'Sommerdünger', 'Plehu i verës', 'Summer feed'],
+    ['herbst', 9, 15, 10, 31, 'Herbstdünger', 'Plehu i vjeshtës', 'Autumn feed'],
+    ['laub', 11, 1, 11, 30, 'Laub vom Rasen rechen', 'Mblidh gjethet nga livadhi', 'Rake the leaves off the lawn']] },
+  { id: 'kuebel', ic: '🪴', n: ['Kübelpflanzen (Oleander, Zitrone, Olive)', 'Bimët në vazo (oleandër, limon, ulli)', 'Potted plants (oleander, lemon, olive)'], t: [
+    ['raus', 5, 15, 5, 31, 'Nach den Eisheiligen (Mitte Mai) ins Freie stellen', 'Pas mesit të majit nxirri jashtë', 'Move outside after the mid-May frosts'],
+    ['dueng', 6, 1, 8, 31, 'Alle zwei Wochen düngen', 'Plehëroji çdo dy javë', 'Feed every two weeks'],
+    ['rein', 10, 1, 10, 31, 'Vor dem ersten Frost hell und kühl einwintern (5–10 °C)', 'Para ngricës së parë futi brenda, në vend të ndritshëm e të freskët', 'Bring in before the first frost: bright and cool (5–10 °C)']] },
+  { id: 'feige', ic: '🌿', n: ['Feigenbaum', 'Fiku', 'Fig tree'], t: [
+    ['schnitt', 3, 15, 4, 15, 'Erfrorene und zu dichte Triebe herausschneiden', 'Prit degët e ngrira dhe të dendura', 'Cut out frost-damaged and crowded shoots'],
+    ['winter', 11, 1, 11, 30, 'Winterschutz: Wurzeln mulchen, junge Bäume mit Vlies einpacken', 'Mbroje nga dimri: mbulo rrënjët, mbështill pemët e reja', 'Winter protection: mulch the roots, wrap young trees in fleece']] },
+  { id: 'gemuese', ic: '🥕', n: ['Gemüsegarten', 'Kopshti me perime', 'Vegetable patch'], t: [
+    ['kompost', 3, 1, 3, 31, 'Beete vorbereiten, Kompost einarbeiten', 'Përgatit shtratet, përziej kompostin', 'Prepare the beds, work in compost'],
+    ['saat', 4, 1, 4, 30, 'Aussaat: Rüebli, Salat, Radiesli, Spinat', 'Mbill karota, sallatë, rrepka, spinaq', 'Sow carrots, lettuce, radishes, spinach'],
+    ['setzen', 5, 15, 6, 15, 'Tomaten, Peperoni und Zucchetti setzen', 'Mbill domate, speca dhe kungulleshka', 'Plant tomatoes, peppers and courgettes'],
+    ['gruen', 9, 1, 9, 30, 'Beete abräumen, Gründüngung säen', 'Pastro shtratet, mbill pleh të gjelbër', 'Clear the beds, sow green manure']] },
+  { id: 'tomaten', ic: '🍅', n: ['Tomaten', 'Domatet', 'Tomatoes'], t: [
+    ['setzen', 5, 15, 6, 10, 'Auspflanzen, mit Stab oder Schnur', 'Mbilli jashtë, me shkop ose spango', 'Plant out with a stake or string'],
+    ['geizen', 6, 15, 8, 31, 'Jede Woche ausgeizen (Seitentriebe entfernen)', 'Çdo javë hiq degët anësore', 'Pinch out side shoots every week'],
+    ['dach', 7, 1, 7, 31, 'Vor Regen schützen (gegen Kraut- und Braunfäule)', 'Mbroji nga shiu (kundër kalbëzimit)', 'Shelter from rain (against blight)']] },
+  { id: 'dahlien', ic: '🌸', n: ['Dahlien', 'Daliet', 'Dahlias'], t: [
+    ['setzen', 5, 1, 5, 31, 'Knollen pflanzen', 'Mbill zhardhokët', 'Plant the tubers'],
+    ['raus', 10, 15, 11, 15, 'Nach dem ersten Frost Knollen ausgraben und frostfrei lagern', 'Pas ngricës së parë nxirri zhardhokët dhe ruaji pa ngricë', 'After the first frost dig up the tubers and store them frost-free']] },
+  { id: 'zwiebeln', ic: '🌷', n: ['Tulpen und Frühlingsblumen', 'Tulipanët dhe lulet e pranverës', 'Tulips and spring bulbs'], t: [
+    ['laub', 6, 1, 6, 30, 'Laub erst abschneiden, wenn es gelb ist', 'Prit gjethet vetëm kur të zverdhen', 'Cut the leaves only once they turn yellow'],
+    ['setzen', 10, 1, 11, 15, 'Zwiebeln für den Frühling setzen', 'Mbill qepujkat për pranverë', 'Plant bulbs for spring']] },
+  { id: 'stauden', ic: '🌼', n: ['Stauden', 'Bimët shumëvjeçare', 'Perennials'], t: [
+    ['schnitt', 3, 1, 3, 31, 'Abgestorbenes bodennah zurückschneiden', 'Prit pjesët e thara afër tokës', 'Cut back dead growth near the ground'],
+    ['teilen', 9, 15, 10, 31, 'Grosse Stauden teilen und neu setzen', 'Ndaji dhe rimbilli bimët e mëdha', 'Divide and replant large clumps']] },
+  { id: 'allg', ic: '🏡', n: ['Garten allgemein', 'Kopshti në përgjithësi', 'Garden in general'], t: [
+    ['maeher', 3, 1, 3, 31, 'Rasenmäher und Werkzeug warten, Messer schleifen', 'Kontrollo kositësen dhe mprih thikat', 'Service the mower and sharpen the blades'],
+    ['wasserauf', 3, 15, 4, 15, 'Aussenwasser wieder aufdrehen', 'Hape sërish ujin e jashtëm', 'Turn the outdoor water back on'],
+    ['kompost', 3, 15, 4, 15, 'Kompost umsetzen', 'Përziej kompostin', 'Turn the compost'],
+    ['nist', 10, 1, 10, 31, 'Nistkästen reinigen', 'Pastro shtëpizat e zogjve', 'Clean out the nest boxes'],
+    ['moebel', 10, 15, 11, 15, 'Gartenmöbel und Kissen winterfest versorgen', 'Ruaji mobiljet e kopshtit për dimër', 'Store the garden furniture for winter'],
+    ['wasserzu', 11, 1, 11, 20, 'Aussenwasserhahn abstellen und entleeren (Frost)', 'Mbyll dhe zbraz rubinetin e jashtëm (ngrica)', 'Turn off and drain the outdoor tap (frost)']] },
+];
+const CH_DAYS = () => [wkL('Sonntag', 'E diel', 'Sunday'), wkL('Montag', 'E hënë', 'Monday'), wkL('Dienstag', 'E martë', 'Tuesday'), wkL('Mittwoch', 'E mërkurë', 'Wednesday'), wkL('Donnerstag', 'E enjte', 'Thursday'), wkL('Freitag', 'E premte', 'Friday'), wkL('Samstag', 'E shtunë', 'Saturday')];
+const chL = a => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
+function wasteKind(k) { return WASTE_KINDS.find(x => x[0] === k) || WASTE_KINDS[WASTE_KINDS.length - 1]; }
+function wasteName(r) { const k = wasteKind(r.kind); return r.kind === 'own' && r.name ? r.name : chL(k.slice(2)); }
+function gardenPlant(id) { return GARDEN.find(g => g.id === id) || null; }
+
+/* ---------- Speichern: privat «Nur ich» ---------- */
+function localChores() { try { return JSON.parse(LS.get('chores') || '[]').filter(c => c && c.id && c.t); } catch (e) { return []; } }
+function choresAll() {
+  const out = [...G.chores.values()].filter(c => c && c.t && !LOCKED.has(c.id));
+  localChores().forEach(c => { if (!out.some(x => x.id === c.id)) out.push(Object.assign({ local: true }, c)); });
+  return out;
+}
+function choreSettings() {
+  const s = choresAll().find(c => c.t === 'set') || {};
+  return Object.assign({ eve: '19:00', morn: '06:30', gday: 6, gtime: '09:00', shift: 0 }, s);
+}
+function saveChore(o) {
+  if (o.local || !S.canWrite) {
+    const list = localChores().filter(c => c.id !== o.id); const n = Object.assign({}, o); delete n.local; list.push(n); LS.set('chores', JSON.stringify(list));
+  } else put('chores', applyPriv(Object.assign({ treeId: S.treeId }, o), { mode: 'me', ids: [] }));
+  changed(); choresSyncSoon();
+}
+function delChore(o) {
+  if (o.local || !S.canWrite) LS.set('chores', JSON.stringify(localChores().filter(c => c.id !== o.id)));
+  else remove('chores', o.id);
+  changed(); choresSyncSoon();
+}
+function saveChoreSettings(patch) {
+  const cur = choresAll().find(c => c.t === 'set');
+  saveChore(Object.assign({}, cur || { id: newId(), t: 'set' }, patch));
+}
+
+/* ---------- Termine berechnen ---------- */
+const chDay = iso => { const [y, m, d] = iso.split('-').map(Number); return new Date(y, m - 1, d); };
+const chAt = (iso, hm) => { const d = chDay(iso), [h, mi] = String(hm || '00:00').split(':').map(Number); d.setHours(h || 0, mi || 0, 0, 0); return d.getTime(); };
+function chAddDays(iso, n) { const d = chDay(iso); d.setDate(d.getDate() + n); return isoOf(d); }
+/* Abfuhrtage zwischen zwei Daten (ISO, inklusive) */
+function wasteDates(r, from, to) {
+  const out = [];
+  if (!r || !r.start || !/^\d{4}-\d{2}-\d{2}$/.test(r.start)) return out;
+  const rh = r.rh || 'w1';
+  if (rh[0] === 'w') {
+    const step = (+rh.slice(1) || 1) * 7;
+    const s = chDay(r.start), f = chDay(from);
+    let k = Math.ceil(Math.round((f - s) / 864e5) / step); if (!isFinite(k)) k = 0;
+    for (let i = k; i < k + 60; i++) { const d = new Date(s); d.setDate(s.getDate() + i * step); const iso = isoOf(d); if (iso < from) continue; if (iso > to) break; out.push(iso); }
+    return out;
+  }
+  const wd = r.wd != null ? +r.wd : chDay(r.start).getDay();
+  const n = rh === 'mL' ? -1 : +rh.slice(1);
+  const f = chDay(from); let y = f.getFullYear(), m = f.getMonth();
+  for (let i = 0; i < 14; i++, m++) {
+    if (m > 11) { m = 0; y++; }
+    let d;
+    if (n > 0) { d = new Date(y, m, 1); while (d.getDay() !== wd) d.setDate(d.getDate() + 1); d.setDate(d.getDate() + (n - 1) * 7); if (d.getMonth() !== m) continue; }
+    else { d = new Date(y, m + 1, 0); while (d.getDay() !== wd) d.setDate(d.getDate() - 1); }
+    const iso = isoOf(d); if (iso < from) continue; if (iso > to) break; out.push(iso);
+  }
+  return out;
+}
+function rhythmText(r) {
+  const rh = (CH_RHYTHMS.find(x => x[0] === (r.rh || 'w1')) || CH_RHYTHMS[0]);
+  const wd = r.wd != null ? +r.wd : r.start ? chDay(r.start).getDay() : 1;
+  const day = CH_DAYS()[wd];
+  if ((r.rh || 'w1') === 'w1') return wkL(`Jeden ${day}`, `Çdo ${day.toLowerCase()}`, `Every ${day}`);
+  return `${chL(rh.slice(1))} · ${day}`;
+}
+/* Zeitfenster einer Gartenaufgabe in einem Jahr, verschoben je nach Lage */
+function gardenWindow(t, year, shift) {
+  const s = new Date(year, t[1] - 1, t[2]), e = new Date(year, t[3] - 1, t[4]);
+  s.setDate(s.getDate() + (shift || 0)); e.setDate(e.getDate() + (shift || 0));
+  return { from: isoOf(s), to: isoOf(e) };
+}
+function gardenRemindDay(from, gday) { const d = chDay(from); while (d.getDay() !== (gday == null ? 6 : +gday)) d.setDate(d.getDate() + 1); return isoOf(d); }
+function gardenDone(r, year, tid) { return !!(r.done && r.done[year + ':' + tid]); }
+/* Alles, was ansteht: [{kind, at, date, title, lines, keys}] von heute bis in n Tagen */
+function choreItems(days) {
+  const set = choreSettings(), now = Date.now(), today = isoOf(new Date()), to = chAddDays(today, days || 45);
+  const all = choresAll(), out = [];
+  const byDate = new Map();
+  all.filter(r => r.t === 'waste').forEach(r => wasteDates(r, chAddDays(today, -1), chAddDays(to, 1)).forEach(d => {
+    if (r.d && r.d >= d) return;
+    const when = r.when === 'morn' ? 'morn' : 'eve';
+    const at = when === 'morn' ? chAt(d, set.morn) : chAt(chAddDays(d, -1), set.eve);
+    const k = d + '|' + when;
+    if (!byDate.has(k)) byDate.set(k, { kind: 'waste', date: d, when, at, rs: [] });
+    byDate.get(k).rs.push(r);
+  }));
+  byDate.forEach(e => {
+    const names = e.rs.map(wasteName), list = names.length > 1 ? names.slice(0, -1).join(', ') + wkL(' und ', ' dhe ', ' and ') + names[names.length - 1] : names[0];
+    const dayN = CH_DAYS()[chDay(e.date).getDay()];
+    e.title = e.when === 'morn' ? wkL(`Heute: ${list}`, `Sot: ${list}`, `Today: ${list}`) : wkL(`Morgen: ${list}`, `Nesër: ${list}`, `Tomorrow: ${list}`);
+    e.lines = [wkL(`Abfuhr am ${dayN}, ${fmtDate(e.date, true)}. Rausstellen nicht vergessen.`, `Mbledhja të ${dayN.toLowerCase()}, ${fmtDate(e.date, true)}. Mos harro ta nxjerrësh.`, `Collection on ${dayN}, ${fmtDate(e.date, true)}. Don't forget to put it out.`)];
+    e.icon = wasteKind(e.rs[0].kind)[1];
+    e.keys = e.rs.map(r => r.id + '@' + e.date);
+    out.push(e);
+  });
+  const y0 = new Date().getFullYear(), gByDay = new Map();
+  all.filter(r => r.t === 'garden').forEach(r => {
+    const g = gardenPlant(r.plant); if (!g) return;
+    [y0, y0 + 1].forEach(y => g.t.forEach(t => {
+      if (gardenDone(r, y, t[0])) return;
+      const w = gardenWindow(t, y, set.shift);
+      if (w.to < today || w.from > to) return;
+      let day = gardenRemindDay(w.from, set.gday);
+      if (day > w.to) day = w.from;
+      const snz = r.snz && r.snz[y + ':' + t[0]];
+      if (snz && snz > day) day = snz;
+      if (day < today || day > to) return;   /* schon vorbei: steht als Hinweis oben in der Personenliste */
+      gByDay.set(day + '|' + r.id + '|' + t[0], { r, g, t, y, w, date: day });
+    }));
+  });
+  const gd = new Map();
+  gByDay.forEach(x => { if (!gd.has(x.date)) gd.set(x.date, []); gd.get(x.date).push(x); });
+  gd.forEach((xs, date) => {
+    const plants = [...new Set(xs.map(x => chL(x.g.n)))];
+    out.push({ kind: 'garden', date, at: chAt(date, set.gtime), icon: xs[0].g.ic,
+      title: wkL(`Garten: ${plants.join(', ')}`, `Kopshti: ${plants.join(', ')}`, `Garden: ${plants.join(', ')}`),
+      lines: xs.map(x => `${x.g.ic} ${chL(x.t.slice(5))}`), xs, keys: xs.map(x => `${x.r.id}#${x.y}:${x.t[0]}`) });
+  });
+  return out.filter(e => e.date <= to).sort((a, b) => a.at - b.at);
+}
+/* Was jetzt fällig ist: Abfuhr heute/morgen, Gartenarbeit im aktuellen Zeitfenster */
+function choreDueNow() {
+  const set = choreSettings(), now = Date.now(), today = isoOf(new Date()), tomorrow = chAddDays(today, 1), out = [];
+  choresAll().filter(r => r.t === 'waste').forEach(r => {
+    wasteDates(r, today, tomorrow).forEach(d => {
+      if (r.d && r.d >= d) return;
+      if (d === tomorrow && Date.now() < chAt(today, '12:00')) return;
+      out.push({ kind: 'waste', r, date: d });
+    });
+  });
+  const y = new Date().getFullYear();
+  choresAll().filter(r => r.t === 'garden').forEach(r => {
+    const g = gardenPlant(r.plant); if (!g) return;
+    g.t.forEach(t => {
+      if (gardenDone(r, y, t[0])) return;
+      const w = gardenWindow(t, y, set.shift);
+      if (today < w.from || today > w.to) return;
+      const snz = r.snz && r.snz[y + ':' + t[0]]; if (snz && snz > today) return;
+      out.push({ kind: 'garden', r, g, t, y, w });
+    });
+  });
+  return out;
+}
+
+/* ---------- Hinweise oben in der Personenliste ---------- */
+function choreHints() {
+  if (!S.loaded || simpleOn()) return [];
+  const due = choreDueNow(); if (!due.length) return [];
+  const out = [];
+  const ws = due.filter(x => x.kind === 'waste');
+  if (ws.length) {
+    const tom = ws[0].date !== isoOf(new Date());
+    const names = ws.map(x => wasteName(x.r)).join(', ');
+    out.push(`<div class="ch-banner"><span class="ch-ic">${wasteKind(ws[0].r.kind)[1]}</span><div class="cb-t"><b>${esc(tom ? wkL(`Morgen ist Abfuhr: ${names}`, `Nesër mblidhen: ${names}`, `Collection tomorrow: ${names}`) : wkL(`Heute ist Abfuhr: ${names}`, `Sot mblidhen: ${names}`, `Collection today: ${names}`))}</b><small>${esc(wkL('Rausstellen nicht vergessen', 'Mos harro ta nxjerrësh jashtë', "Don't forget to put it out"))}</small></div>
+      <div class="cb-b"><button type="button" class="mini-btn primary" data-chdone="${esc(ws.map(x => x.r.id + '@' + x.date).join(' '))}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-act="chores">${esc(wkL('Alle Termine', 'Të gjitha', 'All dates'))}</button></div></div>`);
+  }
+  due.filter(x => x.kind === 'garden').slice(0, 2).forEach(x => {
+    out.push(`<div class="ch-banner garden"><span class="ch-ic">${x.g.ic}</span><div class="cb-t"><b>${esc(chL(x.g.n))}: ${esc(chL(x.t.slice(5)))}</b><small>${esc(wkL(`Gartenzeit bis ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Koha deri më ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Until ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`))}</small></div>
+      <div class="cb-b"><button type="button" class="mini-btn primary" data-chgdone="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-chlater="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${esc(wkL('In einer Woche', 'Pas një jave', 'In a week'))}</button></div></div>`);
+  });
+  return out;
+}
+function choreWasteDone(keys) {
+  String(keys || '').split(/\s+/).filter(Boolean).forEach(k => {
+    const [id, d] = k.split('@'); const r = choresAll().find(x => x.id === id); if (!r) return;
+    if (!r.d || r.d < d) saveChore(Object.assign({}, r, { d }));
+  });
+}
+function choreGardenMark(spec, later) {
+  const [id, y, tid] = String(spec || '').split('|'); const r = choresAll().find(x => x.id === id); if (!r) return;
+  if (later) saveChore(Object.assign({}, r, { snz: Object.assign({}, r.snz || {}, { [y + ':' + tid]: chAddDays(isoOf(new Date()), 7) }) }));
+  else saveChore(Object.assign({}, r, { done: Object.assign({}, r.done || {}, { [y + ':' + tid]: Date.now() }) }));
+}
+document.addEventListener('click', e => {
+  const b = e.target && e.target.closest && e.target.closest('[data-chdone],[data-chgdone],[data-chlater],[data-act="chores"]'); if (!b) return;
+  if (b.closest('.layer.chores')) return;
+  e.stopPropagation();
+  if (b.dataset.act === 'chores') return openChores();
+  if (b.dataset.chdone) { choreWasteDone(b.dataset.chdone); toast(wkL('Erledigt', 'U krye', 'Done')); }
+  if (b.dataset.chgdone) { choreGardenMark(b.dataset.chgdone, false); toast(wkL('Erledigt für dieses Jahr', 'U krye për këtë vit', 'Done for this year')); }
+  if (b.dataset.chlater) { choreGardenMark(b.dataset.chlater, true); toast(wkL('Erinnerung in einer Woche', 'Kujtesë pas një jave', 'Reminder in a week')); }
+  renderMain();
+}, true);
+
+/* ---------- Ansicht «Haus und Garten» ---------- */
+function choresMenuRow() { return `<button type="button" class="opt" data-v="chores">${ICN_HOUSE}<span>${esc(wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}<small>${esc(wkL('Abfuhr-Termine und Gartenpflege mit Erinnerung, nur für dich', 'Mbledhja e mbeturinave dhe kujdesi për kopshtin, vetëm për ty', 'Waste collection and garden care with reminders, just for you'))}</small></span></button>`; }
+const ICN_HOUSE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><path d="M5.5 9.5V20h13V9.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M12 20v-4.5c0-1.6 1.1-2.8 2.6-3.2-.2 1.9-1 3.2-2.6 3.8" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function openChores() {
+  const L = mkLayer('layer chores', 'chores');
+  L.live = true;
+  L.render = () => {
+    const all = choresAll(), set = choreSettings();
+    const waste = all.filter(r => r.t === 'waste'), garden = all.filter(r => r.t === 'garden');
+    const items = choreItems(60).slice(0, 5);
+    const today = isoOf(new Date());
+    const nextOf = r => { const d = wasteDates(r, today, chAddDays(today, 70)).find(x => !(r.d && r.d >= x)); return d ? `${CH_DAYS()[chDay(d).getDay()].slice(0, 2)} ${fmtDate(d, true).replace(/ \d{4}$/, '')}` : ''; };
+    const gNext = r => { const g = gardenPlant(r.plant); const it = choreItems(400).find(e => e.kind === 'garden' && e.xs.some(x => x.r.id === r.id)); if (!it) return ''; const x = it.xs.find(q => q.r.id === r.id); return `${chL(x.t.slice(5))} · ${fmtDate(it.date, true).replace(/ \d{4}$/, '')}`; };
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'))}</h2></div>
+      <div class="layer-body narrow">
+        <p class="hint">${I.lock || ''} ${esc(wkL('Nur für dich sichtbar und verschlüsselt. Die Familie sieht davon nichts.', 'E dukshme vetëm për ty dhe e shifruar. Familja nuk sheh asgjë.', 'Only visible to you and encrypted. The family sees none of it.'))}</p>
+        ${items.length ? `<h3 class="section-h">${esc(wkL('Als Nächstes', 'Në vijim', 'Coming up'))}</h3><div class="card list ch-next">${items.map(e => `<div class="row ch-row"><span class="ch-ic">${e.icon}</span><span class="meta"><span class="t">${esc(e.kind === 'waste' ? e.title.replace(/^[^:]+:\s*/, '') : e.lines.map(l => l.replace(/^\S+\s/, '')).join(' · '))}</span><span class="s">${esc(e.kind === 'waste' ? `${CH_DAYS()[chDay(e.date).getDay()]}, ${fmtDate(e.date, true)}` : `${wkL('Garten', 'Kopshti', 'Garden')} · ${chL(e.xs[0].g.n)} · ${fmtDate(e.date, true)}`)}</span><span class="s ch-when">${esc(wkL('Erinnerung', 'Kujtesa', 'Reminder'))}: ${esc(chWhen(e.at))}</span></span></div>`).join('')}</div>` : ''}
+        <div class="sec-row"><h3 class="section-h">${esc(wkL('Abfuhr', 'Mbeturinat', 'Waste collection'))}</h3><button type="button" class="mini-btn" data-chact="waste-add">${I.plus} ${esc(wkL('Hinzufügen', 'Shto', 'Add'))}</button></div>
+        ${waste.length ? `<div class="card list">${waste.map(r => `<button type="button" class="row" data-chwaste="${esc(r.id)}"><span class="ch-ic">${wasteKind(r.kind)[1]}</span><span class="meta"><span class="t">${esc(wasteName(r))}</span><span class="s">${esc(rhythmText(r))} · ${esc(r.when === 'morn' ? wkL(`Erinnerung am Morgen um ${set.morn}`, `Kujtesë në mëngjes në ${set.morn}`, `Reminder in the morning at ${set.morn}`) : wkL(`Erinnerung am Vorabend um ${set.eve}`, `Kujtesë një natë më parë në ${set.eve}`, `Reminder the evening before at ${set.eve}`))}</span>${nextOf(r) ? `<span class="s ch-when">${esc(wkL('Nächste', 'E radhës', 'Next'))}: ${esc(nextOf(r))}</span>` : ''}</span>${I.chevR}</button>`).join('')}</div>`
+          : `<p class="empty-note">${esc(wkL('Trage ein, wann Hausmüll, Karton, Papier oder Grüngut abgeholt werden. Die App erinnert dich am Vorabend.', 'Shëno kur mblidhen mbeturinat, kartoni, letra ose mbeturinat e kopshtit. Aplikacioni të kujton një natë më parë.', 'Enter when household waste, cardboard, paper or garden waste is collected. The app reminds you the evening before.'))}</p>`}
+        <div class="sec-row"><h3 class="section-h">${esc(wkL('Garten', 'Kopshti', 'Garden'))}</h3><button type="button" class="mini-btn" data-chact="plants">${I.plus} ${esc(wkL('Pflanzen wählen', 'Zgjidh bimët', 'Choose plants'))}</button></div>
+        ${garden.length ? `<div class="card list">${garden.map(r => { const g = gardenPlant(r.plant); if (!g) return ''; const nx = gNext(r); return `<button type="button" class="row" data-chplant="${esc(r.id)}"><span class="ch-ic">${g.ic}</span><span class="meta"><span class="t">${esc(chL(g.n))}</span>${nx ? `<span class="s">${esc(wkL('Als Nächstes', 'Në vijim', 'Next'))}: ${esc(nx)}</span>` : ''}</span>${I.chevR}</button>`; }).join('')}</div>`
+          : `<p class="empty-note">${esc(wkL('Wähle deine Pflanzen. Die App sagt dir, wann schneiden, düngen oder vor Frost schützen dran ist.', 'Zgjidh bimët e tua. Aplikacioni të thotë kur duhet krasitur, plehëruar ose mbrojtur nga ngrica.', 'Choose your plants. The app tells you when to prune, feed or protect them from frost.'))}</p>`}
+        <h3 class="section-h">${esc(wkL('Erinnerungen', 'Kujtesat', 'Reminders'))}</h3>
+        <div class="card list">
+          ${choreDeliveryRow()}
+          <button type="button" class="row" data-chact="eve"><span class="ch-ic">🌙</span><span class="meta"><span class="t">${esc(wkL('Am Vorabend um', 'Një natë më parë në', 'Evening before at'))} ${esc(set.eve)}</span><span class="s">${esc(wkL('für Abfuhr «am Vorabend»', 'për mbledhjen «një natë më parë»', 'for collections reminded the evening before'))}</span></span>${I.chevR}</button>
+          <button type="button" class="row" data-chact="morn"><span class="ch-ic">☀️</span><span class="meta"><span class="t">${esc(wkL('Am Morgen um', 'Në mëngjes në', 'In the morning at'))} ${esc(set.morn)}</span><span class="s">${esc(wkL('für Abfuhr «am Morgen»', 'për mbledhjen «në mëngjes»', 'for collections reminded in the morning'))}</span></span>${I.chevR}</button>
+          <button type="button" class="row" data-chact="gtime"><span class="ch-ic">🌿</span><span class="meta"><span class="t">${esc(wkL('Garten', 'Kopshti', 'Garden'))}: ${esc(CH_DAYS()[set.gday])}, ${esc(set.gtime)}</span><span class="s">${esc(wkL('zu Beginn der passenden Zeit', 'në fillim të kohës së duhur', 'at the start of the right time'))}</span></span>${I.chevR}</button>
+          <button type="button" class="row" data-chact="shift"><span class="ch-ic">⛰️</span><span class="meta"><span class="t">${esc(wkL('Lage', 'Vendndodhja', 'Location'))}: ${esc(chShiftName(set.shift))}</span><span class="s">${esc(wkL('Die Gartenzeiten gelten fürs Mittelland. Höher gelegen etwas später.', 'Kohët vlejnë për ultësirën. Më lart pak më vonë.', 'Garden times are for the lowlands. Higher up a bit later.'))}</span></span>${I.chevR}</button>
+        </div>
+      </div>`;
+  };
+  L.el.addEventListener('click', async e => {
+    const b = e.target.closest('[data-act],[data-chact],[data-chwaste],[data-chplant]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'ch-push') return act(async () => { await pushEnable(); L.render(); });
+    if (b.dataset.act === 'ch-server') return pushNeedServer7();
+    if (b.dataset.act === 'ch-native') { try { NATIVE.openNotifySettings(); } catch (err) {} return; }
+    const v = b.dataset.chact;
+    if (v === 'waste-add' || b.dataset.chwaste) return act(() => wasteForm(b.dataset.chwaste || null).then(() => L.render()));
+    if (v === 'plants') return act(() => plantPicker().then(() => L.render()));
+    if (b.dataset.chplant) return openPlant(b.dataset.chplant);
+    if (v === 'eve' || v === 'morn' || v === 'gtime') {
+      const opts = v === 'eve' ? ['17:00', '18:00', '19:00', '20:00', '21:00'] : v === 'morn' ? ['05:30', '06:00', '06:30', '07:00', '07:30'] : ['08:00', '09:00', '10:00', '17:00', '18:00'];
+      if (v === 'gtime') {
+        const day = await actionSheet(wkL('An welchem Tag?', 'Në cilën ditë?', 'Which day?'), [6, 0, 5, 1].map(d => ({ value: String(d), label: CH_DAYS()[d] })));
+        if (day == null) return;
+        const t = await actionSheet(wkL('Um wie viel Uhr?', 'Në çfarë ore?', 'At what time?'), opts.map(o => ({ value: o, label: o })));
+        if (t) { saveChoreSettings({ gday: +day, gtime: t }); L.render(); }
+        return;
+      }
+      const t = await actionSheet(wkL('Um wie viel Uhr?', 'Në çfarë ore?', 'At what time?'), opts.map(o => ({ value: o, label: o })));
+      if (t) { saveChoreSettings({ [v]: t }); L.render(); }
+      return;
+    }
+    if (v === 'shift') {
+      const s = await actionSheet(wkL('Wo liegt dein Garten?', 'Ku ndodhet kopshti yt?', 'Where is your garden?'), [0, 14, 28, -14].map(x => ({ value: String(x), label: chShiftName(x) })));
+      if (s != null) { saveChoreSettings({ shift: +s }); L.render(); }
+    }
+  });
+  pushLayer(L); L.render();
+  choresSyncSoon();
+  return L;
+}
+function chWhen(at) {
+  const d = new Date(at), iso = isoOf(d), today = isoOf(new Date()), hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+  if (iso === today) return wkL(`heute ${hm}`, `sot ${hm}`, `today ${hm}`);
+  if (iso === chAddDays(today, 1)) return wkL(`morgen ${hm}`, `nesër ${hm}`, `tomorrow ${hm}`);
+  if (iso === chAddDays(today, -1)) return wkL(`gestern ${hm}`, `dje ${hm}`, `yesterday ${hm}`);
+  return `${CH_DAYS()[d.getDay()].slice(0, 2)}, ${fmtDate(iso, true).replace(/ \d{4}$/, '')}, ${hm}`;
+}
+function chShiftName(x) {
+  x = +x || 0;
+  return x === 14 ? wkL('Höher gelegen (2 Wochen später)', 'Më lart (2 javë më vonë)', 'Higher up (2 weeks later)')
+    : x === 28 ? wkL('Berggebiet (4 Wochen später)', 'Në mal (4 javë më vonë)', 'Mountains (4 weeks later)')
+    : x === -14 ? wkL('Mild, z. B. Tessin oder Kosovo-Ebene (2 Wochen früher)', 'Klimë e butë, p.sh. Tessin ose rrafshi (2 javë më herët)', 'Mild, e.g. Ticino (2 weeks earlier)')
+    : wkL('Mittelland', 'Ultësira', 'Lowlands');
+}
+async function wasteForm(id) {
+  const old = id ? choresAll().find(r => r.id === id) : null;
+  const today = isoOf(new Date());
+  const r = Object.assign({ kind: 'haus', rh: 'w1', when: 'eve', start: today }, old || {});
+  const html = `<div class="dlg-title">${esc(old ? wkL('Abfuhr ändern', 'Ndrysho mbledhjen', 'Edit collection') : wkL('Abfuhr hinzufügen', 'Shto mbledhjen', 'Add collection'))}</div>
+    <div class="ch-kinds">${WASTE_KINDS.map(k => `<label class="ch-kind"><input type="radio" name="chk" value="${k[0]}"${r.kind === k[0] ? ' checked' : ''}><span>${k[1]} ${esc(chL(k.slice(2)))}</span></label>`).join('')}</div>
+    <div class="field" id="ch-own-f"${r.kind === 'own' ? '' : ' hidden'}><label for="ch-own">${esc(wkL('Name', 'Emri', 'Name'))}</label><input id="ch-own" value="${esc(r.name || '')}" placeholder="${esc(wkL('z. B. Grubengut', 'p.sh. Kompost', 'e.g. Compost'))}"></div>
+    <div class="field"><label for="ch-rh">${esc(wkL('Wie oft?', 'Sa shpesh?', 'How often?'))}</label><select id="ch-rh">${CH_RHYTHMS.map(x => `<option value="${x[0]}"${r.rh === x[0] ? ' selected' : ''}>${esc(chL(x.slice(1)))}</option>`).join('')}</select></div>
+    <div class="field" id="ch-wd-f"${r.rh[0] === 'm' ? '' : ' hidden'}><label for="ch-wd">${esc(wkL('Wochentag', 'Dita e javës', 'Weekday'))}</label><select id="ch-wd">${[1, 2, 3, 4, 5, 6].map(d => `<option value="${d}"${(r.wd != null ? +r.wd : chDay(r.start).getDay()) === d ? ' selected' : ''}>${esc(CH_DAYS()[d])}</option>`).join('')}</select></div>
+    <div class="field" id="ch-start-f"${r.rh[0] === 'w' ? '' : ' hidden'}><label for="ch-start">${esc(wkL('Nächste Abfuhr am', 'Mbledhja e radhës më', 'Next collection on'))}</label><input id="ch-start" type="date" value="${esc(r.start)}"><small class="hint" id="ch-start-h"></small></div>
+    <div class="field"><span class="lbl">${esc(wkL('Erinnern', 'Kujto', 'Remind'))}</span><div class="seg ch-seg"><label><input type="radio" name="chw" value="eve"${r.when !== 'morn' ? ' checked' : ''}><span>${esc(wkL('Am Vorabend', 'Një natë më parë', 'Evening before'))}</span></label><label><input type="radio" name="chw" value="morn"${r.when === 'morn' ? ' checked' : ''}><span>${esc(wkL('Am Morgen', 'Në mëngjes', 'In the morning'))}</span></label></div></div>
+    <div class="dlg-btns">${old ? `<button type="button" class="btn danger" data-v="del">${I.trash}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`;
+  const read = el => {
+    const q = s => el.querySelector(s);
+    const kind = (q('input[name="chk"]:checked') || {}).value || 'haus', rh = q('#ch-rh').value;
+    return { kind, name: kind === 'own' ? q('#ch-own').value.trim().slice(0, 40) : '', rh, wd: rh[0] === 'm' ? +q('#ch-wd').value : null, start: rh[0] === 'w' ? (q('#ch-start').value || today) : (r.start || today), when: (q('input[name="chw"]:checked') || {}).value || 'eve' };
+  };
+  const v = await dialog(html, {
+    onOpen: el => {
+      const upd = () => {
+        const x = read(el);
+        el.querySelector('#ch-own-f').hidden = x.kind !== 'own';
+        el.querySelector('#ch-wd-f').hidden = x.rh[0] !== 'm';
+        el.querySelector('#ch-start-f').hidden = x.rh[0] !== 'w';
+        const h = el.querySelector('#ch-start-h'); if (h && x.start) h.textContent = rhythmText(x);
+      };
+      el.addEventListener('change', upd); el.addEventListener('input', upd); upd();
+    },
+    map: (val, el) => {
+      if (val === 'ok') { const x = read(el); if (x.kind === 'own' && !x.name) { toast(wkL('Bitte einen Namen eingeben.', 'Shkruaj një emër.', 'Please enter a name.')); return undefined; } return { ok: x }; }
+      return val;
+    },
+  });
+  if (v === 'del' && old) { delChore(old); toast(wkL('Gelöscht', 'U fshi', 'Deleted')); return; }
+  if (!v || !v.ok) return;
+  const n = Object.assign({}, old || { id: newId(), t: 'waste' }, v.ok); delete n.d;
+  if (old && old.d && old.start === n.start && old.rh === n.rh) n.d = old.d;
+  saveChore(n);
+  toast(wkL('Gespeichert', 'U ruajt', 'Saved'));
+}
+async function plantPicker() {
+  const have = new Set(choresAll().filter(r => r.t === 'garden').map(r => r.plant));
+  const html = `<div class="dlg-title">${esc(wkL('Was wächst in deinem Garten?', 'Çka rritet në kopshtin tënd?', 'What grows in your garden?'))}</div>
+    <div class="ch-plants">${GARDEN.map(g => `<label class="ch-plant"><input type="checkbox" value="${g.id}"${have.has(g.id) ? ' checked' : ''}><span class="ch-pi">${g.ic}</span><span>${esc(chL(g.n))}</span></label>`).join('')}</div>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Übernehmen', 'Ruaj', 'Apply'))}</button></div>`;
+  const v = await dialog(html, { map: (val, el) => val === 'ok' ? { ids: [...el.querySelectorAll('.ch-plant input:checked')].map(x => x.value) } : val });
+  if (!v || !v.ids) return;
+  const want = new Set(v.ids);
+  choresAll().filter(r => r.t === 'garden' && !want.has(r.plant)).forEach(r => delChore(r));
+  v.ids.filter(id => !have.has(id)).forEach(id => saveChore({ id: newId(), t: 'garden', plant: id, done: {} }));
+}
+function openPlant(rid) {
+  const L = mkLayer('layer chores', 'chplant');
+  L.live = true;
+  L.render = () => {
+    const r = choresAll().find(x => x.id === rid); const g = r && gardenPlant(r.plant); if (!g) { closeLayer(L); return; }
+    const set = choreSettings(), y = new Date().getFullYear(), today = isoOf(new Date());
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2>${g.ic} ${esc(chL(g.n))}</h2></div>
+      <div class="layer-body narrow"><p class="hint">${esc(wkL(`Pflege im Jahr ${y}. Abhaken, was erledigt ist.`, `Kujdesi në vitin ${y}. Shëno çka ke kry.`, `Care in ${y}. Tick off what is done.`))}</p>
+      <div class="card list">${g.t.map(t => { const w = gardenWindow(t, y, set.shift), done = gardenDone(r, y, t[0]), now = today >= w.from && today <= w.to;
+        return `<label class="row ch-task${done ? ' done' : ''}${now ? ' now' : ''}"><input type="checkbox" data-chtask="${esc(t[0])}"${done ? ' checked' : ''}><span class="meta"><span class="t">${esc(chL(t.slice(5)))}</span><span class="s">${esc(`${fmtDate(w.from, true).replace(/ \d{4}$/, '')} – ${fmtDate(w.to, true).replace(/ \d{4}$/, '')}`)}${now ? ` · ${esc(wkL('jetzt', 'tani', 'now'))}` : ''}</span></span></label>`; }).join('')}</div>
+      <button type="button" class="btn danger-t ch-del" data-act="ch-plant-del">${I.trash} ${esc(wkL('Pflanze entfernen', 'Hiqe bimën', 'Remove plant'))}</button></div>`;
+  };
+  L.el.addEventListener('change', e => {
+    const cb = e.target.closest('[data-chtask]'); if (!cb) return;
+    const r = choresAll().find(x => x.id === rid); if (!r) return;
+    const y = new Date().getFullYear(), done = Object.assign({}, r.done || {}); const k = y + ':' + cb.dataset.chtask;
+    if (cb.checked) done[k] = Date.now(); else delete done[k];
+    saveChore(Object.assign({}, r, { done })); L.render();
+  });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'ch-plant-del') { const r = choresAll().find(x => x.id === rid); if (r) delChore(r); closeLayer(L); }
+  });
+  pushLayer(L); L.render();
+}
+
+/* ---------- Erinnerungen ausliefern ---------- */
+function choreDeliveryRow() {
+  const any = choresAll().some(r => r.t === 'waste' || r.t === 'garden');
+  if (NATIVE && NATIVE.saveChores) {
+    const ok = !NATIVE.notifyOk || NATIVE.notifyOk();
+    return `<div class="row"><span class="ch-ic">📱</span><span class="meta"><span class="t">${esc(ok ? wkL('Mitteilungen auf diesem Handy: an', 'Njoftimet në këtë telefon: ndezur', 'Notifications on this phone: on') : wkL('Mitteilungen sind ausgeschaltet', 'Njoftimet janë fikur', 'Notifications are off'))}</span><span class="s">${esc(wkL('Die Android-App erinnert dich, auch wenn sie geschlossen ist.', 'Aplikacioni Android të kujton edhe kur është i mbyllur.', 'The Android app reminds you even when it is closed.'))}</span></span>${ok ? '' : `<button type="button" class="mini-btn primary" data-act="ch-native">${esc(wkL('Erlauben', 'Lejo', 'Allow'))}</button>`}</div>`;
+  }
+  if (NATIVE && !NATIVE.saveChores) return `<div class="row"><span class="ch-ic">📱</span><span class="meta"><span class="t">${esc(wkL('Neue Android-App nötig', 'Duhet aplikacioni i ri Android', 'New Android app needed'))}</span><span class="s">${esc(wkL('Für Mitteilungen auf dem Handy die App aktualisieren (Menü → Android-App).', 'Për njoftime përditëso aplikacionin (Menyja → Aplikacioni Android).', 'Update the app for notifications (Menu → Android app).'))}</span></span></div>`;
+  if (!pushSupported()) return `<div class="row"><span class="ch-ic">🔔</span><span class="meta"><span class="t">${esc(pushNeedsHome() ? wkL('Zuerst zum Home-Bildschirm hinzufügen', 'Fillimisht shtoje në ekranin kryesor', 'Add to the home screen first') : wkL('Mitteilungen gehen in diesem Browser nicht', 'Njoftimet nuk funksionojnë në këtë shfletues', 'Notifications do not work in this browser'))}</span><span class="s">${esc(wkL('Die Termine stehen trotzdem oben in der Personenliste.', 'Afatet shfaqen gjithsesi lart në listën e personave.', 'The dates still appear at the top of the people list.'))}</span></span></div>`;
+  if ((S.serverV || 0) < 7) return `<div class="row"><span class="ch-ic">🔔</span><span class="meta"><span class="t">${esc(wkL('Google-Code Version 7 nötig', 'Duhet kodi i Google versioni 7', 'Google code version 7 needed'))}</span><span class="s">${esc(wkL('Damit die Erinnerungen auch bei geschlossener App kommen.', 'Që kujtesat të vijnë edhe kur aplikacioni është mbyllur.', 'So reminders arrive even when the app is closed.'))}</span></span><button type="button" class="mini-btn" data-act="ch-server">${esc(wkL('Anleitung', 'Udhëzimi', 'Guide'))}</button></div>`;
+  if (!pushOn()) return `<div class="row"><span class="ch-ic">🔔</span><span class="meta"><span class="t">${esc(wkL('Mitteilungen auf diesem Gerät: aus', 'Njoftimet në këtë pajisje: fikur', 'Notifications on this device: off'))}</span><span class="s">${esc(wkL('Einschalten, damit dich die App erinnert.', 'Ndizi që aplikacioni të të kujtojë.', 'Switch on so the app can remind you.'))}</span></span><button type="button" class="mini-btn primary" data-act="ch-push">${esc(wkL('Einschalten', 'Ndize', 'Switch on'))}</button></div>`;
+  const tick = S.remindTick || 0;
+  const live = S.remindOn && tick && Date.now() - tick < 3 * 3600e3;
+  return `<div class="row"><span class="ch-ic">🔔</span><span class="meta"><span class="t">${esc(wkL('Mitteilungen auf diesem Gerät: an', 'Njoftimet në këtë pajisje: ndezur', 'Notifications on this device: on'))}</span><span class="s">${esc(live || !any ? wkL('Das Google-Skript verschickt die Erinnerungen zur Zeit, verschlüsselt.', 'Skripti i Google i dërgon kujtesat në kohë, të shifruara.', 'The Google script sends the reminders on time, encrypted.') : wkL('Der Admin muss im Google-Skript einmal «erinnerungenFreischalten» ausführen.', 'Administratori duhet ta ekzekutojë një herë «erinnerungenFreischalten» në skript.', 'The admin needs to run «erinnerungenFreischalten» once in the Google script.'))}</span></span>${live || !any ? '' : `<button type="button" class="mini-btn" data-act="ch-server">${esc(wkL('Anleitung', 'Udhëzimi', 'Guide'))}</button>`}</div>`;
+}
+async function pushNeedServer7() {
+  if (!S.isAdmin) {
+    await dialog(`<div class="dlg-title">${esc(wkL('Noch nicht bereit', 'Ende jo gati', 'Not ready yet'))}</div><div class="dlg-text">${esc(wkL('Der Admin muss zuerst den Google-Code aktualisieren (Version 7) und einmal «erinnerungenFreischalten» ausführen.', 'Administratori duhet ta përditësojë kodin e Google (versioni 7) dhe ta ekzekutojë një herë «erinnerungenFreischalten».', 'The admin first needs to update the Google code (version 7) and run «erinnerungenFreischalten» once.'))}</div><div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
+    return;
+  }
+  await dialog(`<div class="dlg-title">Google-Code Version 7</div>
+    <div class="dlg-text">Damit Erinnerungen aus «Haus und Garten» auch bei geschlossener App im Browser und auf dem iPhone kommen (am besten am Computer):</div>
+    <ol class="dlg-steps"><li>Den neuen <a href="${CODE_GS_URL}" target="_blank" rel="noopener">Code.gs auf GitHub</a> öffnen → «Raw» → alles kopieren.</li>
+    <li><a href="https://script.google.com" target="_blank" rel="noopener">script.google.com</a> → Projekt «Familienstammbaum» → Code.gs: alles ersetzen → Speichern.</li>
+    <li><b>Neu:</b> oben die Funktion «erinnerungenFreischalten» wählen → «Ausführen» → Google fragt nach der Erlaubnis, «Skripts ausführen, wenn Sie nicht anwesend sind» → erlauben. Das richtet einen Zeitauslöser ein, der alle 10 Minuten fällige Erinnerungen verschickt.</li>
+    <li>Bereitstellen → Bereitstellungen verwalten → Stift → Version «Neue Version» → Bereitstellen.</li></ol>
+    <div class="dlg-text">Die Adresse bleibt gleich. Danach die App neu laden.</div>
+    <div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
+}
+let choresSyncT = 0;
+function choresSyncSoon() { clearTimeout(choresSyncT); choresSyncT = setTimeout(() => choresSync().catch(e => console.warn(e)), 1500); }
+/* nach dem Laden und nach jeder Änderung: Android bekommt die Liste, Browser/iPhone: verschlüsselt beim Skript hinterlegen */
+async function choresSync() {
+  if (!S.loaded) return;
+  const items = choreItems(45).filter(e => e.at > Date.now() - 60e3);
+  if (NATIVE && NATIVE.saveChores) {
+    try { NATIVE.saveChores(JSON.stringify({ cn: wkL('Haus und Garten', 'Shtëpia dhe kopshti', 'House and garden'), items: items.map(e => ({ id: e.kind + '|' + e.date + '|' + (e.when || ''), at: e.at, t: `${e.icon} ${e.title}`, b: e.lines.join('\n') })) })); } catch (e) { console.warn(e); }
+    return;
+  }
+  if (!S.me || S.offline || (S.serverV || 0) < 7 || !pushSupported()) return;
+  const me = myPersonId();
+  const devs = (S.pushSubs || []).filter(s => s.rec && s.rec.vk && (s.cred === S.me.id || (me && s.rec.me && Object.values(s.rec.me).includes(me))));
+  try { const self = await pushSelf(); if (self) { const i = devs.findIndex(x => x.id === self.id); if (i >= 0) devs[i] = self; else devs.push(self); } } catch (e) { console.warn(e); }
+  const sigBase = JSON.stringify(items.map(e => [e.at, e.title, e.lines])) + '|' + devs.map(s => s.id + s.rec.e).join(',');
+  const sig = await FSC.sha256hex(sigBase);
+  const mk = pushKey('chSig'), last = (() => { try { return JSON.parse(LS.get(mk) || '{}'); } catch (e) { return {}; } })();
+  /* nichts einzutragen: beim Skript nichts hinterlegen (und Früheres entfernen) */
+  if (!items.length) {
+    if (last.sig) { for (const s of devs) { try { await api('apiRemindSet', s.id, '', null, []); } catch (e) { console.warn(e); } } LS.set(mk, '{}'); }
+    return;
+  }
+  if (last.sig === sig && Date.now() - (last.at || 0) < 5 * 864e5) return;
+  const u = './?g=' + encodeURIComponent(paramOfExec(EXEC)) + '&go=haus';
+  for (const s of devs) {
+    const rows = [];
+    for (const e of items) {
+      try {
+        const body = await pushEncrypt(FSC.TE.encode(JSON.stringify({ t: `${e.icon} ${e.title}`, lines: e.lines, u, tag: 'fs-haus-' + e.date, at: e.at })), FSC.unb64u(s.rec.p), FSC.unb64u(s.rec.s));
+        rows.push({ t: e.at, b: FSC.b64(body) });
+      } catch (err) { console.warn(err); }
+    }
+    await api('apiRemindSet', s.id, s.rec.e, { d: s.rec.vk.d, x: s.rec.vk.x, y: s.rec.vk.y }, rows);
+  }
+  LS.set(mk, JSON.stringify({ sig, at: Date.now() }));
+}
+
 /* ---------- 91 · Aus den Kontakten übernehmen ----------
  * Im Formular einer Person: einen Kontakt aus dem Telefonbuch wählen. Name, Telefon, E-Mail, Adresse und
  * (in der Android-App) Geburtstag kommen in leere Felder; ist ein Feld schon ausgefüllt, gibt es «Übernehmen».
@@ -8171,6 +8744,174 @@ function fzFilter(list, q, exact) {
   const a = [], b = [], c = [];
   list.forEach(p => { if (exact(p)) a.push(p); else { const m = fzMatch(p, q); if (m === 2) b.push(p); else if (m === 1) c.push(p); } });
   const out = a.concat(b, c); out.similar = b.length + c.length; return out;
+}
+
+/* ---------- Neu-Effekt und Verlauf in der Pinnwand ----------
+ * Was andere neu hinzufügen (Personen, Fotos, Beiträge, Erinnerungen, Treffen, Rezepte, Meilensteine),
+ * leuchtet auf diesem Gerät, bis man es einmal antippt. Die Reiter leuchten, bis man sie einmal antippt.
+ * Die Pinnwand zeigt zusätzlich alle Neuigkeiten als Verlauf, jederzeit nachlesbar.
+ */
+const GLOW_DAYS = 30;
+let GLOW_MEMO = null;
+function glowSeenMap() { try { const m = JSON.parse(LS.get('glowSeen.' + (S.treeId || '')) || '{}'); return m && typeof m === 'object' ? m : {}; } catch (e) { return {}; } }
+function glowBase() {
+  const k = 'glowBase.' + (S.treeId || '');
+  let b = +(LS.get(k) || 0);
+  /* beim ersten Mal: was seit dem letzten Besuch (höchstens 3 Tage zurück) dazukam; auf einem neuen Gerät noch nichts */
+  if (!b) { const prev = (S.prevSeen && S.prevSeen.get(S.treeId)) || 0; b = prev ? Math.min(prev, Date.now() - 3 * 864e5) : Date.now(); LS.set(k, String(b)); }
+  return Math.max(b, Date.now() - GLOW_DAYS * 864e5);
+}
+function glowByOther(o) {
+  if (!o) return false;
+  if (S.me && o.createdByCred) return o.createdByCred !== S.me.id;
+  if (o.createdBy) return o.createdBy !== myName();
+  return false;
+}
+/* Schlüssel → Zeitpunkt aller noch nicht angetippten Neuigkeiten von anderen */
+function glowSet() {
+  if (!S.loaded || !S.treeId) return new Map();
+  const memoKey = `${S.treeId}|${S.dataAt || 0}|${S.people.size}|${S.photos.size}|${(S.posts || new Map()).size}|${S.stories.size}|${S.events.size}|${S.glowVer || 0}|${Math.floor(Date.now() / 60000)}`;
+  if (GLOW_MEMO && GLOW_MEMO.k === memoKey) return GLOW_MEMO.m;
+  const base = glowBase(), seen = glowSeenMap(), m = new Map();
+  const add = (pre, o) => { const at = o.createdAt || 0; if (at > base && glowByOther(o) && !seen[pre + o.id]) m.set(pre + o.id, at); };
+  const me = myPersonId();
+  S.people.forEach(p => { if (p.id !== me) add('p:', p); });
+  S.photos.forEach(ph => add('f:', ph));
+  (S.posts || new Map()).forEach(po => add('po:', po));
+  S.stories.forEach(st => { if (!hiddenGreet(st) && !sealed(st) && !(st.greet && st.greet === myPersonId())) add('s:', st); });
+  S.events.forEach(ev => add('e:', ev));
+  (S.recipes || new Map()).forEach(r => add('r:', r));
+  (S.miles || new Map()).forEach(mi => { if (P(mi.pid)) add('m:', mi); });
+  GLOW_MEMO = { k: memoKey, m };
+  return m;
+}
+function glowSeen(keys) {
+  const list = (Array.isArray(keys) ? keys : String(keys || '').split(/\s+/)).filter(Boolean);
+  if (!list.length) return;
+  const m = glowSeenMap(); let ch = false;
+  list.forEach(k => { if (!m[k]) { m[k] = Date.now(); ch = true; } });
+  if (!ch) return;
+  const ks = Object.keys(m); if (ks.length > 800) ks.sort((a, b) => m[a] - m[b]).slice(0, ks.length - 800).forEach(k => delete m[k]);
+  LS.set('glowSeen.' + (S.treeId || ''), JSON.stringify(m));
+  S.glowVer = (S.glowVer || 0) + 1;
+  document.querySelectorAll('[data-glow]').forEach(el => { if (!glowAny(el.dataset.glow)) el.classList.remove('glow'); });
+  glowTabs();
+}
+function glowAny(keys) { const s = glowSet(); return String(keys || '').split(/\s+/).some(k => k && s.has(k)); }
+/* nach dem Zeichnen: Personen in Liste und Baum, Fotos, Beiträge */
+function glowPaint(root) {
+  root = root || document;
+  document.documentElement.style.setProperty('--glow-txt', JSON.stringify(wkL('Neu', 'E re', 'New')));
+  const s = glowSet();
+  const mark = (el, key) => { if (!el) return; el.dataset.glow = key; el.classList.toggle('glow', glowAny(key)); };
+  if (s.size) {
+    root.querySelectorAll('#plist .row[data-open], .mp[data-open]').forEach(el => mark(el, 'p:' + el.dataset.open));
+    root.querySelectorAll('#treeWorld .node[data-id]:not(.dup)').forEach(el => mark(el, 'p:' + el.dataset.id));
+    root.querySelectorAll('#phGrid [data-phid]').forEach(el => mark(el, 'f:' + el.dataset.phid));
+    root.querySelectorAll('article.post[id^="post-"]').forEach(el => mark(el, 'po:' + el.id.slice(5)));
+  }
+  root.querySelectorAll('[data-glow]').forEach(el => el.classList.toggle('glow', glowAny(el.dataset.glow)));
+  glowTabs();
+}
+const GLOW_TABS = { personen: ['p:'], fotos: ['f:'], pinnwand: ['p:', 'f:', 'po:', 's:', 'e:', 'r:', 'm:'] };
+function glowTabs() {
+  const s = glowSet();
+  Object.entries(GLOW_TABS).forEach(([tab, pre]) => {
+    const b = document.querySelector(`#tabs [data-tab="${tab}"]`); if (!b) return;
+    const since = +(LS.get(`glowTab.${S.treeId}.${tab}`) || 0);
+    let on = false;
+    if (S.view !== tab) for (const [k, at] of s) if (at > since && pre.some(p => k.startsWith(p))) { on = true; break; }
+    b.classList.toggle('glow', on);
+  });
+}
+function glowTabSeen(tab) { if (GLOW_TABS[tab]) { LS.set(`glowTab.${S.treeId}.${tab}`, String(Date.now())); glowTabs(); } }
+/* einmal antippen reicht */
+window.addEventListener('click', e => {
+  const t = e.target && e.target.closest ? e.target : null; if (!t) return;
+  const tab = t.closest('#tabs [data-tab]'); if (tab) glowTabSeen(tab.dataset.tab);
+  const g = t.closest('[data-glow]'); if (g && g.classList.contains('glow')) glowSeen(g.dataset.glow);
+}, true);
+
+/* ---------- Pinnwand: Verlauf aller Neuigkeiten ---------- */
+function pinMode() { const v = LS.get('pinMode'); return v === 'posts' || v === 'news' ? v : 'all'; }
+function pinByName(o) {
+  if (S.me && (o.createdByCred ? o.createdByCred === S.me.id : o.createdBy && o.createdBy === myName())) return { mine: true, name: wkL('Du', 'Ti', 'You') };
+  return { mine: false, name: o.createdBy || o.updatedBy || wkL('Jemand', 'Dikush', 'Someone') };
+}
+function pinNewsEntries() {
+  const out = [], day = ts => isoOf(new Date(ts || 0));
+  const group = (kind, list) => {
+    const g = new Map();
+    list.forEach(o => { const by = pinByName(o), k = `${by.name}|${day(o.createdAt)}`; if (!g.has(k)) g.set(k, { kind, by, at: 0, os: [] }); const e = g.get(k); e.os.push(o); e.at = Math.max(e.at, o.createdAt || 0); });
+    g.forEach(e => { e.os.sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); out.push(e); });
+  };
+  group('people', [...S.people.values()].filter(p => p.createdAt));
+  group('photos', [...S.photos.values()].filter(ph => ph.createdAt));
+  S.stories.forEach(st => { if (st.createdAt && !hiddenGreet(st) && !sealed(st) && !(st.greet && st.greet === myPersonId())) out.push({ kind: 'stories', by: pinByName(st), at: st.createdAt, os: [st] }); });
+  S.events.forEach(ev => { if (ev.createdAt) out.push({ kind: 'events', by: pinByName(ev), at: ev.createdAt, os: [ev] }); });
+  (S.recipes || new Map()).forEach(r => { if (r.createdAt) out.push({ kind: 'recipes', by: pinByName(r), at: r.createdAt, os: [r] }); });
+  (S.miles || new Map()).forEach(mi => { if (mi.createdAt && P(mi.pid)) out.push({ kind: 'miles', by: pinByName(mi), at: mi.createdAt, os: [mi] }); });
+  return out.sort((a, b) => b.at - a.at);
+}
+function pinNewsKeys(e) { const pre = { people: 'p:', photos: 'f:', stories: 's:', events: 'e:', recipes: 'r:', miles: 'm:' }[e.kind]; return e.os.map(o => pre + o.id).join(' '); }
+function pinNewsText(e) {
+  const n = e.os.length, o = e.os[0], who = e.by.name, me = e.by.mine;
+  const names = os => os.slice(0, 3).map(x => callName(x)).join(', ') + (os.length > 3 ? ` +${os.length - 3}` : '');
+  switch (e.kind) {
+    case 'people': return n === 1
+      ? wkL(`${who} ${me ? 'hast' : 'hat'} ${fullName(o)} hinzugefügt`, `${who} ${me ? 'ke shtu' : 'ka shtu'} ${fullName(o)}`, `${who} added ${fullName(o)}`)
+      : wkL(`${who} ${me ? 'hast' : 'hat'} ${n} Personen hinzugefügt: ${names(e.os)}`, `${who} ${me ? 'ke shtu' : 'ka shtu'} ${n} persona: ${names(e.os)}`, `${who} added ${n} people: ${names(e.os)}`);
+    case 'photos': return n === 1
+      ? wkL(`${who} ${me ? 'hast' : 'hat'} ein Foto hochgeladen`, `${who} ${me ? 'ke ngarku' : 'ka ngarku'} një foto`, `${who} uploaded a photo`)
+      : wkL(`${who} ${me ? 'hast' : 'hat'} ${n} Fotos hochgeladen`, `${who} ${me ? 'ke ngarku' : 'ka ngarku'} ${n} foto`, `${who} uploaded ${n} photos`);
+    case 'stories': { const t = o.title || String(o.text || '').slice(0, 50) || wkL('Sprachaufnahme', 'Incizim zëri', 'Voice recording'); return wkL(`${who} ${me ? 'hast' : 'hat'} eine Erinnerung erzählt: «${t}»`, `${who} ${me ? 'ke tregu' : 'ka tregu'} një kujtim: «${t}»`, `${who} shared a memory: «${t}»`); }
+    case 'events': return wkL(`Neues Familientreffen: «${o.title || ''}»${o.date ? ', ' + fmtDate(o.date, true) : ''}`, `Takim i ri familjar: «${o.title || ''}»${o.date ? ', ' + fmtDate(o.date, true) : ''}`, `New family gathering: «${o.title || ''}»${o.date ? ', ' + fmtDate(o.date, true) : ''}`);
+    case 'recipes': return wkL(`${who} ${me ? 'hast' : 'hat'} ein Rezept geteilt: «${o.title || ''}»`, `${who} ${me ? 'ke nda' : 'ka nda'} një recetë: «${o.title || ''}»`, `${who} shared a recipe: «${o.title || ''}»`);
+    case 'miles': return `${callName(P(o.pid))}: ${mileName(o)}`;
+  }
+  return '';
+}
+function pinNewsCard(e, i) {
+  const o = e.os[0];
+  const ic = { people: I.people, photos: I.photos, stories: o.audio ? I.mic : I.book, events: I.cal, recipes: I.bowl, miles: (mileType(o.mt) || [])[1] || '⭐' }[e.kind];
+  const head = e.kind === 'people' && e.os.length === 1 ? avatar(o, 40) : e.kind === 'miles' && P(o.pid) ? avatar(P(o.pid), 40) : `<span class="av pnn-ic" style="--size:40px">${ic}</span>`;
+  const thumbs = e.kind === 'photos' ? `<span class="pnn-th">${e.os.slice(0, 4).map(ph => `<span>${ph.thumb ? imgTag(ph.thumb) : ''}</span>`).join('')}${e.os.length > 4 ? `<span class="pnn-more">+${e.os.length - 4}</span>` : ''}</span>`
+    : e.kind === 'people' && e.os.length > 1 ? `<span class="pnn-av">${e.os.slice(0, 5).map(p => avatar(p, 30)).join('')}</span>` : '';
+  const by = e.kind === 'events' || e.kind === 'miles' ? (e.by.mine ? '' : wkL(`von ${e.by.name}`, `nga ${e.by.name}`, `by ${e.by.name}`)) : '';
+  return `<button type="button" class="card pn-news" data-pnn="${i}" data-glow="${esc(pinNewsKeys(e))}">${head}<span class="pnn-m"><span class="pnn-t" translate="no">${esc(pinNewsText(e))}</span><small>${esc([by, fmtWhen(e.at)].filter(Boolean).join(' · '))}</small>${thumbs}</span>${I.chevR}</button>`;
+}
+function pinFeedHtml(posts, emptyHtml) {
+  const mode = pinMode();
+  const lim = S.pinLimit || 40;
+  let items = [];
+  if (mode !== 'news') posts.forEach(po => items.push({ post: po, at: po.createdAt || 0 }));
+  const news = mode !== 'posts' ? pinNewsEntries() : [];
+  S.pinNews = news;
+  news.forEach((e, i) => items.push({ e, i, at: e.at }));
+  items.sort((a, b) => b.at - a.at);
+  const chips = `<div class="seg pin-seg" role="group" aria-label="${esc(wkL('Anzeigen', 'Shfaq', 'Show'))}">${[['all', wkL('Alles', 'Krejt', 'All')], ['posts', wkL('Beiträge', 'Postimet', 'Posts')], ['news', wkL('Neuigkeiten', 'Të rejat', 'News')]].map(([v, t]) => `<button type="button" data-pinmode="${v}" aria-pressed="${mode === v}">${esc(t)}</button>`).join('')}</div>`;
+  if (!items.length) return chips + (mode === 'news' ? `<p class="empty-note">${esc(wkL('Noch keine Neuigkeiten.', 'Hala s\'ka të reja.', 'No news yet.'))}</p>` : emptyHtml);
+  const shown = items.slice(0, lim);
+  /* noch keine Beiträge: der Hinweis, wofür die Pinnwand da ist, bleibt oben stehen */
+  const intro = !posts.length && mode !== 'news' ? emptyHtml : '';
+  return chips + intro + shown.map(x => x.post ? postCard(x.post) : pinNewsCard(x.e, x.i)).join('')
+    + (items.length > lim ? `<button type="button" class="btn pin-more" data-act="pin-more">${esc(wkL('Ältere anzeigen', 'Shfaq më të vjetrat', 'Show older'))}</button>` : '');
+}
+async function pinNewsOpen(i) {
+  const e = (S.pinNews || [])[i]; if (!e) return;
+  const o = e.os[0];
+  if (e.kind === 'photos') return openLightbox(e.os.map(x => x.id).filter(id => S.photos.has(id)), 0);
+  if (e.kind === 'people') {
+    const ps = e.os.filter(p => S.people.has(p.id));
+    if (ps.length === 1) return openPerson(ps[0].id);
+    const id = await actionSheet(wkL('Welche Person?', 'Cili person?', 'Which person?'), ps.map(p => ({ value: p.id, label: fullName(p), icon: avatar(p, 36) })));
+    if (id) openPerson(id);
+    return;
+  }
+  if (e.kind === 'events') return openEvent(o.id);
+  if (e.kind === 'recipes') return openRecipe(o.id);
+  if (e.kind === 'miles') return openPerson(o.pid);
+  if (e.kind === 'stories') { const pid = (o.personIds || []).find(id => S.people.has(id)); if (pid) openPerson(pid); }
 }
 
 /* ---------- 62 · Friedhofsbesuch: Gräber in der Nähe, mit Weg und Kerze ----------
@@ -10950,7 +11691,7 @@ const MENU_GROUPS = [
   { k: 'mem', n: ['Erinnerungen', 'Kujtimet', 'Memories'], s: ['Erzählen, Morgengruss, Pinnwand', 'Tregime, përshëndetja e mëngjesit, muri', 'Stories, morning greeting, board'], ic: () => I.mic,
     items: ['pin', 'ask', 'mg', 'recipes', 'sky'] },
   { k: 'fest', n: ['Feste und Kalender', 'Festat dhe kalendari', 'Celebrations and calendar'], s: ['Treffen, Feiertage, Kalender', 'Takime, festa, kalendari', 'Gatherings, holidays, calendar'], ic: () => I.party,
-    items: ['mcal', 'events', 'round', 'fest', 'calls', 'hol', 'wichtel'] },
+    items: ['mcal', 'events', 'round', 'fest', 'calls', 'chores', 'hol', 'wichtel'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'relgrid', 'edu', 'quiz'] },
   { k: 'print', n: ['Ausdrucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
@@ -10958,7 +11699,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen', 'Cilësimet', 'Settings'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'bdn', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -12132,7 +12873,7 @@ function renderPinView(main) {
   setMain('pin', `<div class="pin-v">
     <h2 class="pin-h">Pinnwand</h2>
     ${S.canWrite ? `<button type="button" class="pin-new" data-act="pin-new">${me ? avatar(me, 40) : `<span class="av" style="--size:40px">${I.edit}</span>`}<span class="pn-t">Was gibt es Neues in der Familie?</span><span class="pn-ph">${I.camera}</span></button>` : ''}
-    ${list.length ? list.map(postCard).join('') : `<div class="state pin-empty">${I.board}<p>Hier teilt ihr kurze Neuigkeiten mit der ganzen Familie, zum Beispiel «Wir sind umgezogen» oder «Drita hat die Matura bestanden», gern mit Foto.</p></div>`}
+    ${pinFeedHtml(list, `<div class="state pin-empty">${I.board}<p>Hier teilt ihr kurze Neuigkeiten mit der ganzen Familie, zum Beispiel «Wir sind umgezogen» oder «Drita hat die Matura bestanden», gern mit Foto.</p></div>`)}
   </div>`);
   hydrateSoon();
   renderTabs();
@@ -12140,8 +12881,11 @@ function renderPinView(main) {
     main._pinBound = true;
     main.addEventListener('click', e => {
       if (S.view !== 'pinnwand' || simpleOn()) return;
-      const b = e.target.closest('[data-heart],[data-comments],[data-pin-edit],[data-pin-photo],[data-act="pin-new"]'); if (!b || !main.contains(b)) return;
+      const b = e.target.closest('[data-heart],[data-comments],[data-pin-edit],[data-pin-photo],[data-act="pin-new"],[data-pinmode],[data-pnn],[data-act="pin-more"]'); if (!b || !main.contains(b)) return;
       e.stopPropagation();
+      if (b.dataset.pinmode) { LS.set('pinMode', b.dataset.pinmode); S.pinLimit = 40; return renderMain(); }
+      if (b.dataset.pnn) return act(() => pinNewsOpen(+b.dataset.pnn));
+      if (b.dataset.act === 'pin-more') { S.pinLimit = (S.pinLimit || 40) + 40; return renderMain(); }
       if (b.dataset.heart) return act(async () => { await toggleHeart(b.dataset.heart); renderMain(); });
       if (b.dataset.comments) return openComments(b.dataset.comments);
       if (b.dataset.pinEdit) return act(() => postForm({ id: b.dataset.pinEdit }));
@@ -12219,6 +12963,7 @@ function postForm({ id = null } = {}) {
   });
 }
 function openPinPost(id) {
+  glowSeen('po:' + id);
   closeLayers(layers.length);
   setView('pinnwand');
   setTimeout(() => { const el = document.getElementById('post-' + id); if (el) el.scrollIntoView({ block: 'start', behavior: 'smooth' }); }, 120);
@@ -12409,12 +13154,14 @@ async function pushEnable() {
   const c = pushCfg(); c.on = true; pushCfgSet(c);
   await pushSyncSub(true);
   toast(wkL('Mitteilungen sind eingeschaltet', 'Njoftimet janë ndezur', 'Notifications are on'));
+  choresSyncSoon();
   return true;
 }
 async function pushDisable() {
   const c = pushCfg(); c.on = false; pushCfgSet(c);
   try { localStorage.removeItem('stammbaum.' + pushKey('pushSig')); } catch (e) {}
   try { await api('apiPushSub', pushDev(), ''); } catch (e) { console.warn(e); }
+  if ((S.serverV || 0) >= 7) try { await api('apiRemindSet', pushDev(), '', null, []); } catch (e) { console.warn(e); }
 }
 /* Angaben dieses Geräts (verschlüsselt) beim Skript hinterlegen, wenn sich etwas geändert hat */
 async function pushSyncSub(force) {
@@ -12429,6 +13176,14 @@ async function pushSyncSub(force) {
   if (!force && LS.get(pushKey('pushSig')) === sig) return;
   await api('apiPushSub', dev, await FSC.enc('pu' + dev, Object.assign({ at: Date.now() }, rec)));
   LS.set(pushKey('pushSig'), sig);
+}
+/* Dieses Gerät, wie es beim Skript angemeldet ist (auch wenn die Liste vom letzten Laden es noch nicht enthält) */
+async function pushSelf() {
+  if (!pushOn() || !S.me) return null;
+  const sub = await pushSubscription(false); if (!sub) return null;
+  const j = sub.toJSON(), v = await pushVapid();
+  if (!j.endpoint || !j.keys) return null;
+  return { id: pushDev(), cred: S.me.id, rec: { e: j.endpoint, p: j.keys.p256dh, s: j.keys.auth, vk: v, me: (S.me.meta && S.me.meta.me) || {} } };
 }
 /* Nach dem Laden: Liste der angemeldeten Geräte entschlüsseln (kommt mit apiLoad ab Version 6) */
 async function pushIngest(rows) {
@@ -12574,6 +13329,7 @@ async function pushSend() {
 /* ---------- Antippen der Mitteilung: «Seit du weg warst» bzw. «Neu im Stammbaum» ---------- */
 function pushGo(url) {
   let q; try { q = new URL(url, location.href).searchParams; } catch (e) { return; }
+  if (q.get('go') === 'haus') { if (!S.loaded) { S.goOnLoad = { go: 'haus' }; return; } closeLayers(layers.length).then(() => setTimeout(() => openChores(), 80)); return; }
   if (q.get('go') !== 'neu') return;
   const t = q.get('t') || '';
   if (!S.loaded) { S.goOnLoad = { go: 'neu', t }; return; }
@@ -14478,7 +15234,7 @@ const ICN10 = {
   sibs: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="11.5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.5 20c0-4 1.6-7 3.5-7s3.5 3 3.5 7M9 20c0-3.2 1.3-5.6 3-5.6s3 2.4 3 5.6M16.3 20c0-2.5 1.2-4.4 2.7-4.4s2.7 1.9 2.7 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 function treeDockHtml() { return `<div class="tree-dock" id="treeDock"><div class="tree-panel" id="treePanel" hidden></div><div class="tree-tools" id="treeTools"></div></div>`; }
-function treeTap(id) { if (S.pathMode) return showPath(id); if (peekOn()) return treePeek(id); openPerson(id); }
+function treeTap(id) { glowSeen('p:' + id); if (S.pathMode) return showPath(id); if (peekOn()) return treePeek(id); openPerson(id); }
 function nodeKeyOf(id) { if (!S.lay) return null; let k2 = null; for (const k of S.lay.nodes.keys()) { if (String(k).split('#')[0] !== id) continue; if (!(S.lay.dups && S.lay.dups.has(k))) return k; if (k2 == null) k2 = k; } return k2; }
 function nodeCenter(k) { const n = S.lay.nodes.get(k); return { x: n.x + PAD + NODE_W / 2, y: n.y + PAD + (AV_R ? AV_CY : NODE_H / 2) }; }
 /* nach jedem Zeichnen des Baums */
@@ -15604,8 +16360,8 @@ const ART = `<svg class="art" viewBox="0 0 260 170" aria-hidden="true">
 </svg>`;
 
 /* ---------- Zustand ---------- */
-const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks'];
-const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), links: {} };
+const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'chores'];
+const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), chores: new Map(), links: {} };
 const TRASH = new Map();   /* gelöschte Einträge (30 Tage wiederherstellbar): id -> { kind, o } */
 const TRASH_DAYS = 30;
 const S = {
@@ -16277,8 +17033,8 @@ function saveSession(x) { LS.set('sess', JSON.stringify(Object.assign({ exec: EX
 function clearSession() { try { localStorage.removeItem('stammbaum.sess'); } catch (e) {} S.auth = ''; try { NATIVE && NATIVE.clearSession && NATIVE.clearSession(); } catch (e) {} idb.clear(); }
 
 /* Änderungen werden sofort angezeigt und kurz danach verschlüsselt an Google geschickt */
-const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z' };
-const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks' };
+const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z', chores: 'q' };
+const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks', q: 'chores' };
 const Q = { put: new Map(), del: new Set(), blobs: new Set() };
 function hasPending() { return Q.put.size > 0 || Q.del.size > 0 || Q.blobs.size > 0; }
 function myName() { return (S.me && (S.me.name || (myPersonId() && callName(P(myPersonId()))))) || ''; }
@@ -16608,6 +17364,7 @@ function renderTabs() {
   $('#tabs').hidden = !(S.loaded && S.treeId);
   document.querySelectorAll('#tabs [data-tab]').forEach(b => { if (b.dataset.tab === S.view) b.setAttribute('aria-current', 'page'); else b.removeAttribute('aria-current'); });
   const pt = $('#tabs [data-tab="pinnwand"]'); if (pt) pt.classList.toggle('dot', S.view !== 'pinnwand' && pinUnseen() > 0);
+  glowTabs();
 }
 function stateHtml(title, text, extra = '') { return `<div class="state">${ART}<h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}${S.loaded ? '' : langSwitch('act')}</div>`; }
 /* Sprache schnell umschalten: Deutsch oder Kosovarisch */
@@ -16656,10 +17413,11 @@ function renderMain() {
     return setMain('empty', stateHtml('Noch niemand im Stammbaum', S.canWrite ? 'Beginne mit dir selbst. Danach fügst du über deine Karte Eltern, Partner, Geschwister und Kinder hinzu.' : 'Hier wurden noch keine Personen erfasst.', S.canWrite ? `<button type="button" class="btn primary" data-act="add-first">${I.plus} Erste Person anlegen</button>` : ''));
   }
   if (simpleOn()) return renderSimpleView(main);
-  if (S.view === 'personen') return renderPeopleView(main);
-  if (S.view === 'fotos') return renderPhotosView(main);
-  if (S.view === 'pinnwand') return renderPinView(main);
-  return renderTreeView(main);
+  if (S.view === 'personen') renderPeopleView(main);
+  else if (S.view === 'fotos') renderPhotosView(main);
+  else if (S.view === 'pinnwand') renderPinView(main);
+  else renderTreeView(main);
+  glowPaint(main);
 }
 function renderWelcome(main) {
   if (main.dataset.v === 'welcome') return;
@@ -17089,7 +17847,7 @@ function renderPeopleList() {
   let html = askHintRow() + relChipsHtml() + sideLegend();
   if (!q) {
     /* 89 · «Meine Leute», dann 87 · alle Hinweise als Stapel (das Wichtigste zuerst) */
-    html += myPeopleRow() + hintStack([greetBanner(), callsBanner(), newsBanner(), candleBanner(), termsBanner(), eventsBanner(), roundBanner(), wichtelBanner(), onThisDayBanner(), holBanner(), eduYearBanner(), yearBanner(), welcomeBanner(), mgBanner(), appNewsCard(), pushCard(), apkUpdBanner(), backupBanner(), bkCheckBanner(), installBanner()]);
+    html += myPeopleRow() + hintStack([greetBanner(), callsBanner(), ...choreHints(), newsBanner(), candleBanner(), termsBanner(), eventsBanner(), roundBanner(), wichtelBanner(), onThisDayBanner(), holBanner(), eduYearBanner(), yearBanner(), welcomeBanner(), mgBanner(), appNewsCard(), pushCard(), apkUpdBanner(), backupBanner(), bkCheckBanner(), installBanner()]);
     const b = upcomingBirthdays(45).filter(x => x.p.id === myPersonId() || bdnWanted(x.p, x.age)).slice(0, 10);
     if (b.length) html += `<div class="sec-row"><h2 class="section-h">Nächste Geburtstage</h2><button type="button" class="mini-btn bdn-mini" data-act="bdn" aria-label="Geburtstags-Erinnerungen">${BDN_BELL}</button></div><div class="bday-row">${b.map(x => `<button type="button" class="bday${x.days === 0 ? ' today' : ''}${isRoundAge(x.age) ? ' round' : ''}" data-open="${x.p.id}">${avatar(x.p, 40)}<span class="when">${x.days === 0 ? 'Heute 🎉' : x.days === 1 ? 'Morgen' : `in ${x.days} Tagen`}</span><span class="bn">${esc(fullName(x.p))}</span><span class="bs">${isRoundAge(x.age) ? '🎉 ' : ''}wird ${x.age} · ${esc(x.label)}</span></button>`).join('')}</div>`;
   }
@@ -17099,6 +17857,7 @@ function renderPeopleList() {
   html += list.length ? `<div class="card list">${list.map(p => q && p.phone ? `<div class="rw">${rowHtml(p, home)}<a class="rw-call" href="tel:${esc(telHref(p.phone))}" data-callp="${esc(p.id)}" target="_blank" rel="noopener" aria-label="Anrufen">${I.phone}</a></div>` : rowHtml(p, home)).join('')}</div>` : '<p class="empty-note">Niemand gefunden.</p>';
   el.innerHTML = html;
   hstackRestore(el);
+  glowPaint(el);
 }
 
 /* ---------- Ansicht: Fotos ---------- */
@@ -17123,7 +17882,7 @@ function renderPhotosView(main) {
     (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>` : '') +
     (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
   $('#phGrid').innerHTML = list.length
-    ? `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
+    ? `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
     : `<div class="state" style="padding-top:20px"><p>${S.photoFilter === 'untagged' ? 'Alle Fotos sind mindestens einer Person zugeordnet.' : 'Noch keine Fotos. Lade Familienfotos hoch und ordne sie danach einer oder mehreren Personen zu.'}</p></div>`;
   if (list.length >= 12 && !(S.photoFilter || '').startsWith('album:')) $('#phHead').insertAdjacentHTML('beforeend', phSortHtml());
   phScrubMount(list);
@@ -17132,6 +17891,7 @@ function renderPhotosView(main) {
 /* ---------- Personenblatt ---------- */
 function openPerson(id) {
   if (!S.people.has(id)) return;
+  glowSeen('p:' + id);
   if (peekTop()) { closeLayer(peekTop()).then(() => openPerson(id)); return; }
   useBump(id, 1);
   const top = layers[layers.length - 1];
@@ -17760,6 +18520,7 @@ function renderLightbox(L) {
   if (!L.ids.length) { L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button></div>`; return; }
   L.index = clamp(L.index, 0, L.ids.length - 1);
   const ph = S.photos.get(L.ids[L.index]);
+  if (ph) glowSeen('f:' + ph.id);
   const ppl = (ph.personIds || []).map(P).filter(Boolean);
   const tu = IMG.get(ph.thumb);
   const tags = (ph.tags || []).filter(t => S.people.has(t.pid));
@@ -17948,6 +18709,7 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="words">${I.speak}<span>Albanisch für die Kinder<small>Wortkarten mit den Stimmen der Familie, Spiel</small></span></button>
       <button type="button" class="opt" data-v="kidbook">${I.book}<span>Kinderbuch «Meine Familie»<small>Bilderbuch auf Deutsch und Shqip, mit eigener Stimme</small></span></button>
       <button type="button" class="opt" data-v="calls">${I.phone}<span>Anruf-Erinnerungen<small>Regelmässig die Grosseltern und andere anrufen</small></span></button>
+      ${choresMenuRow()}
       <button type="button" class="opt" data-v="recipes">${I.bowl}<span>Familienrezepte<small>Flija, Pite und Co. mit Foto</small></span></button>
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
@@ -18030,6 +18792,7 @@ async function openTreeMenu() {
   if (v === 'dupes') return openDupes();
   if (v === 'events') return openEvents();
   if (v === 'calls') return openCalls();
+  if (v === 'chores') return openChores();
   if (v === 'round') return openRoundFeasts();
   if (v === 'year') return openYear();
   if (v === 'namelex') return openNameLex('');
@@ -19590,6 +20353,7 @@ function eventIcs(e) {
   return ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Familienstammbaum//DE', 'BEGIN:VEVENT', `UID:ev-${e.id}@familienstammbaum`, `DTSTAMP:${stamp}`, dt, e.time ? 'DURATION:PT4H' : '', `SUMMARY:${icsEsc(e.title)}`, e.place ? `LOCATION:${icsEsc(e.place)}` : '', e.note ? `DESCRIPTION:${icsEsc(e.note)}` : '', 'END:VEVENT', 'END:VCALENDAR'].filter(Boolean).map(icsFold).join('\r\n') + '\r\n';
 }
 function openEvent(id) {
+  glowSeen('e:' + id);
   const L = mkLayer('layer', 'event');
   const draw = () => {
     const e = S.events.get(id); if (!e) return closeLayer(L);
@@ -19641,6 +20405,7 @@ function openRecipes(pid) {
   pushLayer(L); draw();
 }
 function openRecipe(id) {
+  glowSeen('r:' + id);
   const L = mkLayer('layer', 'recipe');
   const draw = () => {
     const r = S.recipes.get(id); if (!r) return closeLayer(L);
@@ -20993,7 +21758,7 @@ async function load(initial) {
     S.loaded = true; S.loadError = null; S.slow = false; lastLoad = Date.now();
     if (IS_WEB && !S.persistAsked) { S.persistAsked = true; askPersist(); }
     S.legacyLeft = !!d.legacy;
-    if (!cached && d.v) { S.serverV = d.v; serverV = d.v; }
+    if (!cached && d.v) { S.serverV = d.v; serverV = d.v; S.remindOn = !!d.rt; S.remindTick = +d.rl || 0; }
     else if (!cached) S.serverV = 0;
     if (d.v) pushIngest(d.push).catch(e => console.warn(e));
     if (S.treeId && !G.trees.has(S.treeId)) S.treeId = null;
@@ -21006,7 +21771,8 @@ async function load(initial) {
     }
     if (S.audioPending || S.audioOnLoad) { const o = S.audioOnLoad; S.audioPending = false; S.audioOnLoad = null; setTimeout(() => act(() => sharedAudioOpen(o)), 400); }
     if (S.newsOnLoad) { const t = S.newsOnLoad; S.newsOnLoad = null; openNewsFromNative(t); }
-    if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); }
+    if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.go === 'haus') setTimeout(() => openChores(), 400); else { if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); } }
+    setTimeout(() => choresSync().catch(e => console.warn(e)), 2500);
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
     appNewsInit();
     setTimeout(() => { photoWidgetSync().catch(e => console.warn(e)); }, 5000);
@@ -21099,6 +21865,7 @@ async function boot() {
     if (cfg.backup) S.askBackup = true;
     if (cfg.news) S.newsOnLoad = String(cfg.news);
     if (cfg.photo) S.photoOnLoad = String(cfg.photo);
+    if (cfg.go === 'haus') S.goOnLoad = { go: 'haus' };
     if (cfg.audio) S.audioPending = true;
     if (!EXEC) { S.noGoogle = true; render(); return; }
   } else if (HAS_GAS) {
@@ -21131,6 +21898,7 @@ async function boot() {
   if (hash.m) { await showMemorialPage(hash.m); return; }
   if (hash.fw) { await showFestPage(hash.fw, hash.tv === '1'); return; }
   S.openOnLoad = params.p || null;
+  if (params.go === 'haus') { S.goOnLoad = { go: 'haus' }; try { if (IS_WEB) history.replaceState(null, '', location.pathname + (EXEC ? '?g=' + encodeURIComponent(paramOfExec(EXEC)) : '')); } catch (e) {} }
   if (params.go === 'neu') {                             /* Antippen einer Mitteilung im Browser bzw. auf dem iPhone */
     S.goOnLoad = { go: 'neu', t: params.t || '' };
     try { if (IS_WEB) history.replaceState(null, '', location.pathname + (EXEC ? '?g=' + encodeURIComponent(paramOfExec(EXEC)) : '')); } catch (e) {}

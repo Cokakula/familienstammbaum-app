@@ -1,5 +1,5 @@
 /* Familienstammbaum: Seite offline verfügbar machen. Google-Daten und Kartenbilder laufen nicht hierüber. */
-const C = 'fs-b040278a2bcd';
+const C = 'fs-80c5fc33c7a0';
 const FILES = ['./', './index.html', './manifest.webmanifest', './icon-192.png', './icon-512.png', './apple-touch-icon.png', './favicon-32.png'];
 self.addEventListener('install', e => { e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).catch(() => {})); self.skipWaiting(); });
 self.addEventListener('activate', e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== C).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
