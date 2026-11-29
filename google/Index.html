@@ -2475,6 +2475,49 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .wx-note.no{color:#A3442F!important}
 :root[data-theme="dark"] .wx-note{color:#8FD09C!important}:root[data-theme="dark"] .wx-note.no{color:#EE9A85!important}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .wx-note{color:#8FD09C!important}:root:not([data-theme="light"]) .wx-note.no{color:#EE9A85!important}}
+
+
+/* Gartenarbeit erklärt */
+.gin-btn{flex:none;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line);background:var(--surface);color:var(--accent);font:italic 700 15px/1 Georgia,"Times New Roman",serif;display:grid;place-items:center;cursor:pointer;margin-left:4px}
+.gin-btn:active{transform:scale(.94)}
+.gin-hero{margin-top:6px}
+.gin-hero .gi-mlbl b{text-transform:none}
+.gin{padding:12px 14px}
+.gin p{margin:0 0 6px;line-height:1.5}.gin p:last-child{margin:0}
+.gin-steps{margin:0;padding:12px 14px 12px 34px;line-height:1.5}
+.gin-steps li{margin:0 0 6px}.gin-steps li:last-child{margin:0}
+.gin-q{margin:6px 0 8px;padding:8px 12px;border-left:3px solid var(--accent);background:var(--bg);border-radius:0 8px 8px 0;font-size:.9rem}
+.gin-note{font-size:.88rem;color:var(--muted)}
+.gin-wx{margin:4px 2px 0}
+.gin-foot{margin-top:14px}
+/* Nachttisch-Modus */
+.layer.ns{background:#0d0f0e;color:#f1efe8;overflow:hidden;user-select:none;-webkit-user-select:none}
+.ns-wrap{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));transition:transform 2s ease}
+.ns-photo{position:relative;border-radius:18px;overflow:hidden;background:#1c1f1d;min-height:0}
+.ns-img{position:absolute;inset:0;background:center/cover no-repeat;opacity:0;transition:opacity 1.6s ease}
+.ns-img.on{opacity:1}
+.ns-img.kb{animation:nsKb 32s linear forwards}
+@keyframes nsKb{from{transform:scale(1.02)}to{transform:scale(1.12) translate(-1.5%,-1%)}}
+.ns-cap{position:absolute;left:0;right:0;bottom:0;padding:30px 14px 12px;background:linear-gradient(transparent,rgba(0,0,0,.62));display:flex;flex-direction:column;font-size:.86rem;line-height:1.3}
+.ns-cap b{font-weight:600}.ns-cap span{opacity:.82}.ns-cap b:empty,.ns-cap span:empty{display:none}
+.ns-side{display:flex;flex-direction:column;justify-content:center;min-width:0}
+.ns-clock{font-size:clamp(60px,min(18vh,21vw),160px);font-weight:300;line-height:.95;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+.ns-date{font-size:1.05rem;opacity:.75;margin:8px 0 16px}
+.ns-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:9px;font-size:1rem;line-height:1.3}
+.ns-list li{display:flex;gap:10px;align-items:center;min-width:0}
+.ns-list li span:last-child{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.ns-ic{width:26px;text-align:center;flex:none}
+@media (orientation:portrait){.ns-wrap{grid-template-columns:1fr;grid-template-rows:minmax(0,1fr) auto}.ns-side{padding-bottom:8px}}
+.layer.ns.nophoto .ns-wrap,.layer.ns.night .ns-wrap{grid-template-columns:1fr;grid-template-rows:1fr;place-items:center}
+.layer.ns.nophoto .ns-photo,.layer.ns.night .ns-photo{display:none}
+.layer.ns.night{background:#000}
+.layer.ns.night .ns-side{align-items:center;text-align:center;color:#9a3526}
+.layer.ns.night .ns-date,.layer.ns.night .ns-list{opacity:.75}
+.layer.ns.night .ns-ic{filter:grayscale(1) brightness(.45)}
+.ns-ctl{position:absolute;left:50%;bottom:max(16px,env(safe-area-inset-bottom));transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:8px;padding:8px;border-radius:28px;background:rgba(30,32,31,.94);max-width:calc(100% - 24px)}
+.ns-ctl[hidden]{display:none}
+.ns-ctl .btn{color:#f1efe8;background:transparent;border:1px solid rgba(255,255,255,.28);min-height:44px}
+.layer.ns.night .ns-ctl .btn{color:#b5523f;border-color:#5a1f17}
 </style>
 </head>
 <body>
@@ -6414,6 +6457,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'nightstand', d: '2026-11-29', ok: () => nsPhone(), ic: () => ICN_NS,
+    t: ['Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'],
+    x: ['Handy laden und quer hinlegen: grosse Uhr, wechselnde Familienfotos und was morgen ist. Nachts nur eine schwache rote Uhr.', 'Karikoje telefonin dhe shtrije: orë e madhe, foto të familjes që ndërrohen dhe çka ka nesër. Natën vetëm një orë e kuqe e zbehtë.', 'Charge your phone and lay it sideways: a large clock, changing family photos and what is on tomorrow. At night just a faint red clock.'] },
   { id: 'kumbnet', d: '2026-11-29', ok: () => kumbNetAny(), ic: () => I.link,
     t: ['Kumbara im Baum', 'Kumbarët në trung', 'Godparents in the tree'],
     x: ['Goldene Bögen zeigen im Baum, wer bei wem Kumbar ist, mit dem Anlass. Ein- und ausschalten im Pinsel-Menü des Baums.', 'Harqe të arta tregojnë në trung kush është kumbar i kujt, me rastin. Ndize ose fike te menyja e penelit në trung.', 'Golden arcs in the tree show who is whose godparent, with the occasion. Switch on and off in the tree\'s brush menu.'] },
@@ -6480,6 +6526,7 @@ async function appNewsGo(id) {
     case 'lupe': setView('baum'); setTimeout(() => { if (!S.lupe && S.view === 'baum') lupeToggle(); }, 400); return;
     case 'famzoom': S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); setTimeout(() => { if (S.view === 'baum') fitTree(true); }, 400); return;
     case 'relgrid': return openRelGrid();
+    case 'nightstand': return openNightstand(false);
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
@@ -7556,7 +7603,7 @@ function choreHints() {
   }
   gd.slice(0, gd.length > 2 ? 0 : 2).forEach(x => {
     out.push(`<div class="ch-banner garden">${seasonImgMonth(+x.w.from.slice(5, 7), 'th', x.g.ic)}<div class="cb-t"><b>${esc(chL(x.g.n))}: ${esc(chL(x.t.slice(5)))}</b><small>${esc(wkL(`Gartenzeit bis ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Koha deri më ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`, `Until ${fmtDate(x.w.to, true).replace(/ \d{4}$/, '')}`))}</small>${(() => { const wn = wxToday([wxKind(x.t[5])], x.w.to); return wn ? `<small class="wx-note${wn.ok ? '' : ' no'}">${esc(wn.line)}</small>` : ''; })()}</div>
-      <div class="cb-b"><button type="button" class="mini-btn primary" data-chgdone="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-chlater="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${esc(wkL('In einer Woche', 'Pas një jave', 'In a week'))}</button></div></div>`);
+      <div class="cb-b"><button type="button" class="mini-btn primary" data-chgdone="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${I.check} ${esc(wkL('Erledigt', 'U krye', 'Done'))}</button><button type="button" class="mini-btn" data-chlater="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${esc(wkL('In einer Woche', 'Pas një jave', 'In a week'))}</button><button type="button" class="mini-btn" data-ginfo="${esc(x.r.id)}|${x.y}|${esc(x.t[0])}">${esc(wkL('Wie?', 'Si?', 'How?'))}</button></div></div>`);
   });
   return out;
 }
@@ -7738,7 +7785,7 @@ function openPlant(rid) {
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2 translate="no">${g.ic} ${esc(chL(g.n))}</h2></div>
       <div class="layer-body narrow"><p class="hint">${esc(wkL(`Pflege im Jahr ${y}. Abhaken, was erledigt ist.`, `Kujdesi në vitin ${y}. Shëno çka ke kry.`, `Care in ${y}. Tick off what is done.`))}${r.src ? ` <span class="gi-src">${esc(wkL('Aus', 'Nga', 'From'))} «${esc(r.src)}»</span>` : ''}</p>
       <div class="card list">${g.t.map(t => { const w = gardenWindow(t, y, set.shift), done = gardenDone(r, y, t[0]), now = today >= w.from && today <= w.to;
-        return `<div class="row ch-task${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(+w.from.slice(5, 7), 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-chtask="${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))} · ${esc(seasonName(seasonOf(+w.from.slice(5, 7))))}${now ? ` · ${esc(wkL('jetzt', 'tani', 'now'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${t[8] ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : now && !done ? wxLineHtml(t, w) : ''}</span></label>${g.own ? `<button type="button" class="icon-btn sm" data-chtdel="${esc(t[0])}" aria-label="${esc(wkL('Arbeit entfernen', 'Hiqe punën', 'Remove task'))}">${I.trash}</button>` : ''}</div>`; }).join('')}</div>
+        return `<div class="row ch-task${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(+w.from.slice(5, 7), 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-chtask="${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))} · ${esc(seasonName(seasonOf(+w.from.slice(5, 7))))}${now ? ` · ${esc(wkL('jetzt', 'tani', 'now'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${t[8] ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : now && !done ? wxLineHtml(t, w) : ''}</span></label>${ginfoBtn(`${r.id}|${y}|${t[0]}`)}${g.own ? `<button type="button" class="icon-btn sm" data-chtdel="${esc(t[0])}" aria-label="${esc(wkL('Arbeit entfernen', 'Hiqe punën', 'Remove task'))}">${I.trash}</button>` : ''}</div>`; }).join('')}</div>
       <button type="button" class="btn danger-t ch-del" data-act="ch-plant-del">${I.trash} ${esc(wkL('Pflanze entfernen', 'Hiqe bimën', 'Remove plant'))}</button></div>`;
   };
   L.el.addEventListener('change', e => {
@@ -7767,7 +7814,7 @@ function openGardenYear() {
       recs.forEach(r => { const g = plantOf(r); g.t.forEach(t => {
         const w = gardenWindow(t, y, set.shift); if (+w.from.slice(5, 7) !== m || +w.from.slice(0, 4) !== y) return;
         const done = gardenDone(r, y, t[0]), now = today >= w.from && today <= w.to;
-        rows.push(`<div class="row ch-task gy-row${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(m, 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-gyt="${esc(r.id)}|${y}|${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><button type="button" class="gy-p" data-chplant="${esc(r.id)}" translate="no">${esc(chL(g.n))}</button><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))}${t[8] ? ` · ${esc(wkL('Hinweis', 'Shënim', 'Note'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${now && !done && !t[8] ? wxLineHtml(t, w) : ''}</span></label></div>`);
+        rows.push(`<div class="row ch-task gy-row${done ? ' done' : ''}${now ? ' now' : ''}">${seasonImgMonth(m, 'th', g.ic)}<label class="ch-tl">${t[8] ? '' : `<input type="checkbox" data-gyt="${esc(r.id)}|${y}|${esc(t[0])}"${done ? ' checked' : ''}>`}<span class="meta"><button type="button" class="gy-p" data-chplant="${esc(r.id)}" translate="no">${esc(chL(g.n))}</button><span class="t" translate="no">${esc(chL(t.slice(5)))}</span><span class="s">${esc(chRange(w))}${t[8] ? ` · ${esc(wkL('Hinweis', 'Shënim', 'Note'))}` : ''}${done && choreByName(r, y + ':' + t[0]) ? ` · ✓ ${esc(choreByName(r, y + ':' + t[0]))}` : ''}</span>${now && !done && !t[8] ? wxLineHtml(t, w) : ''}</span></label>${ginfoBtn(`${r.id}|${y}|${t[0]}`)}</div>`);
       }); });
       if (!rows.length) return '';
       return `<div class="gi-month" id="gy-${m}">${seasonImgMonth(m, 'band')}<span class="gi-mlbl"><b>${esc(chMonthName(m))}${y !== y0 ? ' ' + y : ''}</b><small>${esc(seasonName(seasonOf(m)))} · ${rows.length} ${esc(rows.length === 1 ? wkL('Arbeit', 'punë', 'task') : wkL('Arbeiten', 'punë', 'tasks'))}</small></span></div><div class="card list">${rows.join('')}</div>`;
@@ -9016,13 +9063,13 @@ function giIsHeader(cells) {
 const GI_INFO_RE = /^(nicht (schneiden|zurückschneiden|kürzen)|stehen lassen|kein(en)? (rück)?schnitt|nicht nötig)/i;
 /* Zeilen ([{cells, xs}]) → Einträge [{plant, task, m1, d1, m2, d2, info}] und Hinweise */
 function giParse(rows) {
-  const out = [], notes = []; let cur = null, pend = null, inNote = false, last = null;
-  const entry = (plant, task, w, tx) => { const e = Object.assign({ plant: plant.replace(/\s+/g, ' ').trim(), task: task.replace(/\s+/g, ' ').trim(), tx }, w); e.info = GI_INFO_RE.test(e.task); out.push(e); last = e; return e; };
+  const out = [], notes = []; let cur = null, pend = null, inNote = false, last = null, line = '', monthLine = '';
+  const entry = (plant, task, w, tx) => { const e = Object.assign({ plant: plant.replace(/\s+/g, ' ').trim(), task: task.replace(/\s+/g, ' ').trim(), tx }, w); e.info = GI_INFO_RE.test(e.task); e.line = [monthLine, line].filter(Boolean).join(' · '); out.push(e); last = e; return e; };
   for (const r of rows) {
     const cells = (r.cells || []).map(c => String(c).trim()).filter(Boolean); if (!cells.length) continue;
-    const text = cells.join(' ');
+    const text = cells.join(' '); line = cells.join(' | ');
     const mr = giMonthRange(text);
-    if (mr) { cur = mr; pend = null; inNote = false; last = null; continue; }
+    if (mr) { cur = mr; pend = null; inNote = false; last = null; monthLine = text; continue; }
     if (/^(merke|hinweis|tipp|achtung|wichtig|note|shënim|kujdes)\b/i.test(text)) { notes.push(text); inNote = true; continue; }
     if (inNote && cells.length === 1) { notes[notes.length - 1] += ' ' + text; continue; }
     inNote = false;
@@ -9132,7 +9179,7 @@ function openGardenImport(src, res) {
         <p class="gi-sum"><b>${esc(wkL(`${items.length} Arbeiten für ${giGroup(items).length} Pflanzen erkannt`, `U gjetën ${items.length} punë për ${giGroup(items).length} bimë`, `${items.length} tasks for ${giGroup(items).length} plants recognised`))}</b><small>${esc(wkL('aus', 'nga', 'from'))} «${esc(src)}». ${esc(wkL('Bitte prüfen: Abwählen, was nicht passt, oder antippen zum Ändern.', 'Kontrollo: hiq çka nuk shkon ose prek për ta ndryshu.', 'Please check: untick what does not fit, or tap to edit.'))}</small></p>
         ${res.notes.map(n => `<p class="hint gi-note">${esc(n)}</p>`).join('')}
         ${[...byWin.values()].map(list => { const e0 = list[0]; return `<div class="gi-month">${seasonImgMonth(e0.m1, 'band')}<span class="gi-mlbl"><b>${esc(winText(e0))}</b><small>${esc(seasonName(seasonOf(e0.m1)))}</small></span></div>
-          <div class="card list">${list.map(e => `<div class="row gi-row${e.on ? '' : ' off'}"><input type="checkbox" data-gion="${e.i}"${e.on ? ' checked' : ''} aria-label="${esc(e.plant)}">${seasonImgMonth(e.m1, 'th', giIcon(e.plant))}<button type="button" class="gi-t" data-giedit="${e.i}"><span class="t"><span translate="no">${esc(e.plant)}</span></span><span class="s" translate="no">${esc(e.task)}</span>${e.info ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : ''}</button></div>`).join('')}</div>`; }).join('')}
+          <div class="card list">${list.map(e => `<div class="row gi-row${e.on ? '' : ' off'}"><input type="checkbox" data-gion="${e.i}"${e.on ? ' checked' : ''} aria-label="${esc(e.plant)}">${seasonImgMonth(e.m1, 'th', giIcon(e.plant))}<button type="button" class="gi-t" data-giedit="${e.i}"><span class="t"><span translate="no">${esc(e.plant)}</span></span><span class="s" translate="no">${esc(e.task)}</span>${e.info ? `<span class="gi-info">${esc(wkL('Hinweis, keine Erinnerung', 'Shënim, pa kujtesë', 'Note, no reminder'))}</span>` : ''}</button>${ginfoBtn(String(e.i), 'data-giinfo')}</div>`).join('')}</div>`; }).join('')}
         ${dups.length ? `<label class="check big-check gi-dup"><input type="checkbox" data-gidrop${dropCat ? ' checked' : ''}> <span>${esc(wkL('Gleiche Pflanzen aus der App-Liste entfernen', 'Hiqi bimët e njëjta nga lista e aplikacionit', 'Remove the same plants from the app list'))}</span><small>${esc(dups.map(g => chL(g.n)).join(', '))}: ${esc(wkL('sonst kommen zwei Erinnerungen', 'përndryshe vijnë dy kujtesa', 'otherwise you get two reminders'))}</small></label>` : ''}
       </div>
       <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="gi-save"${sel.length ? '' : ' disabled'}>${esc(wkL(`${sel.length} übernehmen`, `Merr ${sel.length}`, `Import ${sel.length}`))}</button></div>`;
@@ -9142,7 +9189,14 @@ function openGardenImport(src, res) {
     if (e.target.closest('[data-gidrop]')) dropCat = e.target.checked;
   });
   L.el.addEventListener('click', async e => {
-    const b = e.target.closest('[data-act],[data-giedit]'); if (!b) return;
+    const b = e.target.closest('[data-act],[data-giedit],[data-giinfo]'); if (!b) return;
+    if (b.dataset.giinfo) {
+      const it = items[+b.dataset.giinfo]; if (!it) return;
+      const y = new Date().getFullYear(), t = [it.i, it.m1, it.d1 || 1, it.m2, it.d2 || 31];
+      openTaskInfo({ plant: it.plant, ic: giIcon(it.plant), text: it.task, info: it.info, w: gardenWindow(t, y, choreSettings().shift),
+        src: { cal: src, line: it.line, notes: (res.notes || []).filter(n => giKey(it.plant).split(/[\s/]+/).filter(w => w.length >= 4).some(w => giKey(n).includes(w.replace(/(en|n|e)$/, '')))) } });
+      return;
+    }
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.giedit) {
       const it = items[+b.dataset.giedit];
@@ -9159,7 +9213,7 @@ function openGardenImport(src, res) {
     }
     if (b.dataset.act === 'gi-save') {
       const sel = items.filter(x => x.on), gs = giGroup(sel);
-      gardenImportSave(src, gs, dropCat ? catalogDup() : []);
+      gardenImportSave(src, gs, dropCat ? catalogDup() : [], res.notes || []);
       await closeLayer(L);
       toast(wkL(`${sel.length} Arbeiten für ${gs.length} Pflanzen übernommen`, `U morën ${sel.length} punë për ${gs.length} bimë`, `${sel.length} tasks for ${gs.length} plants imported`));
       choresSyncSoon();
@@ -9167,21 +9221,225 @@ function openGardenImport(src, res) {
   });
   pushLayer(L); L.render();
 }
-function gardenImportSave(src, groups, dropCatalog) {
+function gardenImportSave(src, groups, dropCatalog, notes) {
   const own = choresAll().filter(r => r.t === 'gown');
+  /* Hinweise aus dem Kalender («Merke: …») bei den Pflanzen ablegen, die darin vorkommen */
+  const notesFor = name => (notes || []).filter(n => giKey(name).split(/[\s/]+/).filter(w => w.length >= 4).some(w => giKey(n).includes(w.replace(/(en|n|e)$/, ''))));
   let n = 0;
   groups.forEach(g => {
     const k = giKey(g.name), old = own.find(r => giKey(r.name) === k);
     const tasks = (old ? old.tasks.slice() : []);
     g.tasks.forEach(e => {
       if (tasks.some(t => t.x === e.task && t.m1 === e.m1 && t.m2 === e.m2)) return;
-      tasks.push({ id: newId().slice(0, 10), x: e.task, m1: e.m1, d1: e.d1, m2: e.m2, d2: e.d2, i: e.info ? 1 : 0 }); n++;
+      tasks.push({ id: newId().slice(0, 10), x: e.task, m1: e.m1, d1: e.d1, m2: e.m2, d2: e.d2, i: e.info ? 1 : 0, o: String(e.line || '').slice(0, 240), s: src }); n++;
     });
-    saveChore(Object.assign({}, old || { id: newId(), t: 'gown', name: g.name, ic: giIcon(g.name), src, done: {} }, { tasks }));
+    const nt = [...new Set([...((old && old.nt) || []), ...notesFor(g.name)])].slice(0, 4);
+    saveChore(Object.assign({}, old || { id: newId(), t: 'gown', name: g.name, ic: giIcon(g.name), src, done: {} }, { tasks }, nt.length ? { nt } : {}));
   });
   (dropCatalog || []).forEach(g => { choresAll().filter(r => r.t === 'garden' && r.plant === g.id).forEach(r => delChore(r)); });
   return n;
 }
+
+/* ---------- Gartenarbeit erklärt: Warum, So geht's, Woher ----------
+ * Wissen nach Pflanzengruppe und Art der Arbeit (aus dem Text erkannt, siehe wxKind). Die erste passende Regel gilt,
+ * darum stehen die genauen Gruppen oben und die allgemeinen unten. Allgemeine Gartenregeln für die Schweiz (Mittelland).
+ * w = Warum [de, sq, en], h = Schritte [[de…], [sq…], [en…]].
+ */
+const GI_ROSE = /(^|[^g])rosen?\b|kletterros|strauchros|edelros|beetros|kleinstrauchros/i;
+const GI_TOPICS = [
+  { p: null, t: /aussenwasser|wasserhahn|leitung/i,
+    w: ['Wasser in der Aussenleitung gefriert, dehnt sich aus und sprengt Hahn oder Rohr. Der Schaden zeigt sich oft erst im Frühling.', 'Uji në tubin e jashtëm ngrin, zgjerohet dhe e çan rubinetin ose tubin. Dëmi shpesh duket vetëm në pranverë.', 'Water in the outdoor pipe freezes, expands and bursts tap or pipe. The damage often only shows in spring.'],
+    h: [['Absperrhahn innen im Haus zudrehen.', 'Aussenhahn öffnen und offen lassen, damit das Restwasser ausläuft.', 'Schlauch entleeren und frostfrei versorgen.', 'Im Frühling umgekehrt: aussen zu, innen auf, auf Tropfen kontrollieren.'], ['Mbyll rubinetin kryesor brenda në shtëpi.', 'Hape rubinetin jashtë dhe lëre hapur që të dalë uji i mbetur.', 'Zbraze zorrën dhe ruaje pa ngricë.', 'Në pranverë anasjelltas: jashtë mbylle, brenda hape, kontrollo për pika.'], ['Close the shut-off valve inside the house.', 'Open the outdoor tap and leave it open so remaining water drains.', 'Empty the hose and store it frost-free.', 'In spring the other way round: outside closed, inside open, check for drips.']] },
+  { p: null, t: /nistk/i,
+    w: ['In alten Nestern überwintern Parasiten (Flöhe, Milben). Ein sauberer Kasten wird im Frühling lieber bezogen.', 'Në folet e vjetra dimërojnë parazitët. Një kuti e pastër zihet më me dëshirë në pranverë.', 'Parasites (fleas, mites) overwinter in old nests. Birds prefer a clean box in spring.'],
+    h: [['Im Oktober altes Nest herausnehmen (Handschuhe).', 'Kasten ausbürsten, nur mit heissem Wasser, keine Reinigungsmittel.', 'Wieder aufhängen, Flugloch Richtung Osten oder Südosten.'], ['Në tetor nxirre folenë e vjetër (me doreza).', 'Pastroje kutinë me furçë, vetëm me ujë të nxehtë, pa detergjent.', 'Vare përsëri, vrima nga lindja ose juglindja.'], ['In October take out the old nest (wear gloves).', 'Brush out the box with hot water only, no cleaning products.', 'Hang it up again, entrance facing east or south-east.']] },
+  { p: null, t: /leimring/i,
+    w: ['Die flugunfähigen Weibchen des Frostspanners klettern im Herbst den Stamm hinauf, um Eier in die Krone zu legen. Der Leimring fängt sie ab.', 'Femrat pa krahë të fluturës së ngricës ngjiten në vjeshtë nëpër trung për të lënë vezë në kurorë. Unaza me ngjitës i ndal.', 'The flightless winter moth females climb the trunk in autumn to lay eggs in the crown. The glue band stops them.'],
+    h: [['Anfang Oktober in Brusthöhe um den Stamm legen, ohne Lücken.', 'Auch Baumpfähle mit einem Ring versehen.', 'Im Februar entfernen und entsorgen.'], ['Në fillim të tetorit vendose rreth trungut në lartësi të gjoksit, pa boshllëqe.', 'Vendos unazë edhe te shkopi mbështetës.', 'Në shkurt hiqe dhe hidhe.'], ['In early October fit at chest height around the trunk without gaps.', 'Put a band on tree stakes too.', 'Remove and dispose of it in February.']] },
+  { p: null, t: /weiss|kalk|frostriss/i,
+    w: ['Wintersonne wärmt die dunkle Rinde tagsüber stark auf, nachts friert sie: Die Spannung reisst die Rinde auf. Weisse Farbe wirft die Sonne zurück.', 'Dielli i dimrit e ngroh fort lëvoren e errët ditën, natën ngrin: tensioni e çan lëvoren. Ngjyra e bardhë e kthen diellin.', 'Winter sun heats dark bark strongly by day and it freezes at night: the tension splits the bark. White paint reflects the sun.'],
+    h: [['An einem trockenen, frostfreien Tag streichen.', 'Stamm mit der Bürste von loser Rinde und Moos befreien.', 'Stammanstrich (Kalk mit Lehm) vom Boden bis zu den ersten Ästen auftragen.'], ['Lyej në një ditë të thatë pa ngricë.', 'Pastro trungun me furçë nga lëvorja e lirshme dhe myshku.', 'Lyej trungun (gëlqere me argjilë) nga toka deri te degët e para.'], ['Paint on a dry, frost-free day.', 'Brush loose bark and moss off the trunk.', 'Apply trunk paint (lime with clay) from the ground to the first branches.']] },
+  { p: null, t: /netz.*vög|vogelnetz/i,
+    w: ['Amseln und Stare holen reife Früchte oft vor der Ernte. Ein Netz schützt, wenn die Früchte sich färben.', 'Mëllenjat dhe shturët i marrin frytet e pjekura shpesh para vjeljes. Rrjeta i mbron kur frytet ngjyrosen.', 'Blackbirds and starlings often take ripe fruit before harvest. A net protects it once the fruit colours.'],
+    h: [['Netz spannen, sobald die Früchte Farbe bekommen.', 'Engmaschig (höchstens 2 cm) und unten zubinden, damit sich keine Vögel verfangen.', 'Täglich kurz kontrollieren und nach der Ernte sofort entfernen.'], ['Vendose rrjetën kur frytet fillojnë të ngjyrosen.', 'Me vrima të vogla (maksimum 2 cm) dhe lidhe poshtë, që zogjtë mos të ngecin.', 'Kontrollo çdo ditë dhe hiqe menjëherë pas vjeljes.'], ['Put the net up as soon as the fruit starts colouring.', 'Fine mesh (2 cm at most) and tied at the bottom so birds don\'t get trapped.', 'Check briefly every day and remove right after harvest.']] },
+  { p: null, t: /mäher|werkzeug|messer schleif/i,
+    w: ['Ein scharfes Messer schneidet sauber, ein stumpfes reisst die Halme aus: Die Spitzen werden braun und anfällig für Krankheiten. Vor der Saison ist dafür Zeit.', 'Një thikë e mprehtë pret pastër, një e topitur i shqyen bimët: majat skuqen dhe sëmuren më lehtë.', 'A sharp blade cuts cleanly, a blunt one tears: tips turn brown and get diseased more easily. Before the season there is time for it.'],
+    h: [['Zündkerze bzw. Akku entfernen, bevor man ans Messer geht.', 'Messer schleifen oder schleifen lassen, auf Unwucht achten.', 'Gehäuse reinigen, Öl und Luftfilter prüfen.', 'Scheren und Sägen reinigen, schleifen und ölen.'], ['Hiq kandelën ose baterinë para se të prekësh thikën.', 'Mprehe thikën ose çoje për mprehje.', 'Pastro trupin, kontrollo vajin dhe filtrin.', 'Pastro, mpreh dhe vajos gërshërët e sharrat.'], ['Remove the spark plug or battery before touching the blade.', 'Sharpen the blade or have it sharpened, check the balance.', 'Clean the housing, check oil and air filter.', 'Clean, sharpen and oil shears and saws.']] },
+  { p: /strauchpfingst|baumpfingst/i, k: ['cut', 'info', 'gen'],
+    w: ['Strauchpfingstrosen blühen an Knospen vom Vorjahr und treiben aus altem Holz kaum neu aus. Ein Rückschnitt kostet Blüten für Jahre.', 'Bozhurët shkurre lulëzojnë në sythat e vitit të kaluar dhe nga druri i vjetër vështirë dalin sërish. Një krasitje i humb lulet për vite.', 'Tree peonies flower on last year\'s buds and hardly regrow from old wood. Cutting back costs flowers for years.'],
+    h: [['Nicht zurückschneiden.', 'Nach der Blüte nur Verblühtes abknipsen.', 'Im Frühling erfrorene Triebspitzen bis ins gesunde Holz kürzen.'], ['Mos e shkurto.', 'Pas lulëzimit hiq vetëm lulet e thara.', 'Në pranverë shkurto majat e ngrira deri te druri i shëndoshë.'], ['Do not cut back.', 'After flowering just pinch off spent blooms.', 'In spring trim frost-killed tips back to healthy wood.']] },
+  { p: /pfingstros|päonie|paeonia/i, k: ['cut', 'gen'],
+    w: ['Staudenpfingstrosen ziehen im Herbst ein. Das alte Laub kann Grauschimmel übertragen und wird deshalb entfernt.', 'Bozhurët barishtorë thahen në vjeshtë. Gjethet e vjetra mund të bartin myk gri, prandaj hiqen.', 'Herbaceous peonies die back in autumn. Old leaves can carry grey mould, so they are removed.'],
+    h: [['Warten, bis das Laub braun ist.', 'Alle Stiele etwa 5 cm über dem Boden abschneiden.', 'Die roten Knospen am Boden nicht verletzen: Das sind die Blüten des nächsten Jahres.', 'Fleckiges Laub in den Kehricht, nicht auf den Kompost.'], ['Prit derisa gjethet të skuqen.', 'Prit të gjitha kërcejtë rreth 5 cm mbi tokë.', 'Mos i dëmto sythat e kuq në tokë: ato janë lulet e vitit të ardhshëm.', 'Gjethet me njolla në mbeturina, jo në kompost.'], ['Wait until the leaves turn brown.', 'Cut all stems about 5 cm above the ground.', 'Don\'t damage the red buds at soil level: they are next year\'s flowers.', 'Spotted leaves go in the bin, not the compost.']] },
+  { p: /rispenhort|paniculata|schneeballhort|annabelle|limelight|silver dollar|vanille.?fraise|arborescens/i, k: ['cut', 'info', 'gen'],
+    w: ['Rispen- und Schneeballhortensien blühen am neuen Holz, das im gleichen Jahr wächst. Ein kräftiger Schnitt im Frühling gibt starke Triebe und grosse Blüten. Im Winter bleiben die Blütenstände stehen: Sie schützen die Knospen und sehen mit Reif schön aus.', 'Hortensiet me tufa lulëzojnë në drurin e ri të po atij viti. Një krasitje e fortë në pranverë jep degë të forta e lule të mëdha. Në dimër lulet e thata mbeten: i mbrojnë sythat.', 'Panicle and smooth hydrangeas flower on new wood grown the same year. A hard cut in spring gives strong shoots and big flowers. In winter the old flower heads stay on to protect the buds.'],
+    h: [['Im März, wenn kein starker Frost mehr kommt.', 'Alle Triebe auf 2–3 Knospenpaare über dem Boden bzw. über dem Vorjahresschnitt kürzen.', 'Schräg schneiden, knapp über einem Knospenpaar.', 'Dünne, tote und nach innen wachsende Triebe ganz entfernen.', 'Danach etwas Kompost oder Hortensiendünger geben.'], ['Në mars, kur s\'vjen më ngricë e fortë.', 'Shkurto të gjitha degët në 2–3 palë sytha mbi tokë ose mbi prerjen e vitit të kaluar.', 'Prit pjerrtas, pak mbi një palë sytha.', 'Hiq krejt degët e holla, të thata dhe ato që rriten brenda.', 'Pastaj jep pak kompost ose pleh për hortensie.'], ['In March, once hard frosts are over.', 'Cut all shoots back to 2–3 pairs of buds above the ground or above last year\'s cut.', 'Cut at an angle just above a pair of buds.', 'Remove thin, dead and inward-growing shoots entirely.', 'Then add some compost or hydrangea fertiliser.']] },
+  { p: /hortensie|hydrangea/i, t: /schneid|schnitt|blütenst|knospenpaar|kürz/i,
+    w: ['Bauern- und Tellerhortensien blühen am Holz vom Vorjahr: Die Blütenknospen für dieses Jahr sitzen schon an den Triebspitzen. Wer stark schneidet, schneidet die Blüten weg.', 'Hortensiet e fshatit lulëzojnë në drurin e vitit të kaluar: sythat e luleve janë tashmë në majat e degëve. Kush krasit fort, i pret lulet.', 'Bigleaf and lacecap hydrangeas flower on last year\'s wood: this year\'s flower buds already sit at the shoot tips. Cutting hard removes the flowers.'],
+    h: [['Alte Blütenstände knapp über dem ersten kräftigen Knospenpaar abschneiden.', 'Erfrorene Spitzen bis ins grüne Holz kürzen.', 'Jedes Jahr 1–2 der ältesten Triebe bodennah entfernen, damit der Strauch jung bleibt.'], ['Prit lulet e vjetra pak mbi palën e parë të fortë të sythave.', 'Shkurto majat e ngrira deri te druri i gjelbër.', 'Çdo vit hiq afër tokës 1–2 degët më të vjetra, që shkurrja të mbetet e re.'], ['Cut old flower heads just above the first strong pair of buds.', 'Trim frost-damaged tips back to green wood.', 'Each year remove 1–2 of the oldest stems at the base to keep the shrub young.']] },
+  { p: GI_ROSE, t: /verblüh/i,
+    w: ['Verblühtes kostet die Rose Kraft für Samen (Hagebutten). Ausgeschnitten bildet sie neue Blüten, öfterblühende Sorten bis in den Herbst.', 'Lulet e thata ia marrin trëndafilit fuqinë për fara. Kur i pret, del lule e re, te llojet që lulëzojnë shpesh deri në vjeshtë.', 'Spent flowers make the rose spend energy on hips. Deadheading brings new flowers, on repeat-flowering kinds into autumn.'],
+    h: [['Verblühte Blüte mit dem Stiel bis zum ersten voll ausgebildeten Blatt (meist 5 Fiederblättchen) abschneiden.', 'Schräg und etwa 5 mm über dem Blatt schneiden.', 'Bei Wildrosen und Sorten mit schönen Hagebutten im Herbst stehen lassen.'], ['Prit lulen e thatë me bisht deri te gjethja e parë e plotë (zakonisht 5 gjethëza).', 'Prit pjerrtas, rreth 5 mm mbi gjethe.', 'Te trëndafilat e egër dhe ata me fruta të bukura lëri në vjeshtë.'], ['Cut the spent bloom with its stalk down to the first full leaf (usually 5 leaflets).', 'Cut at an angle about 5 mm above the leaf.', 'Leave them on wild roses and varieties with nice hips in autumn.']] },
+  { p: GI_ROSE, k: ['protect'],
+    w: ['Die Veredelungsstelle (die Verdickung am Fuss) ist die empfindlichste Stelle der Rose. Erde darüber schützt sie vor Frost und Wintersonne.', 'Vendi i shartimit (trashësia te këmba) është pjesa më e ndjeshme e trëndafilit. Dheu mbi të e mbron nga ngrica dhe dielli i dimrit.', 'The graft union (the swelling at the base) is the rose\'s most sensitive spot. Soil over it protects it from frost and winter sun.'],
+    h: [['Nach den ersten Frösten Erde oder Kompost 15–20 cm hoch um die Basis anhäufeln.', 'Zusätzlich Tannenreisig auflegen, bei Hochstämmen die Krone mit Vlies einpacken.', 'Im März, wenn kein Dauerfrost mehr kommt, wieder abhäufeln.'], ['Pas ngricave të para mblidh dhe ose kompost 15–20 cm rreth këmbës.', 'Shto degë bredhi, te trëndafilat në kërcell mbështill kurorën me pëlhurë mbrojtëse.', 'Në mars, kur s\'ka më ngricë të gjatë, hiqe dheun përsëri.'], ['After the first frosts mound soil or compost 15–20 cm high around the base.', 'Add fir branches; on standard roses wrap the head in fleece.', 'In March, when long frosts are over, pull the soil away again.']] },
+  { p: GI_ROSE, k: ['cut', 'gen'],
+    w: ['Rosen blühen am neuen Trieb. Der Frühlingsschnitt zur Forsythienblüte regt kräftigen Austrieb an; später käme ein Spätfrost kaum mehr an die frischen Schnitte.', 'Trëndafilat lulëzojnë në degën e re. Krasitja në pranverë, kur lulëzon forsitia, nxit rritje të fortë; atëherë ngrica e vonë rrallë i dëmton prerjet.', 'Roses flower on new growth. Pruning when forsythia blooms triggers strong shoots, and late frost rarely hits the fresh cuts.'],
+    h: [['Tote, erfrorene und schwache Triebe ganz herausschneiden.', 'Beet- und Edelrosen auf 3–5 Augen (Knospen) kürzen, Strauchrosen nur um etwa ein Drittel.', 'Schräg, 5 mm über einem nach aussen zeigenden Auge schneiden.', 'Kletterrosen nur auslichten und Seitentriebe auf 2–3 Augen kürzen.', 'Scharfe, saubere Schere verwenden.'], ['Hiq krejt degët e thata, të ngrira dhe të dobëta.', 'Trëndafilat e lehave shkurtoji në 3–5 sy (sytha), trëndafilat shkurre vetëm rreth një të tretën.', 'Prit pjerrtas, 5 mm mbi një sy që shikon jashtë.', 'Trëndafilat ngjitës vetëm rralloji dhe degët anësore shkurtoji në 2–3 sy.', 'Përdor gërshërë të mprehta e të pastra.'], ['Remove dead, frozen and weak shoots entirely.', 'Cut bed and hybrid tea roses to 3–5 eyes (buds), shrub roses only by about a third.', 'Cut at an angle 5 mm above an outward-facing eye.', 'Only thin climbing roses and shorten side shoots to 2–3 eyes.', 'Use sharp, clean secateurs.']] },
+  { p: /gras|pampas|miscanthus|chinaschilf|pennisetum|hameln|lampenputzer|federgras|stipa|carex|segge|rutenhirse|panicum|reitgras|calamagrostis/i, k: ['info', 'protect'],
+    w: ['Die trockenen Halme schützen das Herz der Pflanze vor Nässe und Frost, und Insekten überwintern darin. Darum im Winter stehen lassen.', 'Kërcejtë e thatë e mbrojnë zemrën e bimës nga lagështia dhe ngrica, dhe insektet dimërojnë në to. Prandaj lëri në dimër.', 'The dry stalks protect the plant\'s heart from wet and frost, and insects overwinter in them. So leave them standing in winter.'],
+    h: [['Nicht schneiden.', 'Grosse Horste (z. B. Pampasgras) oben locker zusammenbinden, damit kein Wasser ins Herz läuft.', 'Rückschnitt erst im Frühling.'], ['Mos i prit.', 'Tufat e mëdha (p.sh. bari i pampas) lidhi lirshëm lart, që uji mos të hyjë në zemër.', 'Prerja vetëm në pranverë.'], ['Don\'t cut.', 'Tie large clumps (e.g. pampas grass) loosely at the top so water can\'t run into the heart.', 'Cut back only in spring.']] },
+  { p: /gras|pampas|miscanthus|chinaschilf|pennisetum|hameln|lampenputzer|federgras|stipa|carex|segge|rutenhirse|panicum|reitgras|calamagrostis/i,
+    w: ['Im Frühling, bevor das neue Grün kommt, machen die alten Halme Platz. Später würde man die jungen Spitzen mitschneiden.', 'Në pranverë, para se të dalë e gjelbra e re, kërcejtë e vjetër i lënë vend. Më vonë do t\'i prisje edhe majat e reja.', 'In spring, before new growth appears, the old stalks make room. Later you would cut the young tips too.'],
+    h: [['Handschuhe tragen: Die Blätter vieler Gräser sind scharf.', 'Halme zusammenfassen und mit Heckenschere oder Messer abschneiden.', 'Hohe Gräser auf 10–30 cm, niedrige (z. B. Lampenputzergras) auf 10–15 cm.', 'Wintergrüne Gräser (Seggen) nicht zurückschneiden, nur auskämmen.'], ['Vish doreza: gjethet e shumë barërave janë të mprehta.', 'Mblidhi kërcejtë dhe prite me gërshërë gardhi ose thikë.', 'Barërat e larta në 10–30 cm, të ulëtat në 10–15 cm.', 'Barërat që mbeten të gjelbra në dimër mos i shkurto, vetëm krehi.'], ['Wear gloves: many grasses have sharp leaves.', 'Gather the stalks and cut with hedge shears or a knife.', 'Tall grasses to 10–30 cm, low ones (e.g. fountain grass) to 10–15 cm.', 'Don\'t cut evergreen grasses (sedges), just comb them out.']] },
+  { p: /bartblume|caryopteris|blauraute|perovskia|sommerflieder|buddleja|schmetterlingsflieder|mönchspfeffer|vitex|hibiskus|eibisch|säckelblume|ceanothus|fingerstrauch|potentilla|johanniskraut|hypericum/i, k: ['info'],
+    w: ['Diese Sträucher blühen am neuen Holz und sind im Winter etwas frostempfindlich. Ein Schnitt im Herbst oder Winter würde die Triebe schwächen und Frost hineinlassen.', 'Këto shkurre lulëzojnë në drurin e ri dhe në dimër janë pak të ndjeshme ndaj ngricës. Krasitja në vjeshtë a dimër i dobëson degët.', 'These shrubs flower on new wood and are somewhat frost-tender. Cutting in autumn or winter would weaken the shoots and let frost in.'],
+    h: [['Bis zum Frühling nicht schneiden.', 'Die alten Triebe schützen die Pflanze über den Winter.', 'Rückschnitt im März/April, wenn kein starker Frost mehr kommt.'], ['Mos e krasit deri në pranverë.', 'Degët e vjetra e mbrojnë bimën gjatë dimrit.', 'Krasitja në mars/prill, kur s\'vjen më ngricë e fortë.'], ['Don\'t cut until spring.', 'The old shoots protect the plant over winter.', 'Cut back in March/April once hard frosts are over.']] },
+  { p: /bartblume|caryopteris|blauraute|perovskia|sommerflieder|buddleja|schmetterlingsflieder|mönchspfeffer|vitex|hibiskus|eibisch|säckelblume|ceanothus|fingerstrauch|potentilla|johanniskraut|hypericum/i,
+    w: ['Diese Sommerblüher blühen an Trieben, die im gleichen Jahr wachsen. Ein kräftiger Rückschnitt im Frühling gibt viele neue Triebe und mehr Blüten.', 'Këto shkurre të verës lulëzojnë në degët që rriten po atë vit. Një krasitje e fortë në pranverë jep shumë degë të reja dhe më shumë lule.', 'These summer bloomers flower on shoots grown the same year. A hard cut in spring gives many new shoots and more flowers.'],
+    h: [['Im März/April an einem frostfreien Tag schneiden, sobald kein starker Frost mehr droht.', 'Alle Triebe auf 15–30 cm (Sommerflieder auf etwa 50 cm) kürzen, knapp über einem Knospenpaar.', 'Tote und sehr alte Triebe bodennah entfernen.', 'Hibiskus nur leicht formen, um etwa ein Drittel.'], ['Prit në mars/prill në një ditë pa ngricë, kur s\'ka më rrezik ngrice të fortë.', 'Shkurto të gjitha degët në 15–30 cm (budleja rreth 50 cm), pak mbi një palë sytha.', 'Hiq afër tokës degët e thata dhe shumë të vjetra.', 'Hibiskusin vetëm formoje lehtë, rreth një të tretën.'], ['Cut in March/April on a frost-free day once hard frost is no longer a risk.', 'Shorten all shoots to 15–30 cm (buddleja to about 50 cm), just above a pair of buds.', 'Remove dead and very old shoots at the base.', 'Only shape hibiscus lightly, by about a third.']] },
+  { p: /forsythie|weigelie|deutzie|flieder|syringa|felsenbirne|amelanchier|zierquitte|kolkwitzie|spierstrauch|spiraea|ranunkelstrauch|kerria|pfeifenstrauch|philadelphus|zierjohannisbeer|schneeball(?!hort)|viburnum/i,
+    w: ['Frühlingsblüher setzen ihre Blüten schon im Sommer davor an. Geschnitten wird darum gleich nach der Blüte, sonst schneidet man die Blüten des nächsten Jahres weg.', 'Shkurret e pranverës i formojnë lulet që në verën paraprake. Prandaj krasiten menjëherë pas lulëzimit, përndryshe i pret lulet e vitit tjetër.', 'Spring bloomers set their flowers the summer before. So prune right after flowering, otherwise you cut off next year\'s flowers.'],
+    h: [['Direkt nach der Blüte schneiden.', 'Jedes Jahr 2–3 der ältesten Triebe bodennah herausschneiden (auslichten).', 'Zu lange Triebe auf einen kräftigen Seitentrieb zurückleiten statt einfach zu kürzen.', 'Felsenbirne und Flieder brauchen wenig Schnitt: nur Totholz und Kreuzendes entfernen.'], ['Krasit menjëherë pas lulëzimit.', 'Çdo vit prit afër tokës 2–3 degët më të vjetra (rrallim).', 'Degët shumë të gjata drejtoji te një degë anësore e fortë në vend që t\'i shkurtosh thjesht.', 'Amelankieri dhe jargavani duan pak krasitje: hiq vetëm drurin e thatë dhe degët që kryqëzohen.'], ['Prune straight after flowering.', 'Each year remove 2–3 of the oldest stems at the base (thinning).', 'Cut overlong shoots back to a strong side shoot instead of just shortening them.', 'Serviceberry and lilac need little pruning: just remove dead and crossing wood.']] },
+  { p: /lavendel|lavandula/i,
+    w: ['Lavendel verholzt von unten. Regelmässiger Schnitt hält ihn kompakt; ins alte, kahle Holz geschnitten treibt er aber kaum mehr aus.', 'Livanda drunjëzohet nga poshtë. Krasitja e rregullt e mban kompakte, por nëse e pret në drurin e vjetër e të zhveshur, vështirë del sërish.', 'Lavender gets woody from below. Regular cutting keeps it compact, but cut into bare old wood it hardly regrows.'],
+    h: [['Im Frühling (April) um etwa zwei Drittel kürzen, immer noch grüne Blättchen stehen lassen.', 'Nach der Blüte im Sommer die Blütenstiele und ein Drittel abschneiden.', 'Nie ins kahle, braune Holz schneiden.', 'Mit einer scharfen Schere halbkugelig formen.'], ['Në pranverë (prill) shkurtoje rreth dy të tretat, gjithmonë lër gjethëza të gjelbra.', 'Pas lulëzimit në verë prit bishtat e luleve dhe një të tretën.', 'Asnjëherë mos e prit në drurin e zhveshur e kafe.', 'Me gërshërë të mprehta jepi formë gjysmë topi.'], ['In spring (April) shorten by about two thirds, always leaving green leaves.', 'After flowering in summer cut off the flower stalks and a third.', 'Never cut into bare brown wood.', 'Shape into a half dome with sharp shears.']] },
+  { p: /magnolie|magnolia/i,
+    w: ['Magnolien wachsen langsam und heilen Schnittwunden schlecht. Sie brauchen fast keinen Schnitt, und die Blütenknospen sitzen schon im Winter an den Triebspitzen.', 'Magnoliet rriten ngadalë dhe plagët e prerjes shërohen keq. Pothuajse s\'duan krasitje, dhe sythat e luleve janë që në dimër në majat e degëve.', 'Magnolias grow slowly and heal cuts poorly. They need almost no pruning, and the flower buds already sit at the tips in winter.'],
+    h: [['Nur wenn nötig schneiden, am besten im Spätsommer.', 'Ganze Äste am Ansatz entfernen, nicht einkürzen (sonst wachsen viele dünne Triebe).', 'Kreuzende, tote oder beschädigte Äste wegnehmen.', 'Nicht mit anderen Gehölzen im Winter schneiden.'], ['Krasit vetëm kur duhet, më së miri në fund të verës.', 'Hiq degët e plota te baza, mos i shkurto (përndryshe dalin shumë degë të holla).', 'Hiq degët që kryqëzohen, të thata ose të dëmtuara.', 'Mos e krasit në dimër bashkë me drurët e tjerë.'], ['Only prune if needed, ideally in late summer.', 'Remove whole branches at their base, don\'t shorten them (or many thin shoots appear).', 'Take out crossing, dead or damaged branches.', 'Don\'t prune in winter with the other woody plants.']] },
+  { p: /kirsch|kanzan|prunus|zwetsch|pflaum|mirabell|aprikose|marille|pfirsich|nektarin|steinobst/i, k: ['cut', 'info'],
+    w: ['Steinobst und Zierkirschen werden im Sommer geschnitten, nach der Ernte bzw. nach der Blüte. Dann heilen die Wunden schnell; im Winter dringen leicht Pilze (z. B. Bleiglanz, Monilia) ein und der Baum harzt (Gummifluss). Pfirsiche tragen nur am einjährigen Holz und brauchen darum jedes Jahr etwas Schnitt.', 'Pemët me bërthamë dhe qershitë zbukuruese krasiten në verë, pas vjeljes ose lulëzimit. Atëherë plagët shërohen shpejt; në dimër hyjnë lehtë kërpudhat dhe pema lëshon rrëshirë. Pjeshka jep fryte vetëm në drurin njëvjeçar, prandaj do pak krasitje çdo vit.', 'Stone fruit and ornamental cherries are pruned in summer, after harvest or flowering. Then wounds heal quickly; in winter fungi (e.g. silver leaf, Monilia) enter easily and the tree bleeds gum. Peaches only fruit on one-year-old wood, so they need some pruning every year.'],
+    h: [['An einem trockenen Tag nach der Ernte schneiden (Zierkirschen nach der Blüte).', 'Zuerst tote, kranke und nach innen wachsende Äste entfernen.', 'Ganze Äste auf einen Seitenast ableiten, keine Stummel stehen lassen.', 'Pfirsich und Aprikose: abgetragene Fruchttriebe auf einen jungen Trieb zurücknehmen.', 'Grosse Schnitte vermeiden; lieber jedes Jahr ein wenig.'], ['Krasit në një ditë të thatë pas vjeljes (qershitë zbukuruese pas lulëzimit).', 'Së pari hiq degët e thata, të sëmura dhe ato që rriten brenda.', 'Degët e plota drejtoji te një degë anësore, mos lër cungje.', 'Pjeshka e kajsia: degët që kanë dhënë fryte shkurtoji te një degë e re.', 'Shmang prerjet e mëdha; më mirë pak çdo vit.'], ['Prune on a dry day after harvest (ornamental cherries after flowering).', 'First remove dead, diseased and inward-growing branches.', 'Cut whole branches back to a side branch, leave no stubs.', 'Peach and apricot: cut spent fruiting shoots back to a young shoot.', 'Avoid big cuts; a little every year is better.']] },
+  { p: /apfel|äpfel|birn|malus|quitte|kernobst|obstbäum/i, t: /sommer|wasser|wasserschoss/i,
+    w: ['Im Sommer schwächt ein Schnitt das Wachstum: Senkrechte Wassertriebe nehmen Licht und Kraft und tragen kaum Früchte. Weg damit, solange sie noch grün sind.', 'Në verë krasitja e dobëson rritjen: degët e drejta (ujëse) marrin dritë e fuqi dhe rrallë japin fryte. Hiqi sa janë ende të gjelbra.', 'Summer pruning slows growth: vertical water shoots take light and energy and rarely fruit. Remove them while still green.'],
+    h: [['Senkrecht stehende junge Triebe an der Basis ausreissen oder abschneiden.', 'Zu dichte Stellen auslichten, damit Licht an die Früchte kommt.', 'Nur wenig schneiden, keine grossen Äste im Sommer.'], ['Degët e reja vertikale shkuli ose prit te baza.', 'Rrallo vendet shumë të dendura që drita të arrijë te frytet.', 'Prit pak, jo degë të mëdha në verë.'], ['Tear out or cut vertical young shoots at the base.', 'Thin dense spots so light reaches the fruit.', 'Cut only a little, no big branches in summer.']] },
+  { p: /apfel|äpfel|birn|malus|quitte|kernobst|obstbäum/i, k: ['cut'],
+    w: ['Kernobst wird im Winter in der Saftruhe geschnitten. Eine lichte Krone trocknet schneller ab (weniger Pilze), die Früchte bekommen Sonne und der Baum trägt regelmässiger.', 'Pemët me fara krasiten në dimër, kur lëngu pushon. Një kurorë e rrallë thahet më shpejt (më pak kërpudha), frytet marrin diell dhe pema jep më rregullisht.', 'Pome fruit is pruned in winter while dormant. An open crown dries faster (fewer fungi), the fruit gets sun and the tree crops more evenly.'],
+    h: [['An einem frostfreien Tag schneiden (nicht unter −5 °C).', 'Tote, kranke, kreuzende und nach innen wachsende Äste entfernen.', 'Konkurrenztriebe zur Mitte (Stammverlängerung) wegnehmen.', 'Ast immer am Astring abschneiden, ohne Stummel.', 'Malus und Zierapfel nur leicht auslichten.'], ['Krasit në një ditë pa ngricë (jo nën −5 °C).', 'Hiq degët e thata, të sëmura, që kryqëzohen e që rriten brenda.', 'Hiq degët që konkurrojnë majën e trungut.', 'Prit gjithmonë te unaza e degës, pa cung.', 'Mollën zbukuruese vetëm rralloje lehtë.'], ['Prune on a frost-free day (not below −5 °C).', 'Remove dead, diseased, crossing and inward-growing branches.', 'Take out shoots competing with the central leader.', 'Always cut at the branch collar, leaving no stub.', 'Only lightly thin crab apples.']] },
+  { p: /wein|rebe|vitis/i, t: /sommer|geiz|ausbrech|laub/i,
+    w: ['Im Sommer bilden Reben viele Seitentriebe (Geiztriebe). Werden sie entfernt, gehen Kraft und Sonne in die Trauben, und die Blätter trocknen schneller ab (weniger Mehltau).', 'Në verë hardhia nxjerr shumë degë anësore. Kur i heq, fuqia dhe dielli shkojnë te rrushi dhe gjethet thahen më shpejt (më pak hi).', 'In summer vines make many side shoots. Removing them sends energy and sun to the grapes, and leaves dry faster (less mildew).'],
+    h: [['Geiztriebe in den Blattachseln ausbrechen.', 'Fruchttriebe 2–3 Blätter nach der letzten Traube kappen.', 'Im Traubenbereich ein paar Blätter entfernen, damit Luft und Sonne an die Trauben kommen.'], ['Thyej degët anësore në sqetullat e gjetheve.', 'Degët me fryte prit 2–3 gjethe pas vilës së fundit.', 'Te vilat hiq disa gjethe që ajri e dielli të arrijnë te rrushi.'], ['Break out side shoots in the leaf axils.', 'Top fruiting shoots 2–3 leaves after the last bunch.', 'Remove a few leaves around the bunches for air and sun.']] },
+  { p: /wein|rebe|vitis/i,
+    w: ['Reben tragen am einjährigen Holz. Ohne Winterschnitt wachsen sie wild, tragen viele kleine Trauben und werden kahl.', 'Hardhia jep fryte në drurin njëvjeçar. Pa krasitje dimri rritet egër, jep shumë vile të vogla dhe zhvishet.', 'Vines fruit on one-year-old wood. Without winter pruning they grow wild, give many small bunches and get bare.'],
+    h: [['Im Februar an einem frostfreien Tag schneiden (später «bluten» die Reben stark).', 'Pro Zapfen nur 1–2 kräftige, letztjährige Triebe behalten.', 'Diese auf 1–2 Augen (Zapfenschnitt) oder eine Fruchtrute auf 6–8 Augen kürzen.', 'Alles andere Holz vom letzten Jahr entfernen.'], ['Krasit në shkurt në një ditë pa ngricë (më vonë hardhia «gjakon» shumë).', 'Për çdo cung mbaj vetëm 1–2 degë të forta të vitit të kaluar.', 'Shkurtoji në 1–2 sy, ose një degë frutore në 6–8 sy.', 'Gjithë drurin tjetër të vitit të kaluar hiqe.'], ['Prune in February on a frost-free day (later the vines "bleed" a lot).', 'Keep only 1–2 strong last-year shoots per spur.', 'Shorten them to 1–2 eyes (spur pruning) or keep one cane at 6–8 eyes.', 'Remove all other last-year wood.']] },
+  { p: /feig|ficus/i,
+    w: ['Feigen sind frostempfindlich. Ein Schnitt im Frühling nach den Frösten zeigt, was erfroren ist; gesunde Triebe bleiben für die Früchte.', 'Fiku është i ndjeshëm ndaj ngricës. Krasitja në pranverë pas ngricave tregon çka është ngrirë; degët e shëndosha mbeten për fryte.', 'Figs are frost-tender. Pruning in spring after the frosts shows what froze; healthy shoots stay for fruit.'],
+    h: [['Erfrorene Triebe bis ins gesunde, grüne Holz zurückschneiden.', 'Zu dichte Triebe auslichten, damit Sonne hineinkommt.', 'Im Winter Wurzelbereich mulchen, junge Bäume mit Vlies schützen.'], ['Degët e ngrira shkurtoji deri te druri i shëndoshë e i gjelbër.', 'Rrallo degët shumë të dendura që të hyjë dielli.', 'Në dimër mbulo rrënjët me mulç, pemët e reja mbroji me pëlhurë.'], ['Cut frozen shoots back to healthy green wood.', 'Thin crowded shoots so sun gets in.', 'In winter mulch the root area and protect young trees with fleece.']] },
+  { p: /himbeer|brombeer|rubus/i, k: ['cut', 'gen'],
+    w: ['Himbeerruten tragen nur einmal. Abgetragene Ruten nehmen den jungen Licht und Kraft und bringen Krankheiten.', 'Kërcejtë e mjedrës japin fryte vetëm një herë. Ata që kanë dhënë fryte ua marrin të rinjve dritën e fuqinë dhe sjellin sëmundje.', 'Raspberry canes fruit only once. Spent canes take light and strength from young ones and spread disease.'],
+    h: [['Sommerhimbeeren: nach der Ernte alle abgetragenen Ruten bodennah abschneiden, pro Meter 8–10 kräftige junge stehen lassen.', 'Herbsthimbeeren: im Spätwinter alle Ruten bodennah abschneiden.', 'Schnittgut nicht liegen lassen.'], ['Mjedrat e verës: pas vjeljes prit afër tokës të gjithë kërcejtë që kanë dhënë fryte, lër 8–10 të rinj të fortë për metër.', 'Mjedrat e vjeshtës: në fund të dimrit prit të gjithë kërcejtë afër tokës.', 'Mos i lër mbetjet aty.'], ['Summer raspberries: after harvest cut all spent canes at ground level, keep 8–10 strong young ones per metre.', 'Autumn raspberries: in late winter cut all canes at ground level.', 'Don\'t leave the cuttings lying around.']] },
+  { p: /johannisbeer|stachelbeer|jostabeer|beeren|ribes|heidelbeer/i, k: ['cut'],
+    w: ['Die besten Beeren wachsen an 1–3 Jahre alten Trieben. Werden die alten jedes Jahr ersetzt, bleibt der Strauch jung und trägt grosse Beeren.', 'Kokrrat më të mira rriten në degët 1–3 vjeçare. Kur zëvendësohen degët e vjetra çdo vit, shkurrja mbetet e re dhe jep kokrra të mëdha.', 'The best berries grow on 1–3 year old shoots. Replacing the old ones every year keeps the bush young with big berries.'],
+    h: [['Nach der Ernte die 2–3 ältesten (dunklen) Triebe bodennah abschneiden.', 'Dafür gleich viele kräftige junge Bodentriebe stehen lassen.', 'Insgesamt 8–12 Triebe pro Strauch, die Mitte licht halten.'], ['Pas vjeljes prit afër tokës 2–3 degët më të vjetra (të errëta).', 'Lër po aq degë të reja të forta nga toka.', 'Gjithsej 8–12 degë për shkurre, mesin mbaje të rrallë.'], ['After harvest cut the 2–3 oldest (dark) shoots at ground level.', 'Keep the same number of strong young shoots from the base.', '8–12 shoots per bush in total, keep the centre open.']] },
+  { p: /hecke|buchs|buxus|liguster|hainbuche|thuja|lebensbaum|kirschlorbeer|eibe|taxus|formschnitt|scheinzypresse|photinia|glanzmispel/i,
+    w: ['Hecken werden nach der Brutzeit geschnitten: Bis Ende Juni brüten viele Vögel darin, und grosse Schnitte sind dann verboten (nur leichter Formschnitt). Ein Schnitt hält die Hecke dicht.', 'Gardhet krasiten pas kohës së folezimit: deri në fund të qershorit shumë zogj bëjnë fole në to. Krasitja e mban gardhin të dendur.', 'Hedges are cut after nesting season: many birds nest in them until the end of June, and heavy cutting is not allowed then (only light trimming). Cutting keeps the hedge dense.'],
+    h: [['Vorher nachschauen, ob noch ein Nest darin ist.', 'Bei bedecktem Wetter schneiden, nicht in praller Sonne (Blätter verbrennen).', 'Unten breiter als oben schneiden (Trapez), damit auch unten Licht hinkommt.', 'Buchs: auf Buchsbaumzünsler (grüne Raupen, Gespinste) kontrollieren.', 'Kirschlorbeer möglichst mit der Handschere, sonst werden zerschnittene Blätter braun.'], ['Më parë shiko a ka ende fole.', 'Krasit kur është vranët, jo në diell të fortë (gjethet digjen).', 'Prit poshtë më gjerë se lart (trapez), që drita të arrijë edhe poshtë.', 'Te buksi kontrollo për vemje të gjelbra dhe rrjeta.', 'Laurin mirë me gërshërë dore, përndryshe gjethet e prera skuqen.'], ['Check first whether a nest is still inside.', 'Cut on an overcast day, not in full sun (leaves scorch).', 'Cut wider at the bottom than at the top (trapezoid) so light reaches the base.', 'Box: check for box tree moth (green caterpillars, webs).', 'Cut cherry laurel with hand shears if possible, or cut leaves turn brown.']] },
+  { p: /amberbaum|liquidambar|ahorn|acer|linde|birke|eiche|buche|trompetenbaum|catalpa|zierbaum|hausbaum|kugelbaum|platane|esche/i,
+    w: ['Grosse Zier- und Hausbäume wachsen am schönsten ohne regelmässigen Schnitt. Jeder Schnitt ist eine Wunde; darum nur, was stört oder krank ist.', 'Pemët e mëdha zbukuruese rriten më bukur pa krasitje të rregullt. Çdo prerje është plagë; prandaj vetëm çka pengon ose është e sëmurë.', 'Large ornamental trees grow best without regular pruning. Every cut is a wound, so only remove what is in the way or diseased.'],
+    h: [['Tote, kranke und sich kreuzende Äste entfernen.', 'Äste am Astring absägen, keine Stummel, grosse Äste in zwei Schritten (zuerst entlasten).', 'Keine Krone kappen: Das gibt viele schwache Triebe.', 'Bei grossen Bäumen und Arbeiten auf der Leiter eine Fachperson beiziehen.'], ['Hiq degët e thata, të sëmura dhe ato që kryqëzohen.', 'Sharro degët te unaza, pa cung; degët e mëdha në dy hapa.', 'Mos e prit kurorën nga maja: dalin shumë degë të dobëta.', 'Te pemët e mëdha e puna në shkallë thirr një profesionist.'], ['Remove dead, diseased and crossing branches.', 'Saw branches off at the collar without stubs; big branches in two steps (relieve the weight first).', 'Never top the crown: it causes many weak shoots.', 'For large trees and work on a ladder, call in a professional.']] },
+  { p: /osmanthus|duftblüte|choisya|orangenblume|lagerström|lagerstroemia|kamelie|camellia|rhododendron|azalee|skimmie|skimmia|pieris|lavendelheide|ilex|stechpalme|aukube|aucuba/i,
+    w: ['Diese Ziersträucher wachsen langsam und von selbst kompakt. Sie brauchen kaum Schnitt; ein leichter Formschnitt direkt nach der Blüte schont die Knospen fürs nächste Jahr.', 'Këto shkurre zbukuruese rriten ngadalë dhe vetvetiu kompakt. Pothuajse s\'duan krasitje; një formim i lehtë menjëherë pas lulëzimit i ruan sythat për vitin tjetër.', 'These ornamental shrubs grow slowly and naturally compact. They hardly need pruning; a light trim straight after flowering spares next year\'s buds.'],
+    h: [['Nur bei Bedarf und nur leicht schneiden, höchstens ein Drittel.', 'Erfrorene oder tote Triebe bis ins gesunde Holz kürzen.', 'Mit der Handschere einzelne Triebe schneiden statt mit der Heckenschere scheren.', 'Lagerströmie blüht am neuen Holz: im März leicht formen, Verblühtes im Sommer abschneiden.'], ['Krasit vetëm kur duhet dhe lehtë, maksimum një të tretën.', 'Shkurto degët e ngrira ose të thata deri te druri i shëndoshë.', 'Prit degë për degë me gërshërë dore, jo me gërshërë gardhi.', 'Lagerstremia lulëzon në drurin e ri: në mars formoje lehtë, lulet e thata prit në verë.'], ['Only trim lightly and only if needed, at most a third.', 'Cut frost-damaged or dead shoots back to healthy wood.', 'Cut individual shoots with secateurs rather than shearing with hedge trimmers.', 'Crape myrtle flowers on new wood: shape lightly in March, cut off spent flowers in summer.']] },
+  { p: /staude|fetthenne|sedum|prachtkerze|gaura|aster|sonnenhut|rudbeckia|echinacea|phlox|salbei|salvia|katzenminze|nepeta|storchschnabel|geranium|schafgarbe|achillea|indianernessel|monarda|eisenkraut|verbena|kugeldistel|mannstreu|eryngium|funkie|hosta|taglilie|hemerocallis|lilie|lilium/i, k: ['info', 'protect'],
+    w: ['Samenstände und Stängel bleiben im Winter stehen: Sie schützen die Pflanze vor Frost, Vögel fressen die Samen und Insekten überwintern in den hohlen Stängeln. Mit Reif sehen sie zudem schön aus.', 'Farat dhe kërcejtë mbeten në dimër: e mbrojnë bimën nga ngrica, zogjtë hanë farat dhe insektet dimërojnë në kërcejtë e zbrazët.', 'Seed heads and stems stay in winter: they protect the plant from frost, birds eat the seeds and insects overwinter in hollow stems.'],
+    h: [['Nicht schneiden, stehen lassen.', 'Nur Umgeknicktes oder Matschiges entfernen.', 'Rückschnitt Ende Winter, bevor der Neuaustrieb kommt.'], ['Mos i prit, lëri.', 'Hiq vetëm atë që është thyer ose kalbur.', 'Prerja në fund të dimrit, para se të dalë rritja e re.'], ['Don\'t cut, leave them standing.', 'Only remove what has collapsed or turned mushy.', 'Cut back at the end of winter before new growth starts.']] },
+  { p: /staude|fetthenne|sedum|prachtkerze|gaura|aster|sonnenhut|rudbeckia|echinacea|phlox|salbei|salvia|katzenminze|nepeta|storchschnabel|geranium|schafgarbe|achillea|indianernessel|monarda|eisenkraut|verbena|kugeldistel|mannstreu|eryngium|funkie|hosta|taglilie|hemerocallis|lilie|lilium/i, t: /teil/i,
+    w: ['Ältere Stauden werden in der Mitte kahl und blühen weniger. Teilen verjüngt sie, und man gewinnt neue Pflanzen.', 'Shumëvjeçarët e vjetër zhvishen në mes dhe lulëzojnë më pak. Ndarja i ripërtërin, dhe fiton bimë të reja.', 'Older perennials go bare in the middle and flower less. Dividing rejuvenates them and gives new plants.'],
+    h: [['Pflanze mit der Grabgabel ausheben.', 'Mit Spaten oder Messer in faustgrosse Stücke mit Wurzeln teilen.', 'Alte, verholzte Mitte wegwerfen.', 'Teilstücke gleich wieder pflanzen und angiessen.'], ['Nxirre bimën me pirun.', 'Ndaje me lopatë ose thikë në copa sa grushti me rrënjë.', 'Mesin e vjetër e të drunjëzuar hidhe.', 'Mbill copat menjëherë dhe ujiti.'], ['Lift the plant with a fork.', 'Split into fist-sized pieces with roots using a spade or knife.', 'Discard the old woody centre.', 'Replant the pieces right away and water in.']] },
+  { p: /staude|fetthenne|sedum|prachtkerze|gaura|aster|sonnenhut|rudbeckia|echinacea|phlox|salbei|salvia|katzenminze|nepeta|storchschnabel|geranium|schafgarbe|achillea|indianernessel|monarda|eisenkraut|verbena|kugeldistel|mannstreu|eryngium|funkie|hosta|taglilie|hemerocallis|lilie|lilium/i,
+    w: ['Im Spätwinter machen die alten Stängel Platz für den Neuaustrieb. Wer wartet, bis sich unten das erste Grün zeigt, schützt die Pflanze und die überwinternden Insekten am längsten.', 'Në fund të dimrit kërcejtë e vjetër i lënë vend rritjes së re. Kush pret deri sa të duket e gjelbra e parë, e mbron bimën dhe insektet sa më gjatë.', 'In late winter the old stems make room for new growth. Waiting until the first green shows protects the plant and overwintering insects longest.'],
+    h: [['Alte Stängel 5–10 cm über dem Boden abschneiden.', 'Das junge Grün an der Basis nicht verletzen.', 'Hohle Stängel ein paar Wochen an einer Ecke liegen lassen, damit Insekten ausschlüpfen können.', 'Prachtkerze und Salbei nach der ersten Blüte zurückschneiden: Sie blühen dann nochmals.'], ['Prit kërcejtë e vjetër 5–10 cm mbi tokë.', 'Mos e dëmto të gjelbrën e re te baza.', 'Kërcejtë e zbrazët lëri disa javë në një qoshe, që insektet të dalin.', 'Gaurën dhe sherbelën prit pas lulëzimit të parë: lulëzojnë sërish.'], ['Cut old stems 5–10 cm above the ground.', 'Don\'t damage the young green at the base.', 'Leave hollow stems in a corner for a few weeks so insects can hatch.', 'Cut back gaura and salvia after the first flush: they flower again.']] },
+  { p: /rasen|lawn/i, k: ['feed'],
+    w: ['Rasen wird oft gemäht und verliert dabei Nährstoffe. Dünger im Frühling, Sommer und Herbst hält ihn dicht und grün; der Herbstdünger (kaliumreich) macht ihn winterfest.', 'Lëndina kositet shpesh dhe humb lëndë ushqyese. Plehu në pranverë, verë e vjeshtë e mban të dendur e të gjelbër.', 'Lawns are mown often and lose nutrients. Feeding in spring, summer and autumn keeps them dense and green; autumn feed (high potassium) makes them winter-hardy.'],
+    h: [['Vor leichtem Regen oder danach giessen.', 'Mit dem Streuwagen gleichmässig verteilen, Bahnen nicht überlappen.', 'Nicht bei Hitze oder starker Sonne düngen.'], ['Para shiut të lehtë, ose ujit pas.', 'Shpërndaje njëtrajtshëm me karrocë, pa i mbivendosur rreshtat.', 'Mos pleho në vapë ose diell të fortë.'], ['Before light rain, or water it in afterwards.', 'Spread evenly with a spreader, don\'t overlap strips.', 'Don\'t feed in heat or strong sun.']] },
+  { p: /rasen|lawn/i,
+    w: ['Ein dichter Rasen braucht Luft, Licht und regelmässigen Schnitt. Vertikutieren entfernt Moos und Filz, nachsäen schliesst Lücken, bevor Unkraut sie füllt.', 'Një lëndinë e dendur do ajër, dritë dhe kositje të rregullt. Vertikutimi heq myshkun, mbjellja mbush boshllëqet para barërave të këqija.', 'A dense lawn needs air, light and regular cutting. Scarifying removes moss and thatch, reseeding closes gaps before weeds fill them.'],
+    h: [['Nur bei trockenem Rasen mähen, höchstens ein Drittel der Halmlänge.', 'Schnitthöhe 4–5 cm, im Hochsommer etwas höher.', 'Vertikutieren, wenn der Rasen schon gewachsen ist (ab 10 °C Boden), danach nachsäen und feucht halten.', 'Laub im Herbst rechen, sonst wird der Rasen darunter gelb.'], ['Kosit vetëm kur bari është i thatë, maksimum një të tretën e gjatësisë.', 'Lartësia 4–5 cm, në mes të verës pak më lart.', 'Vertikuto kur bari ka filluar të rritet, pastaj mbill dhe mbaje të lagësht.', 'Gjethet në vjeshtë mblidhi, përndryshe bari nën to zverdhet.'], ['Only mow dry grass, at most a third of the blade length.', 'Cutting height 4–5 cm, a bit higher in midsummer.', 'Scarify once the lawn is growing (soil above 10 °C), then reseed and keep moist.', 'Rake leaves in autumn or the grass underneath turns yellow.']] },
+  { p: /kübel|oleander|zitrone|zitrus|olive|olea|kübelpflanz|bougainvill|engelstromp|agapanth/i,
+    w: ['Kübelpflanzen aus dem Süden vertragen keinen Frost. Draussen wachsen sie im Sommer kräftig; im Winter brauchen sie es hell und kühl, damit sie ruhen.', 'Bimët në vazo nga jugu nuk e durojnë ngricën. Jashtë rriten fort në verë; në dimër duan vend të ndritshëm e të freskët që të pushojnë.', 'Container plants from the south can\'t take frost. Outside they grow strongly in summer; in winter they need bright, cool quarters to rest.'],
+    h: [['Erst nach den Eisheiligen (Mitte Mai) ins Freie, ein paar Tage im Halbschatten angewöhnen.', 'Im Sommer alle zwei Wochen düngen, bei Hitze täglich giessen.', 'Vor dem ersten Frost einräumen: hell und 5–10 °C (Oliven vertragen kurz leichten Frost).', 'Im Winter wenig giessen, nur damit der Ballen nicht austrocknet.'], ['Jashtë vetëm pas mesit të majit, disa ditë në gjysmëhije që të mësohen.', 'Në verë pleho çdo dy javë, në vapë ujit çdo ditë.', 'Para ngricës së parë fute brenda: vend i ndritshëm 5–10 °C.', 'Në dimër ujit pak, sa të mos thahet dheu.'], ['Only move outside after mid-May, acclimatise a few days in light shade.', 'In summer feed every two weeks, water daily in heat.', 'Bring in before the first frost: bright and 5–10 °C (olives tolerate brief light frost).', 'Water sparingly in winter, just so the root ball doesn\'t dry out.']] },
+  { p: /tomate/i,
+    w: ['Tomaten bilden in jeder Blattachsel neue Seitentriebe. Ausgeizen lenkt die Kraft in die Früchte, die Pflanze bleibt luftig und trocknet nach Regen schneller ab (weniger Kraut- und Braunfäule).', 'Domatet nxjerrin degë anësore në çdo sqetull gjetheje. Heqja e tyre e çon fuqinë te frytet dhe bima thahet më shpejt pas shiut (më pak kalbëzim).', 'Tomatoes make side shoots in every leaf axil. Removing them sends energy to the fruit, keeps the plant airy and dry after rain (less blight).'],
+    h: [['Kleine Seitentriebe in den Blattachseln wöchentlich mit den Fingern ausbrechen.', 'Untere Blätter bis zur ersten Fruchtrispe entfernen.', 'Nur von unten giessen, Blätter trocken halten; ideal ist ein Regendach.', 'Erst nach den Eisheiligen auspflanzen.'], ['Degët e vogla anësore thyeji me gishta çdo javë.', 'Hiq gjethet e poshtme deri te vila e parë e frutave.', 'Ujit vetëm poshtë, gjethet mbaji të thata; më mirë me çati kundër shiut.', 'Mbill jashtë vetëm pas mesit të majit.'], ['Pinch out small side shoots in the leaf axils weekly.', 'Remove lower leaves up to the first truss.', 'Water only at the base, keep leaves dry; a rain cover is ideal.', 'Plant out only after mid-May.']] },
+  { p: /dahlie|dahlia|knollen/i,
+    w: ['Dahlienknollen erfrieren im Boden. Darum im Frühling erst nach den Frösten setzen und im Herbst nach dem ersten Frost ausgraben.', 'Zhardhokët e dahlies ngrijnë në tokë. Prandaj mbillen në pranverë pas ngricave dhe nxirren në vjeshtë pas ngricës së parë.', 'Dahlia tubers freeze in the ground. So plant them in spring after the frosts and lift them after the first autumn frost.'],
+    h: [['Setzen: Knollen 5–10 cm tief, Triebansatz nach oben.', 'Ausgraben: Stängel auf 10 cm kürzen, Knollen vorsichtig ausheben und abtrocknen lassen.', 'Frostfrei, dunkel und kühl in Kisten mit Zeitung oder Sand lagern.'], ['Mbjellja: zhardhokët 5–10 cm thellë, me sythin lart.', 'Nxjerrja: kërcejtë shkurtoji në 10 cm, nxirri me kujdes dhe lëri të thahen.', 'Ruaji pa ngricë, në errësirë e freskët, në kuti me gazetë ose rërë.'], ['Planting: tubers 5–10 cm deep, shoot end up.', 'Lifting: cut stems to 10 cm, dig out carefully and let them dry.', 'Store frost-free, dark and cool in boxes with newspaper or sand.']] },
+  { p: /tulpe|zwiebel|narzisse|krokus|frühlingsblum|hyazinth/i,
+    w: ['Zwiebeln brauchen die Winterkälte, um im Frühling zu blühen. Nach der Blüte sammeln die Blätter Kraft für das nächste Jahr.', 'Qepujkat duan të ftohtin e dimrit që të lulëzojnë në pranverë. Pas lulëzimit gjethet mbledhin fuqi për vitin tjetër.', 'Bulbs need winter cold to flower in spring. After flowering the leaves gather strength for next year.'],
+    h: [['Im Herbst setzen, etwa zwei- bis dreimal so tief wie die Zwiebel hoch ist, Spitze nach oben.', 'Nach der Blüte nur die Blüten abschneiden.', 'Laub erst entfernen, wenn es gelb ist.'], ['Mbilli në vjeshtë, rreth dy-tre herë më thellë se lartësia e qepujkës, maja lart.', 'Pas lulëzimit prit vetëm lulet.', 'Gjethet hiqi vetëm kur zverdhen.'], ['Plant in autumn about two to three times as deep as the bulb is tall, tip up.', 'After flowering cut off just the flowers.', 'Only remove the leaves once they turn yellow.']] },
+  { p: /gemüse|beet|rüebli|salat|zucchet|peperoni/i,
+    w: ['Ein gut vorbereiteter, lebendiger Boden ist das Wichtigste im Gemüsegarten. Kompost im Frühling und Gründüngung im Herbst halten ihn locker und fruchtbar.', 'Toka e përgatitur mirë është më e rëndësishmja në kopshtin e perimeve. Komposti në pranverë dhe plehu i gjelbër në vjeshtë e mbajnë të butë e pjellore.', 'Well-prepared, living soil matters most in a vegetable garden. Compost in spring and green manure in autumn keep it loose and fertile.'],
+    h: [['Beete lockern, nicht umgraben (Bodenleben schonen).', '2–3 Liter reifen Kompost pro m² oberflächlich einarbeiten.', 'Säen nach Packungsangabe; wärmeliebendes Gemüse erst nach den Eisheiligen setzen.', 'Im Herbst abgeerntete Beete mit Gründüngung (z. B. Phacelia) einsäen.'], ['Shkrifëro lehat, mos i përmbys (ruaj jetën e tokës).', 'Shto 2–3 litra kompost të pjekur për m² në sipërfaqe.', 'Mbill sipas paketimit; perimet që duan ngrohtë vetëm pas mesit të majit.', 'Në vjeshtë lehat e zbrazëta mbilli me pleh të gjelbër.'], ['Loosen beds rather than digging (spare soil life).', 'Work 2–3 litres of mature compost per m² into the surface.', 'Sow as the packet says; warmth-loving vegetables only after mid-May.', 'In autumn sow green manure (e.g. phacelia) on cleared beds.']] },
+];
+/* Allgemein nach Art der Arbeit, wenn keine Pflanzengruppe passt */
+const GI_KINDS = {
+  cut: { w: ['Ein Schnitt zur richtigen Zeit hält die Pflanze gesund, in Form und blühfreudig. Die Zeit hängt davon ab, ob sie am alten oder am neuen Holz blüht.', 'Krasitja në kohën e duhur e mban bimën të shëndoshë, në formë dhe me shumë lule. Koha varet nga lulëzimi në drurin e vjetër apo të ri.', 'Pruning at the right time keeps the plant healthy, in shape and flowering. The timing depends on whether it flowers on old or new wood.'],
+    h: [['An einem trockenen, frostfreien Tag schneiden.', 'Zuerst Totes, Krankes und Kreuzendes entfernen.', 'Schräg und knapp über einer Knospe oder einem Seitentrieb schneiden, keine Stummel.', 'Scharfes, sauberes Werkzeug verwenden.'], ['Krasit në një ditë të thatë pa ngricë.', 'Së pari hiq të thatat, të sëmurat dhe ato që kryqëzohen.', 'Prit pjerrtas, pak mbi një syth ose degë anësore, pa cung.', 'Përdor vegla të mprehta e të pastra.'], ['Prune on a dry, frost-free day.', 'First remove dead, diseased and crossing wood.', 'Cut at an angle just above a bud or side shoot, no stubs.', 'Use sharp, clean tools.']] },
+  info: { w: ['Zu dieser Zeit würde ein Eingriff der Pflanze schaden: Frische Schnitte heilen im Winter schlecht, und stehen gelassene Triebe schützen vor Frost.', 'Në këtë kohë ndërhyrja do ta dëmtonte bimën: prerjet e freskëta shërohen keq në dimër, dhe degët e lëna e mbrojnë nga ngrica.', 'At this time intervening would harm the plant: fresh cuts heal poorly in winter, and shoots left standing protect against frost.'],
+    h: [['Nichts tun, die Pflanze in Ruhe lassen.', 'Nur Abgebrochenes entfernen.', 'Die Arbeit kommt später im Jahr (siehe Gartenjahr).'], ['Mos bëj asgjë, lëre bimën të qetë.', 'Hiq vetëm çka është thyer.', 'Puna vjen më vonë gjatë vitit (shih vitin e kopshtit).'], ['Do nothing, leave the plant alone.', 'Only remove broken parts.', 'The task comes later in the year (see garden year).']] },
+  protect: { w: ['Frost, Wintersonne und Nässe schaden empfindlichen Pflanzen. Ein Schutz rechtzeitig vor dem ersten starken Frost verhindert Ausfälle.', 'Ngrica, dielli i dimrit dhe lagështia i dëmtojnë bimët e ndjeshme. Mbrojtja me kohë para ngricës së parë të fortë i shpëton.', 'Frost, winter sun and wet harm tender plants. Protection in time before the first hard frost prevents losses.'],
+    h: [['Wurzelbereich mit Laub, Rindenmulch oder Kompost abdecken.', 'Kronen und junge Pflanzen mit Gartenvlies (nicht Plastik) einpacken.', 'Töpfe auf Holz oder Styropor stellen und an die Hauswand rücken.', 'Im Frühling nach den letzten Frösten wieder entfernen.'], ['Mbulo rrënjët me gjethe, lëvore ose kompost.', 'Kurorat dhe bimët e reja mbështilli me pëlhurë kopshti (jo plastikë).', 'Vazot vendosi mbi dru ose stiropor dhe afër murit të shtëpisë.', 'Në pranverë pas ngricave të fundit hiqe.'], ['Cover the root area with leaves, bark mulch or compost.', 'Wrap crowns and young plants in garden fleece (not plastic).', 'Put pots on wood or polystyrene and move them against the house wall.', 'Remove in spring after the last frosts.']] },
+  feed: { w: ['In der Wachstumszeit braucht die Pflanze Nährstoffe für Blätter, Blüten und Früchte. Nach Mitte Juli nicht mehr düngen, damit die Triebe bis zum Winter ausreifen.', 'Në kohën e rritjes bima do lëndë ushqyese për gjethe, lule e fryte. Pas mesit të korrikut mos pleho më, që degët të piqen para dimrit.', 'During the growing season plants need nutrients for leaves, flowers and fruit. Stop feeding after mid-July so shoots ripen before winter.'],
+    h: [['Auf feuchten Boden düngen oder danach giessen.', 'Menge nach Packung, lieber etwas weniger.', 'Organischer Dünger oder Kompost wirkt langsam und schont das Bodenleben.'], ['Pleho në tokë të lagësht ose ujit pas.', 'Sasia sipas paketimit, më mirë pak më pak.', 'Plehu organik ose komposti vepron ngadalë dhe e ruan jetën e tokës.'], ['Feed onto moist soil or water in afterwards.', 'Use the amount on the pack, rather a bit less.', 'Organic feed or compost works slowly and spares soil life.']] },
+  plant: { w: ['Junge Pflanzen sind empfindlich. Nach den Eisheiligen (Mitte Mai) ist Nachtfrost selten, und der warme Boden hilft beim Anwachsen.', 'Bimët e reja janë të ndjeshme. Pas mesit të majit ngrica e natës është e rrallë, dhe toka e ngrohtë ndihmon zënien.', 'Young plants are delicate. After mid-May night frost is rare, and warm soil helps them establish.'],
+    h: [['Pflanzloch doppelt so gross wie der Wurzelballen graben.', 'Etwas Kompost dazugeben, Pflanze so tief wie im Topf setzen.', 'Erde andrücken und kräftig angiessen.', 'In den ersten Wochen regelmässig giessen.'], ['Hap gropën dy herë më të madhe se rrënjët.', 'Shto pak kompost, mbille aq thellë sa ishte në vazo.', 'Shtype dheun dhe ujite mirë.', 'Në javët e para ujit rregullisht.'], ['Dig a hole twice the size of the root ball.', 'Add some compost, plant as deep as it was in the pot.', 'Firm the soil and water well.', 'Water regularly for the first weeks.']] },
+  water: { w: ['Bei Hitze verdunsten Pflanzen viel Wasser. Seltener, aber durchdringend giessen macht die Wurzeln tief und die Pflanzen widerstandsfähiger.', 'Në vapë bimët avullojnë shumë ujë. Ujitja më e rrallë por e thellë i bën rrënjët të thella dhe bimët më të forta.', 'In heat plants lose a lot of water. Watering less often but deeply makes roots go deep and plants tougher.'],
+    h: [['Am frühen Morgen oder am Abend giessen.', 'Direkt an den Wurzeln, nicht über die Blätter.', 'Lieber einmal kräftig (10–20 Liter pro m²) als jeden Tag wenig.', 'Mulch hält die Feuchtigkeit im Boden.'], ['Ujit herët në mëngjes ose në mbrëmje.', 'Direkt te rrënjët, jo mbi gjethe.', 'Më mirë një herë fort (10–20 litra për m²) se çdo ditë pak.', 'Mulçi e mban lagështinë në tokë.'], ['Water early in the morning or in the evening.', 'Right at the roots, not over the leaves.', 'Better once heavily (10–20 litres per m²) than a little every day.', 'Mulch keeps moisture in the soil.']] },
+  mow: { w: ['Regelmässiges Mähen fördert dichtes Wachstum und unterdrückt Unkraut.', 'Kositja e rregullt nxit rritje të dendur dhe i shtyp barërat e këqija.', 'Regular mowing encourages dense growth and suppresses weeds.'],
+    h: [['Nur trockenes Gras mähen.', 'Höchstens ein Drittel der Halmlänge abschneiden.', 'Messer scharf halten.'], ['Kosit vetëm barin e thatë.', 'Maksimum një të tretën e gjatësisë.', 'Mbaje thikën të mprehtë.'], ['Only mow dry grass.', 'Cut at most a third of the blade length.', 'Keep the blade sharp.']] },
+  gen: { w: ['Diese Arbeit gehört zum Gartenjahr. Zur richtigen Zeit erledigt, spart sie später Arbeit und Ärger.', 'Kjo punë i përket vitit të kopshtit. E bërë në kohë, të kursen punë e telashe më vonë.', 'This task belongs to the garden year. Done at the right time, it saves work and trouble later.'],
+    h: [['An einem trockenen Tag erledigen.', 'Werkzeug danach reinigen.', 'Abhaken, damit die Erinnerung verschwindet.'], ['Bëje në një ditë të thatë.', 'Pastroji veglat pas.', 'Shënoje si të kryer që kujtesa të zhduket.'], ['Do it on a dry day.', 'Clean your tools afterwards.', 'Tick it off so the reminder disappears.']] },
+};
+function giTopic(plant, text, info) {
+  const k = info ? 'info' : wxKind(text);
+  const find = kk => GI_TOPICS.find(x => (!x.p || x.p.test(plant)) && (!x.t || x.t.test(text)) && (!x.k || x.k.includes(kk)) && (x.k || x.t || kk !== 'info'));
+  /* «Falls nötig nach der Blüte» ohne Verb: in einem Schnittkalender ist meist der Schnitt gemeint */
+  const t = find(k) || (k === 'gen' ? find('cut') : null);
+  return { kind: k, topic: t || GI_KINDS[k] || GI_KINDS.gen, generic: !t };
+}
+const giL = a => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
+/* Infos zu einer Arbeit: aus einem Eintrag (rid|jahr|tid) */
+function gardenTaskInfo(ref) {
+  const [rid, y, tid] = String(ref).split('|');
+  const r = choresAll().find(x => x.id === rid), g = plantOf(r); if (!g) return;
+  const t = g.t.find(x => x[0] === tid); if (!t) return;
+  const own = r.t === 'gown' ? (r.tasks || []).find(x => x.id === tid) : null;
+  const plantDe = r.t === 'gown' ? r.name : g.n[0], textDe = t[5];
+  openTaskInfo({ plant: chL(g.n), plantDe, ic: g.ic, text: chL(t.slice(5)), textDe, info: !!t[8], w: gardenWindow(t, +y || new Date().getFullYear(), choreSettings().shift),
+    src: r.t === 'gown' ? { cal: (own && own.s) || r.src || '', line: own && own.o, notes: r.nt || [] } : { app: true }, done: gardenDone(r, +y, tid), by: choreByName(r, y + ':' + tid) });
+}
+function openTaskInfo(o) {
+  const { kind, topic, generic } = giTopic(o.plantDe || o.plant, o.textDe || o.text, o.info);
+  const set = choreSettings(), today = isoOf(new Date()), m = +o.w.from.slice(5, 7);
+  const now = today >= o.w.from && today <= o.w.to;
+  const wn = now && !o.info ? wxToday([kind === 'info' ? 'gen' : kind], o.w.to) : null;
+  const L = mkLayer('layer chores ginfo', 'ginfo');
+  const srcHtml = o.src.app
+    ? `<p>${esc(wkL(`Aus der Pflanzenliste der App («${o.plant}»). Die Zeiten gelten fürs Mittelland`, `Nga lista e bimëve në aplikacion («${o.plant}»). Kohët vlejnë për Mittelland`, `From the app's plant list («${o.plant}»). Times are for the Swiss Midlands`))}${set.shift ? esc(wkL(`, bei dir angepasst: ${chShiftName(set.shift)}`, `, te ti: ${chShiftName(set.shift)}`, `, adjusted for you: ${chShiftName(set.shift)}`)) : ''}.</p>`
+    : `<p>${esc(wkL(`Aus deinem Kalender «${o.src.cal}».`, `Nga kalendari yt «${o.src.cal}».`, `From your calendar «${o.src.cal}».`))}</p>${o.src.line ? `<blockquote class="gin-q" translate="no">${esc(o.src.line)}</blockquote>` : ''}${(o.src.notes || []).map(n => `<p class="gin-note">${I.doc || ''} <span translate="no">${esc(n)}</span></p>`).join('')}${o.info ? `<p class="hint">${esc(wkL('Im Kalender als Hinweis vermerkt, darum ohne Erinnerung.', 'Në kalendar shënuar si këshillë, prandaj pa kujtesë.', 'Marked as a note in the calendar, so no reminder.'))}</p>` : ''}`;
+  L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Zurück', 'Kthehu', 'Back'))}">${I.back}</button><h2 translate="no">${esc(o.plant)}</h2></div>
+    <div class="layer-body narrow">
+      <div class="gi-month gin-hero">${seasonImgMonth(m, 'band', o.ic)}<span class="gi-mlbl"><b translate="no">${esc(o.text)}</b><small>${esc(chRange(o.w))} · ${esc(seasonName(seasonOf(m)))}${now ? ' · ' + esc(wkL('jetzt', 'tani', 'now')) : ''}${o.done ? ' · ✓' + (o.by ? ' ' + esc(o.by) : '') : ''}</small></span></div>
+      ${wn ? `<p class="wx-note gin-wx${wn.ok ? '' : ' no'}">${esc(wn.line)}</p>` : ''}
+      <h3 class="section-h">${esc(wkL('Warum', 'Pse', 'Why'))}</h3>
+      <div class="card gin"><p>${esc(giL(topic.w))}</p></div>
+      <h3 class="section-h">${esc(o.info ? wkL('Was tun', 'Çka të bësh', 'What to do') : wkL('So geht\'s', 'Si bëhet', 'How to do it'))}</h3>
+      <ol class="card gin-steps">${giL(topic.h).map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+      <h3 class="section-h">${esc(wkL('Woher', 'Prej nga', 'Source'))}</h3>
+      <div class="card gin">${srcHtml}</div>
+      <p class="hint gin-foot">${esc(generic ? wkL('Allgemeine Regel für diese Art Arbeit. Für deine Sorte kann es Abweichungen geben.', 'Rregull i përgjithshëm për këtë lloj pune. Për llojin tënd mund të ketë dallime.', 'General rule for this kind of task. Your variety may differ.') : wkL('Allgemeine Gartenregeln fürs Schweizer Mittelland. Im Zweifel in der Gärtnerei fragen.', 'Rregulla të përgjithshme kopshtarie. Në rast dyshimi pyet në fidanishte.', 'General gardening rules for the Swiss Midlands. If unsure, ask at a garden centre.'))}</p>
+    </div>`;
+  L.el.addEventListener('click', e => { if (e.target.closest('[data-act="close"]')) closeLayer(L); });
+  pushLayer(L);
+  return L;
+}
+function ginfoBtn(ref, attr) { return `<button type="button" class="gin-btn" ${attr || 'data-ginfo'}="${esc(ref)}" aria-label="${esc(wkL('Warum und wie?', 'Pse dhe si?', 'Why and how?'))}">i</button>`; }
+/* Antippen von «i» überall: vor allen anderen Klicks (auch in Zeilen mit Häkchen) */
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-ginfo]'); if (!b) return;
+  e.preventDefault(); e.stopPropagation();
+  gardenTaskInfo(b.dataset.ginfo);
+}, true);
 
 /* ---------- Neu-Effekt und Verlauf in der Pinnwand ----------
  * Was andere neu hinzufügen (Personen, Fotos, Beiträge, Erinnerungen, Treffen, Rezepte, Meilensteine),
@@ -12126,7 +12384,7 @@ const MENU_GROUPS = [
   { k: 'anc', n: ['Ahnen und Namen', 'Paraardhësit dhe emrat', 'Ancestors and names'], s: ['Ahnentafel, Fis, Lücken', 'Tabela e paraardhësve, fisi, boshllëqet', 'Ancestor chart, Fis, gaps'], ic: () => I.tree,
     items: ['ahnen', 'fan', 'intv', 'fis', 'names', 'namelex', 'gaps', 'dupes', 'dupph', 'flink', 'health'] },
   { k: 'mem', n: ['Erinnerungen', 'Kujtimet', 'Memories'], s: ['Erzählen, Morgengruss, Pinnwand', 'Tregime, përshëndetja e mëngjesit, muri', 'Stories, morning greeting, board'], ic: () => I.mic,
-    items: ['pin', 'ask', 'mg', 'recipes', 'sky'] },
+    items: ['pin', 'ask', 'mg', 'recipes', 'sky', 'nightstand'] },
   { k: 'fest', n: ['Feste und Kalender', 'Festat dhe kalendari', 'Celebrations and calendar'], s: ['Treffen, Feiertage, Kalender', 'Takime, festa, kalendari', 'Gatherings, holidays, calendar'], ic: () => I.party,
     items: ['mcal', 'events', 'round', 'fest', 'calls', 'chores', 'hol', 'wichtel'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
@@ -12136,7 +12394,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen', 'Cilësimet', 'Settings'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'bdn', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -12894,6 +13152,191 @@ function openNewsFromNative(tree) {
   if (!S.loaded || simpleOn()) return;
   if (tree && tree !== '-' && G.trees.has(tree) && tree !== S.treeId) switchTree(tree);
   setTimeout(() => openNews(), 80);
+}
+
+/* ---------- 115 · Nachttisch-Modus ----------
+ * Lädt das Handy und liegt es quer, zeigt die App nach kurzer Ruhe eine grosse Uhr, wechselnde Familienfotos und
+ * was heute und morgen ist (Abfuhr, Geburtstage, Treffen, Gartenwetter). Nachts (22–7 Uhr) abgedunkelt: rote Uhr,
+ * keine Fotos. Alles läuft auf dem Gerät; Fotos kommen aus dem verschlüsselten Speicher wie sonst auch.
+ * Auch über das Menü startbar (dann auch hochkant und auf dem iPhone).
+ */
+const NS_IDLE = 20e3;
+function nsMode() { const v = LS.get('ns'); return v === 'menu' ? v : 'auto'; }
+function nsDimOn() { return LS.get('nsDim') !== '0'; }
+function nsPhone() { try { return matchMedia('(pointer: coarse)').matches && Math.min(screen.width, screen.height) <= 600; } catch (e) { return false; } }
+function nsNight(d = new Date()) { const h = d.getHours(); return h >= 22 || h < 7; }
+function nsLandscape() { return innerWidth > innerHeight; }
+function nsNative(fn, ...a) { try { if (NATIVE && typeof NATIVE[fn] === 'function') return NATIVE[fn](...a); } catch (e) {} return undefined; }
+let NS = null;
+const NSW = { charging: null, bat: null, idle: Date.now(), blocked: false, timer: 0 };
+/* Lädt das Handy gerade? Android-App fragt das Handy, sonst der Browser (Chrome); iPhone weiss es nicht */
+function nsCharging() {
+  const n = nsNative('charging'); if (typeof n === 'boolean') return n;
+  return NSW.bat ? !!NSW.bat.charging : null;
+}
+function nsCond() { return nsCharging() === true && nsLandscape() && document.visibilityState === 'visible'; }
+function nsWatch() {
+  if (NSW.timer || !nsPhone()) return;
+  try { if (navigator.getBattery && !(NATIVE && NATIVE.charging)) navigator.getBattery().then(b => { NSW.bat = b; }).catch(() => {}); } catch (e) {}
+  const poke = () => { NSW.idle = Date.now(); };
+  ['pointerdown', 'keydown', 'wheel', 'touchstart'].forEach(ev => addEventListener(ev, poke, { passive: true, capture: true }));
+  NSW.timer = setInterval(() => {
+    const ok = nsCond();
+    if (ok && !NSW.prev) NSW.idle = Date.now();   /* gerade hingelegt oder eingesteckt: ab jetzt 20 s warten */
+    NSW.prev = ok;
+    if (!ok) NSW.blocked = false;
+    if (NS) { if (NS.auto && !ok) nsClose(); return; }
+    if (nsMode() !== 'auto' || NSW.blocked || !ok || !S.loaded || !S.treeId) return;
+    if (Date.now() - NSW.idle < NS_IDLE) return;
+    if (document.querySelector('.layer, .dlg-wrap, .splash') || document.activeElement && /^(INPUT|TEXTAREA|SELECT)$/.test(document.activeElement.tagName)) return;
+    openNightstand(true);
+  }, 4000);
+}
+/* Fotos für die Diashow: zuerst das Foto des Tages (Geburtstag, «heute vor … Jahren»), dann gewichtet gemischt */
+function nsPool() {
+  const all = [...S.photos.values()].filter(ph => ph.treeId === S.treeId && ph.thumb && !ph._del && !isPriv(ph));
+  if (!all.length) return [];
+  const first = (pwPick(1)[0] || {});
+  const hearts = new Map(); S.hearts.forEach(h => hearts.set(h.on, (hearts.get(h.on) || 0) + 1));
+  const w = ph => 1 + (hearts.get(ph.id) || 0) + Math.min(3, (ph.personIds || []).length) + ((ph.w || 0) > (ph.h || 0) ? 2 : 0) + (ph.caption ? 1 : 0);
+  const seed = isoOf(new Date());
+  const rest = all.filter(ph => !first.ph || ph.id !== first.ph.id).map(ph => ({ ph, k: (pwHash(seed + ph.id) % 1000) / 1000 * w(ph) })).sort((a, b) => b.k - a.k).slice(0, 60).map(x => ({ ph: x.ph, cap: x.ph.caption || pwNames(x.ph), sub: x.ph.caption ? pwNames(x.ph) : '' }));
+  return first.ph ? [{ ph: first.ph, cap: first.cap, sub: first.sub }, ...rest] : rest;
+}
+async function nsUrl(ph) {
+  const known = IMG.get(ph.full) || IMG.get(ph.thumb); if (known) return known;
+  for (const id of [ph.full, ph.thumb].filter(Boolean)) {
+    try { const c = await idb.get(id); if (!c) continue; const b = await openImg(id, c); if (b) { const u = URL.createObjectURL(b); NS && NS.urls.push(u); return u; } } catch (e) {}
+  }
+  if (S.offline) return '';
+  const id = (!netCellular() && ph.full) || ph.thumb;
+  try { const r = await api('apiGetBlobs', [id]); const bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (!bytes) return ''; idb.put(id, bytes); const b = await openImg(id, bytes); if (b) { const u = URL.createObjectURL(b); NS && NS.urls.push(u); return u; } } catch (e) {}
+  return '';
+}
+/* Was heute und morgen ist: höchstens 4 Zeilen */
+function nsItems() {
+  const out = [], now = new Date(), today = isoOf(now), tom = chAddDays(today, 1), night = now.getHours() >= 17 || now.getHours() < 4;
+  const dayW = d => d === today ? wkL('Heute', 'Sot', 'Today') : wkL('Morgen', 'Nesër', 'Tomorrow');
+  const set = choreSettings();
+  try {
+    choresAll().filter(r => r.t === 'waste').forEach(r => {
+      wasteDates(r, today, tom).filter(d => !(r.d && r.d >= d)).forEach(d => out.push({ p: d === today ? 1 : 2, ic: wasteKind(r.kind)[1], t: `${dayW(d)}: ${wasteName(r)}${d === tom && r.when === 'morn' ? wkL(` · raus bis ${set.morn}`, ` · jashtë deri në ${set.morn}`, ` · out by ${set.morn}`) : ''}` }));
+    });
+  } catch (e) {}
+  S.people.forEach(p => {
+    if (isDead(p)) return; const b = parseIso(p.birthDate); if (!b || !b.m || !b.d) return;
+    const md = `${pad(b.m)}-${pad(b.d)}`;
+    [today, tom].forEach(d => { if (d.slice(5) !== md) return; const age = b.y ? +d.slice(0, 4) - b.y : 0; if (!bdnWanted(p, age)) return;
+      out.push({ p: d === today ? 0 : 3, ic: '🎂', t: d === today ? wkL(`${callName(p)} hat heute Geburtstag${age ? ` (${age})` : ''}`, `${callName(p)} e ka sot ditëlindjen${age ? ` (${age})` : ''}`, `${callName(p)}'s birthday today${age ? ` (${age})` : ''}`) : wkL(`${callName(p)} hat morgen Geburtstag${age ? ` (${age})` : ''}`, `${callName(p)} e ka nesër ditëlindjen${age ? ` (${age})` : ''}`, `${callName(p)}'s birthday tomorrow${age ? ` (${age})` : ''}`) }); });
+  });
+  try { eventsSorted().filter(e => e.date === today || e.date === tom).forEach(e => out.push({ p: 4, ic: '📅', t: `${dayW(e.date)}${e.time ? ' ' + e.time : ''}: ${e.title || ''}` })); } catch (e) {}
+  try {
+    const gd = choreDueNow().filter(x => x.kind === 'garden');
+    if (gd.length) out.push({ p: 6, ic: gd[0].g.ic, t: gd.length === 1 ? `${chL(gd[0].g.n)}: ${chL(gd[0].t.slice(5))}` : wkL(`Garten: ${gd.length} Arbeiten fällig`, `Kopshti: ${gd.length} punë`, `Garden: ${gd.length} tasks due`) });
+  } catch (e) {}
+  const days = wxDays && wxDays();
+  if (days && days.length) {
+    const loc = wxLoc(), d0 = days[0], d1 = days[1], n = d1 && night ? d1 : d0;
+    const frost = night && d1 && d1.tn <= 0;
+    out.push({ p: frost ? 1.5 : 5, ic: wxIcon(n.c), t: frost ? wkL(`Frost in der Nacht (${wxN(d1.tn)} °C)`, `Ngricë natën (${wxN(d1.tn)} °C)`, `Frost tonight (${wxN(d1.tn)} °C)`) + (loc ? ` · ${loc.n}` : '')
+      : `${n === d1 ? wkL('Morgen', 'Nesër', 'Tomorrow') : wkL('Heute', 'Sot', 'Today')} ${wxN(n.tn)}–${wxN(n.tx)} °C${n.p >= 1 ? wkL(`, Regen ${Math.round(n.p)} mm`, `, shi ${Math.round(n.p)} mm`, `, rain ${Math.round(n.p)} mm`) : ''}${loc ? ` · ${loc.n}` : ''}` });
+  }
+  return out.sort((a, b) => a.p - b.p).slice(0, 4);
+}
+function nsDate(d) { return d.toLocaleDateString(uiLang() === 'sq' ? 'sq' : uiLang() === 'en' ? 'en-GB' : 'de-CH', { weekday: 'long', day: 'numeric', month: 'long' }); }
+function openNightstand(auto) {
+  if (NS) return NS.L;
+  const L = mkLayer('layer ns', 'nightstand');
+  NS = { L, auto: !!auto, pool: nsPool(), i: -1, urls: [], timers: [], wake: null, ctl: 0, front: 0, min: '' };
+  L.el.setAttribute('aria-label', wkL('Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'));
+  L.el.innerHTML = `<div class="ns-wrap"><div class="ns-photo" data-ns-photo><div class="ns-img"></div><div class="ns-img"></div><div class="ns-cap" translate="no"><b></b><span></span></div></div>
+    <div class="ns-side"><div class="ns-clock" aria-live="off"></div><div class="ns-date"></div><ul class="ns-list"></ul></div></div>
+    <div class="ns-ctl" hidden><button type="button" class="btn" data-ns="close">${I.close} ${esc(wkL('Beenden', 'Mbyll', 'Exit'))}</button><button type="button" class="btn" data-ns="photo">${I.photos} ${esc(wkL('Foto öffnen', 'Hap foton', 'Open photo'))}</button><button type="button" class="btn" data-ns="next">${esc(wkL('Nächstes Foto', 'Foto tjetër', 'Next photo'))}</button></div>`;
+  const $ = s => L.el.querySelector(s);
+  const tick = () => {
+    const d = new Date(), hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    if (hm === NS.min) return;
+    const first = !NS.min; NS.min = hm;
+    $('.ns-clock').textContent = hm;
+    $('.ns-date').textContent = nsDate(d);
+    $('.ns-list').innerHTML = nsItems().map(x => `<li><span class="ns-ic">${x.ic}</span><span translate="no">${esc(x.t)}</span></li>`).join('');
+    const night = nsDimOn() && nsNight(d);
+    L.el.classList.toggle('night', night);
+    nsNative('screenDim', night ? 0.03 : -1);
+    if (!first && !reduced) { const r = () => Math.round((Math.random() - 0.5) * 16); $('.ns-wrap').style.transform = `translate(${r()}px, ${r()}px)`; }   /* gegen Einbrennen */
+    if (!night && NS.i < 0) show(1);
+  };
+  const show = async step => {
+    if (!NS || !NS.pool.length) { L.el.classList.add('nophoto'); return; }
+    if (L.el.classList.contains('night')) return;
+    for (let k = 0; k < Math.min(6, NS.pool.length); k++) {
+      NS.i = (NS.i + step + NS.pool.length) % NS.pool.length;
+      const it = NS.pool[NS.i], url = await nsUrl(it.ph); if (!NS) return;
+      if (!url) continue;
+      const imgs = L.el.querySelectorAll('.ns-img'); NS.front = 1 - NS.front;
+      const el = imgs[NS.front]; el.style.backgroundImage = `url('${url}')`;
+      el.classList.remove('kb'); void el.offsetWidth; if (!reduced) el.classList.add('kb');
+      imgs[NS.front].classList.add('on'); imgs[1 - NS.front].classList.remove('on');
+      $('.ns-cap b').textContent = it.cap || ''; $('.ns-cap span').textContent = it.sub || '';
+      L.el.classList.remove('nophoto');
+      return;
+    }
+    L.el.classList.add('nophoto');
+  };
+  const ctl = on => { const c = $('.ns-ctl'); c.hidden = !on; clearTimeout(NS.ctl); if (on) NS.ctl = setTimeout(() => { if (NS) c.hidden = true; }, 6000); };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-ns]');
+    if (!b) return ctl($('.ns-ctl').hidden);
+    if (b.dataset.ns === 'close') { if (NS && NS.auto) NSW.blocked = true; return nsClose(); }
+    if (b.dataset.ns === 'next') { ctl(true); return show(1); }
+    if (b.dataset.ns === 'photo') { const it = NS.pool[NS.i]; if (it) { NSW.blocked = true; nsClose(); openLightbox([it.ph.id], 0); } }
+  });
+  let sx = 0;
+  L.el.addEventListener('touchstart', e => { sx = e.touches[0].clientX; }, { passive: true });
+  L.el.addEventListener('touchend', e => { const dx = e.changedTouches[0].clientX - sx; if (Math.abs(dx) > 60 && !L.el.classList.contains('night')) show(dx < 0 ? 1 : -1); }, { passive: true });
+  const wake = () => { try { if (navigator.wakeLock && document.visibilityState === 'visible') navigator.wakeLock.request('screen').then(w => { if (NS) NS.wake = w; else w.release().catch(() => {}); }).catch(() => {}); } catch (e) {} };
+  NS.vis = () => { if (document.visibilityState === 'visible' && NS) wake(); };
+  document.addEventListener('visibilitychange', NS.vis);
+  L.onClose = () => nsCleanup();
+  pushLayer(L);
+  wake(); nsNative('keepAwake', true); nsNative('immersive', true);
+  tick(); show(1);
+  NS.timers.push(setInterval(tick, 1000), setInterval(() => show(1), reduced ? 60e3 : 30e3));
+  if (!auto) { try { if (!IN_APP && document.documentElement.requestFullscreen && nsPhone()) document.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} }
+  return L;
+}
+function nsCleanup() {
+  if (!NS) return;
+  const n = NS; NS = null;
+  n.timers.forEach(clearInterval); clearTimeout(n.ctl);
+  document.removeEventListener('visibilitychange', n.vis);
+  try { if (n.wake) n.wake.release().catch(() => {}); } catch (e) {}
+  nsNative('keepAwake', false); nsNative('immersive', false); nsNative('screenDim', -1);
+  try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); } catch (e) {}
+  setTimeout(() => n.urls.forEach(u => { try { URL.revokeObjectURL(u); } catch (e) {} }), 1500);
+  NSW.idle = Date.now();
+}
+function nsClose() { if (NS) closeLayer(NS.L); }
+function nsMenuRow() { return `<button type="button" class="opt" data-v="nightstand">${ICN_NS}<span>${esc(wkL('Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'))}<small>${esc(wkL('Uhr, Familienfotos und was morgen ist, wenn das Handy lädt', 'Ora, fotot e familjes dhe çka ka nesër, kur telefoni karikohet', 'Clock, family photos and what is on tomorrow while charging'))}</small></span></button>`; }
+const ICN_NS = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="6" width="19" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8.5 10.2v3.6M8.5 12h2.2M14 10.2h2.6l-2.6 3.6h2.6" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+/* Einstellungen unter Sprache & Darstellung */
+function nsSetMount(el) {
+  if (!el) return;
+  const draw = () => {
+    const m = nsMode();
+    el.innerHTML = `<h3 class="section-h">${esc(wkL('Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'))}</h3>
+      <div class="field" style="margin-top:4px"><div class="segctl" role="group"><button type="button" data-nsm="auto" aria-pressed="${m === 'auto'}">${esc(wkL('Beim Laden (quer)', 'Kur karikohet (shtrirë)', 'While charging (sideways)'))}</button><button type="button" data-nsm="menu" aria-pressed="${m === 'menu'}">${esc(wkL('Nur über das Menü', 'Vetëm nga menyja', 'Only from the menu'))}</button></div>
+      <p class="gl-note">${esc(wkL('Lädt das Handy und liegt es quer, erscheinen nach 20 Sekunden Ruhe eine grosse Uhr, Familienfotos und was heute und morgen ist. Antippen zeigt «Beenden». Auf dem iPhone nur über das Menü, weil der Browser dort nicht weiss, ob das Handy lädt. Achtung: Die Fotos sieht jeder im Raum.', 'Kur telefoni karikohet dhe është shtrirë, pas 20 sekondash qetësi shfaqen ora e madhe, fotot e familjes dhe çka ka sot e nesër. Prek për «Mbyll». Në iPhone vetëm nga menyja. Kujdes: fotot i sheh kushdo në dhomë.', 'When the phone is charging and lying sideways, after 20 seconds without touching it shows a large clock, family photos and what is on today and tomorrow. Tap for «Exit». On iPhone only from the menu. Note: anyone in the room can see the photos.'))}</p></div>
+      <label class="check big-check"><input type="checkbox" data-nsdim${nsDimOn() ? ' checked' : ''}> <span>${esc(wkL('Nachts abdunkeln (22–7 Uhr)', 'Errëso natën (22–7)', 'Dim at night (10 pm–7 am)'))}</span><small>${esc(wkL('Nur eine schwache rote Uhr, keine Fotos', 'Vetëm një orë e kuqe e zbehtë, pa foto', 'Only a faint red clock, no photos'))}</small></label>
+      <button type="button" class="btn" data-nsgo style="margin-top:8px">${ICN_NS} ${esc(wkL('Jetzt ansehen', 'Shiko tani', 'Try it now'))}</button>`;
+  };
+  draw();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-nsm],[data-nsgo]'); if (!b) return;
+    if (b.dataset.nsm) { LS.set('ns', b.dataset.nsm); draw(); return; }
+    openNightstand(false);
+  });
+  el.addEventListener('change', e => { if (e.target.matches('[data-nsdim]')) LS.set('nsDim', e.target.checked ? '1' : '0'); });
 }
 
 /* ---------- Orte einer Person: Geboren in · Lebt in · Herkunft ----------
@@ -17883,11 +18326,13 @@ function openGlossary() {
       <label class="check big-check"><input type="checkbox" data-mem${memorialsOn() ? ' checked' : ''}> Gedenktage anzeigen<small>Todestage in der Personenliste${IN_APP ? ' und als Mitteilung' : ''}</small></label>
       <div data-uiset></div>
       <div data-perfset></div>
+      <div data-nsset></div>
       <div class="field" style="margin-top:4px"><span class="lbl">Bezeichnungen anzeigen</span><div class="segctl seg3" role="group" aria-label="Sprache der Bezeichnungen" data-langs></div></div>
       <p class="gl-note">Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel <span lang="sq">Axha</span> <span>statt</span> <span lang="sq">Xhaxhai</span>, <span lang="sq">Nana</span> <span>statt</span> <span lang="sq">Nëna</span> <span>und</span> <span lang="sq">Çika</span> <span>statt</span> <span lang="sq">Vajza</span>. <span>Je nach Region im Kosovo kann es abweichen.</span></p>
       ${GLOSSARY.map(([h, rows]) => `<h3 class="section-h">${esc(h)}</h3><div class="card gl">${rows.map(([de, sq]) => `<div class="gl-row"><span class="gl-de" lang="${isEn() ? 'en' : 'de'}" translate="no">${esc(DE(de))}</span><span class="gl-sq" lang="sq">${esc(sq)}</span></div>`).join('')}</div>`).join('')}
     </div>`;
   perfSetMount(L.el.querySelector('[data-perfset]'));
+  nsSetMount(L.el.querySelector('[data-nsset]'));
   uiSetMount(L.el.querySelector('[data-uiset]'));
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-lang],[data-act],[data-font],[data-ui],[data-ff],[data-aicon]'); if (!b) return;
@@ -19693,6 +20138,7 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="kidbook">${I.book}<span>Kinderbuch «Meine Familie»<small>Bilderbuch auf Deutsch und Shqip, mit eigener Stimme</small></span></button>
       <button type="button" class="opt" data-v="calls">${I.phone}<span>Anruf-Erinnerungen<small>Regelmässig die Grosseltern und andere anrufen</small></span></button>
       ${choresMenuRow()}
+      ${nsMenuRow()}
       <button type="button" class="opt" data-v="recipes">${I.bowl}<span>Familienrezepte<small>Flija, Pite und Co. mit Foto</small></span></button>
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
@@ -19776,6 +20222,7 @@ async function openTreeMenu() {
   if (v === 'events') return openEvents();
   if (v === 'calls') return openCalls();
   if (v === 'chores') return openChores();
+  if (v === 'nightstand') return openNightstand(false);
   if (v === 'round') return openRoundFeasts();
   if (v === 'year') return openYear();
   if (v === 'namelex') return openNameLex('');
@@ -22756,6 +23203,7 @@ async function load(initial) {
     if (S.newsOnLoad) { const t = S.newsOnLoad; S.newsOnLoad = null; openNewsFromNative(t); }
     if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.go === 'haus') setTimeout(() => openChores(), 400); else { if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); } }
     setTimeout(() => choresSync().catch(e => console.warn(e)), 2500);
+    nsWatch();
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
     appNewsInit();
     setTimeout(() => { photoWidgetSync().catch(e => console.warn(e)); }, 5000);

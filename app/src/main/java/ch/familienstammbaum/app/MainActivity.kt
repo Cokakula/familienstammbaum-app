@@ -6,6 +6,11 @@ import android.content.ActivityNotFoundException
 import android.content.ClipData
 import android.content.ClipboardManager
 import android.content.Intent
+import androidx.core.view.WindowInsetsControllerCompat
+import androidx.core.view.WindowCompat
+import android.view.WindowManager
+import android.os.BatteryManager
+import android.content.IntentFilter
 import android.content.pm.PackageManager
 import android.graphics.Bitmap
 import android.net.Uri
@@ -580,6 +585,24 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface fun openNotifySettings() { if (!ours()) return; runOnUiThread { allowNotifications() } }
         @JavascriptInterface fun clearSession() { if (!ours()) return; Prefs.clearSession(this@MainActivity); PhotoWidget.clear(this@MainActivity); Chores.clear(this@MainActivity) }
         @JavascriptInterface fun saveChores(json: String) { if (!ours()) return; Chores.save(this@MainActivity, json) }
+        /* Nachttisch-Modus: lädt das Handy? Bildschirm an lassen, Leisten ausblenden, nachts abdunkeln */
+        @JavascriptInterface fun charging(): Boolean {
+            if (!ours()) return false
+            return try {
+                val i = registerReceiver(null, IntentFilter(Intent.ACTION_BATTERY_CHANGED))
+                i != null && i.getIntExtra(BatteryManager.EXTRA_PLUGGED, 0) != 0
+            } catch (e: Exception) { false }
+        }
+        @JavascriptInterface fun keepAwake(on: Boolean) { if (!ours()) return; runOnUiThread {
+            if (on) window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) else window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON) } }
+        @JavascriptInterface fun immersive(on: Boolean) { if (!ours()) return; runOnUiThread {
+            val c = WindowCompat.getInsetsController(window, window.decorView)
+            if (on) { c.systemBarsBehavior = WindowInsetsControllerCompat.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE; c.hide(WindowInsetsCompat.Type.systemBars()) }
+            else c.show(WindowInsetsCompat.Type.systemBars()) } }
+        @JavascriptInterface fun screenDim(level: Double) { if (!ours()) return; runOnUiThread {
+            val a = window.attributes
+            a.screenBrightness = if (level < 0) WindowManager.LayoutParams.BRIGHTNESS_OVERRIDE_NONE else level.toFloat().coerceIn(0.01f, 1f)
+            window.attributes = a } }
         /* 91 · Kontakt wählen: fragt einmal nach dem Zugriff auf die Kontakte */
         @JavascriptInterface fun pickContact() {
             if (!ours()) return
