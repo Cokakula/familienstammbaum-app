@@ -11601,7 +11601,7 @@ function treePeek(id) {
         <div class="pk-m"><b translate="no">${esc(fullName(p))}</b>${rel ? `<span class="pk-rel" translate="no">${esc(rel)}</span>` : ''}${sub ? `<span class="pk-sub">${esc(sub)}</span>` : ''}${localTimeHtml(p)}</div>
         <button type="button" class="icon-btn sm" data-pk="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button></div>
       <div class="pk-acts">
-        ${tel ? `<a class="pk-b" href="${esc(tel)}" data-callp="${esc(p.id)}">${I.phone}<span>${wkL('Anrufen', 'Telefono', 'Call')}</span></a>` : ''}
+        ${tel ? `<a class="pk-b" href="tel:${esc(tel)}" data-callp="${esc(p.id)}">${I.phone}<span>${wkL('Anrufen', 'Telefono', 'Call')}</span></a>` : ''}
         ${wa ? `<a class="pk-b" href="${esc(wa)}" target="_blank" rel="noopener">${I.chat}<span>WhatsApp</span></a>` : ''}
         ${n ? `<button type="button" class="pk-b" data-pk="photos">${I.photos}<span>${wkL('Fotos', 'Foto', 'Photos')} ${n}</span></button>` : ''}
         <button type="button" class="pk-b pk-main" data-pk="full">${I.chevR}<span>${wkL('Profil', 'Profili', 'Profile')}</span></button>
