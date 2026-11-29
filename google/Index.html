@@ -2453,7 +2453,9 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .ch-share .cs-t small{color:var(--muted);font-size:.8rem;line-height:1.3}
 .ch-share.shared{background:color-mix(in srgb,var(--accent) 8%,var(--surface))}
 .cs-av{display:flex;flex:none}
-.cs-av .av{margin-right:-8px;box-shadow:0 0 0 2px var(--surface)}
+.cs-av .av{box-shadow:0 0 0 2px var(--surface)}
+.cs-av .av + .av{margin-left:-10px}
+.ch-share .cs-av{margin-right:4px}
 .cs-mine{flex-basis:100%;display:flex;flex-wrap:wrap;align-items:center;gap:8px;padding-top:8px;border-top:1px solid var(--line);font-size:.84rem;color:var(--muted)}
 .cs-mine span{flex:1;min-width:160px}
 .wx-strip{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;margin:6px 0 4px;padding:8px 6px;border-radius:16px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
@@ -7665,7 +7667,7 @@ function chWhen(at) {
   if (iso === today) return wkL(`heute ${hm}`, `sot ${hm}`, `today ${hm}`);
   if (iso === chAddDays(today, 1)) return wkL(`morgen ${hm}`, `nesër ${hm}`, `tomorrow ${hm}`);
   if (iso === chAddDays(today, -1)) return wkL(`gestern ${hm}`, `dje ${hm}`, `yesterday ${hm}`);
-  return `${CH_DAYS()[d.getDay()].slice(0, 2)}, ${fmtDate(iso, true).replace(/ \d{4}$/, '')}, ${hm}`;
+  return `${wxDow(iso, uiLang())}, ${fmtDate(iso, true).replace(/ \d{4}$/, '')}, ${hm}`;
 }
 function chShiftName(x) {
   x = +x || 0;
