@@ -64,6 +64,7 @@ class MainActivity : AppCompatActivity() {
         const val EXTRA_BACKUP = "backup"
         const val EXTRA_NEWS = "news"
         const val EXTRA_PHOTO = "photo"
+        const val EXTRA_GO = "go"
         /** Ist die App gerade im Vordergrund? Dann braucht es keine Mitteilung über Neues. */
         @Volatile var inFront = false
         const val ACTION_SETUP = "ch.familienstammbaum.app.SETUP"
@@ -92,6 +93,7 @@ class MainActivity : AppCompatActivity() {
     @Volatile private var pendingBackup = false
     @Volatile private var pendingNews: String? = null
     @Volatile private var pendingPhoto: String? = null
+    @Volatile private var pendingGo: String? = null
     private var pendingWebPerm: PermissionRequest? = null
     private var pendingGeo: Pair<String, GeolocationPermissions.Callback>? = null
     @Volatile private var pickedMeta: String = "[]"
@@ -354,6 +356,8 @@ class MainActivity : AppCompatActivity() {
         if (news != null) { intent?.removeExtra(EXTRA_NEWS); pendingNews = news; showWeb(true); return }
         val photo = intent?.getStringExtra(EXTRA_PHOTO)
         if (photo != null) { intent?.removeExtra(EXTRA_PHOTO); pendingPhoto = photo; showWeb(true); return }
+        val go = intent?.getStringExtra(EXTRA_GO)
+        if (go != null) { intent?.removeExtra(EXTRA_GO); pendingGo = go; showWeb(true); return }
         if (intent?.getBooleanExtra(EXTRA_BACKUP, false) == true) { intent?.removeExtra(EXTRA_BACKUP); pendingBackup = true; showWeb(true); return }
         if (initial || web.visibility != View.VISIBLE) {
             if (Prefs.exec(this) != null) showWeb(initial) else showSetup()
@@ -550,6 +554,8 @@ class MainActivity : AppCompatActivity() {
             pendingNews = null
             pendingPhoto?.let { o.put("photo", it) }
             pendingPhoto = null
+            pendingGo?.let { o.put("go", it) }
+            pendingGo = null
             if (Prefs.reset(ctx)) { o.put("reset", true); Prefs.clearReset(ctx) }
             return o.toString()
         }
@@ -572,7 +578,8 @@ class MainActivity : AppCompatActivity() {
         }
         @JavascriptInterface fun notifyOk(): Boolean = ours() && Birthdays.canNotify(this@MainActivity)
         @JavascriptInterface fun openNotifySettings() { if (!ours()) return; runOnUiThread { allowNotifications() } }
-        @JavascriptInterface fun clearSession() { if (!ours()) return; Prefs.clearSession(this@MainActivity); PhotoWidget.clear(this@MainActivity) }
+        @JavascriptInterface fun clearSession() { if (!ours()) return; Prefs.clearSession(this@MainActivity); PhotoWidget.clear(this@MainActivity); Chores.clear(this@MainActivity) }
+        @JavascriptInterface fun saveChores(json: String) { if (!ours()) return; Chores.save(this@MainActivity, json) }
         /* 91 · Kontakt wählen: fragt einmal nach dem Zugriff auf die Kontakte */
         @JavascriptInterface fun pickContact() {
             if (!ours()) return

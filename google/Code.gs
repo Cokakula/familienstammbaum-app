@@ -28,6 +28,8 @@ const TABLES = {
   B: ['id', 'f', 'n'],                                         // verschlüsselte Dateien: ID, Drive-Datei, Grösse
   F: ['id', 'x', 'f', 't', 'm', 'c'],                          // Fotowand: Foto, Fotowand, Bild, Vorschau, Angaben (verschlüsselt), Zeit
   P: ['id', 'c', 'd', 't'],                                     // Mitteilungen (Web Push): Gerät, Zugang, Angaben (verschlüsselt), Zeit
+  R: ['id', 'i', 'c', 't', 'b'],                                // Erinnerungen: Gerät, Zugang, Sendezeit, Mitteilung (für das Gerät verschlüsselt)
+  V: ['id', 'c', 'e', 'k', 't'],                                // Erinnerungen: Gerät, Zugang, Adresse beim Mitteilungsdienst, Absender-Schlüssel (VAPID), Zeit
 };
 const ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
 const API_ = {
@@ -42,8 +44,9 @@ const API_ = {
   apiFestInfo: apiFestInfo, apiFestUp: apiFestUp, apiFestList: apiFestList, apiFestGet: apiFestGet,
   apiLinkPut: apiLinkPut, apiLinkGet: apiLinkGet, apiLinkDel: apiLinkDel,
   apiPushSub: apiPushSub, apiPush: apiPush,
+  apiRemindSet: apiRemindSet,
 };
-const VERSION = 6;
+const VERSION = 7;
 const SNAP_DAYS = 7;      // automatische Sicherung höchstens einmal pro Woche (beim Öffnen durch ein Mitglied)
 const SNAP_KEEP = 12;     // so viele automatische Sicherungen bleiben erhalten (etwa drei Monate)
 const TRUSTED_RE = /^vt/; // Notfall-Schlüssel von Vertrauenspersonen (es kann mehrere geben)
@@ -264,6 +267,8 @@ function apiLoad(a) {
     out.legacy = z.r === 'admin' && legacy_();
     out.v = VERSION;
     out.push = pushRows_();
+    out.rt = P.getProperty('REMIND_ON') ? 1 : 0;
+    out.rl = Number(P.getProperty('REMIND_LAST') || 0);
   }
   return out;
 }
@@ -892,4 +897,174 @@ function apiPush(a, msgs) {
 function mitteilungenFreischalten() {
   UrlFetchApp.getRequest('https://web.push.apple.com/');
   Logger.log('Mitteilungen sind freigeschaltet. Jetzt «Bereitstellen → Bereitstellungen verwalten → Neue Version».');
+}
+
+/* ---------- Erinnerungen (Version 7): Haus und Garten ----------
+ * Das Gerät legt seine Erinnerungen für die nächsten Wochen schon fertig verschlüsselt ab (Tabelle R).
+ * Ein Zeitauslöser schickt sie zur Zeit an den Mitteilungsdienst. Dafür braucht dieses Skript den Absender-Schlüssel
+ * (VAPID) des Geräts (Tabelle V): Er erlaubt nur, dem Gerät eine Mitteilung zu schicken, nicht, sie zu lesen.
+ * Lesen kann sie nur das Gerät selbst. Google sieht, dass und wann eine Mitteilung verschickt wird.
+ */
+const B64U_RE = /^[A-Za-z0-9_-]{43}$/;
+function apiRemindSet(a, dev, ep, vk, rows) {
+  const me = need_(a, 'view');
+  dev = String(dev || '');
+  if (!ID_RE.test(dev)) throw new Error('Ungültige Geräte-ID.');
+  ep = String(ep || '');
+  rows = Array.isArray(rows) ? rows : [];
+  const now = Date.now();
+  if (ep) {
+    if (ep.length > 1000 || !PUSH_RE.test(ep)) throw new Error('Ungültige Adresse für Mitteilungen.');
+    if (!vk || !B64U_RE.test(String(vk.d || '')) || !B64U_RE.test(String(vk.x || '')) || !B64U_RE.test(String(vk.y || ''))) throw new Error('Ungültiger Schlüssel.');
+    if (rows.length > 300) throw new Error('Zu viele Erinnerungen.');
+    rows = rows.map(function (r) {
+      const t = Number(r && r.t), b = String(r && r.b || '');
+      if (!(t > now - 864e5 && t < now + 120 * 864e5)) throw new Error('Ungültige Zeit.');
+      if (b.length > 6000 || !/^[A-Za-z0-9+\/]+=*$/.test(b)) throw new Error('Ungültige Erinnerung.');
+      return { t: t, b: b };
+    });
+  } else rows = [];
+  const l = lock_();
+  try {
+    const old = rows_('R').filter(function (x) { return x.i === dev; }).map(function (x) { return x.id; });
+    save_('R', [], old);
+    if (!ep) { save_('V', [], [dev]); return { ok: true, n: 0 }; }
+    save_('V', [{ id: dev, c: me.id, e: ep, k: JSON.stringify({ d: vk.d, x: vk.x, y: vk.y }), t: String(now) }]);
+    save_('R', rows.map(function (r, i) { return { id: dev + '_' + r.t.toString(36) + '_' + i, i: dev, c: me.id, t: String(r.t), b: r.b }; }));
+  } finally { l.releaseLock(); }
+  return { ok: true, n: rows.length };
+}
+/** Zeitauslöser (alle 10 Minuten): fällige Erinnerungen verschicken. In Tests mit einer Zeit aufrufbar. */
+function remindTick(e) {
+  const now = typeof e === 'number' ? e : Date.now();
+  const P = props_();
+  P.setProperty('REMIND_LAST', String(Date.now()));
+  const due = rows_('R').filter(function (x) { return Number(x.t) <= now + 60000; });
+  if (!due.length) return { sent: 0 };
+  const live = {};
+  pushRows_().forEach(function (x) { live[x[0]] = 1; });
+  const vs = {};
+  rows_('V').forEach(function (v) { vs[v.id] = v; });
+  const reqs = [], meta = [];
+  due.forEach(function (x) {
+    const v = vs[x.i];
+    if (!v || !live[x.i] || Number(x.t) < Date.now() - 6 * 3600e3) return;   /* Gerät abgemeldet oder über 6 Stunden zu spät: nicht mehr schicken */
+    try {
+      const k = JSON.parse(v.k), aud = String(v.e).match(/^https:\/\/[^\/]+/)[0];
+      reqs.push({
+        url: v.e, method: 'post', contentType: 'application/octet-stream', payload: Utilities.base64Decode(x.b), muteHttpExceptions: true, followRedirects: false,
+        headers: { Authorization: 'vapid t=' + vapidJwt_(k, aud) + ', k=' + b64u_(ecPubRaw_(k)), 'Content-Encoding': 'aes128gcm', TTL: '21600', Urgency: 'normal' },
+      });
+      meta.push(x.i);
+    } catch (err) { Logger.log('Erinnerung: ' + err); }
+  });
+  const codes = reqs.length ? UrlFetchApp.fetchAll(reqs).map(function (r) { return r.getResponseCode(); }) : [];
+  const gone = {};
+  codes.forEach(function (c, i) { if (c === 404 || c === 410) gone[meta[i]] = 1; });
+  const l = lock_();
+  try {
+    const del = due.map(function (x) { return x.id; });
+    const goneIds = Object.keys(gone);
+    if (goneIds.length) {
+      rows_('R').forEach(function (x) { if (gone[x.i] && del.indexOf(x.id) < 0) del.push(x.id); });
+      save_('V', [], goneIds); save_('P', [], goneIds);
+    }
+    save_('R', [], del);
+  } finally { l.releaseLock(); }
+  return { sent: reqs.length, codes: codes };
+}
+/** Einmal im Editor ausführen (Version 7): richtet den Zeitauslöser für die Erinnerungen ein. */
+function erinnerungenFreischalten() {
+  ScriptApp.getProjectTriggers().forEach(function (t) { if (t.getHandlerFunction() === 'remindTick') ScriptApp.deleteTrigger(t); });
+  ScriptApp.newTrigger('remindTick').timeBased().everyMinutes(10).create();
+  UrlFetchApp.getRequest('https://web.push.apple.com/');
+  props_().setProperty('REMIND_ON', '1');
+  Logger.log('Erinnerungen sind eingerichtet. Jetzt «Bereitstellen → Bereitstellungen verwalten → Neue Version».');
+}
+
+/* ---------- VAPID: ES256-Signatur (P-256) ohne fremde Bibliothek ---------- */
+let EC_ = null;
+function ec_() {
+  if (EC_) return EC_;
+  const H = function (h) { return BigInt('0x' + h); };
+  EC_ = {
+    p: H('ffffffff00000001000000000000000000000000ffffffffffffffffffffffff'),
+    n: H('ffffffff00000000ffffffffffffffffbce6faada7179e84f3b9cac2fc632551'),
+    gx: H('6b17d1f2e12c4247f8bce6e563a440f277037d812deb33a0f4a13945d898c296'),
+    gy: H('4fe342e2fe1a7f9b8ee7eb4a7c0f9e162bce33576b315ececbb6406837bf51f5'),
+  };
+  return EC_;
+}
+function ecMod_(a, m) { const r = a % m; return r < BigInt(0) ? r + m : r; }
+function ecInv_(a, m) {
+  let lm = BigInt(1), hm = BigInt(0), low = ecMod_(a, m), high = m;
+  while (low > BigInt(1)) { const r = high / low; const nm = hm - lm * r, nw = high - low * r; hm = lm; lm = nm; high = low; low = nw; }
+  return ecMod_(lm, m);
+}
+/* Jacobi-Koordinaten [X, Y, Z]; Z = 0 heisst Unendlich */
+function ecDbl_(P) {
+  const p = ec_().p, X = P[0], Y = P[1], Z = P[2];
+  if (Z === BigInt(0) || Y === BigInt(0)) return [BigInt(0), BigInt(1), BigInt(0)];
+  const d = ecMod_(Z * Z, p), g = ecMod_(Y * Y, p), b = ecMod_(X * g, p);
+  const al = ecMod_(BigInt(3) * (X - d) * (X + d), p);
+  const X3 = ecMod_(al * al - BigInt(8) * b, p);
+  const Z3 = ecMod_((Y + Z) * (Y + Z) - g - d, p);
+  const Y3 = ecMod_(al * (BigInt(4) * b - X3) - BigInt(8) * g * g, p);
+  return [X3, Y3, Z3];
+}
+function ecAddAff_(P, x2, y2) {
+  const p = ec_().p, X1 = P[0], Y1 = P[1], Z1 = P[2];
+  if (Z1 === BigInt(0)) return [x2, y2, BigInt(1)];
+  const z1z1 = ecMod_(Z1 * Z1, p), u2 = ecMod_(x2 * z1z1, p), s2 = ecMod_(y2 * Z1 * z1z1, p);
+  const h = ecMod_(u2 - X1, p), r = ecMod_(BigInt(2) * (s2 - Y1), p);
+  if (h === BigInt(0)) return r === BigInt(0) ? ecDbl_(P) : [BigInt(0), BigInt(1), BigInt(0)];
+  const hh = ecMod_(h * h, p), i = ecMod_(BigInt(4) * hh, p), j = ecMod_(h * i, p), v = ecMod_(X1 * i, p);
+  const X3 = ecMod_(r * r - j - BigInt(2) * v, p);
+  const Y3 = ecMod_(r * (v - X3) - BigInt(2) * Y1 * j, p);
+  const Z3 = ecMod_((Z1 + h) * (Z1 + h) - z1z1 - hh, p);
+  return [X3, Y3, Z3];
+}
+function ecMulG_(k) {
+  const E = ec_(); let R = [BigInt(0), BigInt(1), BigInt(0)];
+  const bits = k.toString(2);
+  for (let i = 0; i < bits.length; i++) { R = ecDbl_(R); if (bits[i] === '1') R = ecAddAff_(R, E.gx, E.gy); }
+  const zi = ecInv_(R[2], E.p), zi2 = ecMod_(zi * zi, E.p);
+  return [ecMod_(R[0] * zi2, E.p), ecMod_(R[1] * zi2 * zi, E.p)];
+}
+function bytesHex_(b) { return b.map(function (x) { const v = (x + 256) % 256; return (v < 16 ? '0' : '') + v.toString(16); }).join(''); }
+function hexBytes_(h) { const out = []; for (let i = 0; i < h.length; i += 2) { const v = parseInt(h.substr(i, 2), 16); out.push(v > 127 ? v - 256 : v); } return out; }
+function big32_(x) { let h = x.toString(16); while (h.length < 64) h = '0' + h; return hexBytes_(h); }
+function b64u_(bytes) { return Utilities.base64EncodeWebSafe(bytes).replace(/=+$/, ''); }
+function unb64u_(s) { s = String(s); while (s.length % 4) s += '='; return Utilities.base64DecodeWebSafe(s); }
+function ecPubRaw_(k) { return [4].concat(unb64u_(k.x), unb64u_(k.y)); }
+function hmac_(key, data) { return Utilities.computeHmacSha256Signature(data, key); }
+/* ECDSA-Signatur mit deterministischem k nach RFC 6979 */
+function ecSign_(dB64u, msg) {
+  const E = ec_(), n = E.n;
+  const d = BigInt('0x' + bytesHex_(unb64u_(dB64u)));
+  const h1 = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, msg, Utilities.Charset.UTF_8);
+  const e = ecMod_(BigInt('0x' + bytesHex_(h1)), n);
+  const x = big32_(d), h1o = big32_(e);
+  let V = [], K = [];
+  for (let i = 0; i < 32; i++) { V.push(1); K.push(0); }
+  K = hmac_(K, V.concat([0], x, h1o)); V = hmac_(K, V);
+  K = hmac_(K, V.concat([1], x, h1o)); V = hmac_(K, V);
+  for (let tries = 0; tries < 50; tries++) {
+    V = hmac_(K, V);
+    const k = BigInt('0x' + bytesHex_(V));
+    if (k > BigInt(0) && k < n) {
+      const R = ecMulG_(k), r = ecMod_(R[0], n);
+      if (r !== BigInt(0)) {
+        const s = ecMod_(ecInv_(k, n) * (e + r * d), n);
+        if (s !== BigInt(0)) return big32_(r).concat(big32_(s));
+      }
+    }
+    K = hmac_(K, V.concat([0])); V = hmac_(K, V);
+  }
+  throw new Error('Signatur fehlgeschlagen.');
+}
+function vapidJwt_(k, aud) {
+  const enc = function (o) { return b64u_(Utilities.newBlob(JSON.stringify(o)).getBytes()); };
+  const h = enc({ typ: 'JWT', alg: 'ES256' }), p = enc({ aud: aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://cokakula.github.io/familienstammbaum-app/' });
+  return h + '.' + p + '.' + b64u_(ecSign_(k.d, h + '.' + p));
 }
