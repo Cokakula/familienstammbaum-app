@@ -2608,6 +2608,29 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .mn-foot .mn-tree{margin:0 0 10px}
 .mn-tree-r{display:flex;align-items:center;gap:4px;color:var(--accent);font-weight:600;font-size:.86rem;flex:none}
 .mn-foot .lang-sw{margin:0 0 10px;max-width:none}
+/* Computer verbinden (147) */
+.pair-body{text-align:center}
+.pair-how{text-align:left;margin:6px auto 16px;padding-left:22px;max-width:380px;line-height:1.5}
+.pair-how li{margin:5px 0}
+.pair-qr{display:inline-block;background:#fff;padding:10px;border-radius:16px;width:230px;max-width:70vw;box-shadow:0 2px 14px rgba(0,0,0,.12)}
+.pair-qr svg{display:block;width:100%;height:auto}
+.pair-code{font:600 1.9rem/1.2 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.12em;margin:14px 0 4px}
+.pair-small{font-size:.86rem;color:var(--muted);margin:6px auto;max-width:380px}
+.pair-msg{margin:10px auto;max-width:380px;line-height:1.45}
+.pair-words{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;max-width:420px;margin:14px auto}
+.pair-words .pw{border:1px solid var(--line);border-radius:14px;padding:10px 4px;background:var(--surface)}
+.pair-words .pw-e{display:block;font-size:2.1rem;line-height:1.15}
+.pair-words b{display:block;font-size:.84rem;margin-top:4px;font-weight:600;overflow-wrap:anywhere;hyphens:auto}
+.pair-cam{position:relative;max-width:340px;margin:0 auto 12px;border-radius:18px;overflow:hidden;background:#000;aspect-ratio:1}
+.pair-cam video{width:100%;height:100%;object-fit:cover;display:block}
+.pair-frame{position:absolute;inset:16%;border:3px solid rgba(255,255,255,.9);border-radius:16px}
+.pair-or{margin:16px 0 8px;color:var(--muted);font-size:.9rem}
+.pair-form{display:flex;gap:8px;max-width:360px;margin:0 auto}
+.pair-in{flex:1;min-width:0;text-align:center;font:600 1.35rem ui-monospace,SFMono-Regular,Menlo,Consolas,monospace!important;letter-spacing:.1em;text-transform:uppercase}
+.pair-ok{width:64px;height:64px;margin:20px auto 4px;border-radius:50%;background:var(--accent-soft);color:var(--accent);display:flex;align-items:center;justify-content:center}
+.pair-ok .ic,.pair-ok svg{width:34px;height:34px}
+.pair-btns{justify-content:center;max-width:380px;margin:10px auto}
+.pair-body .btn.block{max-width:380px;margin:0 auto}
 /* Nachttisch-Modus */
 .layer.ns{background:#0d0f0e;color:#f1efe8;overflow:hidden;user-select:none;-webkit-user-select:none}
 .ns-wrap{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(14px,3vw,30px);padding:max(16px,env(safe-area-inset-top)) max(20px,env(safe-area-inset-right)) max(16px,env(safe-area-inset-bottom)) max(20px,env(safe-area-inset-left));transition:transform 2s ease}
@@ -12526,7 +12549,7 @@ const MENU_GROUPS = [
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
-    items: ['glossary', 'newsset', 'me', 'members', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
+    items: ['glossary', 'newsset', 'me', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
 const MENU_KEYS = { nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
@@ -13609,6 +13632,327 @@ function whereTextIn(w, lang) {
   if (w.place && land && !landKey(w.place).includes(landKey(land))) return `${w.place} (${land})`;
   return w.place || land;
 }
+
+/* ---------- 147 · Computer verbinden: Der Computer zeigt QR-Code und Code, das Handy scannt oder tippt ein ----------
+   Ablauf (nichts davon ist für Google lesbar):
+   1. Computer: neues Schlüsselpaar (ECDH P-256). Code = die ersten 40 Bit von SHA-256(öffentlicher Schlüssel).
+      Der öffentliche Schlüssel liegt kurz in der Vermittlung (Feld a); der QR-Code enthält ihn direkt.
+   2. Handy: holt den Schlüssel (QR oder über den Code) und prüft, dass er zum Code passt. Eigenes Schlüsselpaar,
+      eigener öffentlicher Schlüssel in Feld b. Beide berechnen daraus denselben AES-Schlüssel und 4 Bilder.
+   3. Stimmen die Bilder, erstellt das Handy eine Einmal-Einladung, verschlüsselt sie und legt sie in Feld c.
+   4. Der Computer entschlüsselt, meldet «ok» (Feld d) und löst die Einladung ein wie einen eingefügten Link.
+   Die Vermittlung ist ein eigenes kleines Skript (Vermittlung.gs) ohne Ablage: alles verschwindet nach 10 Minuten. */
+const PAIR_RELAY_URL = '';                 // Adresse der «FS Vermittlung» (endet auf /exec)
+const PAIR_TTL = 9.5 * 60e3;
+function pairRelay() {
+  try { if (/^(127\.0\.0\.1|localhost)$/.test(location.hostname) && LS.get('relayTest')) return LS.get('relayTest'); } catch (e) {}
+  return PAIR_RELAY_URL;
+}
+function pairOn() { return !!pairRelay() && !HAS_GAS && !!(window.crypto && crypto.subtle); }
+function relayApi(fn, args) {
+  const url = pairRelay(), body = JSON.stringify({ fn, args });
+  const p = NATIVE && NATIVE.http
+    ? new Promise((res, rej) => { const id = ++nativeSeq; nativeWait.set(id, { res, rej }); NATIVE.http(id, url, body); })
+    : fetch(url, { method: 'POST', body, redirect: 'follow' }).then(r => { if (!r.ok) throw new Error('HTTP ' + r.status); return r.text(); }).catch(e => { throw { code: 'net', message: String((e && e.message) || e) }; });
+  return p.then(t => {
+    let j; try { j = JSON.parse(t); } catch (e) { throw { code: 'net', message: 'Ungültige Antwort' }; }
+    if (!j.ok) throw { code: 'server', message: j.e || 'Fehler' };
+    return j.r;
+  });
+}
+
+/* Bilder zum Vergleichen: gleich auf beiden Geräten, egal in welcher Sprache */
+const PAIR_WORDS = [
+  ['🍎', 'Apfel', 'Molla', 'Apple'], ['🍐', 'Birne', 'Dardha', 'Pear'], ['🍇', 'Trauben', 'Rrushi', 'Grapes'], ['🍒', 'Kirschen', 'Qershia', 'Cherries'],
+  ['🍋', 'Zitrone', 'Limoni', 'Lemon'], ['🍉', 'Melone', 'Shalqiri', 'Melon'], ['🍓', 'Erdbeere', 'Luleshtrydhja', 'Strawberry'], ['🥕', 'Karotte', 'Karota', 'Carrot'],
+  ['🌽', 'Mais', 'Misri', 'Corn'], ['🍄', 'Pilz', 'Kërpudha', 'Mushroom'], ['🌻', 'Sonnenblume', 'Luledielli', 'Sunflower'], ['🌹', 'Rose', 'Trëndafili', 'Rose'],
+  ['🌳', 'Baum', 'Lisi', 'Tree'], ['🌵', 'Kaktus', 'Kaktusi', 'Cactus'], ['🍀', 'Klee', 'Tërfili', 'Clover'], ['🌙', 'Mond', 'Hëna', 'Moon'],
+  ['⭐', 'Stern', 'Ylli', 'Star'], ['☀️', 'Sonne', 'Dielli', 'Sun'], ['☁️', 'Wolke', 'Reja', 'Cloud'], ['⚡', 'Blitz', 'Rrufeja', 'Lightning'],
+  ['❄️', 'Schnee', 'Bora', 'Snow'], ['🔥', 'Feuer', 'Zjarri', 'Fire'], ['🌊', 'Welle', 'Vala', 'Wave'], ['⛰️', 'Berg', 'Mali', 'Mountain'],
+  ['🏠', 'Haus', 'Shpia', 'House'], ['🚗', 'Auto', 'Vetura', 'Car'], ['🚲', 'Velo', 'Biçikleta', 'Bicycle'], ['✈️', 'Flugzeug', 'Aeroplani', 'Plane'],
+  ['🚂', 'Zug', 'Treni', 'Train'], ['⛵', 'Boot', 'Varka', 'Boat'], ['⚽', 'Ball', 'Topi', 'Ball'], ['🎈', 'Ballon', 'Balona', 'Balloon'],
+  ['🎁', 'Geschenk', 'Dhurata', 'Gift'], ['🔑', 'Schlüssel', 'Çelësi', 'Key'], ['⏰', 'Wecker', 'Ora', 'Alarm clock'], ['📚', 'Bücher', 'Librat', 'Books'],
+  ['✏️', 'Stift', 'Lapsi', 'Pencil'], ['🎸', 'Gitarre', 'Kitara', 'Guitar'], ['🥁', 'Trommel', 'Daullja', 'Drum'], ['🔔', 'Glocke', 'Zilja', 'Bell'],
+  ['☂️', 'Schirm', 'Çadra', 'Umbrella'], ['👓', 'Brille', 'Syzet', 'Glasses'], ['👑', 'Krone', 'Kurora', 'Crown'], ['💎', 'Diamant', 'Diamanti', 'Diamond'],
+  ['⚓', 'Anker', 'Spiranca', 'Anchor'], ['🧲', 'Magnet', 'Magneti', 'Magnet'], ['🐶', 'Hund', 'Qeni', 'Dog'], ['🐱', 'Katze', 'Macja', 'Cat'],
+  ['🐴', 'Pferd', 'Kali', 'Horse'], ['🐄', 'Kuh', 'Lopa', 'Cow'], ['🐑', 'Schaf', 'Delja', 'Sheep'], ['🐓', 'Hahn', 'Gjeli', 'Rooster'],
+  ['🦅', 'Adler', 'Shqiponja', 'Eagle'], ['🦉', 'Eule', 'Bufi', 'Owl'], ['🐟', 'Fisch', 'Peshku', 'Fish'], ['🐢', 'Schildkröte', 'Breshka', 'Turtle'],
+  ['🦋', 'Schmetterling', 'Flutura', 'Butterfly'], ['🐝', 'Biene', 'Bleta', 'Bee'], ['🐌', 'Schnecke', 'Kërmilli', 'Snail'], ['🦊', 'Fuchs', 'Dhelpra', 'Fox'],
+  ['🐻', 'Bär', 'Ariu', 'Bear'], ['🐘', 'Elefant', 'Elefanti', 'Elephant'], ['🦁', 'Löwe', 'Luani', 'Lion'], ['🐸', 'Frosch', 'Bretkosa', 'Frog'],
+];
+const PAIR_ALPH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ234567';
+function pairB32(bytes, n) {
+  let out = '', val = 0, bits = 0;
+  for (const b of bytes) { val = ((val << 8) | b) & 0xffff; bits += 8; while (bits >= 5 && out.length < n) { out += PAIR_ALPH[(val >>> (bits - 5)) & 31]; bits -= 5; } if (out.length >= n) break; }
+  return out;
+}
+const pairSha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', FSC.TE.encode(s)));
+async function pairCodeOf(pub) { return pairB32(await pairSha('fs-pc|' + pub), 8); }
+async function pairSid(code) { return (await FSC.sha256hex('fs-sid|' + code)).slice(0, 32); }
+async function pairKeys() {
+  const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
+  return { priv: kp.privateKey, pub: FSC.b64u(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))) };
+}
+async function pairKey(priv, other, sid, pcPub, phPub) {
+  const CS = crypto.subtle;
+  const ok = await CS.importKey('raw', FSC.unb64u(other), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
+  const bits = await CS.deriveBits({ name: 'ECDH', public: ok }, priv, 256);
+  const hk = await CS.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
+  return CS.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: FSC.TE.encode(sid), info: FSC.TE.encode('fs-pair|' + pcPub + '|' + phPub) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+}
+async function pairWords(pcPub, phPub) { const h = await pairSha('fs-words|' + pcPub + '|' + phPub); return [0, 1, 2, 3].map(i => PAIR_WORDS[h[i] % PAIR_WORDS.length]); }
+async function pairSeal(key, sid, obj) {
+  const iv = FSC.rnd(12);
+  const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: FSC.TE.encode(sid) }, key, FSC.TE.encode(JSON.stringify(obj))));
+  const out = new Uint8Array(12 + ct.length); out.set(iv); out.set(ct, 12); return FSC.b64u(out);
+}
+async function pairOpen(key, sid, box) {
+  const b = FSC.unb64u(box);
+  const pt = await crypto.subtle.decrypt({ name: 'AES-GCM', iv: b.slice(0, 12), additionalData: FSC.TE.encode(sid) }, key, b.slice(12));
+  return JSON.parse(FSC.TD.decode(pt));
+}
+function pairWordsHtml(ws) {
+  return `<div class="pair-words">${ws.map(w => `<div class="pw"><span class="pw-e" aria-hidden="true">${w[0]}</span><b>${esc(wkL(w[1], w[2], w[3]))}</b></div>`).join('')}</div>`;
+}
+const pairHead = t => `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(t)}</h2></div>`;
+const pairLock = () => `<p class="gl-note">${I.lock} ${esc(wkL('Handy und Computer verschlüsseln selbst. Google sieht nur unlesbare Daten, und nach 10 Minuten ist alles wieder weg.', 'Celulari dhe kompjuteri e shifrojnë vetë. Google sheh veç të dhëna të palexueshme, dhe pas 10 minutash krejt fshihet.', 'Phone and computer encrypt everything themselves. Google only sees unreadable data, and after 10 minutes it is gone.'))}</p>`;
+const pairWebHost = () => { try { return new URL(webBase()).host + new URL(webBase()).pathname.replace(/\/$/, ''); } catch (e) { return 'cokakula.github.io/familienstammbaum-app'; } };
+
+/* Startbildschirm ohne Zugang: Knopf für den Computer */
+function pairPcBtn() {
+  if (!pairOn() || IN_APP) return '';
+  return `<button type="button" class="btn" data-act="pair-pc">${I.qr} ${esc(wkL('Mit dem Handy verbinden', 'Lidhu me celular', 'Connect with your phone'))}</button>`;
+}
+
+/* ---- Computer ---- */
+function openPairPc() {
+  if (!pairOn()) return;
+  const L = mkLayer('layer pair', 'pair');
+  const st = { gen: 0, t: 0 };
+  const paint = body => { L.el.innerHTML = pairHead(wkL('Mit dem Handy verbinden', 'Lidhu me celular', 'Connect with your phone')) + `<div class="layer-body narrow pair-body">${body}</div>`; };
+  const fail = msg => paint(`<p class="pair-msg">${esc(msg)}</p><button type="button" class="btn primary" data-act="pair-new">${I.refresh} ${esc(wkL('Neuer Code', 'Kod i ri', 'New code'))}</button>`);
+  const start = async () => {
+    const my = ++st.gen; clearTimeout(st.t);
+    paint(`<div class="spinner" style="margin:40px auto"></div>`);
+    let kp, code, sid;
+    try {
+      kp = await pairKeys(); code = await pairCodeOf(kp.pub); sid = await pairSid(code);
+      await relayApi('pairPut', [sid + '.a', kp.pub]);
+    } catch (e) { if (my === st.gen) fail(e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Die Vermittlung antwortet nicht. Bitte später nochmals versuchen.', 'Ndërmjetësimi nuk po përgjigjet. Provo prapë ma vonë.', 'The relay is not responding. Please try again later.')); return; }
+    if (my !== st.gen) return;
+    const until = Date.now() + PAIR_TTL;
+    paint(`<ol class="pair-how">
+        <li>${esc(wkL('Am Handy den Stammbaum öffnen (App oder Browser).', 'Në celular hape trungun (aplikacionin ose shfletuesin).', 'Open the family tree on your phone (app or browser).'))}</li>
+        <li>${wkL('Menü → Einstellungen und Sicherheit → <b>Computer verbinden</b>', 'Menyja → Cilësimet dhe siguria → <b>Lidh kompjuterin</b>', 'Menu → Settings and security → <b>Connect a computer</b>')}</li>
+        <li>${esc(wkL('Diesen Code scannen oder eintippen.', 'Skanoje ose shkruaje këtë kod.', 'Scan or type in this code.'))}</li></ol>
+      <div class="pair-qr" data-pairqr>${QR.svg(webBase() + '#pc=' + kp.pub, { border: 2, color: '#16201B' })}</div>
+      <div class="pair-code" data-paircode translate="no">${esc(FSC.fmtCode(code))}</div>
+      <p class="pair-small">${esc(wkL('Gilt 10 Minuten. Nur ein Admin kann am Handy einen Computer verbinden.', 'Vlen 10 minuta. Veç një admin mundet me lidh kompjuter prej celularit.', 'Valid for 10 minutes. Only an admin can connect a computer from the phone.'))}</p>
+      <p class="pair-small pair-net" hidden>${esc(wkL('Verbindung unterbrochen, versuche weiter …', 'Lidhja u ndërpre, po provoj prapë …', 'Connection lost, still trying …'))}</p>
+      ${pairLock()}`);
+    let words = null, key = null;
+    const poll = async () => {
+      if (my !== st.gen) return;
+      if (Date.now() > until) { fail(wkL('Der Code ist abgelaufen.', 'Kodi ka skadu.', 'The code has expired.')); return; }
+      try {
+        const r = await relayApi('pairGet', [[sid + '.b', sid + '.c']]);
+        if (my !== st.gen) return;
+        const net = L.el.querySelector('.pair-net'); if (net) net.hidden = true;
+        const ph = r[sid + '.b'];
+        if (ph && !key) {
+          key = await pairKey(kp.priv, ph, sid, kp.pub, ph); words = await pairWords(kp.pub, ph);
+          paint(`<p class="pair-msg">${esc(wkL('Vergleiche mit dem Handy:', 'Krahasoji me celularin:', 'Compare with your phone:'))}</p>${pairWordsHtml(words)}
+            <p class="pair-msg">${wkL('Zeigt das Handy dieselben 4 Bilder? Dann dort <b>«Ja, gleich»</b> antippen.', 'A i tregon celulari të njëjtat 4 fotografi? Atëherë prek atje <b>«Po, njësoj»</b>.', 'Does your phone show the same 4 pictures? Then tap <b>“Yes, same”</b> there.')}</p>
+            <div class="spinner" style="margin:18px auto"></div>
+            <p class="pair-small">${esc(wkL('Sind sie anders, hier schliessen. Dann ist etwas faul.', 'Nëse janë ndryshe, mbylle këtu. Diçka nuk shkon.', 'If they differ, close this. Something is wrong.'))}</p>`);
+        }
+        const box = r[sid + '.c'];
+        if (box && key) {
+          let o; try { o = await pairOpen(key, sid, box); } catch (e) { fail(wkL('Die Nachricht vom Handy liess sich nicht entschlüsseln. Bitte nochmals mit neuem Code.', 'Mesazhi prej celularit nuk u deshifru. Provo prapë me kod të ri.', 'The message from the phone could not be decrypted. Please try again with a new code.')); return; }
+          const target = webTarget(o && o.l);
+          if (!target) { fail(wkL('Das Handy hat keinen gültigen Zugang geschickt.', 'Celulari nuk dërgoi qasje të vlefshme.', 'The phone did not send valid access.')); return; }
+          paint(`<div class="pair-ok">${I.check}</div><p class="pair-msg"><b>${esc(wkL('Verbunden', 'U lidh', 'Connected'))}</b></p><p class="pair-msg">${esc(o.t ? wkL(`«${o.t}» wird geöffnet …`, `«${o.t}» po hapet …`, `Opening “${o.t}” …`) : wkL('Der Stammbaum wird geöffnet …', 'Trungu po hapet …', 'Opening the family tree …'))}</p>`);
+          await Promise.race([relayApi('pairPut', [sid + '.d', 'ok']).catch(() => {}), new Promise(r2 => setTimeout(r2, 2500))]);
+          st.gen++;
+          location.href = target; setTimeout(() => location.reload(), 60);
+          return;
+        }
+      } catch (e) { const net = L.el.querySelector('.pair-net'); if (net) net.hidden = false; }
+      st.t = setTimeout(poll, 2500);
+    };
+    st.t = setTimeout(poll, 1500);
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') closeLayer(L);
+    else if (b.dataset.act === 'pair-new') start();
+  });
+  pushLayer(L);
+  L.onClose = () => { st.gen++; clearTimeout(st.t); };
+  start();
+}
+
+/* ---- Handy ---- */
+function pairMenuRow() {
+  if (!pairOn()) return '';
+  return `<button type="button" class="opt" data-v="pairpc">${I.laptop}<span>${esc(wkL('Computer verbinden', 'Lidh kompjuterin', 'Connect a computer'))}<small>${esc(wkL('Code am Computer scannen oder eintippen', 'Skano ose shkruaj kodin në kompjuter', 'Scan or type the code shown on the computer'))}</small></span></button>`;
+}
+function pairLoadJsQR() {
+  if (window.jsQR) return Promise.resolve(window.jsQR);
+  return new Promise((res, rej) => {
+    const s = document.createElement('script'); s.src = 'jsqr.js'; s.async = true;
+    s.onload = () => (window.jsQR ? res(window.jsQR) : rej(new Error('jsQR'))); s.onerror = () => rej(new Error('jsQR'));
+    document.head.appendChild(s);
+  });
+}
+/* In der Android-App erst ab Version 1.0.28 (Kamera-Erlaubnis); vorher nur Code eintippen */
+const pairCamOk = () => !!(navigator.mediaDevices && navigator.mediaDevices.getUserMedia) && (IN_APP ? !!(NATIVE && NATIVE.cameraOk) : IS_WEB);
+async function openPairPhone(pubIn) {
+  if (!pairOn()) return;
+  if (!S.isAdmin) {
+    await dialog(`<div class="dlg-title">${esc(wkL('Computer verbinden', 'Lidh kompjuterin', 'Connect a computer'))}</div>
+      <div class="dlg-text">${esc(wkL('Nur Admins können ein neues Gerät verbinden. Bitte einen Admin aus der Familie, deinen Computer zu verbinden oder dir eine Einladung für den Computer zu schicken.', 'Veç adminët munden me lidh pajisje të re. Kërkoji një admini të familjes me ta lidh kompjuterin ose me ta dërgu një ftesë për kompjuterin.', 'Only admins can connect a new device. Ask an admin in your family to connect your computer or to send you an invitation for it.'))}</div>
+      <button type="button" class="opt muted" data-v="__cancel">OK</button>`);
+    return;
+  }
+  const L = mkLayer('layer pair', 'pair');
+  const st = { gen: 0, t: 0, stop: null };
+  const title = wkL('Computer verbinden', 'Lidh kompjuterin', 'Connect a computer');
+  const stopCam = () => { if (st.stop) { try { st.stop(); } catch (e) {} st.stop = null; } };
+  const paint = body => { stopCam(); L.el.innerHTML = pairHead(title) + `<div class="layer-body narrow pair-body">${body}</div>`; };
+  const fail = msg => { st.gen++; paint(`<p class="pair-msg">${esc(msg)}</p><button type="button" class="btn primary" data-act="pair-home">${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); };
+  const home = () => {
+    st.gen++;
+    paint(`<ol class="pair-how">
+        <li>${wkL(`Am Computer öffnen: <b translate="no">${esc(pairWebHost())}</b>`, `Në kompjuter hape: <b translate="no">${esc(pairWebHost())}</b>`, `On the computer, open: <b translate="no">${esc(pairWebHost())}</b>`)}</li>
+        <li>${wkL('Dort <b>«Mit dem Handy verbinden»</b> wählen.', 'Atje zgjedh <b>«Lidhu me celular»</b>.', 'Choose <b>“Connect with your phone”</b> there.')}</li>
+        <li>${esc(wkL('Den Code hier scannen oder eintippen.', 'Skanoje ose shkruaje kodin këtu.', 'Scan or type the code here.'))}</li></ol>
+      ${pairCamOk() ? `<button type="button" class="btn primary block" data-act="pair-scan">${I.camera} ${esc(wkL('QR-Code scannen', 'Skano kodin QR', 'Scan QR code'))}</button><div class="pair-or">${esc(wkL('oder Code eintippen', 'ose shkruaje kodin', 'or type the code'))}</div>` : ''}
+      <form class="pair-form" data-pairform><input id="pair-code" class="pair-in" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH" aria-label="${esc(wkL('Code vom Computer', 'Kodi prej kompjuterit', 'Code from the computer'))}" translate="no"><button type="submit" class="btn">${esc(wkL('Weiter', 'Vazhdo', 'Next'))}</button></form>
+      <p class="pair-small pair-err" hidden></p>
+      ${pairLock()}`);
+  };
+  /* Verbindung aufbauen, sobald der Schlüssel des Computers da ist */
+  const connect = async (pcPub, typed) => {
+    const my = ++st.gen;
+    paint(`<div class="spinner" style="margin:40px auto"></div>`);
+    try {
+      const code = await pairCodeOf(pcPub);
+      if (typed && code !== typed) { fail(wkL('Der Code passt nicht zum Computer. Wähle am Computer «Neuer Code» und versuche es nochmals.', 'Kodi nuk i përshtatet kompjuterit. Zgjedh në kompjuter «Kod i ri» dhe provo prapë.', 'The code does not match the computer. Choose “New code” on the computer and try again.')); return; }
+      const sid = await pairSid(code);
+      const r0 = await relayApi('pairGet', [[sid + '.a']]);
+      if (r0[sid + '.a'] !== pcPub) { fail(wkL('Dieser Code ist abgelaufen. Wähle am Computer «Neuer Code».', 'Ky kod ka skadu. Zgjedh në kompjuter «Kod i ri».', 'This code has expired. Choose “New code” on the computer.')); return; }
+      const kp = await pairKeys();
+      const put = await relayApi('pairPut', [sid + '.b', kp.pub]);
+      if (!put || !put.stored) { fail(wkL('Dieser Code wurde schon verwendet. Wähle am Computer «Neuer Code».', 'Ky kod është përdorë tashmë. Zgjedh në kompjuter «Kod i ri».', 'This code has already been used. Choose “New code” on the computer.')); return; }
+      const key = await pairKey(kp.priv, pcPub, sid, pcPub, kp.pub), words = await pairWords(pcPub, kp.pub);
+      if (my !== st.gen) return;
+      paint(`<p class="pair-msg">${esc(wkL('Zeigt der Computer dieselben 4 Bilder?', 'A i tregon kompjuteri të njëjtat 4 fotografi?', 'Does the computer show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
+        <div class="dlg-btns pair-btns"><button type="button" class="btn" data-act="pair-no">${esc(wkL('Nein', 'Jo', 'No'))}</button><button type="button" class="btn primary" data-act="pair-yes">${I.check} ${esc(wkL('Ja, gleich', 'Po, njësoj', 'Yes, same'))}</button></div>
+        <p class="pair-small">${esc(wkL('Erst nach «Ja, gleich» bekommt der Computer Zugang, mit deinen Rechten.', 'Veç pas «Po, njësoj» kompjuteri merr qasje, me të drejtat e tua.', 'Only after “Yes, same” does the computer get access, with your rights.'))}</p>`);
+      st.go = async () => {
+        if (my !== st.gen) return;
+        paint(`<div class="spinner" style="margin:40px auto"></div><p class="pair-msg">${esc(wkL('Wird verschlüsselt gesendet …', 'Po dërgohet e shifrume …', 'Sending encrypted …'))}</p>`);
+        const nm = String((S.me && S.me.name) || '').replace(/\s*\((weiteres Gerät|Computer)\)$/, '') || wkL('Ich', 'Unë', 'Me');
+        const inv = await createInvite(`${nm} (Computer)`, S.role, undefined, (S.me && S.me.meta && S.me.meta.me) || {});
+        const t = (curTree() && curTree().name) || '';
+        await relayApi('pairPut', [sid + '.c', await pairSeal(key, sid, { l: inv.link, t })]);
+        const until = Date.now() + 75e3;
+        const wait = async () => {
+          if (my !== st.gen) return;
+          let ok = false; try { const r = await relayApi('pairGet', [[sid + '.d']]); ok = r[sid + '.d'] === 'ok'; } catch (e) {}
+          if (my !== st.gen) return;
+          if (ok || Date.now() > until) {
+            paint(`<div class="pair-ok">${I.check}</div><p class="pair-msg"><b>${esc(ok ? wkL('Computer verbunden', 'Kompjuteri u lidh', 'Computer connected') : wkL('Gesendet', 'U dërgua', 'Sent'))}</b></p>
+              <p class="pair-msg">${esc(ok ? wkL(`Er steht unter Mitglieder & Zugriff als «${nm} (Computer)». Dort kannst du ihn jederzeit aussperren.`, `Ai shfaqet te Anëtarët & qasja si «${nm} (Computer)». Aty mundesh me ia hjek qasjen kurdo.`, `It appears under Members & access as “${nm} (Computer)”. You can remove it there at any time.`) : wkL('Am Computer sollte sich der Stammbaum jetzt öffnen.', 'Në kompjuter tash duhet me u hap trungu.', 'The family tree should now open on the computer.'))}</p>
+              <button type="button" class="btn primary" data-act="close">${esc(wkL('Fertig', 'Gati', 'Done'))}</button>`);
+            return;
+          }
+          st.t = setTimeout(wait, 2500);
+        };
+        st.t = setTimeout(wait, 2000);
+      };
+    } catch (e) { if (my === st.gen) fail(e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Das hat nicht geklappt. Bitte nochmals versuchen.', 'Nuk funksionoi. Provo prapë.', 'That did not work. Please try again.')); }
+  };
+  const byCode = async raw => {
+    const code = FSC.normCode(raw);
+    const err = L.el.querySelector('.pair-err');
+    if (code.length !== 8) { if (err) { err.hidden = false; err.textContent = wkL('Der Code hat 8 Zeichen, z. B. ABCD-EFGH.', 'Kodi ka 8 shenja, p.sh. ABCD-EFGH.', 'The code has 8 characters, e.g. ABCD-EFGH.'); } return; }
+    const my = ++st.gen;
+    paint(`<div class="spinner" style="margin:40px auto"></div>`);
+    try {
+      const sid = await pairSid(code);
+      const r = await relayApi('pairGet', [[sid + '.a']]);
+      if (my !== st.gen) return;
+      const pub = r[sid + '.a'];
+      if (!pub) { fail(wkL('Diesen Code gibt es nicht (mehr). Stimmt er? Ein Code gilt 10 Minuten.', 'Ky kod nuk ekziston (ma). A është i saktë? Një kod vlen 10 minuta.', 'This code does not exist (any more). Is it correct? A code is valid for 10 minutes.')); return; }
+      await connect(pub, code);
+    } catch (e) { if (my === st.gen) fail(e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Das hat nicht geklappt. Bitte nochmals versuchen.', 'Nuk funksionoi. Provo prapë.', 'That did not work. Please try again.')); }
+  };
+  const scan = async () => {
+    const my = ++st.gen;
+    paint(`<div class="pair-cam"><video playsinline muted autoplay></video><div class="pair-frame"></div></div>
+      <p class="pair-msg">${esc(wkL('Richte die Kamera auf den QR-Code am Computer.', 'Drejtoje kamerën te kodi QR në kompjuter.', 'Point the camera at the QR code on the computer.'))}</p>
+      <button type="button" class="btn" data-act="pair-home">${esc(wkL('Code eintippen', 'Shkruaj kodin', 'Type the code'))}</button>`);
+    const video = L.el.querySelector('video');
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+    catch (e) { if (my === st.gen) { home(); toast(wkL('Die Kamera ist nicht erlaubt. Tippe den Code ein.', 'Kamera nuk lejohet. Shkruaje kodin.', 'The camera is not allowed. Type the code instead.')); } return; }
+    if (my !== st.gen) { stream.getTracks().forEach(t => t.stop()); return; }
+    let live = true;
+    st.stop = () => { live = false; stream.getTracks().forEach(t => t.stop()); };
+    video.srcObject = stream; try { await video.play(); } catch (e) {}
+    let det = null, jsqr = null;
+    try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
+    if (!det) { try { jsqr = await pairLoadJsQR(); } catch (e) { jsqr = null; } }
+    if (!live) return;
+    if (!det && !jsqr) { home(); toast(wkL('Scannen geht auf diesem Gerät nicht. Tippe den Code ein.', 'Skanimi nuk funksionon në këtë pajisje. Shkruaje kodin.', 'Scanning does not work on this device. Type the code instead.')); return; }
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!live) return;
+      let txt = '';
+      try {
+        if (video.readyState >= 2 && video.videoWidth) {
+          if (det) { const r = await det.detect(video); if (r && r[0]) txt = r[0].rawValue || ''; }
+          else { const w = Math.min(720, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth); cv.width = w; cv.height = h; cx.drawImage(video, 0, 0, w, h); const q = jsqr(cx.getImageData(0, 0, w, h).data, w, h, { inversionAttempts: 'dontInvert' }); if (q) txt = q.data || ''; }
+        }
+      } catch (e) {}
+      if (!live) return;
+      const m = /#(?:[^#]*&)?pc=([A-Za-z0-9_-]{80,100})/.exec(txt);
+      if (m) { try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} connect(m[1], ''); return; }
+      if (txt) toast(wkL('Das ist kein Code zum Verbinden.', 'Ky nuk është kod për lidhje.', 'That is not a connection code.'));
+      setTimeout(tick, txt ? 1500 : 160);
+    };
+    tick();
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') closeLayer(L);
+    else if (a === 'pair-home') home();
+    else if (a === 'pair-scan') scan();
+    else if (a === 'pair-yes' && st.go) { const go = st.go; st.go = null; go().catch(err => fail(err && err.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Das hat nicht geklappt. Bitte nochmals versuchen.', 'Nuk funksionoi. Provo prapë.', 'That did not work. Please try again.'))); }
+    else if (a === 'pair-no') { st.go = null; st.gen++; paint(`<p class="pair-msg"><b>${esc(wkL('Abgebrochen', 'U ndërpre', 'Cancelled'))}</b></p><p class="pair-msg">${esc(wkL('Es wurde nichts gesendet. Sind die Bilder anders, hat sich vielleicht jemand dazwischen geschaltet. Wähle am Computer «Neuer Code» und versuche es nochmals.', 'Nuk u dërgu asgjë. Nëse fotografitë janë ndryshe, ndoshta dikush është futë në mes. Zgjedh në kompjuter «Kod i ri» dhe provo prapë.', 'Nothing was sent. If the pictures differ, someone may be in between. Choose “New code” on the computer and try again.'))}</p><button type="button" class="btn" data-act="pair-home">${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); }
+  });
+  L.el.addEventListener('submit', e => { if (!e.target.closest('[data-pairform]')) return; e.preventDefault(); byCode(L.el.querySelector('#pair-code').value); });
+  L.el.addEventListener('input', e => {
+    if (e.target.id !== 'pair-code') return;
+    const el = e.target, v = FSC.normCode(el.value).slice(0, 8);
+    el.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
+    const err = L.el.querySelector('.pair-err'); if (err) err.hidden = true;
+    if (v.length === 8) byCode(v);
+  });
+  pushLayer(L);
+  L.onClose = () => { st.gen++; clearTimeout(st.t); stopCam(); };
+  if (pubIn && /^[A-Za-z0-9_-]{80,100}$/.test(pubIn)) connect(pubIn, ''); else home();
+}
+/* Link mit #pc= in einem schon offenen Stammbaum (gleiche Seite, nur die Adresse ändert sich) */
+window.addEventListener('hashchange', () => {
+  const h = hashParams(location.hash);
+  if (!h.pc) return;
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  if (S.loaded && S.auth) openPairPhone(h.pc); else S.pairOnLoad = h.pc;
+});
 
 /* ---------- Personenkarte fürs Handy: feste Aktionsleiste, Sprungmarken, wischen zur nächsten Person ---------- */
 /* Reihenfolge fürs Wischen: Geschwister (mit der Person) nach Alter, sonst alle wie in der Personenliste */
@@ -17979,6 +18323,7 @@ const I = {
   play: sv('<path d="M8 5.5v13l10.5-6.5z"/>'),
   stop: sv('<rect x="6.5" y="6.5" width="11" height="11" rx="2"/>'),
   book: sv('<path d="M4 5.5A2.5 2.5 0 0 1 6.5 3H20v15H6.5A2.5 2.5 0 0 0 4 20.5zM4 20.5A2.5 2.5 0 0 0 6.5 23H20"/>'),
+  laptop: sv('<rect x="4" y="5" width="16" height="11" rx="1.5"/><path d="M2 19.5h20"/>'),
   cap: sv('<path d="M2 9.5 12 4.5l10 5-10 5z"/><path d="M6 11.5v4.8c0 1.6 2.7 3.2 6 3.2s6-1.6 6-3.2v-4.8"/><path d="M22 9.5V15"/>'),
   spark: sv('<path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5L18 18M18 6l-2.5 2.5M8.5 15.5L6 18"/>'),
   cal: sv('<rect x="3.5" y="5" width="17" height="15" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>'),
@@ -19061,9 +19406,10 @@ function renderMain() {
   if (S.denied) {
     if (main.dataset.v === 'denied') return;
     return setMain('denied', stateHtml('Kein Zugriff', S.denyMsg || (STANDALONE ? 'Kopiere den Einladungslink aus WhatsApp und tippe auf «Einladungslink einfügen». Er funktioniert nur einmal, danach öffnet sich der Stammbaum hier direkt.' : 'Öffne den Einladungslink, den du bekommen hast. Er funktioniert nur einmal, danach öffnet sich der Stammbaum auf diesem Gerät direkt.'),
-      `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0">${IN_APP || IS_WEB ? `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>` : ''}${IS_WEB || IN_APP ? lostAccessBtn() : ''}<button type="button" class="btn" data-act="recover">${I.target} Notfall-Schlüssel eingeben</button></div>`));
+      `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0">${IN_APP || IS_WEB ? `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>` : ''}${IS_WEB || IN_APP ? lostAccessBtn() : ''}${pairPcBtn()}<button type="button" class="btn" data-act="recover">${I.target} Notfall-Schlüssel eingeben</button></div>`));
   }
-  if (S.noGoogle && IS_WEB) return setMain('na', stateHtml('Einladungslink öffnen', 'Öffne den Einladungslink, den du per WhatsApp oder E-Mail bekommen hast. Danach öffnet sich der Stammbaum hier direkt.', `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="paste-link">${I.copy} Link einfügen</button>${lostAccessBtn()}</div>`));
+  if (S.noGoogle && IS_WEB && S.pairStray) return setMain('pairstray', stateHtml(wkL('Im Stammbaum scannen', 'Skanoje në trung', 'Scan inside the family tree'), wkL('Du hast den Code des Computers mit der Kamera-App gescannt. Dieser Browser hat aber keinen Zugang zum Stammbaum. Öffne den Stammbaum (App oder Symbol auf dem Home-Bildschirm) → Menü → Einstellungen und Sicherheit → «Computer verbinden» und scanne den Code dort.', 'E ke skanu kodin e kompjuterit me aplikacionin e kamerës. Por ky shfletues nuk ka qasje në trung. Hape trungun (aplikacionin ose simbolin në ekranin kryesor) → Menyja → Cilësimet dhe siguria → «Lidh kompjuterin» dhe skanoje kodin aty.', 'You scanned the computer’s code with the camera app, but this browser has no access to the family tree. Open the family tree (app or home screen icon) → Menu → Settings and security → “Connect a computer” and scan the code there.')));
+  if (S.noGoogle && IS_WEB) return setMain('na', stateHtml('Einladungslink öffnen', 'Öffne den Einladungslink, den du per WhatsApp oder E-Mail bekommen hast. Danach öffnet sich der Stammbaum hier direkt.', `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="paste-link">${I.copy} Link einfügen</button>${pairPcBtn()}${lostAccessBtn()}</div>`));
   if (S.iosHint) return setMain('ios', stateHtml('Zum Home-Bildschirm hinzufügen', 'So wird der Stammbaum eine App auf deinem iPhone. Die Einladung wird erst dort eingelöst.', `<ol class="ios-steps"><li>«Link kopieren» antippen.</li><li>Unten das Teilen-Symbol (Quadrat mit Pfeil nach oben, bei neuem iOS unter «…») → «Zum Home-Bildschirm» → «Hinzufügen».</li><li>Das neue Symbol öffnen. Fragt es nach dem Link: «Einladungslink einfügen» antippen und den Link einfügen.</li></ol><div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="ios-copy">${I.copy} Link kopieren</button><button type="button" class="btn" data-act="ios-browser">Doch hier im Browser öffnen</button></div>`));
   if (S.noGoogle) return setMain('na', IN_APP ? stateHtml('Kein Stammbaum verbunden', 'Füge den Einladungslink ein, den du bekommen hast.', `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>`) : stateHtml('Als Google-Web-App öffnen', 'Diese Datei läuft als Google-Apps-Script-Web-App oder in der Familienstammbaum-App.'));
   if (!S.loaded && S.loadError) return setMain('err', stateHtml('Daten nicht erreichbar', 'Die Verbindung zu deinem Google-Konto hat nicht geklappt. Prüfe die Internetverbindung.', `<button type="button" class="btn primary" data-act="retry-load">${I.refresh} Erneut versuchen</button>`));
@@ -19149,6 +19495,7 @@ function onMainClick(e) {
       else toast('Du bist jetzt Admin. Einladungen findest du im Menü oben.');
     });
     case 'recover': return act(enterRecoveryCode);
+    case 'pair-pc': return openPairPc();
     case 'paste-link': if (IS_WEB) return act(pasteLinkWeb); if (NATIVE && NATIVE.openSetup) NATIVE.openSetup(); return;
     case 'restore': return act(pickBackupFile);
     case 'ios-copy': return copyText(location.href);
@@ -20383,6 +20730,7 @@ async function openTreeMenu() {
     ${t ? `<button type="button" class="opt" data-v="bdn">${BDN_BELL}<span>Geburtstags-Erinnerungen<small>${(() => { const c = bdnCfg(); return c ? (c.circle === 'close' ? 'Engste Familie' : c.circle === 'wide' ? 'Mit Onkel, Tanten und Cousins' : 'Alle') + (c.round !== false ? ' und runde Geburtstage' : '') : 'An alle Geburtstage'; })()}</small></span></button>` : ''}
     ${t ? newsMenuRow() + pushMenuRow() : ''}
     ${t ? `<button type="button" class="opt" data-v="me">${I.userc}<span>Ich im Stammbaum<small>${esc(myPersonId() ? fullName(P(myPersonId())) + ' – alle Bezeichnungen aus deiner Sicht' : 'Noch nicht gewählt – Bezeichnungen gelten für die Hauptperson')}</small></span></button>` : ''}
+    ${pairMenuRow()}
     ${S.isAdmin ? `<button type="button" class="opt" data-v="members">${I.people}<span>Mitglieder &amp; Zugriff<small>Einladen, Rechte vergeben, Notfall-Schlüssel</small></span></button>
       <button type="button" class="opt" data-v="backup">${I.save}<span>Sicherung aufs Gerät<small>${lastBackupAt() ? `Letzte: ${esc(fmtDate(isoOf(new Date(lastBackupAt())), true))}${backupDue() ? ' – fällig' : ''}` : 'Noch keine Sicherung'} · verschlüsselt, mit allen Fotos</small></span></button>
       <button type="button" class="opt" data-v="snaps">${I.cloud}<span>Automatische Sicherung<small>Wöchentlich bei Google, früheren Stand zurückholen</small></span></button>
@@ -20491,6 +20839,7 @@ async function openTreeMenu() {
   if (v === 'apk') return act(openApkInfo);
   if (v === 'reload') { await flush(); await load(false); toast('Aktualisiert'); return; }
   if (S.isAdmin && v === 'members') return openMembers();
+  if (v === 'pairpc') return openPairPhone();
   if (S.isAdmin && v === 'backup') return backupToDevice();
   if (S.isAdmin && v === 'restore') return pickBackupFile();
   if (!S.canWrite) return;
@@ -20580,6 +20929,7 @@ async function openMembers() {
     body.innerHTML = `
       <button type="button" class="btn primary block" data-act="invite" style="margin-top:4px">${I.plus} Person einladen</button>
       <button type="button" class="btn block" data-act="selfinvite" style="margin-top:10px">${I.copy} Auf weiterem Gerät öffnen</button>
+      ${pairOn() ? `<button type="button" class="btn block" data-act="pairpc" style="margin-top:10px">${I.laptop} ${esc(wkL('Computer verbinden (Code)', 'Lidh kompjuterin (kod)', 'Connect a computer (code)'))}</button>` : ''}
       <p class="gl-note">Jede Einladung funktioniert nur einmal. Danach gilt der Zugang nur auf dem Gerät, auf dem sie geöffnet wurde. Ein weitergeleiteter Link ist dann wertlos.</p>
       ${secondAdminHint(all)}
       <h3 class="section-h">Mitglieder</h3>
@@ -20614,6 +20964,7 @@ async function openMembers() {
         await api('apiDelCred', b.dataset.untrust); await rotateKeys(); await refresh(); toast(`${nm} hat keinen Notfall-Schlüssel mehr`); return;
       }
       if (b.dataset.act === 'invite') { const r = await inviteForm(); if (r) { await refresh(); await shareDialog(r); } return; }
+      if (b.dataset.act === 'pairpc') { openPairPhone(); return; }
       if (b.dataset.act === 'selfinvite') {
         const me = L.data.find(c => c.id === S.me.id);
         const r = await createInvite(`${(me && me.name) || 'Ich'} (weiteres Gerät)`, S.role, undefined, (S.me.meta && S.me.meta.me) || {});
@@ -23440,6 +23791,7 @@ async function load(initial) {
     if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.go === 'haus') setTimeout(() => openChores(), 400); else { if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); } }
     setTimeout(() => choresSync().catch(e => console.warn(e)), 2500);
     nsWatch();
+    if (S.pairOnLoad) { const pc = S.pairOnLoad; S.pairOnLoad = null; setTimeout(() => openPairPhone(pc), 500); }
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
     appNewsInit();
     setTimeout(() => { photoWidgetSync().catch(e => console.warn(e)); }, 5000);
@@ -23533,6 +23885,7 @@ async function boot() {
     if (cfg.news) S.newsOnLoad = String(cfg.news);
     if (cfg.photo) S.photoOnLoad = String(cfg.photo);
     if (cfg.go === 'haus') S.goOnLoad = { go: 'haus' };
+    if (cfg.pair) S.pairOnLoad = String(cfg.pair);
     if (cfg.audio) S.audioPending = true;
     if (!EXEC) { S.noGoogle = true; render(); return; }
   } else if (HAS_GAS) {
@@ -23541,6 +23894,11 @@ async function boot() {
   } else if (IS_WEB) {
     new URLSearchParams(location.search).forEach((v, k) => { params[k] = v; });
     hash = hashParams(location.hash);
+    if (hash.pc) {                                       /* Code eines Computers mit der Kamera gescannt */
+      const pc = hash.pc; hash = {};
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (LS.get('exec') || params.g) S.pairOnLoad = pc; else { S.noGoogle = true; S.pairStray = true; render(); return; }
+    }
     if (!storageWorks()) {                               /* z. B. Safari «Alle Cookies blockieren»: Einladung nicht verbrauchen */
       S.denied = true; S.denyMsg = 'Dieser Browser darf nichts speichern, darum wäre der Zugang sofort wieder weg. Auf dem iPhone: Einstellungen → Apps → Safari → «Alle Cookies blockieren» ausschalten (und nicht im privaten Modus öffnen). Danach den Link nochmals öffnen, er ist noch gültig.';
       render(); return;
