@@ -680,6 +680,8 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface fun bdnSupported(): Boolean = true
         /* Installierte Version, damit die Oberfläche auf ein Update hinweisen kann */
         @JavascriptInterface fun appVersion(): String = AppUpdate.installed(this@MainActivity)
+        /* Kann komprimierte Einträge im Hintergrund lesen (Geburtstage, Mitteilungen) */
+        @JavascriptInterface fun entryZip(): Boolean = true
         @JavascriptInterface fun iconName(): String {
             if (!ours()) return ""
             return try {

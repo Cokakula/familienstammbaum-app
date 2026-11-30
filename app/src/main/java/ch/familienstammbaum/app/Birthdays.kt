@@ -506,8 +506,11 @@ object EntryCrypto {
     fun decrypt(keys: Map<Int, ByteArray>, id: String, d: String): String? {
         val m = ENTRY.find(d) ?: return null
         val key = keys[m.groupValues[1].toInt()] ?: return null
+        val body = m.groupValues[2]
+        // Seit 30.11.2026: «_z» = vor dem Verschlüsseln komprimiert (siehe crypto.js, encZ)
+        if (body.startsWith("_z")) decryptZ(key, id, body.substring(2))?.let { return it }
         return try {
-            val data = unb64u(m.groupValues[2])
+            val data = unb64u(body)
             if (data.size < 28) return null
             val c = Cipher.getInstance("AES/GCM/NoPadding")
             c.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(128, data, 0, 12))
@@ -515,6 +518,46 @@ object EntryCrypto {
             String(c.doFinal(data, 12, data.size - 12), Charsets.UTF_8)
         } catch (e: Exception) {
             null
+        }
+    }
+
+    /** Nutzlast: [Art 0 roh / 1 deflate-raw][Länge roh, 4 Byte][Länge Daten, 4 Byte][Daten][Auffüllung] */
+    private fun decryptZ(key: ByteArray, id: String, b: String): String? = try {
+        val data = unb64u(b)
+        if (data.size < 28) null else {
+            val c = Cipher.getInstance("AES/GCM/NoPadding")
+            c.init(Cipher.DECRYPT_MODE, SecretKeySpec(key, "AES"), GCMParameterSpec(128, data, 0, 12))
+            c.updateAAD("ez|$id".toByteArray(Charsets.UTF_8))
+            val p = c.doFinal(data, 12, data.size - 12)
+            unpackZ(p)?.let { String(it, Charsets.UTF_8) }
+        }
+    } catch (e: Exception) {
+        null
+    }
+
+    fun unpackZ(p: ByteArray): ByteArray? {
+        if (p.size < 9) return null
+        fun u32(o: Int) = ((p[o].toLong() and 0xffL) shl 24) or ((p[o + 1].toLong() and 0xffL) shl 16) or ((p[o + 2].toLong() and 0xffL) shl 8) or (p[o + 3].toLong() and 0xffL)
+        val n = u32(1); val bl = u32(5)
+        if (9 + bl > p.size || n > 64_000_000L) return null
+        return when (p[0].toInt()) {
+            0 -> if (n == bl) p.copyOfRange(9, 9 + bl.toInt()) else null
+            1 -> {
+                // Inflater ohne zlib-Kopf braucht ein zusätzliches Byte am Ende
+                val input = ByteArray(bl.toInt() + 1); System.arraycopy(p, 9, input, 0, bl.toInt())
+                val inf = java.util.zip.Inflater(true)
+                try {
+                    inf.setInput(input)
+                    val out = ByteArray(n.toInt()); var off = 0
+                    while (off < out.size && !inf.finished()) {
+                        val r = inf.inflate(out, off, out.size - off)
+                        if (r == 0 && (inf.needsInput() || inf.needsDictionary())) break
+                        off += r
+                    }
+                    if (off == out.size) out else null
+                } finally { inf.end() }
+            }
+            else -> null
         }
     }
 }

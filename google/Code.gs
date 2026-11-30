@@ -46,7 +46,7 @@ const API_ = {
   apiPushSub: apiPushSub, apiPush: apiPush,
   apiRemindSet: apiRemindSet,
 };
-const VERSION = 7;
+const VERSION = 8;
 const SNAP_DAYS = 7;      // automatische Sicherung höchstens einmal pro Woche (beim Öffnen durch ein Mitglied)
 const SNAP_KEEP = 12;     // so viele automatische Sicherungen bleiben erhalten (etwa drei Monate)
 const TRUSTED_RE = /^vt/; // Notfall-Schlüssel von Vertrauenspersonen (es kann mehrere geben)
@@ -247,7 +247,12 @@ function apiSetup(legacyKey, admin, rec) {
 }
 
 /* ---------- Laden und Speichern ---------- */
-function apiLoad(a) {
+/**
+ * Seit Version 8: Mit «since» (Serverzeit des letzten Ladens) und «ep» (Stand) kommen nur die Einträge, die seither
+ * geschrieben wurden, dazu Anzahl und Prüfsumme aller IDs. Damit merkt das Gerät auch Löschungen; passt etwas nicht,
+ * lädt es alles. Ohne «since» wie bisher alles.
+ */
+function apiLoad(a, since, ep) {
   const me = me_(a);
   if (!me) return { denied: true, setup: isSetup_() };
   const z = rows_('Z').filter(function (x) { return x.id === me.id; })[0];
@@ -263,7 +268,16 @@ function apiLoad(a) {
   if (z.s === 'dev') {
     touch_(me);
     snapIfDue_();
-    out.e = rows_('E').map(function (x) { return [x.id, x.d]; });
+    const rows = rows_('E').filter(function (x) { return x.id; });
+    const now = Date.now(), cur = P.getProperty('FS_EPOCH') || '0';
+    since = Number(since) || 0;
+    out.now = now; out.ep = cur;
+    if (since > 0 && since < now && String(ep) === cur) {
+      out.delta = 1;
+      out.e = rows.filter(function (x) { return Number(x.t) > since; }).map(function (x) { return [x.id, x.d]; });
+      out.n = rows.length;
+      out.h = idsHash_(rows);
+    } else out.e = rows.map(function (x) { return [x.id, x.d]; });
     out.legacy = z.r === 'admin' && legacy_();
     out.v = VERSION;
     out.push = pushRows_();
@@ -274,6 +288,14 @@ function apiLoad(a) {
 }
 
 /** Einladung (einmalig) oder Notfall-Schlüssel einlösen: dieses Gerät bekommt einen eigenen Zugang. */
+/** Prüfsumme der sortierten IDs (gleich berechnet wie in der App, idsHash) */
+function idsHash_(rows) {
+  const ids = rows.map(function (x) { return String(x.id); }).sort();
+  const d = Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, ids.join('\n'), Utilities.Charset.UTF_8);
+  return d.slice(0, 12).map(function (b) { return ('0' + ((b + 256) % 256).toString(16)).slice(-2); }).join('');
+}
+/** Nach dem Zurückholen einer Sicherung oder neuem Schlüssel laden alle Geräte einmal alles */
+function bumpEpoch_() { props_().setProperty('FS_EPOCH', String(Date.now())); }
 function apiActivate(a, dev) {
   const l = lock_();
   try {
@@ -324,7 +346,11 @@ function apiCommit(a, b) {
   const put = cleanPut_(b.put);
   const del = (b.del || []).map(String).filter(function (id) { return ID_RE.test(id); });
   const l = lock_();
-  try { save_('E', put, del); SpreadsheetApp.flush(); } finally { l.releaseLock(); }
+  try {
+    const t = String(Date.now());   /* Zeit erst unter der Sperre: «Nur Neues laden» verpasst so nichts */
+    put.forEach(function (r) { r.t = t; });
+    save_('E', put, del); SpreadsheetApp.flush();
+  } finally { l.releaseLock(); }
   return { ok: true, at: Date.now() };
 }
 
@@ -471,6 +497,7 @@ function apiRotate(a, x) {
     save_('Z', all);
     P.setProperty('FS_KV', String(kv + 1));
     save_('E', put);
+    bumpEpoch_();
     SpreadsheetApp.flush();
     return { ok: true, kv: kv + 1 };
   } finally { l.releaseLock(); }
@@ -560,6 +587,7 @@ function apiSnapshotRestore(a, id) {
       try { const f = DriveApp.getFileById(String(r[1])); if (f.isTrashed()) f.setTrashed(false); back.push({ id: String(r[0]), f: String(r[1]), n: String(r[2] || '') }); } catch (err) { /* endgültig weg */ }
     });
     if (back.length) save_('B', back);
+    bumpEpoch_();
     SpreadsheetApp.flush();
     return { ok: true, n: rows.length, files: back.length, before: before.id };
   } finally { l.releaseLock(); }

@@ -1676,6 +1676,8 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .pc-docopen .s{font-size:.78rem;color:var(--muted)}
 .pc-notefield{margin-top:12px}
 .pc-form .hint .ic{width:14px;height:14px;vertical-align:-2px}
+.zip-wait{margin:6px 0 8px;padding-left:18px;font-size:.84rem;line-height:1.45;color:var(--muted)}
+.zip-wait b{color:var(--ink);font-weight:600}
 .pc-polybar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--line)}
 .pc-polyinfo{flex:1 1 100%;font-weight:600;font-size:.9rem}
 @media (min-width:520px){.pc-polyinfo{flex:1 1 auto}}
@@ -2987,14 +2989,113 @@ const FSC = (() => {
     if (!m) throw new Error('format');
     const key = KR.keys.get(+m[1]);
     if (!key) throw new Error('key');
-    return JSON.parse(TD.decode(await unseal(key, unb64u(m[2]), 'e|' + id)));
+    return openBody(key, id, m[2]);
+  }
+  /* ---------- Komprimiert verschlüsseln (seit 30.11.2026) ----------
+   * Form: v<Version>:_z<base64url(IV + AES-GCM(Nutzlast, "ez|" + id))>. Der Server prüft nur «v<Zahl>:<base64url>».
+   * Nutzlast: [Art: 0 roh, 1 deflate-raw][Länge roh, 4 Byte][Länge Daten, 4 Byte][Daten][Nullen bis zur nächsten Stufe].
+   * Die Stufen (Padmé) runden die Länge auf, damit die Grösse möglichst wenig über den Inhalt verrät.
+   */
+  function padme(n) { if (n <= 64) return 64; const e = Math.floor(Math.log2(n)), s = Math.floor(Math.log2(e)) + 1, m = (1 << (e - s)) - 1; return (n + m) & ~m; }
+  let zOk = typeof CompressionStream === 'function';
+  async function deflateRaw(bytes) {
+    if (!zOk) return null;
+    try {
+      const cs = new CompressionStream('deflate-raw'), w = cs.writable.getWriter();
+      w.write(bytes).catch(() => {}); w.close().catch(() => {});
+      return u8(await new Response(cs.readable).arrayBuffer());
+    } catch (e) { zOk = false; return null; }
+  }
+  async function packZ(raw) {
+    raw = u8(raw);
+    const z = raw.length > 48 ? await deflateRaw(raw) : null, useZ = !!z && z.length < raw.length, body = useZ ? z : raw;
+    const out = new Uint8Array(padme(9 + body.length)), dv = new DataView(out.buffer);
+    out[0] = useZ ? 1 : 0; dv.setUint32(1, raw.length); dv.setUint32(5, body.length); out.set(body, 9);
+    return out;
+  }
+  function unpackZ(p) {
+    p = u8(p); if (p.length < 9) throw new Error('format');
+    const dv = new DataView(p.buffer, p.byteOffset, p.byteLength), n = dv.getUint32(1), bl = dv.getUint32(5);
+    if (9 + bl > p.length || n > 64e6) throw new Error('format');
+    const body = p.subarray(9, 9 + bl);
+    if (p[0] === 0 && n === bl) return body;
+    if (p[0] === 1) return inflateRaw(body, n);
+    throw new Error('format');
+  }
+  /* Entpacken (RFC 1951) ohne fremde Bibliothek, gleich schnell auf allen Geräten */
+  const LB = [3, 4, 5, 6, 7, 8, 9, 10, 11, 13, 15, 17, 19, 23, 27, 31, 35, 43, 51, 59, 67, 83, 99, 115, 131, 163, 195, 227, 258], LE = [0, 0, 0, 0, 0, 0, 0, 0, 1, 1, 1, 1, 2, 2, 2, 2, 3, 3, 3, 3, 4, 4, 4, 4, 5, 5, 5, 5, 0];
+  const DB = [1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33, 49, 65, 97, 129, 193, 257, 385, 513, 769, 1025, 1537, 2049, 3073, 4097, 6145, 8193, 12289, 16385, 24577], DE = [0, 0, 0, 0, 1, 1, 2, 2, 3, 3, 4, 4, 5, 5, 6, 6, 7, 7, 8, 8, 9, 9, 10, 10, 11, 11, 12, 12, 13, 13];
+  const CLO = [16, 17, 18, 0, 8, 7, 9, 6, 10, 5, 11, 4, 12, 3, 13, 2, 14, 1, 15];
+  let FIXL = null, FIXD = null;
+  function huff(len, n) {
+    const cnt = new Uint16Array(16), offs = new Uint16Array(16), sym = new Uint16Array(n);
+    for (let i = 0; i < n; i++) cnt[len[i]]++;
+    cnt[0] = 0;
+    for (let i = 1; i < 16; i++) offs[i] = offs[i - 1] + cnt[i - 1];
+    for (let i = 0; i < n; i++) if (len[i]) sym[offs[len[i]]++] = i;
+    return { cnt, sym };
+  }
+  function inflateRaw(src, outLen) {
+    const out = new Uint8Array(outLen), bad = () => { throw new Error('inflate'); };
+    let ip = 0, op = 0, bb = 0, bc = 0, last = 0;
+    const bits = n => { while (bc < n) { if (ip >= src.length) bad(); bb |= src[ip++] << bc; bc += 8; } const v = bb & ((1 << n) - 1); bb >>>= n; bc -= n; return v; };
+    const sym = h => { let code = 0, first = 0, index = 0; for (let l = 1; l < 16; l++) { code |= bits(1); const c = h.cnt[l]; if (code - c < first) return h.sym[index + (code - first)]; index += c; first += c; first <<= 1; code <<= 1; } return bad(); };
+    while (!last) {
+      last = bits(1); const type = bits(2);
+      if (type === 0) {
+        bb = 0; bc = 0;
+        if (ip + 4 > src.length) bad();
+        const len = src[ip] | (src[ip + 1] << 8); ip += 4;
+        if (ip + len > src.length || op + len > outLen) bad();
+        out.set(src.subarray(ip, ip + len), op); ip += len; op += len;
+        continue;
+      }
+      let L, D;
+      if (type === 1) {
+        if (!FIXL) { const l = new Uint8Array(288); l.fill(8, 0, 144); l.fill(9, 144, 256); l.fill(7, 256, 280); l.fill(8, 280, 288); FIXL = huff(l, 288); FIXD = huff(new Uint8Array(30).fill(5), 30); }
+        L = FIXL; D = FIXD;
+      } else if (type === 2) {
+        const hl = bits(5) + 257, hd = bits(5) + 1, hc = bits(4) + 4, cl = new Uint8Array(19);
+        for (let i = 0; i < hc; i++) cl[CLO[i]] = bits(3);
+        const ch = huff(cl, 19), lens = new Uint8Array(hl + hd);
+        for (let i = 0; i < hl + hd;) {
+          const s = sym(ch);
+          if (s < 16) { lens[i++] = s; continue; }
+          let rep, v = 0;
+          if (s === 16) { if (!i) bad(); v = lens[i - 1]; rep = 3 + bits(2); } else if (s === 17) rep = 3 + bits(3); else rep = 11 + bits(7);
+          if (i + rep > hl + hd) bad();
+          while (rep--) lens[i++] = v;
+        }
+        L = huff(lens.subarray(0, hl), hl); D = huff(lens.subarray(hl), hd);
+      } else bad();
+      for (;;) {
+        const s = sym(L);
+        if (s < 256) { if (op >= outLen) bad(); out[op++] = s; continue; }
+        if (s === 256) break;
+        const li = s - 257; if (li >= 29) bad();
+        const len = LB[li] + bits(LE[li]), di = sym(D); if (di >= 30) bad();
+        const dist = DB[di] + bits(DE[di]);
+        if (dist > op || op + len > outLen) bad();
+        for (let k = 0; k < len; k++, op++) out[op] = out[op - dist];
+      }
+    }
+    if (op !== outLen) bad();
+    return out;
+  }
+  const isZ = d => /^v\d+:_z/.test(d || '');
+  async function encZ(id, obj) { return 'v' + KR.cur + ':_z' + b64u(await seal(KR.keys.get(KR.cur), await packZ(TE.encode(JSON.stringify(obj))), 'ez|' + id)); }
+  async function openBody(key, id, body) {
+    if (body.startsWith('_z')) {
+      try { return JSON.parse(TD.decode(unpackZ(await unseal(key, unb64u(body.slice(2)), 'ez|' + id)))); } catch (e) { /* sehr selten: alte Form beginnt zufällig mit «_z» */ }
+    }
+    return JSON.parse(TD.decode(await unseal(key, unb64u(body), 'e|' + id)));
   }
   /* Einträge mit einem anderen Schlüsselbund lesen (z.B. aus einer Sicherungsdatei) */
   async function ringFrom(keys) { const m = new Map(); for (const [v, raw] of Object.entries(keys || {})) m.set(+v, await aesKey(unb64u(raw))); return m; }
   async function decWith(ring, id, d) {
     const m = /^v(\d+):([A-Za-z0-9_-]+)$/.exec(d || '');
     if (!m || !ring.get(+m[1])) throw new Error('key');
-    return JSON.parse(TD.decode(await unseal(ring.get(+m[1]), unb64u(m[2]), 'e|' + id)));
+    return openBody(ring.get(+m[1]), id, m[2]);
   }
   /* Namen der Zugänge (nur für Admins sichtbar) */
   async function encMeta(credId, obj) { return 'v' + KR.cur + ':' + b64u(await seal(KR.keys.get(KR.cur), TE.encode(JSON.stringify(obj)), 'm|' + credId)); }
@@ -3028,7 +3129,7 @@ const FSC = (() => {
 
   return {
     b64u, unb64u, b64, unb64, rnd, id, sha256hex, authOf, makeCred, openCred, privOf, sealTo, openFrom, wrapKey,
-    KR, setKeyring, curKey, enc, dec, ringFrom, decWith, encMeta, decMeta, encBlob, decBlob, newRecoveryCode, normCode, fmtCode, nextKey,
+    KR, setKeyring, curKey, enc, encZ, isZ, packZ, unpackZ, inflateRaw, padme, dec, ringFrom, decWith, encMeta, decMeta, encBlob, decBlob, newRecoveryCode, normCode, fmtCode, nextKey,
     newDataKey: () => ({ v: 1, raw: rnd(32) }), TE, TD, seal, unseal, aesKey,
   };
 })();
@@ -3905,8 +4006,9 @@ async function sealPriv(kind, o) {
   PRIV.set(id, { raw, pw });
   const inner = {};
   for (const [k, v] of Object.entries(o)) if (!['id', 'privTo', 'privAll', 'privEx', 'treeId', '_del', '_by'].includes(k)) inner[k] = v;
-  const ct = await FSC.seal(await FSC.aesKey(raw), FSC.TE.encode(JSON.stringify(inner)), 'p|' + id);
-  const out = { k: KIND_CODE[kind], treeId: o.treeId, privTo: o.privTo, pw, pc: FSC.b64u(ct), createdByCred: o.createdByCred || '', updatedAt: o.updatedAt || 0, bl: privBlobs(o) };
+  const z = zipOn(), plain = FSC.TE.encode(JSON.stringify(inner));
+  const ct = await FSC.seal(await FSC.aesKey(raw), z ? await FSC.packZ(plain) : plain, (z ? 'pz|' : 'p|') + id);
+  const out = { k: KIND_CODE[kind], treeId: o.treeId, privTo: o.privTo, pw, pc: FSC.b64u(ct), ...(z ? { pz: 1 } : {}), createdByCred: o.createdByCred || '', updatedAt: o.updatedAt || 0, bl: privBlobs(o) };
   if (o.privAll) { out.privAll = true; out.privEx = o.privEx || []; }
   if (o._del) { out._del = o._del; out._by = o._by || ''; }
   return out;
@@ -3918,7 +4020,8 @@ async function openPriv(id, o) {
   if (!box || (own && !S.priv)) return null;
   try {
     const raw = await FSC.openFrom(own ? S.priv : S.recPriv, box, 'pk|' + id);
-    const inner = JSON.parse(FSC.TD.decode(await FSC.unseal(await FSC.aesKey(raw), FSC.unb64u(o.pc), 'p|' + id)));
+    const pb = await FSC.unseal(await FSC.aesKey(raw), FSC.unb64u(o.pc), (o.pz ? 'pz|' : 'p|') + id);
+    const inner = JSON.parse(FSC.TD.decode(o.pz ? FSC.unpackZ(pb) : pb));
     PRIV.set(id, { raw, pw: o.pw });
     const r = Object.assign(inner, { id, treeId: o.treeId, privTo: Array.isArray(o.privTo) ? o.privTo : [] });
     if (o.privAll) { r.privAll = true; r.privEx = o.privEx || []; }
@@ -12104,6 +12207,7 @@ function bindLookSettings(box) {
       <div class="field" style="margin-top:4px"><span class="lbl">Hell oder dunkel</span>
         <div class="segctl seg3" role="group" data-lookmode>${[['auto', 'Wie das Handy'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([v, t]) => `<button type="button" data-look="${v}" aria-pressed="${m === v}">${t}</button>`).join('')}</div></div>`;
   };
+  box._paint = paint;   /* nach dem Sprachwechsel neu zeichnen */
   box.addEventListener('click', e => {
     const b = e.target.closest('[data-pal],[data-look],[data-appstyle]'); if (!b) return;
     if (b.dataset.appstyle) { setAppStyle(b.dataset.appstyle); paint(); return; }
@@ -18289,11 +18393,12 @@ function perfSetMount(el) {
         <p class="gl-note">${liteAuto() ? wkL('Dieses Handy ist eher langsam: «Automatisch» heisst hier An.', 'Ky telefon është më i ngadalshëm: «Automatikisht» këtu do të thotë Ndezur.', 'This phone is rather slow: «Automatic» means On here.') : wkL('Dieses Handy ist schnell genug: «Automatisch» heisst hier Aus.', 'Ky telefon është mjaft i shpejtë: «Automatikisht» këtu do të thotë Fikur.', 'This phone is fast enough: «Automatic» means Off here.')} ${wkL('Der Sparmodus schaltet Animationen ab, zeigt Fotos zuerst klein und zeichnet die Bäume ruhiger.', 'Modi i kursimit i fik animacionet, i shfaq fotot fillimisht të vogla dhe i vizaton trungjet më qetë.', 'Saver mode turns off animations, shows photos small first and draws the trees more calmly.')}</p></div>
       <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Speicher auf diesem Gerät', 'Hapësira në këtë pajisje', 'Storage on this device')}</span>
         <div class="store-row"><span data-store>…</span><button type="button" class="mini-btn" data-freestore>${wkL('Platz freigeben', 'Liro hapësirë', 'Free up space')}</button></div>
-        <p class="gl-note">${wkL('«Platz freigeben» löscht die gespeicherten Bilder auf diesem Gerät; sie werden bei Bedarf neu geladen. Die Angaben bleiben.', '«Liro hapësirë» i fshin fotot e ruajtura në këtë pajisje; ato ngarkohen sërish kur duhen. Të dhënat mbesin.', '«Free up space» deletes the stored pictures on this device; they are loaded again when needed. The details stay.')}</p></div>`;
+        <p class="gl-note">${wkL('«Platz freigeben» löscht die gespeicherten Bilder auf diesem Gerät; sie werden bei Bedarf neu geladen. Die Angaben bleiben.', '«Liro hapësirë» i fshin fotot e ruajtura në këtë pajisje; ato ngarkohen sërish kur duhen. Të dhënat mbesin.', '«Free up space» deletes the stored pictures on this device; they are loaded again when needed. The details stay.')}</p></div>${loadSetHtml()}${zipSetHtml()}`;
     try { navigator.storage.estimate().then(r => { const s = el.querySelector('[data-store]'); if (s) s.textContent = wkL(`Der Stammbaum braucht hier etwa ${fmtMB(r.usage || 0)}.`, `Trungu zë këtu rreth ${fmtMB(r.usage || 0)}.`, `The family tree uses about ${fmtMB(r.usage || 0)} here.`); }).catch(() => {}); } catch (e) { const s = el.querySelector('[data-store]'); if (s) s.textContent = ''; }
   };
   el.addEventListener('click', e => {
-    const b = e.target.closest('[data-pnet],[data-lite],[data-freestore]'); if (!b) return;
+    const b = e.target.closest('[data-pnet],[data-lite],[data-freestore],[data-zipforce]'); if (!b) return;
+    if (b.dataset.zipforce !== undefined) return act(async () => { if (await zipForce()) draw(); });
     if (b.dataset.pnet) { LS.set('photoNet', b.dataset.pnet); draw(); return; }
     if (b.dataset.lite) { LS.set('lite', b.dataset.lite); applyLite(); draw(); toast(wkL('Gespeichert', 'U ruajt', 'Saved')); return; }
     act(async () => {
@@ -20364,6 +20469,181 @@ function wxParse(j) {
 const WX_API = 'https://api.open-meteo.com/v1/forecast';
 function wxUrl(la, lo, n) { return `${WX_API}?latitude=${(+la).toFixed(2)}&longitude=${(+lo).toFixed(2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=${n || 16}`; }
 
+/* ---------- Einträge komprimiert speichern (Vorschlag 223) ----------
+ * Einträge werden vor dem Verschlüsseln komprimiert und auf Grössenstufen aufgefüllt (siehe crypto.js, encZ).
+ * Lesen können das alle Geräte mit dieser Version. Geschrieben wird komprimiert erst, wenn alle Geräte der Familie,
+ * die in den letzten 45 Tagen offen waren, es lesen können (auch die Android-App im Hintergrund). Jedes Gerät meldet
+ * das verschlüsselt in seinen Zugangsangaben; ein Admin-Gerät schaltet es dann für alle ein (Merkmal «zipAt» im
+ * Stammbaum) und schreibt die bisherigen Einträge im Hintergrund neu.
+ */
+const ZIP = { raw: new Set(), sz: new Map(), n: 0, bytes: 0, zn: 0, wait: null, busy: false, done: 0, todo: 0 };
+function zipOn() { for (const t of G.trees.values()) if (t && t.zipAt) return true; return false; }
+function zipNote(rows) {
+  ZIP.raw = new Set(); ZIP.sz = new Map(); ZIP.n = rows.length; ZIP.bytes = 0; ZIP.zn = 0;
+  for (const [id, x] of rows) { const b = (id || '').length + (x || '').length + 6; ZIP.bytes += b; if (FSC.isZ(x)) ZIP.zn++; else { ZIP.raw.add(id); ZIP.sz.set(id, b); } }
+}
+function zipSaved() { try { return JSON.parse(LS.get('zipSaved') || 'null'); } catch (e) { return null; } }
+function zipFmt(b) { return !b ? '0 KB' : b < 1e3 ? '<1 KB' : b < 1e6 ? Math.round(b / 1e3) + ' KB' : (b / 1e6).toFixed(1).replace('.', ',') + ' MB'; }
+/* Was dieses Gerät kann: Die Oberfläche liest es immer; die Android-App im Hintergrund erst ab der neuen Version */
+function zipCap() { if (!IN_APP) return 'z1'; try { return NATIVE && typeof NATIVE.entryZip === 'function' && NATIVE.entryZip() ? 'z1' : 'old'; } catch (e) { return 'old'; } }
+function zipApk() { try { return IN_APP && NATIVE && typeof NATIVE.appVersion === 'function' ? String(NATIVE.appVersion() || '') : ''; } catch (e) { return ''; } }
+async function zipReport() {
+  if (!S.me || S.offline) return;
+  const m = S.me.meta || {}, zc = zipCap(), apk = zipApk();
+  if (m.zc === zc && (m.apk || '') === apk) return;
+  const meta = Object.assign({}, m, { zc, apk });
+  await api('apiSetMyMeta', await FSC.encMeta(S.me.id, meta));
+  S.me.meta = meta;
+}
+function zipSeen(l) { const t = l ? Date.parse(String(l).replace(' ', 'T')) : NaN; return isFinite(t) ? t : 0; }
+/* Geräte, die komprimierte Einträge noch nicht lesen können (nur für Admins sichtbar) */
+function zipWaiting(creds) {
+  const now = Date.now(), out = [];
+  for (const c of creds || []) {
+    if (c.s !== 'dev') continue;
+    const self = S.me && c.id === S.me.id;
+    const seen = self ? now : zipSeen(c.l); if (!seen || now - seen > 45 * 864e5) continue;
+    const m = self ? Object.assign({}, c.meta || {}, { zc: zipCap(), apk: zipApk() }) : (c.meta || {});
+    if (m.zc === 'z1') continue;
+    out.push({ id: c.id, name: m.name || c.name || '', apk: m.apk || '', why: m.zc === 'old' ? 'apk' : 'open', seen });
+  }
+  return out;
+}
+function zipEnable() {
+  const at = Date.now();
+  for (const t of [...G.trees.values()]) if (!t.zipAt) put('trees', Object.assign({}, t, { zipAt: at }));
+  changed();
+}
+async function zipAdminCheck() {
+  if (!S.isAdmin || !S.canWrite || S.offline) return;
+  const creds = await loadCreds();
+  ZIP.wait = zipWaiting(creds);
+  if (!zipOn() && !ZIP.wait.length && G.trees.size) zipEnable();
+}
+/* Bisherige Einträge im Hintergrund komprimiert neu schreiben. Was andere inzwischen geändert haben, wird ausgelassen. */
+function zipEntry(id) {
+  for (const k of KINDS) { const o = G[k].get(id); if (o) return { kind: k, o }; }
+  if (TRASH.has(id)) return TRASH.get(id);
+  if (typeof LOCKED !== 'undefined' && LOCKED.has(id)) return LOCKED.get(id);
+  return null;
+}
+async function zipMigrate() {
+  if (!S.isAdmin || !S.canWrite || S.offline || !zipOn() || ZIP.busy || !ZIP.raw.size) return;
+  ZIP.busy = true; ZIP.done = 0; ZIP.todo = ZIP.raw.size;
+  let before = 0, after = 0;
+  try {
+    let t0 = (await api('apiNews', 0)).now;
+    const ids = [...ZIP.raw];
+    for (let i = 0; i < ids.length; i += 120) {
+      if (S.offline || !zipOn()) break;
+      const arr = [];
+      for (const id of ids.slice(i, i + 120)) {
+        if (Q.put.has(id) || Q.del.has(id)) { ZIP.raw.delete(id); if (Q.put.has(id)) ZIP.zn++; continue; }   /* wird ohnehin gleich komprimiert gespeichert */
+        const e = zipEntry(id); if (!e) { ZIP.raw.delete(id); continue; }
+        try { arr.push(await encryptEntry(e.kind, e.o)); } catch (err) { ZIP.raw.delete(id); }
+      }
+      const nw = await api('apiNews', t0);
+      if ((nw.e || []).length >= 300) break;               /* gerade viel los: später nochmals */
+      const other = new Set((nw.e || []).map(r => r[0]));
+      const put = arr.filter(([id]) => !other.has(id));
+      if (put.length) {
+        const r = await api('apiCommit', { put, del: [] });
+        t0 = r && r.at ? r.at : nw.now;
+      } else t0 = nw.now;
+      for (const [id, x] of put) { before += ZIP.sz.get(id) || 0; ZIP.raw.delete(id); after += id.length + x.length + 6; ZIP.zn++; ZIP.done++; }
+      other.forEach(id => ZIP.raw.delete(id));
+      await new Promise(r => setTimeout(r, 400));
+    }
+  } finally {
+    ZIP.busy = false;
+    if (ZIP.done) {
+      const st = zipSaved() || {};
+      LS.set('zipSaved', JSON.stringify({ before: (st.before || 0) + before, after: (st.after || 0) + after, at: Date.now() }));
+    }
+  }
+}
+async function zipAfterLoad() {
+  if (!S.me || S.offline) return;
+  await zipReport();
+  if (S.isAdmin && S.canWrite) { await zipAdminCheck(); await zipMigrate(); }
+}
+/* Einstellungen → Sprache & Darstellung → Daten und Tempo */
+function zipSetHtml() {
+  const on = zipOn(), w = ZIP.wait;
+  const head = `<span class="lbl">${wkL('Einträge komprimiert speichern', 'Hyrjet të ngjeshura', 'Store entries compressed')}</span>`;
+  let txt;
+  if (on) {
+    const sv = zipSaved();
+    txt = wkL(`An. Angaben werden vor dem Verschlüsseln komprimiert und auf Grössenstufen aufgefüllt. ${ZIP.zn} von ${ZIP.n} Einträgen sind schon komprimiert (zusammen ${zipFmt(ZIP.bytes)} beim letzten Laden).`,
+      `Ndezur. Të dhënat ngjeshen para kodimit dhe mbushen deri në shkallë madhësie. ${ZIP.zn} nga ${ZIP.n} hyrje janë ngjeshur (gjithsej ${zipFmt(ZIP.bytes)} në ngarkimin e fundit).`,
+      `On. Entries are compressed before encryption and padded to size steps. ${ZIP.zn} of ${ZIP.n} entries are compressed (${zipFmt(ZIP.bytes)} in total at the last load).`);
+    if (sv && sv.before && sv.after) txt += ' ' + wkL(`Beim Umstellen: ${zipFmt(sv.before)} → ${zipFmt(sv.after)} (−${Math.max(0, Math.round(100 - 100 * sv.after / sv.before))} %).`, `Gjatë kalimit: ${zipFmt(sv.before)} → ${zipFmt(sv.after)} (−${Math.max(0, Math.round(100 - 100 * sv.after / sv.before))} %).`, `When switching: ${zipFmt(sv.before)} → ${zipFmt(sv.after)} (−${Math.max(0, Math.round(100 - 100 * sv.after / sv.before))} %).`);
+    if (ZIP.busy) txt += ' ' + wkL(`Wird gerade umgestellt: ${ZIP.done} von ${ZIP.todo}.`, `Po kalohet: ${ZIP.done} nga ${ZIP.todo}.`, `Switching now: ${ZIP.done} of ${ZIP.todo}.`);
+    else if (ZIP.raw.size && S.isAdmin) txt += ' ' + wkL('Der Rest folgt im Hintergrund.', 'Pjesa tjetër vjen në sfond.', 'The rest follows in the background.');
+  } else if (S.isAdmin && w && w.length) {
+    txt = wkL('Noch aus. Es schaltet sich von selbst ein, sobald alle Geräte der Familie es lesen können. Es fehlen noch:', 'Ende fikur. Ndizet vetë, sapo të gjitha pajisjet e familjes ta lexojnë. Mungojnë ende:', 'Still off. It turns on by itself as soon as every device in the family can read it. Still waiting for:');
+  } else {
+    txt = wkL('Noch aus. Es schaltet sich von selbst ein, sobald alle Geräte der Familie die neue Version haben.', 'Ende fikur. Ndizet vetë, sapo të gjitha pajisjet e familjes ta kenë versionin e ri.', 'Still off. It turns on by itself once every device in the family has the new version.');
+  }
+  const list = !on && S.isAdmin && w && w.length ? `<ul class="zip-wait">${w.map(x => `<li><b translate="no">${esc(x.name || wkL('Gerät', 'Pajisje', 'Device'))}</b> · ${esc(x.why === 'apk' ? wkL(`Android-App ${x.apk || 'alt'} – bitte aktualisieren`, `Aplikacioni Android ${x.apk || 'i vjetër'} – ju lutem përditësoni`, `Android app ${x.apk || 'old'} – please update`) : wkL('seit dem Update noch nicht geöffnet', 'ende i pahapur pas përditësimit', 'not opened since the update'))}</li>`).join('')}</ul>
+    <button type="button" class="mini-btn" data-zipforce>${wkL('Trotzdem jetzt einschalten', 'Ndize gjithsesi tani', 'Turn on anyway')}</button>` : '';
+  return `<div class="field zip-field" style="margin-top:16px">${head}<p class="gl-note" data-ziptxt>${esc(txt)}</p>${list}</div>`;
+}
+async function zipForce() {
+  const w = ZIP.wait || [];
+  const ok = await confirmDialog({
+    title: wkL('Jetzt komprimiert speichern?', 'Të ruhen tani të ngjeshura?', 'Store compressed now?'),
+    text: wkL(`Auf ${w.length === 1 ? 'diesem Gerät' : 'diesen Geräten'} fehlen dann im Hintergrund Geburtstags-Erinnerungen und Mitteilungen, bis die Android-App aktualisiert ist. In der App selbst ist alles da.`, `Në ${w.length === 1 ? 'këtë pajisje' : 'këto pajisje'} mungojnë atëherë kujtesat e ditëlindjeve dhe njoftimet në sfond, derisa të përditësohet aplikacioni Android. Brenda aplikacionit gjithçka është aty.`, `On ${w.length === 1 ? 'that device' : 'those devices'}, background birthday reminders and notifications will be missing until the Android app is updated. Everything is there inside the app.`),
+    ok: wkL('Einschalten', 'Ndize', 'Turn on'),
+  });
+  if (!ok || ok === '__cancel') return false;
+  zipEnable(); await flush(); zipMigrate().catch(e => console.warn(e));
+  toast(wkL('Komprimiert speichern ist an', 'Ruajtja e ngjeshur është ndezur', 'Compressed storage is on'));
+  return true;
+}
+
+/* ---------- Nur Neues laden (Vorschlag 221, braucht Google-Code Version 8) ----------
+ * Das Gerät behält die verschlüsselten Einträge vom letzten Laden (wie bisher für «ohne Internet»). Beim Öffnen fragt es
+ * nur, was seit damals geschrieben wurde (mit 90 Sekunden Überlappung; der Server setzt die Zeit erst unter der Schreibsperre), und prüft Anzahl und Prüfsumme aller IDs.
+ * Stimmt etwas nicht (Löschungen, zurückgeholte Sicherung, neuer Schlüssel), lädt es wie bisher alles.
+ */
+const LOADST = { mode: '', got: 0, total: 0, at: 0 };
+async function idsHash(ids) {
+  const h = new Uint8Array(await crypto.subtle.digest('SHA-256', FSC.TE.encode([...ids].sort().join('\n'))));
+  return [...h.subarray(0, 12)].map(b => b.toString(16).padStart(2, '0')).join('');
+}
+function rowsBytes(rows) { let n = 0; for (const [id, x] of rows) n += (id || '').length + (x || '').length + 6; return n; }
+async function loadDelta() {
+  let prev = null;
+  try { prev = await idb.get(cacheKey('load')); } catch (e) { prev = null; }
+  const ok = prev && prev.now && Array.isArray(prev.e) && prev.me && prev.me.s === 'dev' && !LS.get('fullLoad');
+  if (ok) {
+    const d = await api('apiLoad', prev.now - 90e3, prev.ep || '0');
+    if (d && d.delta && Array.isArray(d.e)) {
+      const m = new Map(prev.e);
+      for (const [id, x] of d.e) m.set(id, x);
+      if (m.size === d.n && await idsHash(m.keys()) === d.h) {
+        const got = rowsBytes(d.e);
+        d.e = [...m];
+        Object.assign(LOADST, { mode: 'delta', got, total: rowsBytes(d.e), at: Date.now() });
+        return d;
+      }
+    } else if (d && !d.delta) { Object.assign(LOADST, { mode: 'full', got: rowsBytes(d.e || []), total: rowsBytes(d.e || []), at: Date.now() }); return d; }
+  }
+  const d = await api('apiLoad');
+  if (d && Array.isArray(d.e)) Object.assign(LOADST, { mode: 'full', got: rowsBytes(d.e), total: rowsBytes(d.e), at: Date.now() });
+  return d;
+}
+function loadSetHtml() {
+  if (!LOADST.mode) return '';
+  const v = S.serverV || 0;
+  let t;
+  if (LOADST.mode === 'delta') t = wkL(`Beim Öffnen wird nur Neues geladen: zuletzt ${zipFmt(LOADST.got)} statt ${zipFmt(LOADST.total)}.`, `Në hapje ngarkohet veç e reja: herën e fundit ${zipFmt(LOADST.got)} në vend të ${zipFmt(LOADST.total)}.`, `Only new data is loaded when opening: last time ${zipFmt(LOADST.got)} instead of ${zipFmt(LOADST.total)}.`);
+  else if (v && v < 8) t = wkL(`Beim Öffnen wird alles geladen (${zipFmt(LOADST.total)}). Mit dem Google-Code Version 8 kommt nur das Neue.`, `Në hapje ngarkohet krejt (${zipFmt(LOADST.total)}). Me kodin e Google versioni 8 vjen veç e reja.`, `Everything is loaded when opening (${zipFmt(LOADST.total)}). With Google code version 8 only new data comes.`);
+  else t = wkL(`Diesmal wurde alles geladen (${zipFmt(LOADST.total)}). Ab dem nächsten Öffnen kommt nur das Neue.`, `Këtë herë u ngarkua krejt (${zipFmt(LOADST.total)}). Nga hapja e ardhshme vjen veç e reja.`, `Everything was loaded this time (${zipFmt(LOADST.total)}). From the next opening only new data comes.`);
+  return `<div class="field" style="margin-top:16px"><span class="lbl">${wkL('Beim Öffnen laden', 'Ngarkimi në hapje', 'Loading when opening')}</span><p class="gl-note" data-loadtxt>${esc(t)}</p></div>`;
+}
+
 
 /* ---------- Konstanten & Icons ---------- */
 let NODE_W = 96, NODE_H = 124, GAP_X = 20, PARTNER_GAP = 14, GAP_Y = 64, AV_R = 31, AV_CY = 4 + 31, NODE_EDGE = 82;
@@ -21025,7 +21305,7 @@ function openGlossary() {
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.ff) { LS.set('fontFam', b.dataset.ff); applyFontFam(); paint(); return; }
     if (b.dataset.aicon) { setAppIcon(b.dataset.aicon); paint(); const h = L.el.querySelector('[data-aihint]'); h.hidden = false; h.textContent = T(appIconHint()); return; }
-    if (b.dataset.ui) { setUiLang(b.dataset.ui); paint(); perfSetMount(L.el.querySelector('[data-perfset]')); uiSetMount(L.el.querySelector('[data-uiset]')); return; }
+    if (b.dataset.ui) { setUiLang(b.dataset.ui); paint(); perfSetMount(L.el.querySelector('[data-perfset]')); uiSetMount(L.el.querySelector('[data-uiset]')); const lb = L.el.querySelector('[data-lookset]'); if (lb && lb._paint) lb._paint(); return; }
     if (b.dataset.font !== undefined) { LS.set('fontScale', b.dataset.font); applyFont(); paint(); scheduleRender(); return; }
     LS.set('lang', b.dataset.lang); paint(); scheduleRender();
   });
@@ -21168,8 +21448,9 @@ function trash(kind, id, extra) {
 function entryFor(id, kind) { return G[kind].get(id) || (TRASH.has(id) ? TRASH.get(id).o : null); }
 function remove(kind, id) { G[kind].delete(id); Q.put.delete(id); Q.del.add(id); }
 async function encryptEntry(kind, o) {
-  if (isPriv(o) && PRIV_KINDS.has(kind) && !o.pc) return [o.id, await FSC.enc(o.id, await sealPriv(kind, o))];
-  const { id, ...rest } = o; return [id, await FSC.enc(id, Object.assign({ k: KIND_CODE[kind] }, rest))];
+  const enc = zipOn() ? FSC.encZ : FSC.enc;
+  if (isPriv(o) && PRIV_KINDS.has(kind) && !o.pc) return [o.id, await enc(o.id, await sealPriv(kind, o))];
+  const { id, ...rest } = o; return [id, await enc(id, Object.assign({ k: KIND_CODE[kind] }, rest))];
 }
 async function commitEntries(putArr, dels) {
   for (let i = 0; i < Math.max(putArr.length, 1); i += 150) {
@@ -25900,7 +26181,7 @@ async function load(initial) {
     if (!sess) { await resolveAccess(); return; }
     S.auth = await FSC.authOf(sess.secret);
     let d, cached = false;
-    try { d = await api('apiLoad'); }
+    try { d = await loadDelta(); }
     catch (e) {
       if (!isOffline(e)) throw e;
       d = await idb.get(cacheKey('load'));
@@ -25926,6 +26207,7 @@ async function load(initial) {
     const fresh = Object.fromEntries(KINDS.map(k => [k, new Map()]));
     TRASH.clear(); LOCKED.clear();
     let bad = 0;
+    zipNote(d.e || []);
     await Promise.all((d.e || []).map(async ([id, x]) => {
       try { const de = await decEntry(id, x); if (!de) return; const { kind, o } = de; if (o._del) TRASH.set(id, { kind, o }); else fresh[kind].set(id, o); }
       catch (e) { bad++; }
@@ -25955,6 +26237,7 @@ async function load(initial) {
     if (S.newsOnLoad) { const t = S.newsOnLoad; S.newsOnLoad = null; openNewsFromNative(t); }
     if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.go === 'haus') setTimeout(() => openChores(), 400); else { if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); } }
     setTimeout(() => choresSync().catch(e => console.warn(e)), 2500);
+    if (!cached) setTimeout(() => zipAfterLoad().catch(e => console.warn(e)), 6000);
     nsWatch();
     if (S.pairOnLoad) { const pc = S.pairOnLoad; S.pairOnLoad = null; setTimeout(() => openPairPhone(pc), 500); }
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
