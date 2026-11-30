@@ -8373,7 +8373,7 @@ async function choresSync() {
         rows.push({ t: e.at, b: FSC.b64(body) });
       } catch (err) { console.warn(err); }
     }
-    await api('apiRemindSet', s.id, s.rec.e, { d: s.rec.vk.d, x: s.rec.vk.x, y: s.rec.vk.y }, rows);
+    await api('apiRemindSet', s.id, s.rec.e, { d: s.rec.vk.d, x: s.rec.vk.x, y: s.rec.vk.y, s: pushSub() }, rows);
   }
   LS.set(mk, JSON.stringify({ sig, at: Date.now(), devs: devs.map(s => s.id) }));
 }
@@ -16398,7 +16398,8 @@ function pvEditCat(p, cat, a0) {
  * Wer etwas Neues hinzufügt, verschlüsselt die Mitteilung schon auf dem eigenen Gerät für jedes Empfängergerät
  * (RFC 8291). Das Skript reicht sie nur weiter; Apple, Google oder Mozilla stellen einen verschlossenen Umschlag zu.
  */
-const PUSH_SUB = 'https://cokakula.github.io/familienstammbaum-app/';
+/* Kontaktadresse im Absender-Kopf der Mitteilungen: die Adresse dieser Webversion */
+function pushSub() { return IS_WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : WEB_URL; }
 const PUSH_KINDS = ['people', 'photos', 'stories', 'posts', 'miles', 'recipes', 'docs', 'events', 'comments', 'hearts', 'greets'];
 const MILE_EN = { smile: 'First smile', tooth: 'First tooth', sit: 'Sits up alone', crawl: 'Crawling', steps: 'First steps', word: 'First word', kita: 'First day at nursery', school: 'First day at school', bike: 'Riding a bike', swim: 'Learned to swim' };
 function pushSupported() {
@@ -16599,7 +16600,7 @@ async function pushEncrypt(plain, uaPub, auth) {
 async function pushJwt(vk, aud) {
   const key = await crypto.subtle.importKey('jwk', { kty: 'EC', crv: 'P-256', d: vk.d, x: vk.x, y: vk.y, ext: true }, { name: 'ECDSA', namedCurve: 'P-256' }, false, ['sign']);
   const enc = o => FSC.b64u(FSC.TE.encode(JSON.stringify(o)));
-  const h = enc({ typ: 'JWT', alg: 'ES256' }), p = enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: PUSH_SUB });
+  const h = enc({ typ: 'JWT', alg: 'ES256' }), p = enc({ aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: pushSub() });
   const sig = new Uint8Array(await crypto.subtle.sign({ name: 'ECDSA', hash: 'SHA-256' }, key, FSC.TE.encode(h + '.' + p)));
   return h + '.' + p + '.' + FSC.b64u(sig);
 }
@@ -19498,7 +19499,7 @@ function apkRel() { try { const r = JSON.parse(LS.get('apkRel') || 'null'); retu
 
 let apkBusy = null;
 function apkFetch(force) {
-  if (devOS() !== 'android' || !IN_APP) return Promise.resolve(null);
+  if (devOS() !== 'android' || !IN_APP || !APK_API) return Promise.resolve(null);
   const r = apkRel();
   if (!force && r && Date.now() - (r.t || 0) < APK_CHECK_H * 36e5) return Promise.resolve(r);
   if (navigator.onLine === false) return Promise.resolve(r);
@@ -23301,7 +23302,7 @@ function openLink() { const ex = appLink(); return ex ? `${webBase()}?g=${encode
 function secretLink(kind, secret) { return `${openLink()}#${kind}=${secret}`; }
 function inviteText(link) {
   const t = curTree(); const n = t ? t.name : 'Familienstammbaum';
-  return `Du bist zum Familienstammbaum «${n}» eingeladen. Je ftuar në trungun familjar «${n}».\n\nÖffne den Link auf dem Handy oder Computer, auf dem du den Stammbaum benutzen möchtest. Tipp: danach im Browser «Zum Home-Bildschirm» bzw. «Zum Startbildschirm hinzufügen».\nAndroid, auf Wunsch als App mit Geburtstags-Erinnerungen: ${APK_URL} (dann den Link lange drücken → Teilen → Stammbaum)\n\nDein persönlicher Link (funktioniert nur einmal, bitte nicht weitergeben):\n${link}`;
+  return `Du bist zum Familienstammbaum «${n}» eingeladen. Je ftuar në trungun familjar «${n}».\n\nÖffne den Link auf dem Handy oder Computer, auf dem du den Stammbaum benutzen möchtest. Tipp: danach im Browser «Zum Home-Bildschirm» bzw. «Zum Startbildschirm hinzufügen».${APK_URL ? `\nAndroid, auf Wunsch als App mit Geburtstags-Erinnerungen: ${APK_URL} (dann den Link lange drücken → Teilen → Stammbaum)` : ''}\n\nDein persönlicher Link (funktioniert nur einmal, bitte nicht weitergeben):\n${link}`;
 }
 function memberInitials(name) { const parts = String(name || '?').trim().split(/[\s@.]+/); return ((parts[0] || '?')[0] + ((parts[1] || '')[0] || '')).toUpperCase(); }
 function fmtSeen(s) { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s || ''); return m ? `${m[3]}.${m[2]}.${m[1]}` : ''; }

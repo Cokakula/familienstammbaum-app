@@ -957,7 +957,8 @@ function apiRemindSet(a, dev, ep, vk, rows) {
     const old = rows_('R').filter(function (x) { return x.i === dev; }).map(function (x) { return x.id; });
     save_('R', [], old);
     if (!ep) { save_('V', [], [dev]); return { ok: true, n: 0 }; }
-    save_('V', [{ id: dev, c: me.id, e: ep, k: JSON.stringify({ d: vk.d, x: vk.x, y: vk.y }), t: String(now) }]);
+    const sub = /^https:\/\/[^\s"'<>]{4,200}$/.test(String(vk.s || '')) ? String(vk.s) : '';   /* Adresse der Webversion für den Absender-Kopf */
+    save_('V', [{ id: dev, c: me.id, e: ep, k: JSON.stringify(sub ? { d: vk.d, x: vk.x, y: vk.y, s: sub } : { d: vk.d, x: vk.x, y: vk.y }), t: String(now) }]);
     save_('R', rows.map(function (r, i) { return { id: dev + '_' + r.t.toString(36) + '_' + i, i: dev, c: me.id, t: String(r.t), b: r.b }; }));
   } finally { l.releaseLock(); }
   return { ok: true, n: rows.length };
@@ -1091,8 +1092,9 @@ function ecSign_(dB64u, msg) {
   }
   throw new Error('Signatur fehlgeschlagen.');
 }
+const PUSH_SUB_ = 'https://cokakula.github.io/familienstammbaum-app/';
 function vapidJwt_(k, aud) {
   const enc = function (o) { return b64u_(Utilities.newBlob(JSON.stringify(o)).getBytes()); };
-  const h = enc({ typ: 'JWT', alg: 'ES256' }), p = enc({ aud: aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: 'https://cokakula.github.io/familienstammbaum-app/' });
+  const h = enc({ typ: 'JWT', alg: 'ES256' }), p = enc({ aud: aud, exp: Math.floor(Date.now() / 1000) + 12 * 3600, sub: k.s || PUSH_SUB_ });
   return h + '.' + p + '.' + b64u_(ecSign_(k.d, h + '.' + p));
 }
