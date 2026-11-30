@@ -73,16 +73,18 @@ class MainActivity : AppCompatActivity() {
         /** Ist die App gerade im Vordergrund? Dann braucht es keine Mitteilung über Neues. */
         @Volatile var inFront = false
         const val ACTION_SETUP = "ch.familienstammbaum.app.SETUP"
-        /** Die App zeigt die Webversion an: immer derselbe Stand wie im Browser */
-        private const val WEB_HOST = "cokakula.github.io"
         private val PAIR_LINK = Regex("""#(?:[^#]*&)?pc=([A-Za-z0-9_-]{80,100})""")
-        private const val START_URL = "https://$WEB_HOST/familienstammbaum-app/"
         /** Nur einmal nach dem Update: bisherigen Zugang aus der früher eingebauten Oberfläche übernehmen */
         private const val ASSET_HOST = "appassets.androidplatform.net"
         private const val MIGRATE_URL = "https://$ASSET_HOST/assets/migrate.html"
         private const val RELOCK_AFTER_MS = 60_000L
         private val AUTH = BiometricManager.Authenticators.BIOMETRIC_WEAK or BiometricManager.Authenticators.DEVICE_CREDENTIAL
     }
+
+    /** Die App zeigt die eigene Webversion an; ihre Adresse kommt aus dem ersten eingefügten Link */
+    private val WEB_HOST: String get() = Prefs.webBase(this)?.let { Uri.parse(it).host } ?: "-"
+    private val WEB_PATH: String get() = Prefs.webBase(this)?.let { Uri.parse(it).path.orEmpty().trimEnd('/') } ?: "/-"
+    private val START_URL: String get() = Prefs.webBase(this) ?: "about:blank"
 
     private lateinit var web: WebView
     private lateinit var setup: View
@@ -392,7 +394,8 @@ class MainActivity : AppCompatActivity() {
         offline.visibility = View.GONE
         web.visibility = View.VISIBLE
         if (!reload && web.url != null) return
-        if (!Prefs.webMigrated(this)) {
+        if (Prefs.webBase(this) == null) { showSetup(); linkError.visibility = View.VISIBLE; return }
+        if (false && !Prefs.webMigrated(this)) {
             web.loadUrl(MIGRATE_URL)
             web.postDelayed({ if (!Prefs.webMigrated(this)) { Prefs.setWebMigrated(this); web.loadUrl(START_URL) } }, 4000)
         } else web.loadUrl(START_URL)
@@ -446,6 +449,10 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun useLink(link: String) {
+        if (Prefs.webBase(this) == null && Links.webBase(link) == null) {
+            Toast.makeText(this, "Bitte den Link deiner Webversion einfügen (https://….github.io/…/?g=…). Am Computer: Mitglieder & Zugriff → «Auf weiterem Gerät öffnen».", Toast.LENGTH_LONG).show()
+            showSetup(); linkError.visibility = View.VISIBLE; return
+        }
         Prefs.useLink(this, link)
         unlocked = true
         showWeb(true)
@@ -791,7 +798,7 @@ class MainActivity : AppCompatActivity() {
             override fun shouldOverrideUrlLoading(view: WebView, request: WebResourceRequest): Boolean {
                 val uri = request.url
                 val scheme = uri.scheme?.lowercase().orEmpty()
-                if (uri.host == WEB_HOST && uri.path.orEmpty().startsWith("/familienstammbaum-app")) return false
+                if (uri.host == WEB_HOST && uri.path.orEmpty().startsWith(WEB_PATH)) return false
                 if (uri.host == ASSET_HOST) return false
                 if (scheme == "blob" || scheme == "data" || scheme == "about" || scheme == "javascript") return false
                 openOutside(uri)

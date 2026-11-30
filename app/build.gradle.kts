@@ -10,7 +10,7 @@ android {
     compileSdk = 35
 
     defaultConfig {
-        applicationId = "ch.familienstammbaum.app"
+        applicationId = "ch.familienstammbaum.eigen"
         minSdk = 26
         targetSdk = 35
         versionCode = buildNumber
@@ -20,10 +20,10 @@ android {
     // Fester Schlüssel, damit neue Versionen über die alte installiert werden können
     signingConfigs {
         create("app") {
-            storeFile = file("app-signing.keystore")
-            storePassword = "familienstammbaum"
+            storeFile = file("eigen-signing.keystore")
+            storePassword = System.getenv("EIGEN_PW") ?: ""
             keyAlias = "stammbaum"
-            keyPassword = "familienstammbaum"
+            keyPassword = System.getenv("EIGEN_PW") ?: ""
             storeType = "pkcs12"
         }
     }

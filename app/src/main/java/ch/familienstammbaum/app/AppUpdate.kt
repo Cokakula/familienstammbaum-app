@@ -22,8 +22,8 @@ object AppUpdate {
     private const val CHANNEL = "updates"
     private const val ID = 0x0FD7
     private const val HOUR = 3_600_000L
-    private const val API = "https://api.github.com/repos/Cokakula/familienstammbaum-app/releases/latest"
-    const val APK = "https://github.com/Cokakula/familienstammbaum-app/releases/latest/download/Familienstammbaum.apk"
+    private const val API = ""
+    const val APK = ""
     private val VER = Regex("""^\d+(\.\d+){1,3}$""")
 
     fun installed(c: Context): String = try { c.packageManager.getPackageInfo(c.packageName, 0).versionName ?: "" } catch (e: Exception) { "" }
@@ -39,7 +39,7 @@ object AppUpdate {
     }
 
     /** Neueste veröffentlichte Version, z.B. «1.0.16», oder null */
-    fun latest(): String? = try {
+    fun latest(): String? = if (API.isEmpty()) null else try {
         val conn = URL(API).openConnection() as HttpURLConnection
         conn.connectTimeout = 15_000
         conn.readTimeout = 20_000

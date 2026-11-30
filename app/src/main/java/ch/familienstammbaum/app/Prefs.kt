@@ -35,10 +35,14 @@ object Prefs {
     fun clearReset(c: Context) { sp(c).edit().remove("reset").apply() }
 
     /** Neuer Link vom Benutzer: Adresse merken, Link für die Oberfläche bereitlegen */
+    /** Adresse der eigenen Webversion, aus dem ersten Link übernommen */
+    fun webBase(c: Context): String? = sp(c).getString("webBase", null)
+
     fun useLink(c: Context, link: String) {
         val base = Links.base(link) ?: return
         val changed = exec(c) != base
         val e = sp(c).edit().putString("exec", base).putString("pending", link)
+        Links.webBase(link)?.let { e.putString("webBase", it) }
         if (changed) e.putBoolean("reset", true).remove("session").remove("birthdays").remove("lastNotified").remove("newsCtx").remove("newsState").remove("photoDays")
         e.apply()
     }
@@ -158,6 +162,15 @@ object Links {
     private val SCRIPT_ID = Regex("""^[A-Za-z0-9_-]{10,}$""")
 
     fun extract(text: String): String? = (GAS.find(text) ?: WEB.find(text))?.value?.trimEnd('.', ',', ';', ')', '!')
+
+    /** Ordner der Webversion aus einem Link: https://name.github.io/stammbaum/?g=… → https://name.github.io/stammbaum/ */
+    fun webBase(link: String): String? {
+        val l = extract(link) ?: return null
+        if (l.startsWith("https://script.google.com/")) return null
+        val u = try { Uri.parse(l.substringBefore('#').substringBefore('?')) } catch (e: Exception) { null } ?: return null
+        val host = u.host ?: return null
+        return "https://" + host + (u.path ?: "/").substringBeforeLast('/') + "/"
+    }
 
     /** Nur die Adresse der Google-Web-App, ohne Parameter und ohne Geheimnis */
     fun base(link: String): String? {

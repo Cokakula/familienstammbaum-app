@@ -57,13 +57,6 @@
                 <category android:name="android.intent.category.BROWSABLE" />
                 <data android:scheme="https" android:host="script.google.com" android:pathPrefix="/macros/s/" />
             </intent-filter>
-            <!-- Links der Webversion (z. B. Link zu einer Person) mit der App öffnen -->
-            <intent-filter>
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" android:host="cokakula.github.io" android:pathPrefix="/familienstammbaum-app" />
-            </intent-filter>
         </activity>
 
         <!-- Wählbares Startsymbol: genau eines ist eingeschaltet -->
