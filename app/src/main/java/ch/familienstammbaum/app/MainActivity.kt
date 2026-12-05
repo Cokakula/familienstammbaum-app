@@ -36,6 +36,7 @@ import android.webkit.WebResourceRequest
 import android.webkit.WebResourceResponse
 import android.webkit.WebView
 import android.webkit.WebViewClient
+import android.speech.RecognizerIntent
 import android.webkit.JavascriptInterface
 import android.widget.Button
 import android.widget.EditText
@@ -201,6 +202,19 @@ class MainActivity : AppCompatActivity() {
     }
     private fun launchContactPick() {
         try { pickContactL.launch(null) } catch (e: ActivityNotFoundException) { contactResult(null, false) }
+    }
+    /* «Einfach sagen» und «Frag den Stammbaum»: Spracherkennung des Handys (WebView kennt keine eigene) */
+    private var listenId: String? = null
+    private val listenL = registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+        val id = listenId ?: return@registerForActivityResult
+        listenId = null
+        val txt = if (result.resultCode == RESULT_OK) result.data?.getStringArrayListExtra(RecognizerIntent.EXTRA_RESULTS)?.firstOrNull() else null
+        listenResult(id, txt)
+    }
+    private fun listenResult(id: String, txt: String?) {
+        if (!::web.isInitialized) return
+        val arg = if (txt == null) "null" else JSONObject.quote(txt)
+        web.evaluateJavascript("window.__srResult && window.__srResult(${JSONObject.quote(id)}, $arg, ${txt == null})", null)
     }
     private fun contactResult(json: String?, denied: Boolean) {
         if (!::web.isInitialized) return
@@ -640,6 +654,22 @@ class MainActivity : AppCompatActivity() {
                 if (ContextCompat.checkSelfPermission(this@MainActivity, Manifest.permission.READ_CONTACTS) == PackageManager.PERMISSION_GRANTED) launchContactPick()
                 else askContacts.launch(Manifest.permission.READ_CONTACTS)
             }
+        }
+        @JavascriptInterface fun listen(id: String, lang: String): String {
+            if (!ours()) return "none"
+            val i = Intent(RecognizerIntent.ACTION_RECOGNIZE_SPEECH).apply {
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_MODEL, RecognizerIntent.LANGUAGE_MODEL_FREE_FORM)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE, lang)
+                putExtra(RecognizerIntent.EXTRA_LANGUAGE_PREFERENCE, lang)
+                putExtra(RecognizerIntent.EXTRA_MAX_RESULTS, 1)
+            }
+            if (i.resolveActivity(packageManager) == null) return "none"
+            runOnUiThread {
+                listenId?.let { listenResult(it, null) }
+                listenId = id
+                try { listenL.launch(i) } catch (e: ActivityNotFoundException) { listenId = null; listenResult(id, null) }
+            }
+            return "ok"
         }
         /* Widget «Foto des Tages»: Bilder für die nächsten Tage */
         @JavascriptInterface fun savePhotoDays(json: String) { if (!ours()) return; PhotoWidget.save(this@MainActivity, json) }

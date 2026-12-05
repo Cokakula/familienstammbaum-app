@@ -3164,6 +3164,147 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .ns-ctl[hidden]{display:none}
 .ns-ctl .btn{color:#f1efe8;background:transparent;border:1px solid rgba(255,255,255,.28);min-height:44px}
 .layer.ns.night .ns-ctl .btn{color:#b5523f;border-color:#5a1f17}
+
+/* 273 Live-Vorschau im Formular */
+.fp-prev{margin:0 0 14px;padding:12px 10px 10px;border-radius:16px;background:var(--surface);border:1px solid var(--line)}
+.fp-tree{display:flex;flex-direction:column;align-items:center;gap:0}
+.fp-row{display:flex;justify-content:center;align-items:flex-start;gap:10px;flex-wrap:nowrap}
+.fp-line{width:2px;height:12px;background:var(--line);margin:2px auto}
+.fp-n{display:flex;flex-direction:column;align-items:center;gap:3px;width:62px;font-size:.72rem;line-height:1.15;color:var(--muted);text-align:center;overflow:hidden}
+.fp-n small{max-width:62px;font-size:.72rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fp-n.me small{color:var(--accent);font-weight:700}
+.fp-n.new small{color:var(--ink);font-weight:700}
+.fp-new{display:inline-flex;align-items:center;justify-content:center;width:var(--size,40px);height:var(--size,40px);border-radius:50%;border:2px dashed var(--accent);color:var(--accent);background:var(--accent-soft);font-weight:800;font-size:1rem;flex:0 0 auto}
+.fp-more{align-self:center;font-size:.78rem;color:var(--muted);padding:0 2px}
+.fp-heart{align-self:center;color:#d6456b;margin-top:-16px;display:flex}.fp-heart svg{width:18px;height:18px}
+.fp-label{display:flex;align-items:center;justify-content:center;gap:6px;margin:10px 2px 0;font-size:.86rem;text-align:center;color:var(--ink);font-weight:600}.fp-label svg{width:16px;height:16px;color:var(--accent);flex:0 0 auto}
+.fp-label b{color:var(--accent)}
+/* 260 Einfach sagen */
+.say-in{position:relative;margin:10px 0 8px}
+.say-in textarea{width:100%;min-height:92px;padding:12px 58px 12px 14px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:1rem;color:var(--ink);resize:vertical}
+.say-mic{position:absolute;right:8px;top:8px;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff}
+.say-mic svg{width:22px;height:22px}
+.say-mic.rec,.sa-mic.rec{animation:saPulse 1.1s ease-in-out infinite;background:#d6456b}
+@keyframes saPulse{0%,100%{box-shadow:0 0 0 0 rgba(214,69,107,.45)}50%{box-shadow:0 0 0 12px rgba(214,69,107,0)}}
+.sr-lang{margin:0 0 12px}
+.say-prev{min-height:8px;margin:6px 0 4px}
+.say-card{display:flex;gap:12px;align-items:flex-start;padding:12px;border-radius:16px;background:var(--accent-soft)}
+.say-m{min-width:0;flex:1}
+.say-n{font-weight:800;font-size:1.02rem;color:var(--ink)}
+.say-tag{display:inline-block;margin-left:6px;padding:1px 8px;border-radius:9px;background:var(--surface);color:var(--accent);font-size:.72rem;font-weight:700;vertical-align:2px}
+.say-r{margin-top:2px;color:var(--accent);font-weight:600;font-size:.9rem}
+.say-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.say-chips span{padding:4px 10px;border-radius:12px;background:var(--surface);font-size:.82rem;color:var(--ink)}
+.say-q p{margin:4px 2px 8px;font-weight:600}
+.hint.warn{color:#b3541e}
+.say-body .qa-ex .fchip{white-space:normal;text-align:left;height:auto;min-height:38px;padding:8px 14px;line-height:1.3}
+.say-bar{margin:0 0 14px}
+.say-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;background:var(--surface);border:1px solid var(--line);color:var(--accent);font-weight:700;text-align:left}
+.say-btn svg{width:22px;height:22px;flex:0 0 auto}
+.say-btn small{display:block;font-weight:500;color:var(--muted);font-size:.8rem;margin-top:2px}
+.say-btn > span{display:flex;flex-direction:column}
+/* 275 Fragen per Sprache */
+.sa-body{display:flex;flex-direction:column;align-items:center;text-align:center}
+.sa-mic{width:132px;height:132px;border-radius:50%;margin:18px auto 8px;display:flex;align-items:center;justify-content:center;background:var(--accent);color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.15)}
+.sa-mic svg{width:60px;height:60px}
+.sa-hint{font-size:1.15rem;font-weight:700;margin:4px 0 14px}
+.sa-body .sr-lang{width:100%;max-width:360px}
+.sa-q{font-size:1.1rem;color:var(--muted);margin:8px 0}
+.sa-a{width:100%;text-align:left;font-size:1.12rem;line-height:1.45}
+.sa-a .btn{margin-top:10px}
+.qa-mic svg{width:22px;height:22px}
+.qa-mic{flex:0 0 auto;width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;background:var(--accent-soft);color:var(--accent)}
+.qa-mic.rec{background:#d6456b;color:#fff;animation:saPulse 1.1s ease-in-out infinite}
+.qa-say{display:inline-flex;align-items:center;gap:6px;margin-top:8px;padding:6px 12px;border-radius:12px;background:var(--surface);border:1px solid var(--line);font-size:.85rem;font-weight:600;color:var(--accent)}
+.qa-say svg{width:18px;height:18px}
+.sim-ask{display:flex;align-items:center;gap:16px;width:100%;padding:16px;border-radius:20px;background:var(--accent);color:#fff;font-size:1.25rem;font-weight:800;text-align:left;margin:0 0 14px}
+.sim-ask svg{width:44px;height:44px;flex:0 0 auto}
+.sim-ask small{display:block;font-size:.9rem;font-weight:600;opacity:.9}
+
+/* 267 Fotostapel */
+.grid button.stk,.grid button.stk-in{position:relative}
+.grid .stk::before{content:'';position:absolute;inset:0;box-shadow:inset -7px -7px 0 -2px rgba(255,255,255,.75),inset -9px -9px 0 -2px rgba(0,0,0,.12);pointer-events:none;z-index:1}
+.stk-n{position:absolute;right:8px;bottom:8px;z-index:2;min-width:30px;height:24px;padding:0 7px;border-radius:12px;background:rgba(20,30,26,.78);color:#fff;font-size:.8rem;font-weight:800;display:flex;align-items:center;justify-content:center}
+.grid .stk-in{box-shadow:inset 0 0 0 3px var(--accent)}
+.grid .stk-in img{opacity:.97}
+.stk-best{position:absolute;left:6px;top:6px;padding:2px 8px;border-radius:10px;background:var(--accent);color:#fff;font-size:.7rem;font-weight:800}
+.grid .stk-close{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;background:var(--accent-soft);color:var(--accent);font-weight:700;font-size:.8rem}
+.grid .stk-close svg{width:22px;height:22px}
+.stk-row{margin-top:6px}
+.fchip.stk-tg.on{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+
+/* 268 Daumen-Leiste */
+.th-bar{position:fixed;bottom:calc(78px + env(safe-area-inset-bottom));right:14px;display:flex;gap:6px;padding:6px;border-radius:30px;background:color-mix(in srgb,var(--surface) 92%,transparent);box-shadow:0 6px 22px rgba(0,0,0,.18);border:1px solid var(--line);backdrop-filter:blur(8px)}
+.th-bar[data-hand="l"]{right:auto;left:14px}
+.th-bar button{width:48px;height:48px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:var(--ink);background:transparent}
+.th-bar button svg{width:22px;height:22px}
+.th-bar button.th-add{background:var(--accent);color:#fff}
+.th-bar button:active{transform:scale(.94)}
+body.th-on main>.view{padding-bottom:80px}
+
+/* 271 Foto besprechen */
+.phn-list{display:flex;flex-direction:column;gap:8px}
+.phn{display:flex;align-items:flex-start;gap:10px;padding:8px 10px;border-radius:14px;background:rgba(255,255,255,.08);color:#E6EEEA}
+.phn-play{flex:none;display:flex;align-items:center;gap:6px;height:38px;padding:0 12px;border-radius:19px;background:rgba(255,255,255,.14);color:#fff;font-weight:700;font-size:.85rem}
+.phn-play svg{width:18px;height:18px}.phn-play.playing{background:var(--accent)}
+.phn-ic{flex:none;width:38px;height:38px;display:grid;place-items:center;color:#B9C9C1}.phn-ic svg{width:20px;height:20px}
+.phn-m{flex:1;min-width:0}.phn-m p{margin:2px 0 2px;font-size:.92rem;line-height:1.35;white-space:pre-line}.phn-m small{color:#9FB2A9;font-size:.76rem}
+.phn .phn-del{flex:none;color:#9FB2A9;width:36px;height:36px}
+.lb-acts button.on .qi{background:rgba(120,200,170,.28)}
+.phn-body .phn-photo{width:100%;max-height:220px;aspect-ratio:4/3;border-radius:16px;overflow:hidden;background:var(--surface-2);margin:0 0 14px}
+.phn-photo img{width:100%;height:100%;object-fit:cover;display:block}
+.phn-sugg{margin-top:4px}
+.phn-chips{flex-wrap:wrap;white-space:normal}
+.phn-chips .fchip{display:inline-flex;align-items:center;gap:6px;opacity:.55;text-decoration:line-through}
+.phn-chips .fchip.on{opacity:1;text-decoration:none;background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+.phn-chips .fchip svg{width:16px;height:16px}
+
+/* 278 Fotos nach Inhalt suchen */
+.obj-search{position:relative;display:flex;align-items:center;margin:0 0 10px}
+.obj-search .search-ic{position:absolute;left:12px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}
+.obj-search .search-ic svg{width:20px;height:20px}
+.obj-search input{flex:1;min-width:0;height:46px;padding:0 44px 0 42px;border-radius:14px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:1rem;color:var(--ink)}
+.obj-search .icon-btn{position:absolute;right:2px;top:50%;transform:translateY(-50%)}
+.obj-res{margin:-2px 2px 10px;font-weight:700;color:var(--accent)}
+.obj-on{display:flex;align-items:center;gap:12px;width:100%;padding:10px 14px;margin:0 0 10px;border-radius:14px;background:var(--accent-soft);color:var(--accent);text-align:left}
+.obj-on svg{width:26px;height:26px;flex:0 0 auto}
+.obj-on small{display:block;color:var(--muted);font-weight:500;font-size:.8rem;margin-top:2px;line-height:1.35}
+.obj-prog{display:flex;align-items:center;gap:10px;margin:0 2px 10px;font-size:.84rem;color:var(--muted)}
+.obj-bar{flex:0 0 90px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}.obj-bar i{display:block;height:100%;background:var(--accent);border-radius:3px}
+.obj-chips{margin:0 0 10px;flex-wrap:wrap;white-space:normal}
+
+/* 270/276 Kamera */
+.cam-layer{background:#0d1210;color:#fff}
+.cam-top{flex:none;display:flex;align-items:center;justify-content:space-between;gap:8px;padding:calc(8px + env(safe-area-inset-top)) 10px 8px}
+.cam-top .icon-btn{color:#fff}.cam-top b{font-size:1.05rem}
+.cam-auto{height:34px;padding:0 14px;border-radius:17px;border:1px solid rgba(255,255,255,.35);color:#cfd9d4;font-weight:700;font-size:.85rem}
+.cam-auto.on{background:#2f8a6b;border-color:transparent;color:#fff}
+.cam-stage{position:relative;flex:1;min-height:0;overflow:hidden;background:#000}
+.cam-stage video{width:100%;height:100%;object-fit:contain;display:block}
+.cam-stage.cover video{object-fit:cover}
+.cam-stage.mirror video{transform:scaleX(-1)}
+.cam-ov{position:absolute;inset:0;pointer-events:none}
+.cam-ov svg polygon{fill:rgba(80,220,160,.16);stroke:#5be0a8;stroke-width:3;stroke-linejoin:round}
+.cam-hint{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);max-width:90%;padding:8px 14px;border-radius:18px;background:rgba(0,0,0,.6);font-weight:700;font-size:.9rem;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cam-hint:empty{display:none}
+.cam-stage.flash::after{content:'';position:absolute;inset:0;background:#fff;animation:camFlash .35s ease-out forwards;pointer-events:none}
+@keyframes camFlash{from{opacity:.85}to{opacity:0}}
+.alb-strip{flex:none;display:flex;gap:6px;overflow-x:auto;padding:8px 10px 0;min-height:8px}
+.alb-th{position:relative;flex:none;height:64px;border-radius:8px;overflow:hidden;background:#222}
+.alb-th img{height:64px;display:block}
+.alb-th span{position:absolute;right:2px;top:2px;width:20px;height:20px;border-radius:10px;background:rgba(0,0,0,.65);display:grid;place-items:center}
+.alb-th span svg{width:12px;height:12px}
+.cam-bot{flex:none;display:flex;align-items:center;gap:10px;padding:10px 12px calc(12px + env(safe-area-inset-bottom))}
+.alb-name{flex:1;min-width:0;height:44px;padding:0 12px;border-radius:12px;border:1px solid rgba(255,255,255,.25);background:rgba(255,255,255,.08);color:#fff;font:inherit}
+.alb-name::placeholder{color:#9fb2a9}
+.cam-shut{flex:none;width:64px;height:64px;border-radius:50%;background:#fff;box-shadow:0 0 0 4px #0d1210,0 0 0 7px rgba(255,255,255,.7)}
+.cam-shut:active{transform:scale(.93)}
+.cam-bot .btn{flex:none}
+.lv-box{position:absolute;border:3px solid rgba(255,255,255,.75);border-radius:14px}
+.lv-box.sure{border-color:#5be0a8}.lv-box.maybe{border-color:#f2c14e;border-style:dashed}
+.lv-tag{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);padding:5px 12px;border-radius:14px;background:rgba(10,20,16,.82);text-align:center;white-space:nowrap;line-height:1.2}
+.lv-tag b{display:block;font-size:1rem}.lv-tag small{display:block;font-size:.76rem;color:#b9d8cb}
+.cam-note{flex:none;margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:.8rem;color:#a9bab2;text-align:center}
 </style>
 </head>
 <body>
@@ -7199,6 +7340,21 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'sagen', d: '2026-12-05', ok: () => S.canWrite, ic: () => I.mic,
+    t: ['Einfach sagen', 'Thjesht thuaje', 'Just say it'],
+    x: ['Ein Satz statt eines Formulars: «Liri ist die Tochter von Arta, geboren 3.3.2024 in Prizren». Die App zeigt, was sie verstanden hat, und trägt nach deinem Okay ein. Auch gesprochen, auf Shqip, Deutsch oder Englisch.', 'Një fjali në vend të formularit: «Liri është vajza e Artës, lindi më 3.3.2024 në Prizren». Aplikacioni tregon çka kuptoi dhe e shënon pas pëlqimit tënd. Edhe me zë, shqip, gjermanisht ose anglisht.', 'One sentence instead of a form: «Liri is the daughter of Arta, born 3.3.2024 in Prizren». The app shows what it understood and saves after you confirm. Spoken too.'] },
+  { id: 'fotosuche', d: '2026-12-05', ok: () => S.photos.size >= 6, ic: () => I.search,
+    t: ['Fotos nach Inhalt suchen', 'Kërko fotot sipas përmbajtjes', 'Search photos by content'],
+    x: ['Unter Fotos oben «Meer», «Schnee», «Torte» oder «Auto» eingeben. Die Fotos werden nur auf diesem Gerät angeschaut, nichts geht an Google. Ähnliche Serienbilder liegen jetzt als Stapel, das schärfste vorne.', 'Te Fotot shkruaj lart «det», «borë», «tortë» ose «makinë». Fotot shikohen vetëm në këtë pajisje. Fotot e ngjashme tani rrinë në grumbull, më e mira përpara.', 'In Photos, type «sea», «snow», «cake» or «car». Photos are only analysed on this device. Similar burst shots are now stacked, the sharpest in front.'] },
+  { id: 'albumscan', d: '2026-12-05', ok: () => S.canWrite, ic: () => ICN.scan,
+    t: ['Album scannen', 'Skano albumin', 'Scan album'],
+    x: ['Ganze Albumseiten auf einmal: Die Kamera findet alle Fotos auf der Seite, schneidet sie gerade aus und löst selbst aus, wenn das Handy still hält. Umblättern, weiter.', 'Faqe të plota albumi: kamera i gjen të gjitha fotot, i pret drejt dhe fotografon vetë kur telefoni rri i qetë. Ktheje faqen, vazhdo.', 'Whole album pages at once: the camera finds every photo, crops it straight and captures by itself when you hold still.'] },
+  { id: 'besprechen', d: '2026-12-05', ok: () => S.canWrite && S.photos.size > 0, ic: () => I.mic,
+    t: ['Foto besprechen', 'Fol për foton', 'Talk about a photo'],
+    x: ['Im Foto «Besprechen»: eine Sprachnotiz aufnehmen oder sagen, wer darauf ist. Aus «Das ist Baba 1988 in Prizren» schlägt die App Person, Ort und Jahr vor.', 'Te fotoja «Fol»: regjistro një shënim me zë ose thuaj kush është aty. Nga «Ky është Baba më 1988 në Prizren» aplikacioni sugjeron personin, vendin dhe vitin.', 'In a photo tap «Talk»: record a voice note or say who is in it; the app suggests person, place and year.'] },
+  { id: 'livenamen', d: '2026-12-05', ok: () => S.photos.size >= 3, ic: () => ICN_FACE,
+    t: ['Wer ist das? Mit der Kamera', 'Kush është? Me kamerë', 'Who is that? With the camera'],
+    x: ['An der Hochzeit unsicher, wer wer ist? Kamera auf die Leute richten: Über den Gesichtern erscheinen Name und Verwandtschaft. Nur Anzeige, nichts wird gespeichert.', 'Në dasmë nuk e di kush është kush? Drejtoje kamerën: mbi fytyra shfaqen emri dhe farefisnia. Vetëm shfaqje, asgjë nuk ruhet.', 'Not sure who is who at the wedding? Point the camera: names and relations appear over faces. Display only, nothing saved.'] },
   { id: 'freunde', d: '2026-12-05', ic: () => ICN_FR,
     t: ['Freunde der Familie', 'Miqtë e familjes', 'Friends of the family'],
     x: ['Schulfreunde, Komshi, Mik i shpisë: mit Geburtstag und wie ihr euch kennt, auf Fotos markierbar, aber nicht im Stammbaum. Mit eigenem Zugang sehen sie nur, was ihr für Freunde freigebt.', 'Shokët e shkollës, komshinjtë, miku i shpisë: me ditëlindje dhe si njiheni, mund të shënohen në foto, por jo në trung. Me qasje të veçantë shohin veç atë që e ndani me miqtë.', 'School friends, neighbours, family friends: with birthdays and how you know each other, taggable in photos, but not in the tree. With their own access they only see what you share with friends.'] },
@@ -7322,6 +7478,11 @@ async function appNewsGo(id) {
     case 'parcels': return openParcels();
     case 'dna': return openDna();
     case 'freunde': return openFriends();
+    case 'sagen': return openSay();
+    case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
+    case 'albumscan': return openAlbumScan();
+    case 'besprechen': return setView('fotos');
+    case 'livenamen': return act(openLiveNames);
     case 'schaetze': return openTreasures();
     case 'gebfilm': return openBvideo();
     case 'gesichter': return openFaces();
@@ -7656,16 +7817,16 @@ function askAnsHtml(q, a, i) {
   const rows = (a.rows || []).map(r => { const p = P(r.id); return p ? `<button type="button" class="row qa-row" ${a.pick ? `data-pick="${p.id}" data-w="${esc(a.pick)}"` : `data-open="${p.id}"`}>${avatar(p, 40)}<span class="meta"><span class="t">${esc(fullName(p))}</span>${r.sub ? `<span class="s">${esc(r.sub)}</span>` : ''}</span></button>` : ''; }).join('');
   const acts = (a.acts || []).map(x => x.act === 'call' ? `<a class="btn sm" href="tel:${esc(String(x.tel).replace(/[^\d+]/g, ''))}">${I.phone || ''}<span>${esc(x.label)}</span></a>`
     : `<button type="button" class="btn sm" data-qa-act="${x.act}"${x.id ? ` data-id="${x.id}"` : ''}${x.q ? ` data-q="${esc(x.q)}"` : ''}><span>${esc(x.label)}</span></button>`).join('');
-  return `<div class="qa-item" data-qi="${i}"><div class="qa-q" translate="no">${esc(q)}</div><div class="card qa-a${a.none ? ' none' : ''}"><p>${a.text}</p>${rows ? `<div class="list qa-list">${rows}</div>` : ''}${acts ? `<div class="qa-acts">${acts}</div>` : ''}</div></div>`;
+  return `<div class="qa-item" data-qi="${i}"><div class="qa-q" translate="no">${esc(q)}</div><div class="card qa-a${a.none ? ' none' : ''}"><p>${a.text}</p>${rows ? `<div class="list qa-list">${rows}</div>` : ''}${acts ? `<div class="qa-acts">${acts}</div>` : ''}${a.text && typeof askSay === 'function' ? `<button type="button" class="qa-say" data-qa-say="${i}">${I.speak}<span>${esc(askL('Vorlesen', 'Lexoje', 'Read aloud'))}</span></button>` : ''}</div></div>`;
 }
 function openQuest(q0) {
   const L = mkLayer('layer', 'ask');
   const hist = [];
-  const run = (q, fix) => { q = String(q || '').trim(); if (!q) return; hist.unshift({ q, fix, a: askAnswer(q, fix) || { text: '', none: true } }); if (hist.length > 12) hist.pop(); draw(); const i = L.el.querySelector('#qa-in'); if (i) { i.value = ''; } };
+  const run = (q, fix, voice) => { q = String(q || '').trim(); if (!q) return; hist.unshift({ q, fix, a: askAnswer(q, fix) || { text: '', none: true } }); if (hist.length > 12) hist.pop(); draw(); const i = L.el.querySelector('#qa-in'); if (i) { i.value = ''; } if (voice && hist[0].a.text) askSay(hist[0].a.text); };
   const draw = () => {
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Frag den Stammbaum</h2></div>
       <div class="layer-body narrow">
-        <form class="qa-form" autocomplete="off"><input id="qa-in" type="search" enterkeyhint="send" placeholder="${esc(askL('Frage stellen …', 'Bëj një pyetje …', 'Ask a question …'))}" translate="no"><button type="submit" class="btn primary" aria-label="Fragen">${I.search}</button></form>
+        <form class="qa-form" autocomplete="off"><input id="qa-in" type="search" enterkeyhint="send" placeholder="${esc(askL('Frage stellen …', 'Bëj një pyetje …', 'Ask a question …'))}" translate="no"><button type="submit" class="btn primary" aria-label="Fragen">${I.search}</button>${srSupported() ? `<button type="button" class="qa-mic" data-act="qa-mic" aria-label="${esc(askL('Frage sprechen', 'Fol pyetjen', 'Speak the question'))}">${I.mic}</button>` : ''}</form>
         ${hist.map((h, i) => askAnsHtml(h.q, h.a, i)).join('')}
         <div class="qa-ex-h">${hist.length ? 'Weitere Fragen' : 'Zum Beispiel'}</div>
         <div class="chips-row qa-ex" translate="no">${askExamples().map(x => `<button type="button" class="fchip" data-qa="${esc(x)}">${esc(x)}</button>`).join('')}</div>
@@ -7674,7 +7835,9 @@ function openQuest(q0) {
   };
   L.el.addEventListener('submit', e => { e.preventDefault(); run(L.el.querySelector('#qa-in').value); });
   L.el.addEventListener('click', e => {
-    const c = e.target.closest('[data-act="close"]'); if (c) return closeLayer(L);
+    const c = e.target.closest('[data-act="close"]'); if (c) { stopSpeak(); return closeLayer(L); }
+    const sy = e.target.closest('[data-qa-say]'); if (sy) { const h = hist[+sy.dataset.qaSay]; if (h) askSay(h.a.text, 'qa-say-' + sy.dataset.qaSay); return; }
+    const mc = e.target.closest('[data-act="qa-mic"]'); if (mc) { if (mc.classList.contains('rec')) return; mc.classList.add('rec'); srListen().then(t => { mc.classList.remove('rec'); if (t) run(t, null, true); else toast(askL('Nichts verstanden. Nochmals versuchen.', 'Nuk u kuptua. Provo sërish.', 'Didn\'t catch that. Try again.')); }); return; }
     const x = e.target.closest('[data-qa]'); if (x) return run(x.dataset.qa);
     const pk = e.target.closest('[data-pick]'); if (pk) { const h = hist[+pk.closest('[data-qi]').dataset.qi]; hist.splice(hist.indexOf(h), 1); return run(h.q, Object.assign({}, h.fix, { [pk.dataset.w]: pk.dataset.pick })); }
     const o = e.target.closest('[data-open]'); if (o) return openPerson(o.dataset.open);
@@ -11236,6 +11399,62 @@ function nodeFxHtml(p, dup) {
   if (isNewPerson(p)) h += '<span class="nd-new">Neu</span><span class="nd-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
   if (bdayToday(p)) { const c = ['#F25C6E', '#4EA8DE', '#FFC93C', '#8ED081', '#B892FF'][hue(p) % 5]; h += `<span class="nd-balloon" aria-hidden="true"><svg viewBox="0 0 30 64"><path d="M15 33c-3 6 4 10 0 16s3 9 0 14" fill="none" stroke="#8A8F98" stroke-width="1.2"/><ellipse cx="15" cy="15" rx="12" ry="14.5" fill="${c}"/><path d="M15 29.5l-3 3.5h6z" fill="${c}"/><ellipse cx="10.5" cy="9.5" rx="2.6" ry="4.6" fill="#fff" opacity=".45" transform="rotate(-20 10.5 9.5)"/></svg></span>`; }
   return h;
+}
+
+/* ---------- 273 · Live-Vorschau im Formular ----------
+ * Beim Eintragen einer verwandten Person zeigt ein kleiner Baum oben, wo sie landet und wie sie für dich heisst.
+ * Gerechnet wird mit einer vorübergehenden Kopie der Personenliste (nichts wird gespeichert).
+ */
+const FP_ID = '__fp';
+function fpHypo(rel, st, fn) {
+  const a = S.people.get(rel.pid); if (!a) return null;
+  const saved = S.people, tmp = new Map(saved);
+  const v = { id: FP_ID, firstName: st.first || '', lastName: st.last || '', gender: st.gender || '', parentIds: (st.parentIds || []).filter(x => saved.has(x)).slice(0, 2), partnerIds: (st.partnerIds || []).filter(x => saved.has(x)) };
+  if (rel.kind === 'parent') { const pp = (a.parentIds || []).filter(x => saved.has(x)); if (pp.length < 2) tmp.set(a.id, Object.assign({}, a, { parentIds: [...pp, FP_ID] })); }
+  if (rel.kind === 'partner') { if (!v.partnerIds.includes(a.id)) v.partnerIds.push(a.id); tmp.set(a.id, Object.assign({}, a, { partnerIds: [...new Set([...(a.partnerIds || []), FP_ID])] })); }
+  tmp.set(FP_ID, v);
+  S.people = tmp;
+  try { return fn(v, tmp); } catch (e) { console.warn(e); return null; } finally { S.people = saved; }
+}
+function fpNode(p, opt) {
+  const isNew = p && p.id === FP_ID;
+  const nm = isNew ? (p.firstName || wkL('Neu', 'E re', 'New')) : callName(p);
+  const av = isNew ? `<span class="av fp-new" style="--size:36px">${esc((p.firstName || '?').slice(0, 1).toUpperCase())}</span>` : avatar(p, 36);
+  return `<span class="fp-n${isNew ? ' new' : ''}${opt && opt.me ? ' me' : ''}">${av}<small translate="no">${esc(nm)}</small></span>`;
+}
+function fpRender(rel, st) {
+  return fpHypo(rel, st, (v, tmp) => {
+    const a = tmp.get(rel.pid), me = refId();
+    const sib = x => siblingsOf(x).filter(s => s.id !== FP_ID);
+    const more = (arr, n) => arr.length > n ? `<span class="fp-more">+${arr.length - n}</span>` : '';
+    let top = [], bot = [], heart = false;
+    if (rel.kind === 'child') { top = v.parentIds.map(P).filter(Boolean); const kids = childrenOf(a.id).filter(c => c.id !== FP_ID); bot = [...kids.slice(0, 3), v]; bot.more = more(kids, 3); }
+    else if (rel.kind === 'sibling') { top = v.parentIds.map(P).filter(Boolean); const s = sib(a); bot = [a, ...s.slice(0, 2), v]; bot.more = more(s, 2); }
+    else if (rel.kind === 'parent') { top = (a.parentIds || []).map(id => tmp.get(id)).filter(Boolean); const s = sib(a); bot = [a, ...s.slice(0, 2)]; bot.more = more(s, 2); }
+    else if (rel.kind === 'partner') { top = [a, v]; heart = true; }
+    const row = (list, extra) => `<div class="fp-row">${list.map((p, i) => (heart && i === 1 ? `<span class="fp-heart">${I.heart}</span>` : '') + fpNode(p, { me: p.id === me })).join('')}${extra || ''}</div>`;
+    const r = me && me !== FP_ID ? relation(me, FP_ID) : null;
+    const meP = me && P(me);
+    const words = r ? [...new Set([r.de, r.sq && r.sq !== r.de ? r.sq : ''].filter(Boolean))] : [];
+    const who = v.firstName || wkL('Die neue Person', 'Personi i ri', 'The new person');
+    const line = r ? (me === myPersonId() ? wkL(`${who} ist für dich: ${words.join(' · ')}`, `${who} është për ty: ${words.join(' · ')}`, `${who} is your ${words.join(' · ')}`) : wkL(`${who} ist für ${callName(meP)}: ${words.join(' · ')}`, `${who} është për ${callName(meP)}: ${words.join(' · ')}`, `${who} is ${callName(meP)}'s ${words.join(' · ')}`)) : '';
+    return `<div class="fp-tree">${top.length ? row(top) : ''}${bot.length ? `<span class="fp-line"></span>${row(bot, bot.more)}` : ''}</div>${line ? `<p class="fp-label">${I.spark}<span translate="no">${esc(line)}</span></p>` : ''}`;
+  });
+}
+/* Im Formular: Vorschau oben, neu bei jeder Eingabe (leicht verzögert) */
+function fpAttach(L, rel, get) {
+  if (!rel || !rel.pid || !S.people.has(rel.pid) || !['child', 'sibling', 'parent', 'partner'].includes(rel.kind)) return;
+  const box = L.el.querySelector('[data-fprev]'); if (!box) return;
+  let t = 0, last = '';
+  const paint = () => {
+    const st = get(); const key = JSON.stringify(st);
+    if (key === last) return; last = key;
+    const html = fpRender(rel, st);
+    if (html) { box.innerHTML = html; box.hidden = false; }
+  };
+  const soon = () => { clearTimeout(t); t = setTimeout(paint, 120); };
+  L.el.addEventListener('input', soon); L.el.addEventListener('click', soon);
+  paint();
 }
 
 /* ---------- 252 · Freunde der Familie, 254 · Freunde auf Fotos ----------
@@ -14862,6 +15081,256 @@ async function dupCheck(L, v, rel) {
   return false;
 }
 
+/* ---------- 270 · Album-Scanner in Serie, 276 · Live-Namen in der Kamera ----------
+ * Beides läuft nur im Gerät. Der Scanner findet mehrere Fotos auf einer Albumseite, schneidet sie aus, richtet sie
+ * gerade und löst selbst aus, sobald das Handy still hält. Live-Namen zeigt über Gesichtern im Kamerabild Name und
+ * Verwandtschaft; gespeichert oder gesendet wird dabei nichts.
+ */
+const CAM_ERR = () => ({ code: 'user', message: wkL('Die Kamera ist nicht erlaubt oder nicht vorhanden. Bitte in den Einstellungen die Kamera für die App oder den Browser erlauben.', 'Kamera nuk lejohet ose nuk ka. Lejoje te cilësimet për aplikacionin ose shfletuesin.', 'The camera isn\'t allowed or available. Please allow it in the settings.') });
+async function camStart(video, facing) {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw CAM_ERR();
+  let st;
+  try { st = await navigator.mediaDevices.getUserMedia({ video: { facingMode: facing || 'environment', width: { ideal: 1920 }, height: { ideal: 1080 } }, audio: false }); }
+  catch (e) { throw CAM_ERR(); }
+  video.muted = true; video.setAttribute('playsinline', ''); video.srcObject = st;
+  try { await video.play(); } catch (e) {}
+  for (let i = 0; i < 40 && !video.videoWidth; i++) await new Promise(r => setTimeout(r, 50));
+  return st;
+}
+function camStop(st) { try { if (st) st.getTracks().forEach(t => t.stop()); } catch (e) {} }
+/* Video-Koordinaten (0..1) → Pixel im Kasten; cover füllt, contain zeigt alles */
+function camMap(video, box, cover) {
+  const vw = video.videoWidth || 1, vh = video.videoHeight || 1, W = box.clientWidth, H = box.clientHeight;
+  const s = cover ? Math.max(W / vw, H / vh) : Math.min(W / vw, H / vh), ox = (W - vw * s) / 2, oy = (H - vh * s) / 2;
+  return (x, y) => [ox + x * vw * s, oy + y * vh * s];
+}
+function camFrame(video, max) {
+  const vw = video.videoWidth, vh = video.videoHeight; if (!vw || !vh) return null;
+  const k = Math.min(1, max / Math.max(vw, vh));
+  const c = document.createElement('canvas'); c.width = Math.round(vw * k); c.height = Math.round(vh * k);
+  c.getContext('2d', { willReadFrequently: true }).drawImage(video, 0, 0, c.width, c.height);
+  return c;
+}
+
+/* ---------- 270 · mehrere Fotos auf einer Albumseite finden ---------- */
+function albDetect(cv) {
+  const w = cv.width, h = cv.height, tot = w * h;
+  const d = cv.getContext('2d', { willReadFrequently: true }).getImageData(0, 0, w, h).data;
+  const R = [], Gc = [], B = [];
+  const bp = (x, y) => { const o = (y * w + x) * 4; R.push(d[o]); Gc.push(d[o + 1]); B.push(d[o + 2]); };
+  for (let i = 0; i < w; i += 2) { bp(i, 0); bp(i, 1); bp(i, h - 1); bp(i, h - 2); }
+  for (let j = 0; j < h; j += 2) { bp(0, j); bp(1, j); bp(w - 1, j); bp(w - 2, j); }
+  const med = a => { a.sort((u, v) => u - v); return a[a.length >> 1]; };
+  const br = med(R), bg = med(Gc), bb = med(B);
+  const diff = new Uint8Array(tot), hist = new Uint32Array(256);
+  for (let i = 0, o = 0; i < tot; i++, o += 4) { const v = Math.min(255, (Math.abs(d[o] - br) + Math.abs(d[o + 1] - bg) + Math.abs(d[o + 2] - bb)) / 1.5) | 0; diff[i] = v; hist[v]++; }
+  let sum = 0; for (let t = 0; t < 256; t++) sum += t * hist[t];
+  let sB = 0, wB = 0, best = 0, thr = 40;
+  for (let t = 0; t < 256; t++) { wB += hist[t]; if (!wB) continue; const wF = tot - wB; if (!wF) break; sB += t * hist[t]; const mB = sB / wB, mF = (sum - sB) / wF, bt = wB * wF * (mB - mF) * (mB - mF); if (bt > best) { best = bt; thr = t; } }
+  /* eher tiefe Schwelle: dunkle Stellen im Foto ähneln der Albumseite; Löcher füllen macht aus Rahmen ganze Fotos */
+  thr = Math.max(30, Math.min(thr, 55));
+  let m = new Uint8Array(tot); for (let i = 0; i < tot; i++) m[i] = diff[i] > thr ? 1 : 0;
+  const out = new Uint8Array(tot), q0 = [];
+  const seed = i => { if (!m[i] && !out[i]) { out[i] = 1; q0.push(i); } };
+  for (let x = 0; x < w; x++) { seed(x); seed((h - 1) * w + x); }
+  for (let y = 0; y < h; y++) { seed(y * w); seed(y * w + w - 1); }
+  while (q0.length) { const q = q0.pop(), qx = q % w; if (qx > 0) seed(q - 1); if (qx < w - 1) seed(q + 1); if (q >= w) seed(q - w); if (q < tot - w) seed(q + w); }
+  for (let i = 0; i < tot; i++) if (!m[i] && !out[i]) m[i] = 1;
+  /* Öffnen: schmale Brücken zwischen Fotos und Rauschen weg */
+  const er = new Uint8Array(tot), di = new Uint8Array(tot);
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; er[i] = m[i] && m[i - 1] && m[i + 1] && m[i - w] && m[i + w] ? 1 : 0; }
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; di[i] = er[i] || er[i - 1] || er[i + 1] || er[i - w] || er[i + w] ? 1 : 0; }
+  m = di;
+  const lab = new Int32Array(tot), st = [], comps = []; let L = 0;
+  for (let i = 0; i < tot; i++) {
+    if (!m[i] || lab[i]) continue;
+    L++; let n = 0; st.push(i); lab[i] = L;
+    let tl = [0, 0, Infinity], tr = [0, 0, -Infinity], brp = [0, 0, -Infinity], bl = [0, 0, Infinity], x0 = w, x1 = 0, y0 = h, y1 = 0;
+    while (st.length) {
+      const q = st.pop(); n++; const qx = q % w, qy = (q / w) | 0, a = qx + qy, b = qx - qy;
+      if (a < tl[2]) tl = [qx, qy, a]; if (a > brp[2]) brp = [qx, qy, a]; if (b > tr[2]) tr = [qx, qy, b]; if (b < bl[2]) bl = [qx, qy, b];
+      if (qx < x0) x0 = qx; if (qx > x1) x1 = qx; if (qy < y0) y0 = qy; if (qy > y1) y1 = qy;
+      if (qx > 0 && m[q - 1] && !lab[q - 1]) { lab[q - 1] = L; st.push(q - 1); }
+      if (qx < w - 1 && m[q + 1] && !lab[q + 1]) { lab[q + 1] = L; st.push(q + 1); }
+      if (qy > 0 && m[q - w] && !lab[q - w]) { lab[q - w] = L; st.push(q - w); }
+      if (qy < h - 1 && m[q + w] && !lab[q + w]) { lab[q + w] = L; st.push(q + w); }
+    }
+    if (n < tot * 0.025 || n > tot * 0.92) continue;
+    if (x1 - x0 < w * 0.08 || y1 - y0 < h * 0.08) continue;
+    /* schräg liegend: Extrempunkte; fast gerade: Begrenzungsrahmen (stabiler) */
+    let pts = [tl, tr, brp, bl].map(([px, py]) => [px + 0.5, py + 0.5]);
+    const qa = Math.abs(polyArea(pts)), ba = (x1 - x0 + 1) * (y1 - y0 + 1);
+    if (qa < ba * 0.7 || n / ba > 0.93) pts = [[x0, y0], [x1 + 1, y0], [x1 + 1, y1 + 1], [x0, y1 + 1]];
+    const area = Math.abs(polyArea(pts)), fill = n / area;
+    if (fill < 0.78 || fill > 1.25) continue;
+    comps.push({ pts: pts.map(([x, y]) => [x / w, y / h]), n, cy: (y0 + y1) / 2 / h, cx: (x0 + x1) / 2 / w });
+  }
+  comps.sort((a, b) => Math.abs(a.cy - b.cy) > 0.12 ? a.cy - b.cy : a.cx - b.cx);
+  return comps.slice(0, 8);
+}
+function albGray(cv) {
+  const s = document.createElement('canvas'); s.width = 40; s.height = 30;
+  const x = s.getContext('2d', { willReadFrequently: true }); x.drawImage(cv, 0, 0, 40, 30);
+  const d = x.getImageData(0, 0, 40, 30).data, g = new Uint8Array(1200);
+  for (let i = 0; i < 1200; i++) g[i] = (d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11) | 0;
+  return g;
+}
+function albMove(a, b) { if (!a || !b) return 99; let s = 0; for (let i = 0; i < a.length; i++) s += Math.abs(a[i] - b[i]); return s / a.length; }
+function albCut(video, rects) {
+  const full = camFrame(video, 2400); if (!full) return [];
+  return rects.map(r => {
+    const c = [(r.pts[0][0] + r.pts[2][0]) / 2, (r.pts[0][1] + r.pts[2][1]) / 2];
+    const pts = r.pts.map(([x, y]) => [(x + (c[0] - x) * 0.012) * full.width, (y + (c[1] - y) * 0.012) * full.height]);
+    return autoLevels(warpQuad(full, pts, 1800));
+  });
+}
+function openAlbumScan() {
+  if (S.offline) { toast('Ohne Internet können keine Fotos hochgeladen werden. Bitte später nochmals versuchen.'); return; }
+  const L = mkLayer('layer cam-layer', 'albscan');
+  const shots = []; let stream = null, timer = 0, prevG = null, stillSince = 0, armed = true, rects = [], busy = false, auto = LS.get('albAuto') !== '0';
+  let album = LS.get('albLast') || '';
+  L.onClose = () => { clearInterval(timer); camStop(stream); };
+  L.el.innerHTML = `<div class="cam-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><b>${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}</b><button type="button" class="cam-auto${auto ? ' on' : ''}" data-act="alb-auto">${esc(wkL('Auto', 'Auto', 'Auto'))}</button></div>
+    <div class="cam-stage"><video playsinline muted></video><div class="cam-ov"></div><div class="cam-hint" aria-live="polite"></div></div>
+    <div class="alb-strip" data-strip></div>
+    <div class="cam-bot"><input class="alb-name" data-alb placeholder="${esc(wkL('Album, z. B. Hochzeit 1985', 'Albumi, p.sh. Dasma 1985', 'Album, e.g. Wedding 1985'))}" value="${esc(album)}" translate="no"><button type="button" class="cam-shut" data-act="alb-shot" aria-label="${esc(wkL('Auslösen', 'Fotografo', 'Capture'))}"></button><button type="button" class="btn primary" data-act="alb-done" disabled>${esc(wkL('Fertig', 'Gati', 'Done'))}</button></div>`;
+  const video = L.el.querySelector('video'), ov = L.el.querySelector('.cam-ov'), hint = L.el.querySelector('.cam-hint'), stage = L.el.querySelector('.cam-stage');
+  const setHint = t => { if (hint.textContent !== t) hint.textContent = t; };
+  const paintStrip = () => {
+    L.el.querySelector('[data-strip]').innerHTML = shots.map((s, i) => `<button type="button" class="alb-th" data-rm="${i}" aria-label="${esc(wkL('Entfernen', 'Hiqe', 'Remove'))}"><img src="${s.url}" alt=""><span>${I.close}</span></button>`).join('');
+    const b = L.el.querySelector('[data-act="alb-done"]'); b.disabled = !shots.length; b.textContent = shots.length ? wkL(`Fertig · ${shots.length} hochladen`, `Gati · ngarko ${shots.length}`, `Done · upload ${shots.length}`) : wkL('Fertig', 'Gati', 'Done');
+  };
+  const paintRects = () => {
+    const mp = camMap(video, stage, false);
+    ov.innerHTML = rects.length ? `<svg width="100%" height="100%">${rects.map(r => `<polygon points="${r.pts.map(([x, y]) => mp(x, y).map(v => v.toFixed(1)).join(',')).join(' ')}" />`).join('')}</svg>` : '';
+  };
+  const capture = (why) => {
+    if (busy || !rects.length) { if (why === 'hand') toast(wkL('Kein Foto erkannt. Albumseite ganz ins Bild nehmen, mit etwas Rand.', 'Nuk u gjet foto. Merre faqen e plotë me pak buzë.', 'No photo found. Fit the whole page with some margin.')); return; }
+    busy = true;
+    try {
+      const cut = albCut(video, rects);
+      cut.forEach(cv => { const t = document.createElement('canvas'), k = 160 / Math.max(cv.width, cv.height); t.width = Math.round(cv.width * k); t.height = Math.round(cv.height * k); t.getContext('2d').drawImage(cv, 0, 0, t.width, t.height); shots.push({ cv, url: t.toDataURL('image/jpeg', 0.7) }); });
+      stage.classList.remove('flash'); void stage.offsetWidth; stage.classList.add('flash');
+      try { navigator.vibrate && navigator.vibrate(30); } catch (e) {}
+      armed = false; stillSince = 0;
+      paintStrip();
+      setHint(wkL(`${cut.length} ${cut.length === 1 ? 'Foto' : 'Fotos'} aufgenommen. Seite umblättern.`, `${cut.length} foto u morën. Ktheje faqen.`, `${cut.length} ${cut.length === 1 ? 'photo' : 'photos'} captured. Turn the page.`));
+    } finally { busy = false; }
+  };
+  const tick = () => {
+    if (!video.videoWidth || busy) return;
+    const cv = camFrame(video, 240); if (!cv) return;
+    rects = albDetect(cv); paintRects();
+    const g = albGray(cv), mv = albMove(g, prevG); prevG = g;
+    if (mv > 10) { armed = true; stillSince = 0; }
+    if (!rects.length) { setHint(armed ? wkL('Albumseite ins Bild nehmen', 'Merre faqen e albumit në kamerë', 'Point at an album page') : wkL('Seite umblättern', 'Ktheje faqen', 'Turn the page')); return; }
+    if (!armed) return;
+    if (mv < 3.5) { if (!stillSince) stillSince = Date.now(); } else stillSince = 0;
+    if (!auto) { setHint(wkL(`${rects.length} ${rects.length === 1 ? 'Foto' : 'Fotos'} erkannt · Auslöser drücken`, `${rects.length} foto u gjetën · shtyp butonin`, `${rects.length} found · press the shutter`)); return; }
+    setHint(wkL(`${rects.length} ${rects.length === 1 ? 'Foto' : 'Fotos'} erkannt · still halten`, `${rects.length} foto u gjetën · mbaje të qetë`, `${rects.length} found · hold still`));
+    if (stillSince && Date.now() - stillSince > 1100) capture('auto');
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-rm]'); if (!b) return;
+    if (b.dataset.rm !== undefined) { shots.splice(+b.dataset.rm, 1); return paintStrip(); }
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (a === 'alb-auto') { auto = !auto; LS.set('albAuto', auto ? '1' : '0'); b.classList.toggle('on', auto); armed = true; return; }
+    if (a === 'alb-shot') { armed = true; return capture('hand'); }
+    if (a === 'alb-done') return act(async () => {
+      album = L.el.querySelector('[data-alb]').value.trim(); if (album) LS.set('albLast', album);
+      const files = [];
+      for (let i = 0; i < shots.length; i++) { const bl = await new Promise(r => shots[i].cv.toBlob(r, 'image/jpeg', 0.9)); if (bl) files.push(new File([bl], `album-${i + 1}.jpg`, { type: 'image/jpeg' })); }
+      closeLayer(L);
+      if (!files.length) return;
+      toast(wkL(`${files.length} Fotos werden verschlüsselt hochgeladen`, `${files.length} foto po ngarkohen të koduara`, `Uploading ${files.length} photos, encrypted`));
+      const ids = await upqAdd(files, []);
+      if (album && ids && ids.length) { for (const id of ids) { const c = G.photos.get(id); if (c) put('photos', Object.assign({}, c, { album })); } changed(); }
+    });
+  });
+  pushLayer(L); paintStrip();
+  act(async () => {
+    try { stream = await camStart(video, 'environment'); } catch (e) { closeLayer(L); throw e; }
+    if (!layers.includes(L)) { camStop(stream); return; }
+    timer = setInterval(tick, 300);
+  });
+  setHint(wkL('Albumseite ins Bild nehmen', 'Merre faqen e albumit në kamerë', 'Point at an album page'));
+}
+
+/* ---------- 276 · Live-Namen in der Kamera ---------- */
+function liveBest(desc, gal) {
+  let best = 9, pid = '';
+  gal.forEach((arr, id) => { for (const g of arr) { const d = faceDist(desc, g.d); if (d < best) { best = d; pid = id; } } });
+  return { pid, dist: best };
+}
+async function openLiveNames() {
+  if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw CAM_ERR();
+  if (!faceOn()) { if (!(await faceAsk())) return; }
+  let fa, gal;
+  showBusy(wkL('Gesichtserkennung wird geladen …', 'Njohja e fytyrave po ngarkohet …', 'Loading face recognition …'));
+  try {
+    fa = await faceLib();
+    gal = FACE.gal;
+    if (!gal || !gal.size) { const r = await faceLearn((i, n) => showBusy(wkL(`Gesichter lernen: ${i} von ${n}`, `Po mësohen fytyrat: ${i} nga ${n}`, `Learning faces: ${i} of ${n}`))); gal = r.gal; }
+  } finally { hideBusy(); }
+  if (!gal || !gal.size) { toast(wkL('Noch keine Gesichter gelernt. Zuerst auf ein paar Fotos Personen markieren.', 'Ende s\'janë mësuar fytyra. Shëno së pari persona në disa foto.', 'No faces learned yet. Tag people on a few photos first.')); return; }
+  const L = mkLayer('layer cam-layer', 'livenames');
+  let stream = null, facing = 'user', run = true, busy = false, last = [], miss = 0;
+  L.onClose = () => { run = false; camStop(stream); };
+  L.el.innerHTML = `<div class="cam-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><b>${esc(wkL('Wer ist das?', 'Kush është?', 'Who is that?'))}</b><button type="button" class="icon-btn" data-act="lv-flip" aria-label="${esc(wkL('Kamera wechseln', 'Ndërro kamerën', 'Switch camera'))}">${I.refresh}</button></div>
+    <div class="cam-stage cover"><video playsinline muted></video><div class="cam-ov"></div><div class="cam-hint" aria-live="polite"></div></div>
+    <p class="cam-note">${esc(wkL('Nur Anzeige: Das Kamerabild wird im Gerät mit euren markierten Fotos verglichen. Nichts wird gespeichert oder gesendet.', 'Vetëm shfaqje: pamja krahasohet në pajisje me fotot tuaja të shënuara. Asgjë nuk ruhet as nuk dërgohet.', 'Display only: the camera image is compared on this device with your tagged photos. Nothing is saved or sent.'))}</p>`;
+  const video = L.el.querySelector('video'), ov = L.el.querySelector('.cam-ov'), hint = L.el.querySelector('.cam-hint'), stage = L.el.querySelector('.cam-stage');
+  const me = refId();
+  const paint = list => {
+    const mp = camMap(video, stage, true), mirror = facing === 'user';
+    ov.innerHTML = list.map(f => {
+      let [x, y, w, h] = f.b; if (mirror) x = 1 - x - w;
+      const [l, t] = mp(x, y), [r, b] = mp(x + w, y + h);
+      const p = f.pid ? P(f.pid) : null;
+      const rel = p && me && f.pid !== me ? relation(me, f.pid) : null;
+      const rw = p ? (f.pid === me ? wkL('Du', 'Ti', 'You') : rel ? wordLangs().map(lg => relIn(rel, lg)).filter(Boolean).join(' · ') : '') : '';
+      return `<div class="lv-box${p ? (f.sure ? ' sure' : ' maybe') : ''}" style="left:${l.toFixed(0)}px;top:${t.toFixed(0)}px;width:${(r - l).toFixed(0)}px;height:${(b - t).toFixed(0)}px"><span class="lv-tag" translate="no">${p ? `<b>${esc(callName(p))}${f.sure ? '' : ' ?'}</b>${rw ? `<small>${esc(rw)}</small>` : ''}` : '<b>?</b>'}</span></div>`;
+    }).join('');
+    hint.textContent = list.length ? '' : wkL('Kamera auf Gesichter richten', 'Drejtoje kamerën te fytyrat', 'Point the camera at faces');
+  };
+  const loop = async () => {
+    while (run) {
+      if (!busy && video.videoWidth) {
+        busy = true;
+        try {
+          const cv = camFrame(video, 800);
+          const det = await fa.detectAllFaces(cv, new fa.TinyFaceDetectorOptions({ inputSize: 416, scoreThreshold: 0.4 })).withFaceLandmarks().withFaceDescriptors();
+          const fs = det.slice(0, 12).map(d => { const bx = d.detection.box; return { b: [bx.x / cv.width, bx.y / cv.height, bx.width / cv.width, bx.height / cv.height], d: d.descriptor }; });
+          const pairs = [];
+          fs.forEach((f, i) => gal.forEach((arr, pid) => { let best = 9; arr.forEach(g => { const dd = faceDist(f.d, g.d); if (dd < best) best = dd; }); if (best < FACE_MAYBE) pairs.push({ i, pid, dist: best }); }));
+          pairs.sort((a, b) => a.dist - b.dist);
+          const usedF = new Set(), usedP = new Set(), out = fs.map(f => ({ b: f.b, pid: '', sure: false }));
+          pairs.forEach(x => { if (usedF.has(x.i) || usedP.has(x.pid) || !S.people.has(x.pid) && !(S.friends && S.friends.has(x.pid))) return; usedF.add(x.i); usedP.add(x.pid); out[x.i].pid = x.pid; out[x.i].sure = x.dist < FACE_SURE; });
+          if (out.length || ++miss > 2) { last = out; miss = 0; }
+          if (run) paint(last);
+        } catch (e) {} finally { busy = false; }
+      }
+      await new Promise(r => setTimeout(r, 300));
+    }
+  };
+  const start = async () => { camStop(stream); stream = await camStart(video, facing); stage.classList.toggle('mirror', facing === 'user'); };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'lv-flip') { facing = facing === 'user' ? 'environment' : 'user'; last = []; paint([]); act(start); }
+  });
+  pushLayer(L);
+  hint.textContent = wkL('Kamera wird gestartet …', 'Kamera po niset …', 'Starting camera …');
+  try { await start(); } catch (e) { closeLayer(L); throw e; }
+  loop();
+}
+function camMenuRows() {
+  const scan = S.canWrite ? `<button type="button" class="opt" data-v="albscan">${ICN.scan}<span>${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}<small>${esc(wkL('Ganze Albumseiten: findet die Fotos, schneidet sie aus und löst selbst aus', 'Faqe të plota: i gjen fotot, i pret dhe fotografon vetë', 'Whole album pages: finds, crops and captures the photos'))}</small></span></button>` : '';
+  const live = `<button type="button" class="opt" data-v="livenames">${ICN_FACE}<span>${esc(wkL('Wer ist das? (Kamera)', 'Kush është? (kamera)', 'Who is that? (camera)'))}<small>${esc(wkL('Namen und Verwandtschaft live über Gesichtern, nichts wird gespeichert', 'Emrat dhe farefisnia mbi fytyra, asgjë nuk ruhet', 'Names and relations live over faces, nothing saved'))}</small></span></button>`;
+  return scan + live;
+}
+
 /* ---------- Darstellung: Farbthemen, hell/dunkel, Baum-Stile, Generationen-Bänder, Lebensbaum ---------- */
 const PALETTES = [
   ['gruen', 'Grün', '#2B5A4C', '#DBE9E2'], ['kosovo', 'Kosovo', '#244AA5', '#D0A650'], ['shqiperia', 'Shqipëria', '#B3122B', '#1A1A1A'],
@@ -16137,9 +16606,9 @@ const MENU_GROUPS = [
   { k: 'neu', n: ['Neu und Pinnwand', 'Të reja dhe muri', 'News and board'], s: ['Was ist neu, Beiträge, Rückblick', 'Çka ka të re, postime, retrospektivë', 'What\'s new, posts, review'], ic: () => I.spark,
     items: ['news', 'pin', 'otd', 'chron', 'year', 'appnews'] },
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
-    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
+    items: ['askq', 'say', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
-    items: ['ask', 'mg', 'faces', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
+    items: ['ask', 'mg', 'faces', 'livenames', 'albscan', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
     items: ['mcal', 'events', 'bvideo', 'chores', 'calls', 'bdn', 'round', 'fest', 'hol', 'wichtel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
@@ -16153,7 +16622,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -17110,6 +17579,200 @@ function nsSetMount(el) {
     openNightstand(false);
   });
   el.addEventListener('change', e => { if (e.target.matches('[data-nsdim]')) LS.set('nsDim', e.target.checked ? '1' : '0'); });
+}
+
+/* ---------- 278 · Fotos nach Inhalt suchen ----------
+ * «Meer», «Schnee», «Torte», «Auto», «Hochzeit»: Die Fotos werden nur auf diesem Gerät angeschaut (Objekterkennung
+ * MB3-CenterNet, 80 Alltagsdinge, dazu Farbe und Licht für Meer, Schnee, Natur, Nacht, Schwarzweiss).
+ * Das Ergebnis liegt verschlüsselt im Gerät, nichts geht an Google oder sonst wohin.
+ * Dazu kommt die normale Textsuche in Bildtext, Album, Ort, Notizen und Namen.
+ */
+const OBJ = { map: null, tid: '', model: null, busy: false, stop: false, done: 0, todo: 0, saveT: 0, dirty: false, fail: '' };
+const OBJ_MIN = 0.25;
+/* Begriffe: Suchwörter (DE, SQ, EN), Objekte (COCO-Nummer ab 0) und Szenen */
+const OBJ_C = [
+  { k: 'meer', n: ['Meer und Strand', 'Deti dhe plazhi', 'Sea and beach'], w: ['meer', 'strand', 'see', 'ozean', 'ferien', 'badeferien', 'det', 'deti', 'detit', 'plazh', 'bregdet', 'pushime', 'sea', 'beach', 'ocean', 'lake', 'holiday'], o: [8, 37], sc: 'sea' },
+  { k: 'schnee', n: ['Schnee', 'Borë', 'Snow'], w: ['schnee', 'winter', 'ski', 'skifahren', 'bore', 'debore', 'dimer', 'dimri', 'snow', 'skiing'], o: [30, 31], sc: 'snow' },
+  { k: 'natur', n: ['Natur und Garten', 'Natyra dhe kopshti', 'Nature and garden'], w: ['natur', 'garten', 'wald', 'wiese', 'berg', 'berge', 'gruen', 'park', 'natyr', 'natyra', 'kopsht', 'kopshti', 'mal', 'mali', 'pyll', 'nature', 'garden', 'forest', 'mountain', 'green'], o: [58], sc: 'green' },
+  { k: 'nacht', n: ['Nacht und Abend', 'Nata dhe mbrëmja', 'Night'], w: ['nacht', 'abend', 'nate', 'nata', 'mbremje', 'night', 'evening'], sc: 'night' },
+  { k: 'sw', n: ['Schwarzweiss', 'Bardh e zi', 'Black and white'], w: ['schwarzweiss', 'schwarz', 'sw', 'bardhezi', 'bardh', 'black', 'bw', 'monochrome'], sc: 'bw' },
+  { k: 'alt', n: ['Alte Fotos', 'Foto të vjetra', 'Old photos'], w: ['alt', 'alte', 'frueher', 'vjeter', 'vjetra', 'old', 'vintage', 'sepia'], sc: 'old' },
+  { k: 'torte', n: ['Torte und Geburtstag', 'Torta dhe ditëlindja', 'Cake and birthday'], w: ['torte', 'kuchen', 'geburtstag', 'torta', 'torte', 'ditelindje', 'ditelindja', 'cake', 'birthday'], o: [55] },
+  { k: 'hochzeit', n: ['Hochzeit und Fest', 'Dasma dhe festa', 'Wedding and party'], w: ['hochzeit', 'fest', 'feier', 'verlobung', 'dasma', 'dasem', 'dasmes', 'feste', 'festa', 'fejese', 'wedding', 'party', 'celebration'], o: [27], party: true },
+  { k: 'essen', n: ['Essen und Trinken', 'Ushqim dhe pije', 'Food and drink'], w: ['essen', 'trinken', 'mittagessen', 'nachtessen', 'tisch', 'ushqim', 'buke', 'dreke', 'darke', 'pije', 'tavoline', 'sofra', 'food', 'meal', 'dinner', 'lunch', 'drink', 'table'], o: [39, 40, 41, 42, 43, 44, 45, 46, 47, 48, 49, 50, 51, 52, 53, 54, 55, 60] },
+  { k: 'auto', n: ['Auto und Fahrzeuge', 'Makina dhe automjete', 'Cars and vehicles'], w: ['auto', 'autos', 'wagen', 'lastwagen', 'bus', 'traktor', 'motorrad', 'velo', 'fahrrad', 'makin', 'makina', 'kamion', 'autobus', 'traktor', 'motor', 'bicikl', 'car', 'cars', 'truck', 'bike', 'bicycle', 'motorbike', 'vehicle'], o: [1, 2, 3, 5, 7] },
+  { k: 'boot', n: ['Boot und Schiff', 'Varka dhe anija', 'Boats'], w: ['boot', 'schiff', 'faehre', 'varke', 'varka', 'anije', 'anija', 'boat', 'ship', 'ferry'], o: [8] },
+  { k: 'flug', n: ['Flugzeug und Reise', 'Aeroplani dhe udhëtimi', 'Planes and travel'], w: ['flugzeug', 'flughafen', 'reise', 'koffer', 'aeroplan', 'aeroplani', 'aeroport', 'udhetim', 'valixhe', 'plane', 'airport', 'travel', 'suitcase'], o: [4, 6, 28] },
+  { k: 'tiere', n: ['Tiere', 'Kafshët', 'Animals'], w: ['tier', 'tiere', 'hund', 'katze', 'pferd', 'schaf', 'kuh', 'vogel', 'kafsh', 'kafshe', 'qen', 'mace', 'kal', 'dele', 'lope', 'zog', 'animal', 'animals', 'dog', 'cat', 'horse', 'sheep', 'cow', 'bird'], o: [14, 15, 16, 17, 18, 19, 20, 21, 22, 23] },
+  { k: 'gruppe', n: ['Gruppenfotos', 'Foto në grup', 'Group photos'], w: ['gruppe', 'gruppenfoto', 'alle', 'familie', 'familienfoto', 'grup', 'grupi', 'familja', 'te gjithe', 'group', 'family'], group: true },
+  { k: 'personen', n: ['Mit Personen', 'Me njerëz', 'With people'], w: ['person', 'personen', 'mensch', 'menschen', 'leute', 'njeri', 'njerez', 'people', 'person', 'portrait', 'portraet'], o: [0] },
+  { k: 'drinnen', n: ['Zuhause, Stube', 'Në shtëpi, oda', 'At home, living room'], w: ['zuhause', 'stube', 'wohnzimmer', 'sofa', 'shtepi', 'shtepia', 'oda', 'dhoma', 'kauq', 'home', 'living', 'couch', 'sofa'], o: [56, 57, 59, 62, 72] },
+  { k: 'spiel', n: ['Sport und Spiel', 'Sport dhe lojë', 'Sport and play'], w: ['sport', 'spiel', 'ball', 'fussball', 'spielen', 'loje', 'loja', 'top', 'futboll', 'play', 'football', 'soccer', 'game'], o: [29, 32, 33, 34, 35, 36, 38, 77] },
+];
+const OBJ_Q = { meer: ['Meer', 'Det', 'Sea'], schnee: ['Schnee', 'Borë', 'Snow'], natur: ['Natur', 'Natyra', 'Nature'], nacht: ['Nacht', 'Natë', 'Night'], alt: ['Alt', 'Vjetër', 'Old'], sw: ['Schwarzweiss', 'Bardh e zi', 'Black and white'], torte: ['Torte', 'Tortë', 'Cake'], hochzeit: ['Hochzeit', 'Dasmë', 'Wedding'], essen: ['Essen', 'Ushqim', 'Food'], auto: ['Auto', 'Makinë', 'Car'], boot: ['Boot', 'Varkë', 'Boat'], flug: ['Flugzeug', 'Aeroplan', 'Plane'], tiere: ['Tiere', 'Kafshë', 'Animals'], gruppe: ['Gruppe', 'Grup', 'Group'], personen: ['Personen', 'Njerëz', 'People'], drinnen: ['Zuhause', 'Shtëpi', 'Home'], spiel: ['Sport', 'Sport', 'Sport'] };
+function objOn() { return LS.get('objOn') === '1'; }
+async function objCache() {
+  if (OBJ.map && OBJ.tid === S.treeId) return OBJ.map;
+  OBJ.map = new Map(); OBJ.tid = S.treeId;
+  try { const x = await idb.get('obj:v1:' + S.treeId); if (x) { const o = await FSC.dec('obj:v1', x); (o.m || []).forEach(([id, v]) => OBJ.map.set(id, v)); } } catch (e) { OBJ.map = new Map(); }
+  return OBJ.map;
+}
+function objSaveSoon() {
+  OBJ.dirty = true; clearTimeout(OBJ.saveT);
+  OBJ.saveT = setTimeout(async () => {
+    if (!OBJ.map || !OBJ.dirty) return; OBJ.dirty = false;
+    try { const m = [...OBJ.map].filter(([id]) => G.photos.has(id)); idb.put('obj:v1:' + OBJ.tid, await FSC.enc('obj:v1', { v: 1, m })); } catch (e) {}
+  }, 1500);
+}
+/* TensorFlow kommt aus dem Paket der Gesichtserkennung (liegt schon auf unserer Seite), das Modell aus obj/ */
+function objBase() { return (IS_WEB ? new URL('./', location.href).href : WEB_URL).replace(/\/?$/, '/') + 'obj/'; }
+async function objModel() {
+  if (OBJ.model) return OBJ.model;
+  OBJ.model = (async () => {
+    if (!window.faceapi) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = faceBase() + 'face-api.js'; s.onload = () => res(); s.onerror = () => rej({ code: 'user', message: wkL('Die Bilderkennung lässt sich gerade nicht laden. Bitte mit Internet nochmals versuchen.', 'Njohja e fotove nuk ngarkohet tani. Provo sërish me internet.', 'Image recognition cannot be loaded right now. Please try again online.') }); document.head.appendChild(s); });
+    const tf = window.faceapi.tf;
+    if (!tf.getBackend()) { try { await tf.setBackend('webgl'); } catch (e) { try { await tf.setBackend('cpu'); } catch (e2) {} } }
+    await tf.ready();
+    const m = await tf.loadGraphModel(objBase() + 'centernet.json');
+    return { tf, m };
+  })();
+  OBJ.model.catch(() => { OBJ.model = null; });
+  return OBJ.model;
+}
+/* Farbe und Licht: Meer, Schnee, Grün, Nacht, Schwarzweiss/alt */
+function objScenes(img) {
+  const W = 96, H = Math.max(32, Math.min(160, Math.round(96 * (img.height || 1) / (img.width || 1))));
+  const c = document.createElement('canvas'); c.width = W; c.height = H;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, W, H);
+  const d = x.getImageData(0, 0, W, H).data;
+  let hue2 = 0, n = 0, sv = 0, ss = 0, green = 0, snow = 0, snowLow = 0, nLow = 0, blueTop = 0, nTop = 0, water = 0, nMid = 0, sand = 0, nBot = 0, warm = 0, nSat = 0, hueSum = 0;
+  for (let yy = 0; yy < H; yy++) for (let xx = 0; xx < W; xx++) {
+    const o = (yy * W + xx) * 4, r = d[o] / 255, g = d[o + 1] / 255, b = d[o + 2] / 255;
+    const mx = Math.max(r, g, b), mn = Math.min(r, g, b), v = mx, s = mx ? (mx - mn) / mx : 0;
+    let h = 0; if (mx !== mn) { h = mx === r ? 60 * (((g - b) / (mx - mn)) % 6) : mx === g ? 60 * ((b - r) / (mx - mn) + 2) : 60 * ((r - g) / (mx - mn) + 4); if (h < 0) h += 360; }
+    n++; sv += v; ss += s;
+    const fy = yy / H;
+    if (h >= 70 && h <= 170 && s > 0.22 && v > 0.18) green++;
+    const isSnow = v > 0.78 && s < 0.12; if (isSnow) snow++;
+    if (fy > 0.5) { nLow++; if (isSnow) snowLow++; }
+    const isBlue = h >= 180 && h <= 240 && s > 0.2 && v > 0.3;
+    if (fy < 0.5) { nTop++; if (isBlue) blueTop++; }
+    if (fy >= 0.3 && fy <= 0.75) { nMid++; if (h >= 170 && h <= 235 && s > 0.25 && v > 0.25) water++; }
+    if (fy > 0.6) { nBot++; if (h >= 22 && h <= 55 && s > 0.12 && s < 0.6 && v > 0.5) sand++; }
+    if (s > 0.08) { nSat++; hueSum += h; hue2 += h * h; if (h >= 18 && h <= 50) warm++; }
+  }
+  const sc = [], vm = sv / n, sm = ss / n;
+  const G1 = green / n, SN = snow / n, SL = nLow ? snowLow / nLow : 0, BT = nTop ? blueTop / nTop : 0, WA = nMid ? water / nMid : 0, SA = nBot ? sand / nBot : 0;
+  if ((BT > 0.15 && SA > 0.12) || (WA > 0.3 && BT > 0.1) || (WA > 0.45)) sc.push('sea');
+  if (SN > 0.3 && SL > 0.35) sc.push('snow');
+  if (G1 > 0.3) sc.push('green');
+  if (vm < 0.2) sc.push('night');
+  if (sm < 0.07) sc.push('old', 'bw');
+  else if (sm < 0.3 && nSat > n * 0.5 && warm / nSat > 0.9 && G1 < 0.03) { const hm = hueSum / nSat, hs = Math.sqrt(Math.max(0, hue2 / nSat - hm * hm)); if (hs < 9) sc.push('old'); }
+  return sc;
+}
+async function objDetect(img) {
+  const { tf, m } = await objModel();
+  const res = tf.tidy(() => { const t = tf.browser.fromPixels(img).toFloat(); return m.execute(tf.image.resizeBilinear(t.expandDims(0), [512, 512]), ['tower_0/detections']); });
+  const det = (await res.array())[0]; res.dispose();
+  const best = new Map(); let pn = 0, big = 0;
+  det.forEach(r => {
+    const sc = r[4], cl = Math.round(r[5]); if (!(sc >= OBJ_MIN) || !(cl >= 0 && cl < 80)) return;
+    if (!best.has(cl) || best.get(cl) < sc) best.set(cl, sc);
+    if (cl === 0) { pn++; const a = Math.max(0, (r[2] - r[0]) * (r[3] - r[1])) / (512 * 512); if (a > big) big = a; }
+  });
+  return { o: [...best.keys()].sort((a, b) => a - b), n: pn, big: +big.toFixed(2) };
+}
+async function objScanOne(ph, bytes) {
+  const img = await loadImg(new Blob([bytes], { type: 'image/jpeg' }));
+  const sc = objScenes(img);
+  let r = { o: [], n: 0 };
+  try { r = await objDetect(img); } catch (e) { if (e && e.code === 'user') throw e; OBJ.fail = String(e && e.message || e); }
+  return { o: r.o, n: r.n, sc, v: 1 };
+}
+async function objScan() {
+  if (OBJ.busy || !objOn() || !S.loaded) return;
+  const m = await objCache();
+  const todo = [...S.photos.values()].filter(ph => ph.thumb && !m.has(ph.id)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0));
+  if (!todo.length) { OBJ.todo = 0; return; }
+  OBJ.busy = true; OBJ.stop = false; OBJ.todo = todo.length; OBJ.done = 0; objPaint();
+  try {
+    await objModel();
+    for (let i = 0; i < todo.length && !OBJ.stop; i += 4) {
+      const part = todo.slice(i, i + 4);
+      const bm = await thumbBytes(part.map(ph => ph.thumb)).catch(() => new Map());
+      for (const ph of part) {
+        if (OBJ.stop) break;
+        const b = bm.get(ph.thumb);
+        if (b) { try { m.set(ph.id, await objScanOne(ph, b)); objSaveSoon(); } catch (e) { if (e && e.code === 'user') throw e; } }
+        OBJ.done++; objPaint();
+        await new Promise(r => setTimeout(r, 15));
+      }
+    }
+  } catch (e) { OBJ.fail = (e && e.message) || 'Fehler'; toast(OBJ.fail); }
+  finally { OBJ.busy = false; objPaint(); if (S.phQ && S.view === 'fotos' && !layers.length) renderMain(); }
+}
+/* ---------- Suche ---------- */
+function objConcepts(word) {
+  const w = askNorm(word); if (w.length < 2) return [];
+  return OBJ_C.filter(c => c.w.some(x => x === w || (w.length >= 4 && (x.startsWith(w) || w.startsWith(x) && w.length - x.length <= 3))));
+}
+function objHit(c, e, ph) {
+  if (!e) return false;
+  if (c.sc && (e.sc || []).includes(c.sc)) return true;
+  if (c.o && c.o.some(k => (e.o || []).includes(k))) return true;
+  const persons = Math.max(e.n || 0, (ph.personIds || []).length);
+  if (c.group && persons >= 5) return true;
+  if (c.party && (e.o || []).includes(55) && persons >= 2) return true;
+  return false;
+}
+function phText(ph) {
+  const names = (ph.personIds || []).map(P).filter(Boolean).map(p => [p.firstName, p.lastName, p.nickname].join(' '));
+  return askNorm([ph.caption, ph.album, ph.place, ph.date ? String(ph.date).slice(0, 4) : '', ...names, ...phNotes(ph).map(n => n.text)].filter(Boolean).join(' '));
+}
+function objWordHit(w, ph) {
+  const nw = askNorm(w); if (!nw) return true;
+  const t = ' ' + phText(ph) + ' ';
+  if (t.includes(' ' + nw) || (nw.length >= 4 && t.includes(nw))) return true;
+  const cs = objConcepts(w); if (!cs.length) return false;
+  const e = OBJ.map && OBJ.tid === S.treeId ? OBJ.map.get(ph.id) : null;
+  return cs.some(c => objHit(c, e, ph) || c.w.some(x => x.length >= 4 && t.includes(' ' + x)));
+}
+function objFilter(list, q) {
+  const words = String(q || '').split(/[\s,]+/).map(x => x.trim()).filter(x => x.length >= 2 && !['und', 'mit', 'im', 'am', 'in', 'dhe', 'me', 'ne', 'and', 'with', 'the', 'der', 'die', 'das'].includes(askNorm(x)));
+  if (!words.length) return list;
+  return list.filter(ph => words.every(w => objWordHit(w, ph)));
+}
+function objCounts() {
+  const m = OBJ.map && OBJ.tid === S.treeId ? OBJ.map : null; if (!m) return [];
+  return OBJ_C.map(c => ({ c, n: [...S.photos.values()].filter(ph => objHit(c, m.get(ph.id), ph)).length })).filter(x => x.n > 0).sort((a, b) => b.n - a.n);
+}
+function objPaint() {
+  const el = document.getElementById('objProg'); if (!el) return;
+  if (OBJ.busy && OBJ.todo) { el.hidden = false; el.innerHTML = `<span class="obj-bar"><i style="width:${Math.round(OBJ.done / OBJ.todo * 100)}%"></i></span><span>${esc(wkL(`Fotos werden angeschaut: ${OBJ.done} von ${OBJ.todo}`, `Po shikohen fotot: ${OBJ.done} nga ${OBJ.todo}`, `Looking at photos: ${OBJ.done} of ${OBJ.todo}`))}</span>`; }
+  else el.hidden = true;
+}
+function objHeadHtml(nShown) {
+  const q = S.phQ || '';
+  const on = objOn();
+  const chips = on ? objCounts().slice(0, 8) : [];
+  return `<div class="obj-search"><span class="search-ic">${I.search}</span><input id="phq" type="text" inputmode="search" enterkeyhint="search" autocomplete="off" placeholder="${esc(wkL('Suchen: Meer, Schnee, Torte …', 'Kërko: det, borë, tortë …', 'Search: sea, snow, cake …'))}" value="${esc(q)}" translate="no">${q ? `<button type="button" class="icon-btn" data-act="phq-x" aria-label="${esc(wkL('Suche leeren', 'Pastro', 'Clear'))}">${I.close}</button>` : ''}</div>
+    ${q ? `<p class="obj-res">${esc(wkL(`${nShown} ${nShown === 1 ? 'Foto' : 'Fotos'} für «${q}»`, `${nShown} foto për «${q}»`, `${nShown} ${nShown === 1 ? 'photo' : 'photos'} for «${q}»`))}</p>` : ''}
+    ${!on ? `<button type="button" class="obj-on" data-act="obj-on">${ICN_FACE}<span><b>${esc(wkL('Auch nach Inhalt suchen', 'Kërko edhe sipas përmbajtjes', 'Also search by content'))}</b><small>${esc(wkL('Meer, Schnee, Torte, Auto, Tiere … Die Fotos werden nur auf diesem Gerät angeschaut. Einmalig etwa 5 MB laden.', 'Det, borë, tortë, makinë, kafshë … Fotot shikohen vetëm në këtë pajisje. Një herë rreth 5 MB.', 'Sea, snow, cake, cars, animals … Photos are only analysed on this device. About 5 MB, once.'))}</small></span></button>` : ''}
+    <div id="objProg" class="obj-prog" hidden></div>
+    ${chips.length && !q ? `<div class="chips-row obj-chips">${chips.map(x => `<button type="button" class="fchip" data-phq="${esc(ml(OBJ_Q[x.c.k] || x.c.n))}">${esc(ml(x.c.n))} · ${x.n}</button>`).join('')}</div>` : ''}`;
+}
+function objBind(main) {
+  if (main._objBound) return; main._objBound = true;
+  let t = 0;
+  main.addEventListener('input', e => { if (e.target.id !== 'phq') return; clearTimeout(t); t = setTimeout(() => { S.phQ = e.target.value.trim(); const pos = e.target.selectionStart; renderMain(); const i = $('#phq'); if (i) { i.focus(); try { i.setSelectionRange(pos, pos); } catch (x) {} } }, 280); });
+  main.addEventListener('click', e => {
+    const b = e.target.closest('[data-act="phq-x"],[data-act="obj-on"],[data-phq]'); if (!b) return;
+    e.stopPropagation();
+    if (b.dataset.phq) { S.phQ = b.dataset.phq; return renderMain(); }
+    if (b.dataset.act === 'phq-x') { S.phQ = ''; return renderMain(); }
+    if (b.dataset.act === 'obj-on') { LS.set('objOn', '1'); renderMain(); objScan(); }
+  }, true);
 }
 
 /* ---------- 245 · Grabstein, Urkunde oder Liste scannen ----------
@@ -18727,6 +19390,152 @@ function peekReveal(L) {
   }, true);
 })();
 
+/* ---------- 271 · Foto besprechen ----------
+ * Zu einem Foto eine Sprachnotiz aufnehmen oder ein paar Sätze sagen bzw. schreiben: «Das ist Baba 1988 in Prizren».
+ * Die Aufnahme wird wie jede andere auf dem Gerät verschlüsselt. Aus dem Text schlägt die App Personen, Ort und Jahr vor,
+ * übernommen wird nur, was man antippt.
+ */
+function phNotes(ph) { return Array.isArray(ph && ph.notes) ? ph.notes : []; }
+function phNotesHtml(ph) {
+  const ns = phNotes(ph); if (!ns.length) return '';
+  return `<div class="phn-list">${ns.map(n => `<div class="phn">${n.audio ? `<button type="button" class="phn-play" data-act="phn-play" data-play="${esc(n.id)}" data-id="${esc(n.id)}" aria-label="${esc(wkL('Abspielen', 'Luaj', 'Play'))}">${audioFor === n.id ? I.stop : I.play}<span>${fmtDur(n.dur)}</span></button>` : `<span class="phn-ic">${I.chat}</span>`}<div class="phn-m">${n.text ? `<p translate="no">${esc(n.text)}</p>` : ''}<small>${esc([n.by || '', n.at ? fmtDate(isoOf(new Date(n.at)), true) : ''].filter(Boolean).join(' · '))}</small></div>${S.canWrite ? `<button type="button" class="icon-btn phn-del" data-act="phn-del" data-id="${esc(n.id)}" aria-label="${esc(wkL('Notiz löschen', 'Fshi shënimin', 'Delete note'))}">${I.trash}</button>` : ''}</div>`).join('')}</div>`;
+}
+async function phnPlay(ph, nid) {
+  const n = phNotes(ph).find(x => x.id === nid); if (!n || !n.audio) return;
+  if (audioFor === nid) return stopAudio();
+  stopAudio(); stopSpeak();
+  audioFor = nid; paintAudio(nid);
+  try {
+    const u = await audioUrl(n); if (audioFor !== nid) return;
+    audioEl = new Audio(u); audioEl.onended = () => { if (audioFor === nid) stopAudio(); };
+    await audioEl.play();
+  } catch (e) { audioFor = ''; paintAudio(nid); throw e.code ? e : { code: 'user', message: wkL('Die Aufnahme lässt sich auf diesem Gerät nicht abspielen.', 'Regjistrimi nuk luhet në këtë pajisje.', 'The recording cannot be played on this device.') }; }
+}
+async function phnDelete(ph, nid) {
+  const n = phNotes(ph).find(x => x.id === nid); if (!n) return false;
+  const ok = await confirmDialog({ title: wkL('Notiz löschen?', 'Ta fshij shënimin?', 'Delete note?'), text: wkL('Die Sprachnotiz bzw. der Text zu diesem Foto wird gelöscht.', 'Shënimi për këtë foto do të fshihet.', 'The note on this photo will be deleted.'), ok: wkL('Löschen', 'Fshi', 'Delete'), danger: true });
+  if (!ok) return false;
+  if (audioFor === nid) stopAudio();
+  const cur = G.photos.get(ph.id); if (!cur) return false;
+  await updPhoto(ph.id, { notes: phNotes(cur).filter(x => x.id !== nid) });
+  if (n.audio) { Q.blobs.add(n.audio); flushSoon(); }
+  return true;
+}
+/* Vorschläge aus dem Text: Personen, Ort, Datum */
+function phnKnownPlaces() {
+  const set = new Map();
+  const add = v => { v = String(v || '').trim(); if (v.length >= 3 && !set.has(askNorm(v))) set.set(askNorm(v), v); };
+  S.people.forEach(p => { add(p.birthPlace); add(p.livePlace); add(p.originPlace); add(p.deathPlace); });
+  S.photos.forEach(ph => add(ph.place));
+  return set;
+}
+function phnSuggest(text, ph) {
+  const t = String(text || '').trim(), out = [];
+  if (!t) return out;
+  const words = askNorm(t).split(' ').filter(Boolean);
+  const have = new Set(ph.personIds || []);
+  try {
+    for (const f of askPersons(words)) {
+      if (f.ids.length > 3) continue;
+      f.ids.forEach(id => { if (!have.has(id) && S.people.has(id) && !out.some(o => o.k === 'p' && o.v === id)) out.push({ k: 'p', v: id, l: wkL(`${callName(P(id))} markieren`, `Shëno ${callName(P(id))}`, `Tag ${callName(P(id))}`), amb: f.ids.length > 1 }); });
+    }
+  } catch (e) {}
+  /* Ort: «in Prizren», «në Prizren» oder ein bekannter Ort aus dem Stammbaum */
+  let place = '';
+  const m = new RegExp(`(?:^|[\\s,(])(?:in|im|në|ne|at|bei|te|tek)\\s+${SAY_PLACE}`).exec(t);
+  if (m && !/^(der|dem|den|die|das|the|einem|einer)$/i.test(m[1])) place = m[1];
+  if (!place) { const n = ' ' + askNorm(t) + ' '; for (const [k, v] of phnKnownPlaces()) if (n.includes(' ' + k + ' ')) { place = v; break; } }
+  if (place && askNorm(place) !== askNorm(ph.place || '') && !S.people.has((sayFindPeople(place)[0]) || '')) out.push({ k: 'place', v: place, l: wkL(`Ort: ${place}`, `Vendi: ${place}`, `Place: ${place}`) });
+  const ds = sayDates(t);
+  if (ds.length && ds[0].iso !== (ph.date || '')) out.push({ k: 'date', v: ds[0].iso, l: (ds[0].iso.length === 4 ? wkL('Jahr: ', 'Viti: ', 'Year: ') : wkL('Datum: ', 'Data: ', 'Date: ')) + fmtDate(ds[0].iso, true) });
+  return out;
+}
+function openPhNote(ph0) {
+  return new Promise(resolve => {
+    const L = mkLayer('layer', 'phnote');
+    let rec = null, chunks = [], blob = null, dur = 0, t0 = 0, tick = 0, stream = null, tst = null, sugg = [], off = new Set(), busy = false;
+    const stopAll = () => { clearInterval(tick); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; if (tst) { tst.pause(); tst = null; } };
+    L.result = false;
+    L.onClose = () => { stopAll(); resolve(L.result); };
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Foto besprechen', 'Fol për foton', 'Talk about the photo'))}</h2></div>
+      <div class="layer-body narrow phn-body">
+        <div class="phn-photo">${imgTag(ph0.thumb)}</div>
+        <div class="field"><span class="lbl">${esc(wkL('Sprachnotiz', 'Shënim me zë', 'Voice note'))}</span><div class="rec-box" data-phnrec></div><span class="hint">${esc(wkL('Bis 3 Minuten. Wird verschlüsselt gespeichert.', 'Deri në 3 minuta. Ruhet e koduar.', 'Up to 3 minutes. Stored encrypted.'))}</span></div>
+        <div class="field"><label for="phn-text">${esc(wkL('Was ist auf dem Foto?', 'Çka ka në foto?', 'What\'s in the photo?'))}</label><div class="say-in"><textarea id="phn-text" rows="3" autocapitalize="sentences" placeholder="${esc(wkL('z. B. «Das ist Baba 1988 in Prizren, an der Hochzeit von Daja»', 'p.sh. «Ky është Baba më 1988 në Prizren, në dasmën e Dajës»', 'e.g. «That\'s Baba in 1988 in Prizren, at Daja\'s wedding»'))}" translate="no"></textarea>${srSupported() ? `<button type="button" class="say-mic" data-act="phn-dict" aria-label="${esc(wkL('Sprechen statt tippen', 'Fol në vend që të shkruash', 'Speak instead of typing'))}">${I.mic}</button>` : ''}</div></div>
+        <div data-phnsugg class="phn-sugg" aria-live="polite"></div>
+      </div>
+      <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="phn-save">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`;
+    const f = q => L.el.querySelector(q);
+    const paintRec = () => {
+      const box = f('[data-phnrec]'); if (!box) return;
+      if (rec && rec.state === 'recording') { box.innerHTML = `<button type="button" class="rec-btn on" data-act="phn-stop">${I.stop}<span>${esc(wkL('Stopp', 'Ndalo', 'Stop'))} · <b class="rec-t">${fmtDur((Date.now() - t0) / 1000)}</b></span></button>`; return; }
+      if (blob) { box.innerHTML = `<button type="button" class="audio-btn" data-act="phn-test">${tst ? I.stop : I.play}<span>${esc(wkL('Aufnahme', 'Regjistrimi', 'Recording'))} · ${fmtDur(dur)}</span></button><button type="button" class="mini-btn" data-act="phn-rec">${I.mic} ${esc(wkL('Neu', 'Sërish', 'Again'))}</button>`; return; }
+      box.innerHTML = recMime() === null ? `<span class="hint">${esc(wkL('Aufnehmen geht auf diesem Gerät nicht.', 'Regjistrimi nuk punon në këtë pajisje.', 'Recording isn\'t available on this device.'))}</span>` : `<button type="button" class="rec-btn" data-act="phn-rec">${I.mic}<span>${esc(wkL('Aufnahme starten', 'Fillo regjistrimin', 'Start recording'))}</span></button>`;
+    };
+    const paintSugg = () => {
+      sugg = phnSuggest(f('#phn-text').value, G.photos.get(ph0.id) || ph0);
+      const box = f('[data-phnsugg]');
+      box.innerHTML = sugg.length ? `<div class="qa-ex-h">${esc(wkL('Vorschläge, antippen zum Weglassen', 'Sugjerime, prek për t\'i lënë jashtë', 'Suggestions, tap to leave out'))}</div><div class="chips-row phn-chips" translate="no">${sugg.map((s, i) => `<button type="button" class="fchip${off.has(s.k + s.v) ? '' : ' on'}" data-phs="${i}">${s.k === 'p' ? avatar(P(s.v), 22) : s.k === 'place' ? I.map : I.cal}<span>${esc(s.l)}</span>${s.amb ? '<small>?</small>' : ''}</button>`).join('')}</div>` : '';
+    };
+    const startRec = async () => {
+      if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { code: 'user', message: wkL('Aufnehmen geht auf diesem Gerät nicht.', 'Regjistrimi nuk punon në këtë pajisje.', 'Recording isn\'t available on this device.') };
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+      catch (e) { throw { code: 'user', message: wkL('Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen erlauben.', 'Mikrofoni nuk lejohet. Lejoje te cilësimet.', 'The microphone isn\'t allowed. Please allow it in the settings.') }; }
+      const mt = recMime();
+      rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
+      chunks = []; blob = null;
+      rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+      rec.onstop = () => { dur = (Date.now() - t0) / 1000; blob = new Blob(chunks, { type: (rec.mimeType || mt || 'audio/mp4').split(';')[0] }); clearInterval(tick); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; paintRec(); };
+      t0 = Date.now(); rec.start(1000);
+      tick = setInterval(() => { const t = f('.rec-t'); if (t) t.textContent = fmtDur((Date.now() - t0) / 1000); if (Date.now() - t0 > 180000) rec.stop(); }, 500);
+      paintRec();
+    };
+    const save = async () => {
+      if (rec && rec.state === 'recording') { rec.stop(); await new Promise(r => setTimeout(r, 350)); }
+      const text = f('#phn-text').value.trim();
+      const pick = sugg.filter(s => !off.has(s.k + s.v));
+      if (!text && !blob && !pick.length) { toast(wkL('Bitte etwas aufnehmen oder schreiben.', 'Regjistro ose shkruaj diçka.', 'Please record or write something.')); return; }
+      const cur = G.photos.get(ph0.id); if (!cur) return closeLayer(L);
+      const patch = {};
+      if (text || blob) {
+        const me = myPersonId() ? P(myPersonId()) : null;
+        const n = { id: newId(), text: text.slice(0, 2000), by: me ? callName(me) : ((S.me && S.me.meta && S.me.meta.name) || ''), at: Date.now() };
+        if (blob) {
+          showBusy(wkL('Aufnahme wird verschlüsselt …', 'Regjistrimi po kodohet …', 'Encrypting the recording …'));
+          try { const up = await encryptAndUpload(blob); n.audio = up.id; n.ak = up.key; n.dur = Math.round(dur); n.mime = blob.type; idb.put(up.id, up.data); } finally { hideBusy(); }
+        }
+        patch.notes = [...phNotes(cur), n];
+      }
+      const pids = pick.filter(s => s.k === 'p').map(s => s.v);
+      if (pids.length) { let pAt = cur.pAt; pids.forEach(x => { pAt = pAtWith(Object.assign({}, cur, { pAt }), x); }); patch.personIds = [...new Set([...(cur.personIds || []), ...pids])]; patch.pAt = pAt; }
+      const pl = pick.find(s => s.k === 'place'); if (pl) patch.place = pl.v;
+      const dt = pick.find(s => s.k === 'date'); if (dt) patch.date = dt.v;
+      await updPhoto(ph0.id, patch);
+      const took = [pids.length ? pids.map(x => callName(P(x))).join(', ') : '', pl ? pl.v : '', dt ? fmtDate(dt.v, true) : ''].filter(Boolean);
+      toast(took.length ? wkL(`Gespeichert · ${took.join(' · ')}`, `U ruajt · ${took.join(' · ')}`, `Saved · ${took.join(' · ')}`) : wkL('Notiz gespeichert', 'Shënimi u ruajt', 'Note saved'));
+      L.result = true; closeLayer(L);
+    };
+    let st = 0;
+    L.el.addEventListener('input', e => { if (e.target.id === 'phn-text') { clearTimeout(st); st = setTimeout(paintSugg, 200); } });
+    L.el.addEventListener('click', e => {
+      const s = e.target.closest('[data-phs]'); if (s) { const x = sugg[+s.dataset.phs]; if (x) { const k = x.k + x.v; if (off.has(k)) off.delete(k); else off.add(k); paintSugg(); } return; }
+      const b = e.target.closest('[data-act]'); if (!b) return;
+      switch (b.dataset.act) {
+        case 'close': return closeLayer(L);
+        case 'phn-rec': if (tst) { tst.pause(); tst = null; } return act(startRec);
+        case 'phn-stop': try { rec.stop(); } catch (x) {} return;
+        case 'phn-test': if (tst) { tst.pause(); tst = null; return paintRec(); } tst = new Audio(URL.createObjectURL(blob)); tst.onended = () => { tst = null; paintRec(); }; tst.play().catch(() => {}); return paintRec();
+        case 'phn-dict':
+          if (busy) return; busy = true; b.classList.add('rec');
+          srListen().then(t => { busy = false; b.classList.remove('rec'); if (t) { const i = f('#phn-text'); i.value = (i.value.trim() ? i.value.trim() + ' ' : '') + t; paintSugg(); } else toast(wkL('Nichts verstanden. Nochmals versuchen oder tippen.', 'Nuk u kuptua. Provo sërish ose shkruaj.', 'Didn\'t catch that. Try again or type.')); });
+          return;
+        case 'phn-save': return act(save);
+      }
+    });
+    pushLayer(L); paintRec(); hydrateSoon();
+  });
+}
+
 /* ---------- 66 · Verwandtschaft auf dem Gruppenfoto: über jedem markierten Gesicht die eigene Bezeichnung ---------- */
 function lbRelText(pid) {
   const ref = refId(); if (!ref) return '';
@@ -18804,6 +19613,112 @@ function phScrubMount(list) {
   sc.querySelector('.ps-track').innerHTML = marks.length > 1 ? marks.map(([i, y]) => `<span style="top:${(i / Math.max(1, list.length - 1) * 100).toFixed(1)}%">${y}</span>`).join('') : '';
 }
 function phScrubRemove() { const sc = document.getElementById('phScrub'); if (sc) sc.remove(); }
+
+/* ---------- 267 · Fotostapel ----------
+ * Serienbilder (fast gleiche Fotos vom selben Tag) liegen im Raster als ein Stapel: das beste vorne, «+n» daneben.
+ * Antippen fächert den Stapel auf. Fingerabdruck und Schärfe werden nur hier auf dem Gerät aus den Vorschaubildern berechnet.
+ */
+const PHSHARP = new Map();
+const STK = { busy: false, tried: new Set(), tm: 0, open: '' };
+function stackOn() { return LS.get('phStack') !== '0'; }
+function sharpLoad() { if (PHSHARP.size) return; try { Object.entries(JSON.parse(LS.get('phsharp') || '{}')).forEach(([k, v]) => PHSHARP.set(k, v)); } catch (e) {} }
+function sharpSave() { try { const o = {}; PHSHARP.forEach((v, k) => { if (G.photos.has(k)) o[k] = v; }); LS.set('phsharp', JSON.stringify(o)); } catch (e) {} }
+/* Schärfe: Streuung des Laplace-Filters auf einem kleinen Graubild */
+async function photoSharp(blob) {
+  const img = await loadImg(blob);
+  const W = 96, H = Math.max(24, Math.round(96 * (img.height || 1) / (img.width || 1)));
+  const c = document.createElement('canvas'); c.width = W; c.height = Math.min(H, 160);
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(img, 0, 0, c.width, c.height);
+  const d = x.getImageData(0, 0, c.width, c.height).data, g = new Float32Array(c.width * c.height);
+  for (let i = 0; i < g.length; i++) g[i] = d[i * 4] * 0.3 + d[i * 4 + 1] * 0.59 + d[i * 4 + 2] * 0.11;
+  let s = 0, s2 = 0, n = 0;
+  for (let yy = 1; yy < c.height - 1; yy++) for (let xx = 1; xx < c.width - 1; xx++) {
+    const i = yy * c.width + xx, v = 4 * g[i] - g[i - 1] - g[i + 1] - g[i - c.width] - g[i + c.width];
+    s += v; s2 += v * v; n++;
+  }
+  const m = s / n; return Math.round(s2 / n - m * m);
+}
+/* Fehlende Fingerabdrücke im Hintergrund nachrechnen */
+async function stackPrep() {
+  if (STK.busy || !stackOn()) return;
+  phashLoad(); sharpLoad();
+  const todo = [...S.photos.values()].filter(ph => ph.thumb && !STK.tried.has(ph.id) && (!PHASH.has(ph.id) || !PHSHARP.has(ph.id)));
+  if (!todo.length) return;
+  todo.forEach(ph => STK.tried.add(ph.id));
+  STK.busy = true;
+  try {
+    for (let i = 0; i < todo.length; i += 12) {
+      const part = todo.slice(i, i + 12);
+      const m = await thumbBytes(part.map(ph => ph.thumb)).catch(() => new Map());
+      for (const ph of part) {
+        const b = m.get(ph.thumb); if (!b) continue;
+        const bl = new Blob([b], { type: 'image/jpeg' });
+        try { if (!PHASH.has(ph.id)) PHASH.set(ph.id, await dHash(bl)); if (!PHSHARP.has(ph.id)) PHSHARP.set(ph.id, await photoSharp(bl)); } catch (e) {}
+      }
+      await new Promise(r => setTimeout(r, 30));
+    }
+    phashSave(); sharpSave();
+  } finally { STK.busy = false; }
+  if (S.view === 'fotos' && !layers.length) renderMain();
+}
+/* Gruppen bilden: gleicher Tag (mit Datum) bzw. innert 15 Minuten hochgeladen (ohne Datum), ähnliches Bild, gleiches Format */
+function stackGroups(list) {
+  phashLoad(); sharpLoad();
+  const hs = list.filter(ph => PHASH.has(ph.id));
+  const parent = new Map(); const find = x => { while (parent.get(x) !== x) { parent.set(x, parent.get(parent.get(x))); x = parent.get(x); } return x; };
+  hs.forEach(ph => parent.set(ph.id, ph.id));
+  const tryPair = (a, b) => {
+    const ra = a.w && a.h ? a.w / a.h : 0, rb = b.w && b.h ? b.w / b.h : 0;
+    if (ra && rb && Math.abs(ra - rb) / Math.max(ra, rb) > 0.12) return;
+    if (hamming(PHASH.get(a.id), PHASH.get(b.id)) <= 12) parent.set(find(a.id), find(b.id));
+  };
+  const byDay = new Map(), und = [];
+  hs.forEach(ph => { if (ph.date) { const k = String(ph.date).slice(0, 10); (byDay.get(k) || byDay.set(k, []).get(k)).push(ph); } else und.push(ph); });
+  byDay.forEach(arr => { for (let i = 0; i < arr.length; i++) for (let j = i + 1; j < arr.length; j++) tryPair(arr[i], arr[j]); });
+  und.sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+  for (let i = 0; i < und.length; i++) for (let j = i + 1; j < und.length && (und[j].createdAt || 0) - (und[i].createdAt || 0) < 9e5; j++) tryPair(und[i], und[j]);
+  const g = new Map();
+  parent.forEach((v, id) => { const r = find(id); (g.get(r) || g.set(r, []).get(r)).push(id); });
+  const out = new Map();
+  g.forEach(ids => { if (ids.length < 2) return; const sorted = ids.map(id => S.photos.get(id)).sort(stackRank); const key = 's' + sorted.map(p => p.id).sort()[0]; sorted.forEach(p => out.set(p.id, { key, ids: sorted.map(q => q.id) })); });
+  return out;
+}
+/* Das beste Foto nach vorne: scharf, mit Gesichtern, mit Angaben */
+function stackScore(ph) { const sh = PHSHARP.get(ph.id) || 0; return Math.log(1 + sh) * 10 + (ph.tags || []).length * 6 + (ph.personIds || []).length * 3 + (ph.caption ? 2 : 0) + ((ph.w || 0) * (ph.h || 0) > 1e6 ? 2 : 0); }
+function stackRank(a, b) { return stackScore(b) - stackScore(a) || (a.createdAt || 0) - (b.createdAt || 0); }
+/* Rasterkacheln mit Stapeln: Index bleibt der in der ganzen Liste, damit die Lightbox stimmt */
+function stackGridHtml(list) {
+  if (!stackOn()) return null;
+  const st = stackGroups(list);
+  if (!STK.busy && !STK.tm && list.some(ph => ph.thumb && !STK.tried.has(ph.id) && !PHASH.has(ph.id))) STK.tm = setTimeout(() => { STK.tm = 0; stackPrep(); }, 1200); if (!st.size) return null;
+  const idx = new Map(list.map((ph, i) => [ph.id, i]));
+  const seen = new Set(), cells = [];
+  for (const ph of list) {
+    const s = st.get(ph.id);
+    if (!s) { cells.push(`<button type="button" data-photo="${idx.get(ph.id)}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`); continue; }
+    if (seen.has(s.key)) continue; seen.add(s.key);
+    const ids = s.ids.filter(id => idx.has(id));
+    if (STK.open === s.key) {
+      ids.forEach((id, k) => { const p = S.photos.get(id); cells.push(`<button type="button" class="stk-in${k === 0 ? ' first' : ''}" data-photo="${idx.get(id)}" data-phid="${esc(id)}" aria-label="${esc(p.caption || 'Foto öffnen')}">${imgTag(p.thumb)}${k === 0 ? `<span class="stk-best">${esc(wkL('Bestes', 'Më i miri', 'Best'))}</span>` : ''}</button>`); });
+      cells.push(`<button type="button" class="stk-close" data-stack="${s.key}" aria-label="${esc(wkL('Stapel schliessen', 'Mbyll grumbullin', 'Close stack'))}">${I.close}<span>${esc(wkL('Zusammen­legen', 'Bashkoji', 'Stack'))}</span></button>`);
+    } else {
+      const f = S.photos.get(ids[0]);
+      cells.push(`<button type="button" class="stk" data-stack="${s.key}" data-photo="${idx.get(f.id)}" data-phid="${esc(f.id)}" aria-label="${esc(wkL(`Stapel mit ${ids.length} ähnlichen Fotos`, `Grumbull me ${ids.length} foto të ngjashme`, `Stack of ${ids.length} similar photos`))}">${imgTag(f.thumb)}<span class="stk-n">+${ids.length - 1}</span></button>`);
+    }
+  }
+  return `<div class="grid">${cells.join('')}</div>`;
+}
+function stackCount(list) { if (!stackOn()) return 0; let n = 0; const seen = new Set(); stackGroups(list).forEach(s => { if (!seen.has(s.key)) { seen.add(s.key); n += s.ids.length - 1; } }); return n; }
+function stackToggleHtml(list) {
+  if (!stackOn()) return `<button type="button" class="fchip stk-tg" data-act="stk-tg">${esc(wkL('Ähnliche stapeln', 'Grumbullo të ngjashmet', 'Stack similar'))}</button>`;
+  const n = stackCount(list); if (!n) return '';
+  return `<button type="button" class="fchip stk-tg on" data-act="stk-tg">${esc(wkL(`${n} ähnliche gestapelt`, `${n} të ngjashme në grumbull`, `${n} similar stacked`))} · ${esc(wkL('aus', 'fik', 'off'))}</button>`;
+}
+function onStackClick(t) {
+  if (t.dataset.stack) { STK.open = STK.open === t.dataset.stack ? '' : t.dataset.stack; renderMain(); if (STK.open) setTimeout(() => { const el = document.querySelector('#phGrid .stk-in.first'); if (el && el.scrollIntoView) el.scrollIntoView({ block: 'nearest', behavior: 'smooth' }); }, 30); return true; }
+  if (t.dataset.act === 'stk-tg') { LS.set('phStack', stackOn() ? '0' : '1'); STK.open = ''; renderMain(); return true; }
+  return false;
+}
 
 /* ---------- Familien-Pinnwand: kurze Neuigkeiten mit Foto (verschlüsselt wie alles andere) ---------- */
 function postsSorted() { return [...(S.posts || new Map()).values()].sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)); }
@@ -20479,6 +21394,371 @@ function openRoots() {
   pushLayer(L); draw();
 }
 
+/* ---------- 260 · Einfach sagen, 275 · Fragen per Sprache ----------
+ * Ein Satz statt eines Formulars: «Liri ist die Tochter von Arta, geboren 3.3.2024 in Prizren, 3,2 kg».
+ * Die App zeigt, was sie verstanden hat, und trägt erst nach dem Okay ein. Der Satz wird nur im Gerät ausgewertet.
+ * Mikrofon: Spracherkennung des Browsers bzw. der Android-App (Google oder Apple wandeln dabei die Sprache in Text);
+ * gespeichert wird dort nichts von uns. Wer das nicht will, tippt.
+ */
+/* ---------- Spracherkennung ---------- */
+const SR = { pend: new Map(), n: 0 };
+window.__srResult = (id, text, err) => { const r = SR.pend.get(id); if (r) { SR.pend.delete(id); r(err ? null : String(text || '')); } };
+function srWeb() { return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
+function srSupported() { return !!((NATIVE && NATIVE.listen) || srWeb()); }
+function srLangCode(l) { return l === 'sq' ? 'sq-AL' : l === 'en' ? 'en-GB' : 'de-CH'; }
+function srLang() { const v = LS.get('srLang') || ''; return ['de', 'sq', 'en'].includes(v) ? v : (uiLang() === 'sq' ? 'sq' : isEn() ? 'en' : 'de'); }
+function srListen(lang) {
+  lang = lang || srLang();
+  if (NATIVE && NATIVE.listen) {
+    return new Promise(res => {
+      const id = 'sr' + (++SR.n); SR.pend.set(id, res);
+      let r = 'none'; try { r = NATIVE.listen(id, srLangCode(lang)); } catch (e) {}
+      if (r !== 'ok') { SR.pend.delete(id); res(null); }
+      setTimeout(() => { if (SR.pend.has(id)) { SR.pend.delete(id); res(null); } }, 90000);
+    });
+  }
+  const C = srWeb(); if (!C) return Promise.resolve(null);
+  return new Promise(res => {
+    let done = false, got = '';
+    const fin = v => { if (!done) { done = true; res(v); } };
+    try {
+      const r = new C(); r.lang = srLangCode(lang); r.interimResults = false; r.maxAlternatives = 1; r.continuous = false;
+      r.onresult = e => { got = Array.from(e.results).map(x => x[0] && x[0].transcript || '').join(' ').trim(); };
+      r.onerror = () => fin(got || null); r.onend = () => fin(got || null);
+      r.start(); setTimeout(() => { try { r.stop(); } catch (e) {} }, 15000);
+    } catch (e) { fin(null); }
+  });
+}
+function srLangSeg(cur) {
+  return `<div class="segctl seg3 sr-lang" role="group" aria-label="${esc(wkL('Sprache fürs Mikrofon', 'Gjuha për mikrofonin', 'Microphone language'))}">${[['sq', 'Shqip'], ['de', 'Deutsch'], ['en', 'English']].map(([v, t]) => `<button type="button" data-srl="${v}" aria-pressed="${cur === v}">${t}</button>`).join('')}</div>`;
+}
+const SR_NOTE = () => wkL('Das Mikrofon nutzt die Spracherkennung des Handys (Android/Chrome: Google, iPhone: Apple). Dort wird die Sprache in Text umgewandelt; gespeichert wird nichts davon bei uns. Wer das nicht möchte, tippt.', 'Mikrofoni përdor njohjen e zërit të telefonit (Android/Chrome: Google, iPhone: Apple). Atje zëri kthehet në tekst; nga ne nuk ruhet asgjë. Kush nuk do, shkruan.', 'The microphone uses the phone\'s speech recognition (Android/Chrome: Google, iPhone: Apple), which turns speech into text; we store none of it. If you prefer, type instead.');
+
+/* ---------- Satz verstehen ---------- */
+const SAY_ROLES = [
+  ['child', 'w', ['tochter', 'vajza', 'vajze', 'cika', 'cupa', 'daughter']], ['child', 'm', ['sohn', 'djali', 'djal', 'son']], ['child', '', ['kind', 'femija', 'femije', 'child']],
+  ['parent', 'm', ['vater', 'papa', 'babai', 'baba', 'father', 'dad']], ['parent', 'w', ['mutter', 'mama', 'nena', 'nana', 'nana', 'mother', 'mum', 'mom']],
+  ['sibling', 'm', ['bruder', 'vellai', 'vella', 'brother']], ['sibling', 'w', ['schwester', 'motra', 'sister']],
+  ['partner', 'm', ['mann', 'ehemann', 'burri', 'husband']], ['partner', 'w', ['frau', 'ehefrau', 'gruaja', 'wife']], ['partner', '', ['partner', 'partnerin', 'partneri', 'partnerja']],
+];
+const SAY_SUBJ_STOP = new Set(['am', 'im', 'in', 'ne', 'on', 'at', 'er', 'sie', 'es', 'ai', 'ajo', 'he', 'she', 'it', 'heute', 'gestern', 'sot', 'dje', 'today', 'yesterday', 'meine', 'mein', 'my', 'ist', 'wird', 'war', 'wurde', 'hat', 'wohnt', 'lebt', 'arbeitet', 'eshte', 'ishte', 'ka', 'jeton', 'banon', 'punon', 'lindi', 'is', 'was', 'has', 'lives', 'works', 'und', 'dhe', 'and', 'geboren', 'born', 'mit', 'me', 'with', 'von', 'i', 'e', 'of']);
+const SAY_PRE = /^((?:unsere?|unser|die kleine|der kleine|klein|e vogla|i vogli|our|little|baby|opa|oma|grossvater|grossmutter|onkel|tante|gjyshi|gjyshja|baba|nana|daja|dajë|xhaxhai|halla|tezja|grandpa|grandma|uncle|aunt)\s+)+/i;
+const SAY_MON = { jan: 1, januar: 1, janar: 1, january: 1, feb: 2, februar: 2, shkurt: 2, february: 2, mar: 3, marz: 3, maerz: 3, mars: 3, march: 3, apr: 4, april: 4, prill: 4, mai: 5, maj: 5, may: 5, jun: 6, juni: 6, qershor: 6, june: 6, jul: 7, juli: 7, korrik: 7, july: 7, aug: 8, august: 8, gusht: 8, sep: 9, sept: 9, september: 9, shtator: 9, okt: 10, oct: 10, oktober: 10, tetor: 10, october: 10, nov: 11, november: 11, nentor: 11, dez: 12, dec: 12, dezember: 12, dhjetor: 12, december: 12 };
+const SAY_PLACE = '([A-ZÄÖÜÇËŠŽĆČ][\\wäöüçëšžćčÄÖÜÇËŠŽĆČ\'-]+(?:[ -][A-ZÄÖÜÇËŠŽĆČ][\\wäöüçëšžćčÄÖÜÇËŠŽĆČ\'-]+)?)';
+function sayIso(y, m, d) { y = +y; if (y < 100) y += y > (new Date().getFullYear() % 100) ? 1900 : 2000; if (y < 1000 || y > new Date().getFullYear() + 1) return ''; if (!m) return String(y); if (m < 1 || m > 12 || (d && (d < 1 || d > 31))) return ''; return `${y}-${String(m).padStart(2, '0')}${d ? '-' + String(d).padStart(2, '0') : ''}`; }
+/* Alle Daten im Text mit ihrer Position */
+function sayDates(t) {
+  const out = [], used = [];
+  const push = (m, iso) => { if (!iso || used.some(([a, b]) => m.index < b && m.index + m[0].length > a)) return; used.push([m.index, m.index + m[0].length]); out.push({ i: m.index, e: m.index + m[0].length, iso }); };
+  let m; const r1 = /\b(\d{1,2})\.\s?(\d{1,2})\.\s?(\d{2,4})\b/g;
+  while ((m = r1.exec(t))) push(m, sayIso(m[3], +m[2], +m[1]));
+  const r2 = /\b(\d{1,2})\.?\s+([A-Za-zäöüëçÄÖÜËÇ]{3,10})\.?\s+(\d{4})\b/g;
+  while ((m = r2.exec(t))) { const mo = SAY_MON[askNorm(m[2])]; if (mo) push(m, sayIso(m[3], mo, +m[1])); }
+  const r3 = /\b([A-Za-z]{3,9})\s+(\d{1,2}),?\s+(\d{4})\b/g;
+  while ((m = r3.exec(t))) { const mo = SAY_MON[askNorm(m[1])]; if (mo) push(m, sayIso(m[3], mo, +m[2])); }
+  const r4 = /\b(1[6-9]\d\d|20\d\d)\b/g;
+  while ((m = r4.exec(t))) push(m, sayIso(m[1]));
+  return out.sort((a, b) => a.i - b.i);
+}
+function sayFindPeople(word, next) {
+  word = askNorm(word || ''); next = next ? askNorm(next) : ''; if (!word) return [];
+  let best = 0, ids = [];
+  S.people.forEach(p => {
+    let sc = Math.max(askNameMatch(p.firstName, word), askNameMatch(p.nickname, word));
+    if (sc && next && askNameMatch(p.lastName, next)) sc += 2;
+    if (sc > best) { best = sc; ids = [p.id]; } else if (sc && sc === best) ids.push(p.id);
+  });
+  return best >= 2 ? ids : [];
+}
+function sayParse(text) {
+  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  const n = ' ' + askNorm(t) + ' ';
+  const res = { text: t, fields: {}, rel: null, subj: null, gender: '', cand: [] };
+  if (!t) return res;
+  /* Subjekt: die ersten grossgeschriebenen Wörter vor dem Verb */
+  const words = t.replace(SAY_PRE, '').split(/[\s,;:]+/);
+  const subj = [];
+  for (const w of words) {
+    const nw = askNorm(w);
+    if (!w || SAY_SUBJ_STOP.has(nw) || /^\d/.test(w)) break;
+    if (!/^[A-ZÄÖÜÇËŠŽĆČ]/.test(w) && subj.length) break;
+    subj.push(w.replace(/[«»"'.]/g, '')); if (subj.length >= 3) break;
+  }
+  /* Beziehung: «ist die Tochter von Arta», «është vajza e Artës», «is the son of Bekim», «meine Tochter» */
+  const me = myPersonId() || refId();
+  for (const [kind, g, list] of SAY_ROLES) {
+    for (const r of list) {
+      const re = new RegExp(`\\b(?:ist|wird|war|eshte|ishte|is|was)\\s+(?:der|die|das|des|e|i|the|a|an)?\\s*${r}\\s+(?:von|vom|der|des|e|i|of|t[eë])\\s+([A-Za-zäöüçëšžćč][\\wäöüçëšžćč'-]*)(?:\\s+([A-Za-zäöüçëšžćč][\\wäöüçëšžćč'-]*))?`, 'i');
+      const reMy = new RegExp(`\\b(?:ist|eshte|is)\\s+(?:mein|meine|meiner|my)\\s+${r}\\b|\\b(?:eshte|ishte)\\s+${r}\\s+(?:ime|im|e ime|i im)\\b`, 'i');
+      let m = re.exec(askNorm(t).replace(/\s+/g, ' '));
+      if (m) {
+        const orig = t.split(/\s+/); const w = m[1], w2 = m[2];
+        const ids = /^(mir|mich|mein|meiner|meinem|me|mua|my)$/.test(w) && me ? [me] : sayFindPeople(w, w2);
+        res.rel = { kind, word: r, of: ids.length === 1 ? ids[0] : '', cand: ids.length > 1 ? ids : [], name: (orig.find(x => askNorm(x).startsWith(w.slice(0, 3))) || w) };
+        if (g) res.gender = g; break;
+      }
+      if (me && reMy.test(askNorm(t))) { res.rel = { kind, word: r, of: me, cand: [] }; if (g) res.gender = g; break; }
+    }
+    if (res.rel) break;
+  }
+  if (!res.rel) {
+    const m = /\b(?:verheiratet mit|heiratete|e martuar me|i martuar me|u martua me|married to|married)\s+([A-Za-zäöüçëšžćč][\wäöüçëšžćč'-]*)(?:\s+([A-Za-zäöüçëšžćč][\wäöüçëšžćč'-]*))?/i.exec(askNorm(t));
+    if (m) { const ids = sayFindPeople(m[1], m[2]); res.rel = { kind: 'partner', word: 'verheiratet', of: ids.length === 1 ? ids[0] : '', cand: ids.length > 1 ? ids : [], name: m[1] }; }
+  }
+  /* Daten und Orte: zählt das nächste Stichwort davor oder dahinter (geboren, gestorben, wohnt) */
+  const F = res.fields;
+  const KW = { b: /(geboren|geb\.|zur welt|u lind|lindi|lindur|e lindur|i lindur|born|\*)/gi, d: /(gestorben|verstorben|starb|vdiq|vdekur|ndërroi jetë|ndroi jete|died|passed away|†)/gi, l: /(wohnt|lebt|jeton|banon|lives|living)/gi };
+  const kws = []; for (const k in KW) { let x; KW[k].lastIndex = 0; while ((x = KW[k].exec(t))) kws.push({ k, i: x.index, e: x.index + x[0].length }); }
+  const gap = (a, z) => (t.slice(a, z).match(/[,;]\s|\.\s|\s(und|dhe|and)\s/g) || []).length * 25;
+  const near = (i, e, allow) => { let best = null, bd = 46; for (const w of kws) { if (allow && !allow.includes(w.k)) continue; const d = w.e <= i ? i - w.e + gap(w.e, i) : w.i >= e ? w.i - e + 8 + gap(e, w.i) : 0; if (d < bd) { bd = d; best = w.k; } } return best; };
+  const only = k => kws.length && kws.every(w => w.k === k);
+  for (const d of sayDates(t)) {
+    const k = near(d.i, d.e, ['b', 'd']) || (only('d') ? 'd' : 'b');
+    if (k === 'd') { if (!F.deathDate) { F.deathDate = d.iso; F.deceased = true; } } else if (!F.birthDate) F.birthDate = d.iso;
+  }
+  const pre = new RegExp(`(?:^|[\\s,(])(?:in|im|në|ne|at)\\s+${SAY_PLACE}`, 'g'); let pm;
+  while ((pm = pre.exec(t))) {
+    const pl = pm[1], i = pm.index, e = i + pm[0].length; if (/^(der|dem|den|die|das|the)$/i.test(pl)) continue;
+    const k = near(i, e) || (only('b') || (F.birthDate && !kws.length) ? 'b' : '');
+    if (k === 'b' && !F.birthPlace) F.birthPlace = pl; else if (k === 'd' && !F.deathPlace) { F.deathPlace = pl; F.deceased = true; } else if (k === 'l' && !F.livePlace) F.livePlace = pl;
+  }
+  let m;
+  if ((m = new RegExp(`(?:kommt aus|stammt aus|stammen aus|është nga|eshte nga|asht prej|janë nga|comes from|is from)\\s+${SAY_PLACE}`, 'i').exec(t))) F.originPlace = m[1];
+  if (/\b(verstorben|ist gestorben|ka vdekur|ndjeri|ndjera|deceased|passed away)\b/i.test(t)) F.deceased = true;
+  if ((m = /(\d+[.,]\d+)\s?kg\b/i.exec(t))) F.birthWeight = Math.round(parseFloat(m[1].replace(',', '.')) * 1000);
+  else if ((m = /\b(\d{4})\s?(?:g|gr|gramm)\b/i.exec(t))) F.birthWeight = +m[1];
+  if ((m = /\b(\d{2})(?:[.,]\d)?\s?cm\b/i.exec(t))) F.birthLength = +m[1];
+  if ((m = /\b(?:um|në orën|ne oren|ora|at)\s?(\d{1,2})[:.h](\d{2})\b/i.exec(t))) F.birthTime = `${String(+m[1]).padStart(2, '0')}:${m[2]}`;
+  if ((m = /(\+\d[\d \/-]{7,}\d|\b0\d{2}[\d \/-]{6,}\d)/.exec(t))) F.phone = m[1].replace(/\s+/g, ' ').trim();
+  if ((m = /(?:arbeitet als|ist von beruf|von beruf|punon si|punon\s+si|works as|job:?)\s+([^,;.]{2,40}?)(?=\s*(?:[,;.]|$|\s(?:und|dhe|and|in|në)\s))/i.exec(t))) F.job = m[1].trim();
+  if ((m = /(?:genannt|spitzname|i thonë|i thone|nofka|called|nickname)\s+«?([A-ZÄÖÜÇË][\wäöüçë-]+)»?/i.exec(t))) F.nickname = m[1];
+  if (/\b(mädchen|maedchen|vajzë|vajze|girl)\b/i.test(t) && !res.gender) res.gender = 'w';
+  if (/\b(junge|bub|djalë|djale|boy)\b/i.test(t) && !res.gender) res.gender = 'm';
+  /* Wer ist gemeint? */
+  if (subj.length) {
+    const ids = sayFindPeople(subj[0], subj[1]);
+    const exact = ids.filter(id => { const p = P(id); return askNorm(p.firstName) === askNorm(subj[0]) && (!subj[1] || !p.lastName || askNorm(p.lastName) === askNorm(subj[1])); });
+    const pick = exact.length === 1 ? exact[0] : (!res.rel && ids.length === 1 && askNameMatch(P(ids[0]).firstName, askNorm(subj[0])) >= 3 ? ids[0] : '');
+    res.subj = { id: pick, first: subj[0], last: subj.slice(1).join(' '), cand: !pick && !res.rel && ids.length > 1 ? ids : [] };
+  }
+  return res;
+}
+/* Nachname wie im Formular: beim Kind vom Vater, bei Geschwistern und beim Vater wie die Person */
+function sayLastName(rel, g) {
+  const a = P(rel.of); if (!a) return '';
+  if (rel.kind === 'child') { if (isM(a)) return a.lastName || ''; const pa = partnersOf(a).filter(q => S.people.has(q.id) && isM(q)); return pa.length === 1 ? pa[0].lastName || '' : a.lastName || ''; }
+  if (rel.kind === 'sibling') return a.lastName || '';
+  if (rel.kind === 'parent' && g === 'm') return a.lastName || '';
+  return '';
+}
+const SAY_KIND_L = { child: ['Kind von', 'Fëmija i', 'Child of'], parent: ['Elternteil von', 'Prind i', 'Parent of'], sibling: ['Geschwister von', 'Vëlla/motër e', 'Sibling of'], partner: ['Partner/in von', 'Partner/e e', 'Partner of'] };
+function sayRelWord(kind, g) {
+  const t = { child: [['Tochter', 'Vajza', 'Daughter'], ['Sohn', 'Djali', 'Son'], ['Kind', 'Fëmija', 'Child']], parent: [['Mutter', 'Nëna', 'Mother'], ['Vater', 'Babai', 'Father'], ['Elternteil', 'Prindi', 'Parent']], sibling: [['Schwester', 'Motra', 'Sister'], ['Bruder', 'Vëllai', 'Brother'], ['Geschwister', 'Vëlla/motër', 'Sibling']], partner: [['Partnerin', 'Gruaja', 'Wife'], ['Partner', 'Burri', 'Husband'], ['Partner/in', 'Partner/e', 'Partner']] }[kind];
+  const w = t[g === 'w' ? 0 : g === 'm' ? 1 : 2];
+  return wkL(w[0], w[1], w[2]);
+}
+/* Plan aus dem Verstandenen */
+function sayPlan(pr, pickRel, pickSubj) {
+  const plan = { ok: false, mode: '', fields: Object.assign({}, pr.fields), rel: null, warn: [], need: '' };
+  const rel = pr.rel ? Object.assign({}, pr.rel) : null;
+  if (rel && !rel.of && pickRel) rel.of = pickRel;
+  if (rel && !rel.of) { plan.need = 'rel'; plan.cand = rel.cand || []; plan.relName = rel.name || ''; return plan; }
+  const sid = (pr.subj && pr.subj.id) || pickSubj || '';
+  if (!sid && pr.subj && pr.subj.cand && pr.subj.cand.length && !rel) { plan.need = 'subj'; plan.cand = pr.subj.cand; return plan; }
+  const g = pr.gender || (sid && P(sid) ? P(sid).gender || '' : '');
+  if (sid && P(sid)) {
+    plan.mode = 'update'; plan.id = sid; plan.p = P(sid);
+    if (rel && rel.of && rel.of !== sid && !relation(rel.of, sid)) plan.rel = rel;
+    if (!Object.keys(plan.fields).length && !plan.rel) return plan;
+  } else {
+    if (!pr.subj || !pr.subj.first) return plan;
+    plan.mode = 'new'; plan.first = pr.subj.first; plan.last = pr.subj.last || (rel ? sayLastName(rel, g) : ''); plan.gender = g; plan.rel = rel;
+  }
+  if (plan.rel) {
+    const a = P(plan.rel.of);
+    if (plan.rel.kind === 'parent' && a && (a.parentIds || []).filter(x => S.people.has(x)).length >= 2) plan.warn.push(wkL(`${callName(a)} hat schon zwei Elternteile.`, `${callName(a)} ka tashmë dy prindër.`, `${callName(a)} already has two parents.`));
+    if (plan.rel.kind === 'sibling' && a && !(a.parentIds || []).filter(x => S.people.has(x)).length) plan.warn.push(wkL(`Bei ${callName(a)} sind noch keine Eltern eingetragen. Als Geschwister verknüpft wird erst mit den Eltern.`, `Te ${callName(a)} ende s'ka prindër. Si vëlla/motër lidhet vetëm me prindërit.`, `${callName(a)} has no parents yet; siblings are linked through parents.`));
+  }
+  plan.ok = true;
+  return plan;
+}
+/* Im Formular: nur Felder füllen, Beziehung kommt vom Formular */
+function sayFormPlan(pr) {
+  const ok = Object.keys(pr.fields).length > 0 || !!(pr.subj && pr.subj.first);
+  return { ok, mode: 'new', form: true, fields: Object.assign({}, pr.fields), first: (pr.subj && pr.subj.first) || '', last: (pr.subj && pr.subj.last) || '', gender: pr.gender || '', rel: null, warn: [] };
+}
+function sayChips(f) {
+  const out = [];
+  if (f.birthDate) out.push(wkL('Geboren ', 'Lindur ', 'Born ') + fmtDate(f.birthDate, true) + (f.birthPlace ? wkL(' in ', ' në ', ' in ') + f.birthPlace : ''));
+  else if (f.birthPlace) out.push(wkL('Geboren in ', 'Lindur në ', 'Born in ') + f.birthPlace);
+  if (f.birthTime) out.push(f.birthTime + wkL(' Uhr', '', ''));
+  if (f.birthWeight) out.push(fmtWeight(f.birthWeight));
+  if (f.birthLength) out.push(f.birthLength + ' cm');
+  if (f.deceased) out.push(f.deathDate ? wkL('Gestorben ', 'Vdiq ', 'Died ') + fmtDate(f.deathDate, true) + (f.deathPlace ? wkL(' in ', ' në ', ' in ') + f.deathPlace : '') : wkL('Verstorben', 'I/e ndjerë', 'Deceased'));
+  if (f.livePlace) out.push(wkL('Lebt in ', 'Jeton në ', 'Lives in ') + f.livePlace);
+  if (f.originPlace) out.push(wkL('Herkunft ', 'Prejardhja ', 'Origin ') + f.originPlace);
+  if (f.job) out.push(f.job);
+  if (f.phone) out.push(f.phone);
+  if (f.nickname) out.push('«' + f.nickname + '»');
+  return out;
+}
+function sayPreviewHtml(plan) {
+  if (plan.need === 'rel') return `<div class="say-q"><p>${esc(wkL(`Welche Person ist «${plan.relName}»?`, `Cili person është «${plan.relName}»?`, `Who is «${plan.relName}»?`))}</p>${plan.cand.length ? `<div class="chips-row">${plan.cand.map(id => `<button type="button" class="fchip" data-sayrel="${id}">${avatar(P(id), 22)} ${esc(fullName(P(id)))}</button>`).join('')}</div>` : `<p class="hint">${esc(wkL('Diese Person gibt es noch nicht im Stammbaum. Zuerst sie eintragen.', 'Ky person nuk është ende në trung. Shtoje së pari.', 'This person isn\'t in the tree yet. Add them first.'))}</p>`}</div>`;
+  if (plan.need === 'subj') return `<div class="say-q"><p>${esc(wkL('Wen meinst du?', 'Kë e ke fjalën?', 'Who do you mean?'))}</p><div class="chips-row">${plan.cand.map(id => `<button type="button" class="fchip" data-saysubj="${id}">${avatar(P(id), 22)} ${esc(fullName(P(id)))}</button>`).join('')}</div></div>`;
+  if (!plan.ok) return '';
+  const chips = sayChips(plan.fields);
+  const a = plan.rel && P(plan.rel.of);
+  const relTxt = a ? `${sayRelWord(plan.rel.kind, plan.mode === 'new' ? plan.gender : (plan.p.gender || ''))} ${wkL('von', 'e', 'of')} ${callName(a)}` : '';
+  const nm = plan.mode === 'new' ? [plan.first, plan.last].filter(Boolean).join(' ') || wkL('Ins Formular', 'Në formular', 'Into the form') : fullName(plan.p);
+  const av = plan.mode === 'new' ? `<span class="av fp-new" style="--size:44px">${esc((plan.first || '+').slice(0, 1).toUpperCase())}</span>` : avatar(plan.p, 44);
+  return `<div class="say-card">${av}<div class="say-m"><div class="say-n" translate="no">${esc(nm)} ${plan.form ? '' : `<span class="say-tag">${esc(plan.mode === 'new' ? wkL('neu', 'e re', 'new') : wkL('ändern', 'ndrysho', 'update'))}</span>`}</div>${relTxt ? `<div class="say-r" translate="no">${esc(relTxt)}</div>` : ''}${chips.length ? `<div class="say-chips">${chips.map(c => `<span translate="no">${esc(c)}</span>`).join('')}</div>` : ''}</div></div>${plan.warn.map(w => `<p class="hint warn">${esc(w)}</p>`).join('')}`;
+}
+/* Eintragen */
+function sayApply(plan) {
+  const f = plan.fields;
+  if (plan.mode === 'update') {
+    const p = G.people.get(plan.id); if (!p) return null;
+    const data = Object.assign({}, p, f, { parentIds: [...(p.parentIds || [])], partnerIds: [...(p.partnerIds || [])] });
+    if (f.deathDate || f.deathPlace) data.deceased = true;
+    savePersonData(p.id, data, p);
+    if (plan.rel) linkRelative(plan.rel.of, plan.rel.kind, p.id, true);
+    changed(); return p.id;
+  }
+  const a = plan.rel ? G.people.get(plan.rel.of) : null;
+  const data = { firstName: plan.first, lastName: plan.last || '', birthName: '', nickname: f.nickname || '', gender: plan.gender || '', birthDate: f.birthDate || '', birthPlace: f.birthPlace || '', birthCountry: '', livePlace: f.livePlace || '', liveCountry: '', originPlace: f.originPlace || (a && plan.rel.kind !== 'partner' ? a.originPlace || '' : ''), fis: a && plan.rel.kind !== 'partner' && (plan.rel.kind !== 'child' || isM(a)) ? a.fis || '' : '', deceased: !!f.deceased, deathDate: f.deathDate || '', deathPlace: f.deathPlace || '', grave: '', graveGeo: '', originGeo: '', addressGeo: '', marriages: {}, job: f.job || '', employer: '', phone: f.phone || '', email: '', address: '', notes: '', parentIds: [], pk: {}, partnerIds: [] };
+  if (f.birthTime) data.birthTime = f.birthTime; if (f.birthWeight) data.birthWeight = f.birthWeight; if (f.birthLength) data.birthLength = f.birthLength;
+  if (a && plan.rel.kind === 'child') { const parts = (a.partnerIds || []).filter(x => S.people.has(x) && !coupleEnded(a.id, x)); data.parentIds = [a.id, ...(parts.length === 1 ? parts : [])]; }
+  if (a && plan.rel.kind === 'sibling') data.parentIds = (a.parentIds || []).filter(x => S.people.has(x));
+  if (a && plan.rel.kind === 'partner') data.partnerIds = [a.id];
+  const id = savePersonData(null, data, null);
+  if (a && plan.rel.kind === 'parent') linkRelative(a.id, 'parent', id, true);
+  changed(); return id;
+}
+const SAY_EX = () => uiLang() === 'sq' ? ['Liri është vajza e Artës, lindi më 3.3.2024 në Prizren, 3,2 kg', 'Bekimi jeton në Bazel', 'Gjyshi Rexhep vdiq më 1988 në Gjakovë'] : isEn() ? ['Liri is the daughter of Arta, born 3.3.2024 in Prizren, 3.2 kg', 'Bekim lives in Basel', 'Rexhep died 1988 in Gjakova'] : ['Liri ist die Tochter von Arta, geboren 3.3.2024 in Prizren, 3,2 kg', 'Bekim wohnt in Basel', 'Rexhep ist 1988 in Gjakova gestorben'];
+function openSay(formEl) {
+  const L = mkLayer('layer', 'say');
+  let lang = srLang(), plan = null, pr = null, pickRel = '', pickSubj = '', busy = false;
+  const val = () => (L.el.querySelector('#say-in') || {}).value || '';
+  const upd = () => {
+    pr = sayParse(val()); plan = formEl ? sayFormPlan(pr) : sayPlan(pr, pickRel, pickSubj);
+    const box = L.el.querySelector('[data-sayprev]'), btn = L.el.querySelector('[data-act="say-ok"]');
+    if (box) box.innerHTML = val().trim() ? (sayPreviewHtml(plan) || `<p class="hint">${esc(wkL('Noch nicht verstanden. Beginne mit dem Namen, z. B. «Liri ist die Tochter von Arta».', 'Ende nuk u kuptua. Fillo me emrin, p.sh. «Liri është vajza e Artës».', 'Not understood yet. Start with the name, e.g. «Liri is the daughter of Arta».'))}</p>`) : '';
+    if (btn) btn.disabled = !(plan && plan.ok && (plan.mode === 'new' || Object.keys(plan.fields).length || plan.rel));
+    hydrateSoon();
+  };
+  let t = 0;
+  L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Einfach sagen', 'Thjesht thuaje', 'Just say it'))}</h2></div>
+    <div class="layer-body narrow say-body">
+      <p class="hint">${esc(wkL('Ein Satz statt eines Formulars. Die App zeigt, was sie verstanden hat, und trägt erst nach deinem Okay ein.', 'Një fjali në vend të formularit. Aplikacioni tregon çka kuptoi dhe shënon vetëm pas pëlqimit tënd.', 'One sentence instead of a form. The app shows what it understood and only saves after you confirm.'))}</p>
+      <div class="say-in"><textarea id="say-in" rows="3" placeholder="${esc(SAY_EX()[0])}" translate="no" autocapitalize="sentences"></textarea>${srSupported() ? `<button type="button" class="say-mic" data-act="say-mic" aria-label="${esc(wkL('Sprechen', 'Fol', 'Speak'))}">${I.mic}</button>` : ''}</div>
+      ${srSupported() ? srLangSeg(lang) : `<p class="hint">${esc(wkL('Tipp: Das Mikrofon der Tastatur funktioniert auch.', 'Këshillë: edhe mikrofoni i tastierës funksionon.', 'Tip: the keyboard microphone works too.'))}</p>`}
+      <div data-sayprev class="say-prev" aria-live="polite"></div>
+      <div class="qa-ex-h">${esc(wkL('Zum Beispiel', 'Për shembull', 'For example'))}</div>
+      <div class="chips-row qa-ex" translate="no">${SAY_EX().map(x => `<button type="button" class="fchip" data-sayex="${esc(x)}">${esc(x)}</button>`).join('')}</div>
+      <p class="gl-note">${esc(wkL('Der Satz wird nur auf diesem Gerät ausgewertet.', 'Fjalia analizohet vetëm në këtë pajisje.', 'The sentence is only analysed on this device.'))}${srSupported() ? ' ' + esc(SR_NOTE()) : ''}</p>
+    </div>
+    <div class="layer-foot">${formEl ? `<button type="button" class="btn primary" data-act="say-ok" disabled>${esc(wkL('Ins Formular', 'Në formular', 'Into the form'))}</button>` : `<button type="button" class="btn" data-act="say-form">${esc(wkL('Formular', 'Formulari', 'Form'))}</button><button type="button" class="btn primary" data-act="say-ok" disabled>${esc(wkL('Eintragen', 'Shëno', 'Save'))}</button>`}</div>`;
+  L.el.addEventListener('input', e => { if (e.target.id === 'say-in') { pickRel = ''; pickSubj = ''; clearTimeout(t); t = setTimeout(upd, 160); } });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-srl],[data-sayex],[data-sayrel],[data-saysubj]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.srl) { lang = b.dataset.srl; LS.set('srLang', lang); L.el.querySelectorAll('[data-srl]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.srl === lang))); return; }
+    if (b.dataset.sayex) { L.el.querySelector('#say-in').value = b.dataset.sayex; pickRel = ''; pickSubj = ''; return upd(); }
+    if (b.dataset.sayrel) { pickRel = b.dataset.sayrel; return upd(); }
+    if (b.dataset.saysubj) { pickSubj = b.dataset.saysubj; return upd(); }
+    const a = b.dataset.act;
+    if (a === 'say-mic') {
+      if (busy) return; busy = true; b.classList.add('rec');
+      srListen(lang).then(txt => { busy = false; b.classList.remove('rec'); if (txt) { const i = L.el.querySelector('#say-in'); i.value = (i.value.trim() ? i.value.trim() + ', ' : '') + txt; upd(); } else toast(wkL('Nichts verstanden. Nochmals versuchen oder tippen.', 'Nuk u kuptua. Provo sërish ose shkruaj.', 'Didn\'t catch that. Try again or type.')); });
+      return;
+    }
+    if (a === 'say-form') return act(async () => { if (!plan || !plan.ok || plan.mode !== 'new') { closeLayer(L); const id = await personForm({}); if (id) openPerson(id); return; } const preset = sayPreset(plan); closeLayer(L); const id = await personForm({ preset, rel: plan.rel ? { pid: plan.rel.of, kind: plan.rel.kind } : null }); if (id) { if (plan.rel && plan.rel.kind === 'parent') linkRelative(plan.rel.of, 'parent', id, true); openPerson(id); } });
+    if (a === 'say-ok' && plan && plan.ok) {
+      if (formEl) { sayFillForm(formEl, plan); return closeLayer(L); }
+      return act(async () => {
+        const id = sayApply(plan);
+        closeLayer(L);
+        if (id) { toast(plan.mode === 'new' ? wkL(`${plan.first} wurde eingetragen`, `${plan.first} u shënua`, `${plan.first} was added`) : wkL('Gespeichert', 'U ruajt', 'Saved')); setTimeout(() => openPerson(id), 120); }
+      });
+    }
+  });
+  pushLayer(L);
+  setTimeout(() => { const i = L.el.querySelector('#say-in'); if (i) i.focus(); }, 250);
+}
+function sayPreset(plan) {
+  const f = plan.fields, a = plan.rel ? P(plan.rel.of) : null;
+  const pr = { firstName: plan.first, lastName: plan.last || '', gender: plan.gender || '' };
+  ['birthDate', 'birthPlace', 'livePlace', 'originPlace', 'deathDate', 'deathPlace', 'job', 'phone', 'nickname', 'birthTime', 'birthWeight', 'birthLength'].forEach(k => { if (f[k]) pr[k] = f[k]; });
+  if (f.deceased) pr.deceased = true;
+  if (a && plan.rel.kind === 'child') { const parts = (a.partnerIds || []).filter(x => S.people.has(x)); pr.parentIds = [a.id, ...(parts.length === 1 ? parts : [])]; }
+  if (a && plan.rel.kind === 'sibling') pr.parentIds = [...(a.parentIds || [])];
+  if (a && plan.rel.kind === 'partner') pr.partnerIds = [a.id];
+  return pr;
+}
+function sayFillForm(el, plan) {
+  const f = plan.fields;
+  const fire = inp => { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); };
+  const set = (sel, v) => { const i = el.querySelector(sel); if (i && v && !i.value.trim()) { i.value = v; fire(i); const fl = i.closest('.field'); if (fl) fl.classList.add('ct-ok'); } };
+  if (plan.mode === 'new') { set('#f-first', plan.first); set('#f-last', plan.last); }
+  set('#f-nick', f.nickname); set('#f-bd', f.birthDate ? toInput(f.birthDate) : ''); set('#f-bp', f.birthPlace); set('#f-lp', f.livePlace); set('#f-or', f.originPlace); set('#f-job', f.job); set('#f-ph', f.phone);
+  set('#f-bt', f.birthTime); set('#f-bw', f.birthWeight ? String(f.birthWeight / 1000).replace('.', ',') : ''); set('#f-bl', f.birthLength ? String(f.birthLength) : '');
+  if (f.deceased) { const d = el.querySelector('#f-dec'); if (d && !d.checked) { d.checked = true; d.dispatchEvent(new Event('change', { bubbles: true })); } set('#f-dd', f.deathDate ? toInput(f.deathDate) : ''); set('#f-dp', f.deathPlace); }
+  if (plan.gender) { const g = el.querySelector(`[data-g="${plan.gender}"]`), cur = el.querySelector('[data-g][aria-pressed="true"]'); if (g && (!cur || !cur.dataset.g)) g.click(); }
+  toast(wkL('Ins Formular übernommen', 'U mor në formular', 'Filled into the form'));
+}
+function sayFormBtn() {
+  return `<div class="say-bar"><button type="button" class="say-btn" data-sayform>${I.mic}<span>${esc(wkL('Einfach sagen', 'Thjesht thuaje', 'Just say it'))}<small>${esc(wkL('Ein Satz statt Felder, z. B. «Liri, geboren 3.3.2024 in Prizren»', 'Një fjali në vend të fushave', 'One sentence instead of fields'))}</small></span></button></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-sayform]'); if (!b) return;
+  e.preventDefault(); const el = b.closest('.layer'); if (el) openSay(el);
+});
+function sayMenuRow() {
+  if (!S.canWrite) return '';
+  return `<button type="button" class="opt" data-v="say">${I.mic}<span>${esc(wkL('Einfach sagen', 'Thjesht thuaje', 'Just say it'))}<small>${esc(wkL('Personen und Angaben mit einem Satz eintragen, auch gesprochen', 'Shëno persona dhe të dhëna me një fjali, edhe me zë', 'Add people and details with one sentence, spoken too'))}</small></span></button>`;
+}
+
+/* ---------- 275 · Fragen per Sprache ---------- */
+function askPlain(html) { const d = document.createElement('div'); d.innerHTML = String(html || ''); return d.textContent.replace(/\s+/g, ' ').trim(); }
+function askSpeakLang() { return uiLang() === 'sq' ? 'sq' : isEn() ? 'en' : 'de'; }
+let askSayN = 0;
+async function askSay(text, id) { try { await speakText(id || ('qa-say' + (++askSayN)), askPlain(text), askSpeakLang()); } catch (e) { if (e && e.message) toast(e.message); } }
+/* Grosseltern-Modus: grosser Mikrofon-Knopf, Antwort gross und vorgelesen */
+async function askByVoice() {
+  if (!srSupported()) { toast(wkL('Spracheingabe geht auf diesem Gerät nicht. Bitte tippen.', 'Hyrja me zë nuk punon në këtë pajisje. Shkruaj.', 'Voice input isn\'t available on this device. Please type.')); return openQuest(); }
+  const L = mkLayer('layer sa-layer', 'askvoice');
+  let lang = srLang();
+  const draw = (state, q, a) => {
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Frag den Stammbaum', 'Pyet trungun', 'Ask the tree'))}</h2></div>
+      <div class="layer-body narrow sa-body">
+        <button type="button" class="sa-mic${state === 'rec' ? ' rec' : ''}" data-act="sa-go" aria-label="${esc(wkL('Sprechen', 'Fol', 'Speak'))}">${I.mic}</button>
+        <p class="sa-hint">${esc(state === 'rec' ? wkL('Ich höre zu …', 'Po dëgjoj …', 'Listening …') : wkL('Antippen und fragen', 'Prek dhe pyet', 'Tap and ask'))}</p>
+        ${srLangSeg(lang)}
+        ${q ? `<div class="sa-q" translate="no">«${esc(q)}»</div>` : ''}
+        ${a ? `<div class="card sa-a"><p>${a.text}</p>${(a.rows || []).slice(0, 4).map(r => { const p = P(r.id); return p ? `<button type="button" class="row" data-open="${p.id}">${avatar(p, 48)}<span class="meta"><span class="t">${esc(fullName(p))}</span>${r.sub ? `<span class="s">${esc(r.sub)}</span>` : ''}</span></button>` : ''; }).join('')}<button type="button" class="btn" data-act="sa-say">${I.speak} ${esc(wkL('Nochmals vorlesen', 'Lexo sërish', 'Read again'))}</button></div>` : ''}
+        <p class="gl-note">${esc(SR_NOTE())}</p>
+      </div>`;
+  };
+  let last = null;
+  const go = async () => {
+    draw('rec');
+    const q = await srListen(lang);
+    if (!q) { draw('', '', null); toast(wkL('Nichts verstanden. Nochmals versuchen.', 'Nuk u kuptua. Provo sërish.', 'Didn\'t catch that. Try again.')); return; }
+    const a = askAnswer(q) || { text: wkL('Darauf weiss ich keine Antwort.', 'Për këtë nuk kam përgjigje.', 'I don\'t have an answer to that.'), none: true };
+    last = a; draw('', q, a); hydrateSoon();
+    await askSay(a.text);
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-srl],[data-open]'); if (!b) return;
+    if (b.dataset.act === 'close') { stopSpeak(); return closeLayer(L); }
+    if (b.dataset.srl) { lang = b.dataset.srl; LS.set('srLang', lang); L.el.querySelectorAll('[data-srl]').forEach(x => x.setAttribute('aria-pressed', String(x.dataset.srl === lang))); return; }
+    if (b.dataset.open) return openPerson(b.dataset.open);
+    if (b.dataset.act === 'sa-go') return go();
+    if (b.dataset.act === 'sa-say' && last) return askSay(last.text, 'sa-say');
+  });
+  pushLayer(L); draw('');
+}
+
 /* ---------- Schulferien im Familienkalender (198) ----------
  * Die Ferien sind in der App eingebaut (f9_sfdata.js, erzeugt mit tools/mk_sfdata.py). Welche Regionen gezeigt werden,
  * ergibt sich aus den Wohnorten im Stammbaum (Kanton, Bundesland, Kosovo …); die Auswahl lässt sich pro Gerät ändern.
@@ -21356,6 +22636,7 @@ function renderSimpleView(main) {
     ${mgSimpleCard()}
     ${bd.map(x => `<button type="button" class="sm-bd" data-sp="${esc(x.p.id)}">${avatar(x.p, 72)}<span translate="no"><b>🎂 ${esc(sq ? `Sot ka ditëlindjen ${callName(x.p)}!` : DE(`${callName(x.p)} hat heute Geburtstag!`))}</b><small>${esc(sq ? 'Prek për ta uruar' : DE('Antippen zum Gratulieren'))}</small></span></button>`).join('')}
     <div class="sm-grid">${list.map(p => `<button type="button" class="sm-p" data-sp="${esc(p.id)}">${avatar(p, 112)}<b translate="no">${esc(callName(p))}</b><small translate="no">${esc(simpleRel(p))}</small></button>`).join('')}</div>
+    ${srSupported() ? `<button type="button" class="sim-ask" data-act="sm-ask">${I.mic}<span>${esc(wkL('Frag den Stammbaum', 'Pyet trungun', 'Ask the tree'))}<small>${esc(wkL('Antippen und fragen, z. B. «Wann hat Arta Geburtstag?»', 'Prek dhe pyet, p.sh. «Kur e ka Arta ditëlindjen?»', 'Tap and ask, e.g. «When is Arta\'s birthday?»'))}</small></span></button>` : ''}
     ${S.photos.size ? `<button type="button" class="sm-big" data-act="sm-photos">${I.photos} <span>Fotos ansehen</span></button>` : ''}
     <button type="button" class="sm-exit" data-act="sm-exit"><span class="sm-fill"></span><span class="sm-exit-t">Normale Ansicht: lange drücken</span></button>
   </div>`);
@@ -21371,9 +22652,10 @@ function renderSimpleView(main) {
     ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => main.addEventListener(ev, stop));
     main.addEventListener('click', e => {
       if (!simpleOn()) return;
-      const b = e.target.closest('[data-sp],[data-act="sm-photos"],[data-act="sm-exit"]'); if (!b) return;
+      const b = e.target.closest('[data-sp],[data-act="sm-photos"],[data-act="sm-exit"],[data-act="sm-ask"]'); if (!b) return;
       e.stopPropagation();
       if (b.dataset.sp) return openSimpleContact(b.dataset.sp);
+      if (b.dataset.act === 'sm-ask') return askByVoice();
       if (b.dataset.act === 'sm-photos') return slideshow(sortedPhotos(), T('Fotos der Familie'));
       if (b.dataset.act === 'sm-exit') toast('Zum Verlassen lange drücken');
     }, true);
@@ -22169,6 +23451,75 @@ function treeFlash(id) {
   const n = all.find(x => !x.classList.contains('dup')) || all[0]; if (!n) return;
   n.classList.remove('tf-hit'); void n.offsetWidth; n.classList.add('tf-hit');
   setTimeout(() => n.classList.remove('tf-hit'), 3600);
+}
+
+/* ---------- 268 · Alles in Daumennähe ----------
+ * Auf grossen Handys liegen Menü, Suche und «+» oben, weit weg vom Daumen. Dann erscheint unten eine kleine Leiste
+ * auf der Seite der Hand, mit der man meist tippt. Die Hand wird aus den Tipp-Positionen geschätzt (nur auf dem Gerät).
+ */
+const TH = { taps: [], el: null };
+function thMode() { const v = LS.get('thumb'); return v === 'on' || v === 'off' ? v : 'auto'; }
+function thHandSet() { const v = LS.get('hand'); return v === 'l' || v === 'r' ? v : ''; }
+function thHandAuto() { try { const o = JSON.parse(LS.get('handTaps') || 'null'); if (o && o.n >= 12) return o.m < 0.44 ? 'l' : o.m > 0.56 ? 'r' : ''; } catch (e) {} return ''; }
+function thHand() { return thHandSet() || thHandAuto() || 'r'; }
+function thBig() { return window.innerHeight >= 760 && window.innerWidth < 700 && (window.matchMedia ? matchMedia('(pointer:coarse)').matches : true); }
+function thActive() {
+  const m = thMode(); if (m === 'off') return false;
+  if (!S.loaded || !curTree() || S.friendMode || S.view === 'baum' || (typeof simpleOn === 'function' && simpleOn())) return false;
+  return m === 'on' || thBig();
+}
+/* Tipp-Positionen in der unteren Bildschirmhälfte: wo tippt der Daumen? */
+document.addEventListener('pointerdown', e => {
+  if (e.pointerType !== 'touch' || e.clientY < window.innerHeight * 0.45 || !window.innerWidth) return;
+  let o; try { o = JSON.parse(LS.get('handTaps') || 'null'); } catch (x) {} o = o && typeof o.m === 'number' ? o : { m: 0.5, n: 0 };
+  const f = e.clientX / window.innerWidth, w = Math.min(o.n, 60);
+  o.m = (o.m * w + f) / (w + 1); o.n = Math.min(o.n + 1, 999);
+  try { LS.set('handTaps', JSON.stringify({ m: Math.round(o.m * 1000) / 1000, n: o.n })); } catch (x) {}
+  if (o.n % 10 === 0) thUpdate();
+}, { capture: true, passive: true });
+function thUpdate() {
+  const on = thActive();
+  document.body.classList.toggle('th-on', on);
+  if (!on) { if (TH.el) TH.el.hidden = true; return; }
+  if (!TH.el) {
+    TH.el = document.createElement('div'); TH.el.id = 'thumbBar'; TH.el.className = 'th-bar';
+    const tabs = document.getElementById('tabs'); (tabs && tabs.parentNode ? tabs.parentNode : document.body).appendChild(TH.el);
+    TH.el.addEventListener('click', e => {
+      const b = e.target.closest('[data-th]'); if (!b) return;
+      const v = b.dataset.th;
+      if (v === 'menu') { const t = $('#treeBtn'); if (t) t.click(); }
+      if (v === 'search') { const tb = document.querySelector('#tabs [data-tab="personen"]'); if (tb && S.view !== 'personen') tb.click(); setTimeout(() => { const q = $('#q'); if (q) { q.focus(); q.select && q.select(); } }, 120); }
+      if (v === 'add') { const a = $('#addBtn'); if (a) a.click(); }
+    });
+  }
+  const h = thHand();
+  TH.el.hidden = false;
+  TH.el.dataset.hand = h;
+  const btns = [['menu', I.menu, wkL('Menü', 'Menyja', 'Menu')], ['search', I.search, wkL('Suchen', 'Kërko', 'Search')]];
+  if (S.canWrite) btns.push(['add', I.plus, wkL('Person hinzufügen', 'Shto person', 'Add person')]);
+  const order = h === 'l' ? btns : btns.slice().reverse();
+  const html = order.map(([v, ic, l]) => `<button type="button" data-th="${v}"${v === 'add' ? ' class="th-add"' : ''} aria-label="${esc(l)}">${ic}</button>`).join('');
+  if (TH.el.innerHTML !== html) TH.el.innerHTML = html;
+}
+window.addEventListener('resize', () => { clearTimeout(TH.rt); TH.rt = setTimeout(thUpdate, 200); });
+/* Einstellungen unter Sprache & Darstellung */
+function thSetMount(el) {
+  if (!el) return;
+  const draw = () => {
+    const m = thMode(), hs = thHandSet(), ha = thHandAuto();
+    const hl = h => h === 'l' ? wkL('links', 'majtas', 'left') : wkL('rechts', 'djathtas', 'right');
+    el.innerHTML = `<h3 class="section-h">${esc(wkL('Bedienung mit dem Daumen', 'Përdorimi me gisht', 'One-thumb use'))}</h3>
+      <div class="field" style="margin-top:4px"><div class="segctl seg3" role="group"><button type="button" data-thm="auto" aria-pressed="${m === 'auto'}">${esc(wkL('Automatisch', 'Automatik', 'Automatic'))}</button><button type="button" data-thm="on" aria-pressed="${m === 'on'}">${esc(wkL('Immer', 'Gjithmonë', 'Always'))}</button><button type="button" data-thm="off" aria-pressed="${m === 'off'}">${esc(wkL('Aus', 'Fikur', 'Off'))}</button></div></div>
+      <div class="field"><span class="lbl">${esc(wkL('Hand', 'Dora', 'Hand'))}</span><div class="segctl seg3" role="group"><button type="button" data-thh="" aria-pressed="${!hs}">${esc(wkL('Erkennen', 'Njih vetë', 'Detect'))}${!hs && ha ? ' · ' + esc(hl(ha)) : ''}</button><button type="button" data-thh="l" aria-pressed="${hs === 'l'}">${esc(wkL('Links', 'Majtas', 'Left'))}</button><button type="button" data-thh="r" aria-pressed="${hs === 'r'}">${esc(wkL('Rechts', 'Djathtas', 'Right'))}</button></div></div>
+      <p class="gl-note">${esc(wkL('Auf grossen Handys erscheinen Menü, Suche und «+» zusätzlich unten, auf der Seite der Hand, mit der du meist tippst. Die Hand wird nur auf diesem Gerät aus den Tipp-Stellen geschätzt.', 'Në telefona të mëdhenj, menyja, kërkimi dhe «+» shfaqen edhe poshtë, në anën e dorës me të cilën prek më shpesh. Dora vlerësohet vetëm në këtë pajisje.', 'On large phones, menu, search and «+» also appear at the bottom, on the side of the hand you tap with most. The hand is estimated on this device only.'))}</p>`;
+  };
+  draw();
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-thm],[data-thh]'); if (!b) return;
+    if (b.dataset.thm !== undefined) LS.set('thumb', b.dataset.thm);
+    if (b.dataset.thh !== undefined) LS.set('hand', b.dataset.thh);
+    draw(); thUpdate();
+  });
 }
 
 /* ---------- Zweiter Admin ---------- */
@@ -24779,12 +26130,14 @@ function openGlossary() {
       <div data-uiset></div>
       <div data-perfset></div>
       <div data-nsset></div>
+      <div data-thset></div>
       <div class="field" style="margin-top:4px"><span class="lbl" data-wl-lbl translate="no"></span><div data-langs></div><p class="gl-note" data-wl-note translate="no"></p></div>
       <p class="gl-note">Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel <span lang="sq">Axha</span> <span>statt</span> <span lang="sq">Xhaxhai</span>, <span lang="sq">Nana</span> <span>statt</span> <span lang="sq">Nëna</span> <span>und</span> <span lang="sq">Çika</span> <span>statt</span> <span lang="sq">Vajza</span>. <span>Je nach Region im Kosovo kann es abweichen.</span></p>
       <div data-gloss></div>
     </div>`;
   perfSetMount(L.el.querySelector('[data-perfset]'));
   nsSetMount(L.el.querySelector('[data-nsset]'));
+  thSetMount(L.el.querySelector('[data-thset]'));
   uiSetMount(L.el.querySelector('[data-uiset]'));
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-wl],[data-lang],[data-act],[data-font],[data-ui],[data-ff],[data-aicon]'); if (!b) return;
@@ -25081,7 +26434,7 @@ async function restorePending() {
   (pd.blobs || []).forEach(b => Q.blobs.add(b));
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && hasPending()) storePending(); });
-function dropPhotoFiles(ph) { if (!ph) return; [ph.full, ph.thumb].filter(Boolean).forEach(b => Q.blobs.add(b)); flushSoon(); }
+function dropPhotoFiles(ph) { if (!ph) return; [ph.full, ph.thumb, ...(Array.isArray(ph.notes) ? ph.notes.map(n => n.audio) : [])].filter(Boolean).forEach(b => Q.blobs.add(b)); flushSoon(); }
 function paintSave() {
   const el = $('#saveState'); if (!el) return;
   if (S.offline) { el.hidden = false; el.className = 'save-state off'; el.innerHTML = `${I.wifioff}<span>Offline${hasPending() ? ` · ${Q.put.size + Q.del.size} offen` : ''}</span>`; el.disabled = false; return; }
@@ -25323,6 +26676,7 @@ function setMain(key, html, noScroll) {
 }
 function renderMain() {
   const main = $('#main');
+  setTimeout(thUpdate, 0);
   if (S.friendMode && S.loaded) return renderFriendHome();
   if (S.busy) { if (main.dataset.v === 'busy' && main.dataset.t === S.busy) return; setMain('busy', `<div class="state">${treeLoader()}<p style="margin-top:16px">${esc(S.busy)}</p></div>`); main.dataset.t = S.busy; return; }
   if (S.needClaim) {
@@ -25374,8 +26728,9 @@ function renderWelcome(main) {
     ${S.isAdmin ? `<button type="button" class="btn block" data-act="restore" style="margin-top:10px">${I.up} Sicherung einspielen</button>` : ''}</div>`);
 }
 function onMainClick(e) {
-  const t = e.target.closest('[data-act],[data-open],[data-photo],[data-upload],[data-pf],[data-phsort],[data-mode],[data-z],[data-ev],#treePersonChip');
+  const t = e.target.closest('[data-stack],[data-act],[data-open],[data-photo],[data-upload],[data-pf],[data-phsort],[data-mode],[data-z],[data-ev],#treePersonChip');
   if (!t) return;
+  if ((t.dataset.stack || t.dataset.act === 'stk-tg') && onStackClick(t)) return;
   if (t.dataset.ev) return openEvent(t.dataset.ev);
   if (t.id === 'treePersonChip') return act(chooseTreePerson);
   if (t.dataset.open) return openPerson(t.dataset.open);
@@ -25403,6 +26758,7 @@ function onMainClick(e) {
     case 'holcard': return act(() => holidayCard(t.dataset.hk, t.dataset.hd));
     case 'wichtel': return openWichtel(t.dataset.wr);
     case 'scan': if (S.canWrite) startScan(null); return;
+    case 'albscan': if (S.canWrite) openAlbumScan(); return;
     case 'backup-now': return act(backupToDevice);
     case 'lost-access': return act(askNewLink);
     case 'ui-de': case 'ui-sq': case 'ui-en': setUiLang(t.dataset.act.slice(3)); $('#main').dataset.v = ''; return render();
@@ -25822,7 +27178,8 @@ function renderPeopleList() {
 function untaggedPhoto(p) { return !(p.personIds || []).some(isPerson); }
 function albumsOf() { const m = new Map(); S.photos.forEach(ph => { if (ph.album) m.set(ph.album, (m.get(ph.album) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'de')); }
 function photosByDate(list) { return [...list].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.createdAt || 0) - (b.createdAt || 0)); }
-function filteredPhotos() {
+function filteredPhotos() { const l = filteredPhotos0(); return S.phQ ? objFilter(l, S.phQ) : l; }
+function filteredPhotos0() {
   const all = sortedPhotos();
   if (S.photoFilter === 'untagged') return all.filter(untaggedPhoto);
   if (S.photoFilter === 'friends') return phSortYear() ? photosByYearDesc(all.filter(frPhotoHas)) : all.filter(frPhotoHas);
@@ -25838,14 +27195,17 @@ function renderPhotosView(main) {
   const nfr = all.filter(frPhotoHas).length;
   if (S.photoFilter && S.photoFilter.startsWith('album:') && !albums.some(([a]) => 'album:' + a === S.photoFilter)) S.photoFilter = 'all';
   if (S.photoFilter === 'friends' && !nfr) S.photoFilter = 'all';
-  $('#phHead').innerHTML = `<div class="seg" role="group" aria-label="Filter"><button type="button" data-pf="all" aria-pressed="${S.photoFilter === 'all'}">Alle ${all.length}</button><button type="button" data-pf="untagged" aria-pressed="${S.photoFilter === 'untagged'}">Ohne Person ${untagged}</button></div>` +
+  objBind(main);
+  $('#phHead').innerHTML = (all.length ? objHeadHtml(list.length) : '') + `<div class="seg" role="group" aria-label="Filter"><button type="button" data-pf="all" aria-pressed="${S.photoFilter === 'all'}">Alle ${all.length}</button><button type="button" data-pf="untagged" aria-pressed="${S.photoFilter === 'untagged'}">Ohne Person ${untagged}</button></div>` +
     (albums.length || nfr ? `<div class="chips-row albums-row">${nfr ? `<button type="button" class="fchip fr-fchip${S.photoFilter === 'friends' ? ' on' : ''}" data-pf="friends">${ICN_FR} ${esc(wkL('Mit Freunden', 'Me miqtë', 'With friends'))} · ${nfr}</button>` : ''}${albums.map(([a, n]) => `<button type="button" class="fchip${S.photoFilter === 'album:' + a ? ' on' : ''}" data-pf="album:${esc(a)}">${I.album} ${esc(a)} · ${n}</button>`).join('')}</div>` : '') +
     (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>` : '') +
-    (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
+    (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn sm" data-act="albscan">${ICN.scan} ${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}</button><button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
   $('#phGrid').innerHTML = list.length
-    ? `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
-    : `<div class="state" style="padding-top:20px"><p>${S.photoFilter === 'untagged' ? 'Alle Fotos sind mindestens einer Person zugeordnet.' : 'Noch keine Fotos. Lade Familienfotos hoch und ordne sie danach einer oder mehreren Personen zu.'}</p></div>`;
+    ? stackGridHtml(list) || `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
+    : `<div class="state" style="padding-top:20px"><p>${S.phQ ? esc(wkL(`Keine Fotos für «${S.phQ}» gefunden.${OBJ.busy ? ' Die Fotos werden noch angeschaut.' : ''}`, `Nuk u gjet asnjë foto për «${S.phQ}».`, `No photos found for «${S.phQ}».`)) : S.photoFilter === 'untagged' ? 'Alle Fotos sind mindestens einer Person zugeordnet.' : 'Noch keine Fotos. Lade Familienfotos hoch und ordne sie danach einer oder mehreren Personen zu.'}</p></div>`;
   if (list.length >= 12 && !(S.photoFilter || '').startsWith('album:')) $('#phHead').insertAdjacentHTML('beforeend', phSortHtml());
+  if (objOn() && !OBJ.busy) setTimeout(objScan, 1500); else objPaint();
+  if (list.length >= 2) { const sk = stackToggleHtml(list); if (sk) $('#phHead').insertAdjacentHTML('beforeend', `<div class="chips-row stk-row">${sk}</div>`); }
   phScrubMount(list);
 }
 
@@ -26085,8 +27445,9 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
     L.result = null; L.onClose = () => resolve(L.result);
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="cancel" aria-label="Abbrechen">${I.close}</button><h2>${esc(title || (prev ? 'Person bearbeiten' : 'Neue Person'))}</h2></div>
       <form class="layer-body narrow" novalidate>
+        ${rel && !prev ? '<div class="fp-prev" data-fprev hidden></div>' : ''}
         ${note ? `<p class="prefill-note">${I.spark}<span>${esc(note)}</span></p>` : ''}
-        ${contactsBtn()}${ocrFormBtn()}
+        ${prev ? '' : sayFormBtn()}${contactsBtn()}${ocrFormBtn()}
         <div>
         <div class="two">
           <div class="field"><label for="f-first">Vorname</label><input id="f-first" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
@@ -26167,6 +27528,7 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
     const paintBname = () => { const h = f('.bname-hint'); if (h) h.hidden = !(v.gender === 'w' && (v.partnerIds || []).length && !f('#f-bname').value.trim()); };
     const paintGender = () => { L.el.querySelectorAll('[data-g]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.g === (v.gender || '')))); paintBname(); };
     f('#f-bname').addEventListener('input', paintBname); L.el.addEventListener('click', () => setTimeout(paintBname, 0));
+    if (rel && !prev) fpAttach(L, rel, () => ({ first: f('#f-first').value.trim(), last: f('#f-last').value.trim(), gender: v.gender || '', parentIds: [...(v.parentIds || [])], partnerIds: [...(v.partnerIds || [])] }));   /* 273 */
     paintGender();
     const slot = (q, attr, i, word) => `<div class="slot">${avatar(q, 42)}<span class="t">${esc(fullName(q))}<small>${esc(word)}</small></span><button type="button" class="icon-btn" ${attr}="${i}" aria-label="${esc(fullName(q))} entfernen">${I.close}</button></div>`;
     const paintSlots = () => {
@@ -26516,6 +27878,7 @@ function renderLightbox(L) {
       ${ph.caption ? `<div class="lb-cap">${esc(ph.caption)}</div>` : ''}
       ${ph.fr && S.canWrite ? `<div class="lb-fr">${frShareBadge(ph)}</div>` : ''}
       ${ph.date || ph.album ? `<div class="lb-date">${esc([ph.date ? fmtDate(ph.date, true) : '', ph.album ? 'Album: ' + ph.album : ''].filter(Boolean).join(' · '))}</div>` : ''}
+      ${L.tagMode ? '' : phNotesHtml(ph)}
       ${L.tagMode ? '' : reactBar(ph.id, true)}
       ${(() => { const pl = placeOf(ph); return pl ? `<a class="lb-place" href="${esc(pl.url)}" target="_blank" rel="noopener">${I.map}<span>${esc(pl.label)}</span></a>` : ''; })()}
       <div class="lb-chips">${ppl.length ? ppl.map(p => `<button type="button" class="lb-chip" data-open="${p.id}">${avatar(p, 30)}${esc(fullName(p))}${L.relTags && lbRelText(p.id) ? `<small class="lb-chip-r" translate="no">${esc(lbRelText(p.id))}</small>` : ''}</button>`).join('') : '<span class="lb-none">Noch keiner Person zugeordnet</span>'}</div>
@@ -26524,6 +27887,7 @@ function renderLightbox(L) {
         <button type="button" data-act="faces"><span class="qi">${I.tag}</span>Markieren</button>
         <button type="button" data-act="tag"><span class="qi">${I.people}</span>Personen</button>
         <button type="button" data-act="avatar"><span class="qi">${I.userc}</span>Profilbild</button>
+        <button type="button" data-act="phnote"${phNotes(ph).length ? ' class="on"' : ''}><span class="qi">${I.mic}</span>${esc(wkL('Besprechen', 'Fol', 'Talk'))}</button>
         <button type="button" data-act="frshare"${ph.fr ? ' class="on"' : ''}><span class="qi">${ICN_FR}</span>${esc(wkL('Freunde', 'Miqtë', 'Friends'))}</button>
         <button type="button" data-act="edit"><span class="qi">${I.text}</span>Angaben</button>
         <button type="button" data-act="del"><span class="qi">${I.trash}</span>Löschen</button>
@@ -26582,8 +27946,11 @@ function onLbClick(e, L) {
   if (t.dataset.act === 'prev') return L.step(-1);
   if (t.dataset.act === 'next') return L.step(1);
   if (t.dataset.act === 'fullimg') { L.fullOk = L.ids[L.index]; return L.render(); }
+  if (t.dataset.act === 'phn-play') { const phx = S.photos.get(L.ids[L.index]); if (phx) act(() => phnPlay(phx, t.dataset.id)); return; }
   const ph = S.photos.get(L.ids[L.index]); if (!ph || !S.canWrite) return;
   switch (t.dataset.act) {
+    case 'phnote': return act(async () => { if (await openPhNote(ph) && layers.includes(L)) L.render(); });
+    case 'phn-del': return act(async () => { if (await phnDelete(ph, t.dataset.id) && layers.includes(L)) L.render(); });
     case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', friends: true, multi: true, selected: (ph.personIds || []).filter(x => isPerson(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
     case 'avatar': return act(() => setAvatarFromPhoto(ph));
     case 'frshare': return act(() => frShareDialog('photos', ph.id));
@@ -26680,7 +28047,7 @@ async function openTreeMenu() {
       <div class="dlg-sec">Familienleben</div>
       ${S.canWrite ? `<button type="button" class="opt" data-v="baby">${ICN7.baby}<span>Neues Baby<small>Mit Uhrzeit, Gewicht, Grösse und Geburtskarte</small></span></button>` : ''}
       <button type="button" class="opt" data-v="ask">${I.mic}<span>Erzählen lassen<small>Fragen an die Grosseltern, Antworten als Sprachaufnahme</small></span></button>
-      ${faceMenuRow()}${lkMenuRow()}
+      ${faceMenuRow()}${camMenuRows()}${lkMenuRow()}
       <button type="button" class="opt" data-v="flink">${I.link}<span>Familienlink<small>Euren Stammbaum mit dem einer anderen Familie verbinden</small></span></button>
       <button type="button" class="opt" data-v="fest">${I.qr}<span>Fotowand am Fest<small>QR-Code für die Gäste, Diashow auf dem Fernseher</small></span></button>
       ${S.canWrite ? `<button type="button" class="opt" data-v="mg">${I.mic}<span>Morgengruss für die Grosseltern<small>Kurzer Gruss mit deiner Stimme, jeden Morgen bei ihnen</small></span></button>` : ''}
@@ -26700,7 +28067,7 @@ async function openTreeMenu() {
       ${choresMenuRow()}
       ${nsMenuRow()}
       <button type="button" class="opt" data-v="recipes">${I.bowl}<span>Familienrezepte<small>Flija, Pite und Co. mit Foto</small></span></button>
-      ${trMenuRow()}${frMenuRow()}
+      ${trMenuRow()}${frMenuRow()}${sayMenuRow()}
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
       ${dnaMenuRow()}
@@ -26807,8 +28174,11 @@ async function openTreeMenu() {
   if (v === 'parcels') return openParcels();
   if (v === 'treasures') return openTreasures();
   if (v === 'friends') return openFriends();
+  if (v === 'say') return openSay();
   if (v === 'bvideo') return openBvideo();
   if (v === 'faces') return openFaces();
+  if (v === 'albscan') return openAlbumScan();
+  if (v === 'livenames') return act(openLiveNames);
   if (v === 'lookalike') return openLookalike();
   if (v === 'htour') return openHomeTour();
   if (v === 'kidbook') return openKidBook();
