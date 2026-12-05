@@ -1676,6 +1676,9 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .pc-docopen .s{font-size:.78rem;color:var(--muted)}
 .pc-notefield{margin-top:12px}
 .pc-form .hint .ic{width:14px;height:14px;vertical-align:-2px}
+.snd-night{margin-top:10px}
+.snd-try{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.snd-try-l{font-size:.85rem;color:var(--muted);margin-right:2px}
 .zip-wait{margin:6px 0 8px;padding-left:18px;font-size:.84rem;line-height:1.45;color:var(--muted)}
 .zip-wait b{color:var(--ink);font-weight:600}
 .pc-polybar{display:flex;flex-wrap:wrap;align-items:center;gap:6px;padding:8px 12px;background:var(--surface);border-top:1px solid var(--line)}
@@ -6909,6 +6912,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'toene', d: '2026-12-05', ic: () => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
+    t: ['Töne bei Meldungen', 'Tinguj te njoftimet', 'Sounds for messages'],
+    x: ['Kurze, leise Töne in der App: bei «Gespeichert», bei Neuem von anderen, am Geburtstag mit Feuerwerk, beim Herz. Einstellbar unter Sprache & Darstellung → Töne (Aus, Leise, Normal, nachts still).', 'Tinguj të shkurtër e të qetë në aplikacion: te «U ruajt», te të rejat nga të tjerët, në ditëlindje me fishekzjarre, te zemra. Rregullohet te Gjuha dhe pamja → Tingujt (Fikur, Ulët, Normal, natën pa zë).', 'Short, quiet sounds in the app: for «Saved», news from others, birthdays with fireworks, hearts. Set them under Language & display → Sounds (off, quiet, normal, quiet at night).'] },
   { id: 'parcels', d: '2026-11-30', ic: () => pcIcon('are'),
     t: ['Grundstücke der Familie', 'Tokat e familjes', 'The family’s land'],
     x: ['Parzellen mit Katasternummer, Fläche, Lage auf der Karte (auch die Grenze), wem welcher Anteil gehört, auf wen es eingetragen ist und die Urkunden. Jedes Grundstück hat einen eigenen Schlüssel und ist nur für die Eigentümer oder ausgewählte Personen sichtbar.', 'Parcelat me numër kadastral, sipërfaqe, vend në hartë (edhe kufirin), kujt i takon cila pjesë, në emër të kujt është dhe dokumentet. Çdo parcelë ka çelësin e vet dhe shihet veç nga pronarët ose personat e zgjedhur.', 'Parcels with cadastral number, area, location on the map (even the border), who owns which share, who it is registered to and the deeds. Each parcel has its own key and is visible to its owners or chosen people only.'] },
@@ -7003,6 +7009,7 @@ async function appNewsGo(id) {
     case 'sfplan': return openSfSettings();
     case 'privacy': return openPrivacy();
     case 'parcels': return openParcels();
+    case 'toene': return openGlossary();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
     case 'whois': setView('fotos'); return;
@@ -13372,7 +13379,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -16408,7 +16415,7 @@ function pvEditCat(p, cat, a0) {
  * (RFC 8291). Das Skript reicht sie nur weiter; Apple, Google oder Mozilla stellen einen verschlossenen Umschlag zu.
  */
 /* Kontaktadresse im Absender-Kopf der Mitteilungen: die Adresse dieser Webversion */
-function pushSub() { return IS_WEB ? location.origin + location.pathname.replace(/[^/]*$/, '') : WEB_URL; }
+function pushSub() { return IS_WEB && location.protocol === 'https:' ? location.origin + location.pathname.replace(/[^/]*$/, '') : WEB_URL; }   /* muss https sein */
 const PUSH_KINDS = ['people', 'photos', 'stories', 'posts', 'miles', 'recipes', 'docs', 'events', 'comments', 'hearts', 'greets'];
 const MILE_EN = { smile: 'First smile', tooth: 'First tooth', sit: 'Sits up alone', crawl: 'Crawling', steps: 'First steps', word: 'First word', kita: 'First day at nursery', school: 'First day at school', bike: 'Riding a bike', swim: 'Learned to swim' };
 function pushSupported() {
@@ -16773,7 +16780,7 @@ function reactEm(h) { return (h && h.em && REACTS.includes(h.em)) ? h.em : '❤�
 function reactSummary(hs) { const c = new Map(); hs.forEach(h => { const e = reactEm(h); c.set(e, (c.get(e) || 0) + 1); }); return [...c.entries()].sort((a, b) => b[1] - a[1]); }
 function reactWho(hs) { return reactSummary(hs).map(([e]) => `<span class="re-who"><span class="re-e">${e}</span> <span translate="no">${esc(hs.filter(h => reactEm(h) === e).map(h => h.updatedBy || h.createdBy || '?').join(', '))}</span></span>`).join(''); }
 function reactPop(target) { return S.reactPop === target && Date.now() - (S.reactPopAt || 0) < 900; }
-function markReactPop(target) { S.reactPop = target; S.reactPopAt = Date.now(); }
+function markReactPop(target) { S.reactPop = target; S.reactPopAt = Date.now(); sndPlay('herz'); }
 async function setReaction(target, em) {
   if (!S.canWrite) return;
   const mine = myHeart(target);
@@ -16837,7 +16844,7 @@ function flyAvatar(src, L) {
 let cfBusy = false;
 function confetti() {
   if (cfBusy || reduced) return;
-  cfBusy = true;
+  cfBusy = true; sndPlay('freude');
   const cv = document.createElement('canvas'); cv.className = 'fw-canvas'; cv.setAttribute('aria-hidden', 'true'); document.body.appendChild(cv);
   const dpr = Math.min(2, devicePixelRatio || 1), W = innerWidth, H = innerHeight; cv.width = W * dpr; cv.height = H * dpr;
   const x = cv.getContext('2d'); x.scale(dpr, dpr);
@@ -18168,8 +18175,9 @@ function uiSetMount(el) {
   if (!el) return;
   const pk = LS.get('treePeek') !== 'off';
   el.innerHTML = `<h3 class="section-h">${wkL('Bedienung', 'Përdorimi', 'Handling')}</h3>${sidesSetHtml()}
-    <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Vorschau im Baum', 'Parapamja në trung', 'Preview in the tree')}</span><div class="segctl" role="group"><button type="button" data-peekset="on" aria-pressed="${pk}">${wkL('An', 'Ndezur', 'On')}</button><button type="button" data-peekset="off" aria-pressed="${!pk}">${wkL('Aus', 'Fikur', 'Off')}</button></div><p class="gl-note">${wkL('An: Eine Person im Baum antippen zeigt zuerst ein halbes Blatt mit Anrufen, WhatsApp und «Profil». Aus: Das ganze Profil öffnet sich sofort.', 'Ndezur: prekja e një personi në trung shfaq fillimisht një gjysmë faqe me Telefono, WhatsApp dhe «Profili». Fikur: hapet menjëherë profili i plotë.', 'On: tapping a person in the tree first shows a half sheet with Call, WhatsApp and «Profile». Off: the full profile opens right away.')}</p></div>`;
+    <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Vorschau im Baum', 'Parapamja në trung', 'Preview in the tree')}</span><div class="segctl" role="group"><button type="button" data-peekset="on" aria-pressed="${pk}">${wkL('An', 'Ndezur', 'On')}</button><button type="button" data-peekset="off" aria-pressed="${!pk}">${wkL('Aus', 'Fikur', 'Off')}</button></div><p class="gl-note">${wkL('An: Eine Person im Baum antippen zeigt zuerst ein halbes Blatt mit Anrufen, WhatsApp und «Profil». Aus: Das ganze Profil öffnet sich sofort.', 'Ndezur: prekja e një personi në trung shfaq fillimisht një gjysmë faqe me Telefono, WhatsApp dhe «Profili». Fikur: hapet menjëherë profili i plotë.', 'On: tapping a person in the tree first shows a half sheet with Call, WhatsApp and «Profile». Off: the full profile opens right away.')}</p></div>${sndSetHtml()}`;
   el.addEventListener('click', e => { const b = e.target.closest('[data-peekset]'); if (!b) return; LS.set('treePeek', b.dataset.peekset); el.querySelectorAll('[data-peekset]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  if (!el._sndBound) { el._sndBound = 1; sndSetBind(el); }
 }
 
 /* ---------- Platzhalter: gezeichnete Silhouetten nach Alter, Flaggen für die Sprachwahl ---------- */
@@ -18577,6 +18585,130 @@ document.addEventListener('change', e => {
     }, 320);
   });
 })();
+
+/* ---------- Töne in der App (Vorschlag 226) ----------
+ * Kurze, leise Töne, im Gerät erzeugt (Web Audio, keine Tondateien, nichts wird geladen):
+ * pling (gespeichert, Hinweis), neu (Neues von anderen), glocke (Geburtstag, fällige Erinnerung), herz, weg (gelöscht),
+ * feuerwerk, freude (Konfetti), fehler. Einstellung pro Gerät: Aus · Leise · Normal, nachts still (22–7 Uhr).
+ * Still bleibt es: im Hintergrund, im Nachttisch-Modus, während einer Aufnahme mit dem Mikrofon.
+ * iPhone: «ambient» – folgt dem Stumm-Schalter und unterbricht keine Musik.
+ */
+const SND = { ac: null, master: null, pend: null, mic: new Set(), last: {}, noise: null, started: false };
+function sndLevel() { const v = LS.get('snd'); return v === 'aus' || v === 'normal' ? v : 'leise'; }
+function sndNight() { return LS.get('sndNight') !== 'off'; }
+function sndQuietNow() { const h = new Date().getHours(); return sndNight() && (h >= 22 || h < 7); }
+/* Mikrofon in Gebrauch? Dann keine Töne, sonst wären sie in der Aufnahme */
+try {
+  const md = navigator.mediaDevices;
+  if (md && md.getUserMedia) {
+    const g = md.getUserMedia.bind(md);
+    md.getUserMedia = async c => { const s = await g(c); try { if (c && c.audio) s.getAudioTracks().forEach(t => SND.mic.add(t)); } catch (e) {} return s; };
+  }
+} catch (e) { /* ohne Mikrofon-Überwachung */ }
+function sndMicBusy() { for (const t of SND.mic) { if (t.readyState === 'live') return true; SND.mic.delete(t); } return false; }
+function sndCtx() {
+  if (SND.ac) return SND.ac;
+  const AC = window.AudioContext || window.webkitAudioContext; if (!AC) return null;
+  try { if (navigator.audioSession) navigator.audioSession.type = 'ambient'; } catch (e) {}
+  try { SND.ac = new AC({ latencyHint: 'interactive' }); } catch (e) { try { SND.ac = new AC(); } catch (e2) { return null; } }
+  SND.master = SND.ac.createGain(); SND.master.connect(SND.ac.destination);
+  return SND.ac;
+}
+/* Browser erlauben Töne erst nach der ersten Berührung: ein Ton der letzten 8 Sekunden kommt dann nach */
+function sndFlush() { const p = SND.pend; SND.pend = null; if (p && Date.now() - p.at < 8000 && SND.ac && SND.ac.state === 'running') sndRender(p.name, p.vol); }
+['pointerdown', 'keydown', 'touchend'].forEach(ev => document.addEventListener(ev, () => {
+  const ac = SND.ac; if (ac && ac.state !== 'running') ac.resume().then(sndFlush).catch(() => {});
+}, { capture: true, passive: true }));
+document.addEventListener('visibilitychange', () => { if (document.hidden && SND.ac && SND.ac.state === 'running') SND.ac.suspend().catch(() => {}); });
+
+function sndPlay(name, force) {
+  try {
+    const lv = sndLevel();
+    if (!force && (lv === 'aus' || sndQuietNow())) return;
+    if (document.hidden || sndMicBusy() || (typeof NS !== 'undefined' && NS)) return;
+    const now = Date.now(); if (now - (SND.last[name] || 0) < 300) return; SND.last[name] = now;
+    const vol = lv === 'normal' ? 0.9 : 0.4;
+    const ac = sndCtx(); if (!ac) return;
+    if (ac.state !== 'running') { SND.pend = { name, vol, at: now }; ac.resume().then(sndFlush).catch(() => {}); return; }
+    sndRender(name, vol);
+  } catch (e) { /* Töne sind nie wichtig genug für einen Fehler */ }
+}
+function sndRender(name, vol) {
+  const ac = SND.ac, t = ac.currentTime + 0.02;
+  SND.master.gain.setValueAtTime(vol, ac.currentTime);
+  const f = SND_FX[name]; if (!f) return;
+  f(ac, t);
+  const de = document.documentElement; de.dataset.snd = name; de.dataset.sndN = String((+de.dataset.sndN || 0) + 1); de.dataset.sndH = ((de.dataset.sndH || '') + ' ' + name).trim().split(' ').slice(-6).join(' ');
+}
+/* Bausteine */
+function sndEnv(ac, g, t, peak, a, d) { g.gain.setValueAtTime(0.0001, t); g.gain.exponentialRampToValueAtTime(peak, t + a); g.gain.exponentialRampToValueAtTime(0.0001, t + a + d); }
+function sndTone(ac, freq, t, d, peak = 0.25, type = 'sine', a = 0.006, to = 0) {
+  const o = ac.createOscillator(), g = ac.createGain(); o.type = type; o.frequency.setValueAtTime(freq, t);
+  if (to) o.frequency.exponentialRampToValueAtTime(to, t + Math.min(d, 0.12));
+  sndEnv(ac, g, t, peak, a, d); o.connect(g); g.connect(SND.master); o.start(t); o.stop(t + a + d + 0.05);
+}
+function sndBell(ac, freq, t, d, peak = 0.22) {
+  [[1, 1, 1], [2, 0.45, 0.6], [2.76, 0.25, 0.4], [5.4, 0.08, 0.25]].forEach(([r, a, dd]) => sndTone(ac, freq * r, t, d * dd, peak * a, 'sine', 0.004));
+}
+function sndNoise(ac) {
+  if (SND.noise) return SND.noise;
+  const b = ac.createBuffer(1, ac.sampleRate, ac.sampleRate), x = b.getChannelData(0);
+  for (let i = 0; i < x.length; i++) x[i] = Math.random() * 2 - 1;
+  return (SND.noise = b);
+}
+function sndBurst(ac, t, freq, d, peak) {
+  const s = ac.createBufferSource(), f = ac.createBiquadFilter(), g = ac.createGain();
+  s.buffer = sndNoise(ac); f.type = 'bandpass'; f.frequency.setValueAtTime(freq, t); f.Q.value = 0.8;
+  sndEnv(ac, g, t, peak, 0.004, d); s.connect(f); f.connect(g); g.connect(SND.master); s.start(t, Math.random() * 0.5); s.stop(t + d + 0.05);
+  sndTone(ac, 95, t, 0.16, peak * 0.9, 'sine', 0.003, 55);
+}
+const SND_FX = {
+  pling: (ac, t) => sndBell(ac, 1568, t, 0.55, 0.2),
+  neu: (ac, t) => { sndBell(ac, 1318.5, t, 0.4, 0.18); sndBell(ac, 1760, t + 0.1, 0.55, 0.18); },
+  glocke: (ac, t) => { sndBell(ac, 880, t, 1.4, 0.2); sndBell(ac, 1318.5, t + 0.2, 1.2, 0.14); },
+  herz: (ac, t) => sndTone(ac, 520, t, 0.14, 0.22, 'sine', 0.004, 900),
+  weg: (ac, t) => { sndTone(ac, 880, t, 0.12, 0.14, 'triangle'); sndTone(ac, 587, t + 0.08, 0.2, 0.14, 'triangle'); },
+  fehler: (ac, t) => { sndTone(ac, 392, t, 0.16, 0.16, 'triangle', 0.015); sndTone(ac, 294, t + 0.17, 0.26, 0.16, 'triangle', 0.015); },
+  freude: (ac, t) => [1046.5, 1318.5, 1568, 2093].forEach((fq, i) => sndBell(ac, fq, t + i * 0.075, 0.45, 0.13)),
+  feuerwerk: (ac, t) => [0, 0.38, 0.85, 1.3, 1.6].forEach((dt, i) => sndBurst(ac, t + dt + Math.random() * 0.08, 900 + Math.random() * 900, 0.5 + Math.random() * 0.3, i === 4 ? 0.12 : 0.2)),
+};
+
+/* Beim Öffnen höchstens ein Ton: Geburtstag (über birthdayGreeting) > Neues von anderen > fällige Erinnerungen */
+function sndStart() {
+  if (SND.started || !S.loaded) return;
+  SND.started = true;
+  if (SND.last.glocke && Date.now() - SND.last.glocke < 10000) return;
+  try {
+    const day = isoOf(new Date());
+    const items = typeof newsItems === 'function' && !S.newsHidden.has(S.treeId) ? newsItems() : [];
+    if (items.length) {
+      const sig = `${items.length}|${Math.max(...items.map(x => +x.at || 0))}`;
+      if (LS.get('sndNews.' + S.treeId) !== sig) { LS.set('sndNews.' + S.treeId, sig); return sndPlay('neu'); }
+    }
+    const rem = [typeof callsBanner === 'function' ? callsBanner() : '', ...(typeof choreHints === 'function' ? choreHints() : [])].filter(x => x && String(x).trim()).length;
+    if (rem) { const sig = `${day}|${rem}`; if (LS.get('sndRem.' + S.treeId) !== sig) { LS.set('sndRem.' + S.treeId, sig); sndPlay('glocke'); } }
+  } catch (e) { /* still */ }
+}
+
+/* Einstellung: Sprache & Darstellung → Bedienung */
+function sndSetHtml() {
+  const lv = sndLevel();
+  const seg = [['aus', wkL('Aus', 'Fikur', 'Off')], ['leise', wkL('Leise', 'Ulët', 'Quiet')], ['normal', wkL('Normal', 'Normal', 'Normal')]];
+  const tries = [['pling', wkL('Gespeichert', 'U ruajt', 'Saved')], ['neu', wkL('Neues', 'Të reja', 'New')], ['glocke', wkL('Erinnerung', 'Kujtesë', 'Reminder')], ['herz', wkL('Herz', 'Zemër', 'Heart')], ['feuerwerk', wkL('Feuerwerk', 'Fishekzjarre', 'Fireworks')], ['fehler', wkL('Fehler', 'Gabim', 'Error')]];
+  return `<div class="field snd-field" style="margin-top:16px"><span class="lbl">${wkL('Töne', 'Tingujt', 'Sounds')}</span>
+    <div class="segctl" role="group">${seg.map(([v, t]) => `<button type="button" data-sndset="${v}" aria-pressed="${lv === v}">${esc(t)}</button>`).join('')}</div>
+    <label class="check snd-night"><input type="checkbox" data-sndnight${sndNight() ? ' checked' : ''}> <span>${wkL('Nachts still (22–7 Uhr)', 'Natën pa zë (22–7)', 'Quiet at night (10 pm – 7 am)')}</span></label>
+    <div class="snd-try"><span class="snd-try-l">${wkL('Anhören:', 'Dëgjo:', 'Listen:')}</span>${tries.map(([n, t]) => `<button type="button" class="mini-btn" data-sndtry="${n}">${esc(t)}</button>`).join('')}</div>
+    <p class="gl-note">${wkL('Kurze Töne bei Meldungen in der App, z. B. «Gespeichert», Neues von anderen, Geburtstag, Herz. Mitteilungen bei geschlossener App klingen wie bisher mit dem Ton des Handys. Auf Android gilt die Medien-Lautstärke, auf dem iPhone der Stumm-Schalter.', 'Tinguj të shkurtër te njoftimet në aplikacion, p.sh. «U ruajt», të rejat nga të tjerët, ditëlindja, zemra. Njoftimet kur aplikacioni është i mbyllur tingëllojnë si më parë me zërin e telefonit. Në Android vlen zëri i medias, në iPhone çelësi i heshtjes.', 'Short sounds for messages inside the app, e.g. «Saved», news from others, birthdays, hearts. Notifications while the app is closed keep the phone’s own sound. On Android the media volume applies, on iPhone the silent switch.')}</p></div>`;
+}
+function sndSetBind(el) {
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-sndset],[data-sndtry]'); if (!b) return;
+    if (b.dataset.sndset) { LS.set('snd', b.dataset.sndset); el.querySelectorAll('[data-sndset]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); if (b.dataset.sndset !== 'aus') sndPlay('pling', true); return; }
+    if (b.dataset.sndtry) sndPlay(b.dataset.sndtry, true);
+  });
+  el.addEventListener('change', e => { if (e.target.matches('[data-sndnight]')) LS.set('sndNight', e.target.checked ? 'on' : 'off'); });
+}
 
 /* ---------- 87 · Hinweise als Stapel ----------
  * Oben in der Personenliste liegen die Hinweise (Geburtstagsgrüsse, Anrufe, Neues, Sicherung …) nicht mehr
@@ -21568,12 +21700,13 @@ function handleErr(e) {
   else if (e && e.code === 'server' && /quota|Speicher|storage/i.test(e.message || '')) m = 'Dein Google-Speicher ist voll.';
   else if (e && e.code === 'server' && /Kein Zugriff|Admin|Mitglied|Zugang|Link|Schlüssel|Rechte|eingerichtet|geändert|gross/.test(e.message || '')) m = e.message.replace(/^.*?Error:\s*/, '');
   else if (e && e.code === 'user') m = e.message;
-  toast(m);
+  toast(m, false, 'fehler');
 }
 async function act(fn) { try { await fn(); } catch (e) { handleErr(e); } }
 
 let toastTimer = 0;
-function toast(msg, sticky) {
+function toast(msg, sticky, snd) {
+  if (!sticky && snd !== false) sndPlay(snd || 'pling');
   const t = $('#toast'); t.textContent = msg; t.classList.remove('has-act'); t.classList.add('show');
   clearTimeout(toastTimer); if (!sticky) toastTimer = setTimeout(() => t.classList.remove('show'), 3400);
 }
@@ -24991,6 +25124,7 @@ function openStats() {
 /* ---------- Papierkorb und Rückgängig ---------- */
 let undoTimer = 0;
 function toastUndo(msg, fn) {
+  sndPlay('weg');
   const t = $('#toast');
   t.innerHTML = `<span>${esc(msg)}</span><button type="button" class="toast-btn">Rückgängig</button>`;
   t.classList.add('show', 'has-act');
@@ -25061,7 +25195,7 @@ function openTrash() {
 let fwBusy = false;
 function fireworks(anchor) {
   if (fwBusy || reduced) return;
-  fwBusy = true;
+  fwBusy = true; sndPlay('feuerwerk');
   const cv = document.createElement('canvas'); cv.className = 'fw-canvas'; cv.setAttribute('aria-hidden', 'true');
   document.body.appendChild(cv);
   const dpr = Math.min(2, window.devicePixelRatio || 1);
@@ -25119,6 +25253,7 @@ function birthdayGreeting() {
   const soon = cfg ? bdnPeople().filter(p => p.id !== meId && bdnLevel(p, cfg) >= 2).map(p => ({ p, n: nextBday(p) })).filter(x => x.n.days >= 1 && x.n.days <= 7 && !shown.includes(`${x.p.id}|${x.n.date.getFullYear()}`)).sort((a, b) => a.n.days - b.n.days) : [];
   if ((!list.length && !soon.length) || LS.get('bdayGreeted') === `${today}|${S.treeId}`) return;
   LS.set('bdayGreeted', `${today}|${S.treeId}`);
+  if (list.length) sndPlay('glocke');
   if (soon.length) LS.set('bdWeek', JSON.stringify([...shown, ...soon.map(x => `${x.p.id}|${x.n.date.getFullYear()}`)].slice(-60)));
   const ref = refId();
   const who = list.map(p => {
@@ -26259,7 +26394,7 @@ async function load(initial) {
     if (!S.offline && hasPending()) flushSoon();
     setTimeout(() => { maybeRemindBackup().catch(() => {}); }, 2500);
     if (S.legacyLeft && S.isAdmin && !S.migrating && !S.claimFlow) setTimeout(offerMigration, 500);
-    else if (!S.claimFlow && !S.migrating) setTimeout(() => { maybeTour().then(() => maybeAskMe()).then(() => maybeAskBdn()).then(birthdayGreeting).then(() => S.goOnLoad || S.newsOnLoad ? null : maybeStory()).then(() => maybeApkUpd().catch(() => {})).then(() => maybeNewsIntro()).then(() => flPendingRun()).then(() => flSoon()).catch(() => {}); }, 700);
+    else if (!S.claimFlow && !S.migrating) setTimeout(() => { maybeTour().then(() => maybeAskMe()).then(() => maybeAskBdn()).then(birthdayGreeting).then(() => sndStart()).then(() => S.goOnLoad || S.newsOnLoad ? null : maybeStory()).then(() => maybeApkUpd().catch(() => {})).then(() => maybeNewsIntro()).then(() => flPendingRun()).then(() => flSoon()).catch(() => {}); }, 700);
     if (!S.claimFlow && !S.migrating) setTimeout(() => { maybeSplash().catch(() => {}); }, 150);
   } catch (e) {
     console.warn(e);
