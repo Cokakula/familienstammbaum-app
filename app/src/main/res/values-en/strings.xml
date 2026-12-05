@@ -106,4 +106,5 @@
     <string name="audio_failed">The voice message could not be taken over (16 MB at most).</string>
     <string name="cam_denied">Without camera permission the app cannot scan the computer\'s code. You can type it in instead.</string>
     <string name="pair_setup">This code connects a computer to your family tree. First set up the family tree on this phone.</string>
+    <string name="cammic_denied">Without camera and microphone permission the app cannot record a video greeting. You can choose a video instead.</string>
 </resources>

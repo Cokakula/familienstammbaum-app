@@ -107,4 +107,5 @@
     <string name="audio_failed">Die Sprachnachricht konnte nicht übernommen werden (höchstens 16 MB).</string>
     <string name="cam_denied">Ohne Kamera-Erlaubnis kann die App den Code des Computers nicht scannen. Du kannst ihn auch eintippen.</string>
     <string name="pair_setup">Dieser Code verbindet einen Computer mit deinem Stammbaum. Richte zuerst den Stammbaum auf diesem Handy ein.</string>
+    <string name="cammic_denied">Ohne Kamera- und Mikrofon-Erlaubnis kann die App keinen Video-Gruss aufnehmen. Du kannst stattdessen ein Video wählen.</string>
 </resources>

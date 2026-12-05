@@ -171,6 +171,16 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    /* Kamera und Mikrofon zusammen (Video-Gruss zum Geburtstag) */
+    private val askCamMic = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
+        val req = pendingWebPerm
+        pendingWebPerm = null
+        if (req != null) {
+            if (res.isNotEmpty() && res.values.all { it }) req.grant(arrayOf(PermissionRequest.RESOURCE_VIDEO_CAPTURE, PermissionRequest.RESOURCE_AUDIO_CAPTURE))
+            else { req.deny(); Toast.makeText(this, Lang.ctx(this).getString(R.string.cammic_denied), Toast.LENGTH_LONG).show() }
+        }
+    }
+
     /* Standort, z.B. für den Ort eines Grabes */
     private val askLocation = registerForActivityResult(ActivityResultContracts.RequestMultiplePermissions()) { res ->
         val g = pendingGeo
@@ -842,6 +852,13 @@ class MainActivity : AppCompatActivity() {
                     val video = PermissionRequest.RESOURCE_VIDEO_CAPTURE
                     val res = request.resources
                     if (request.origin.host != WEB_HOST) { request.deny(); return@runOnUiThread }
+                    if (res.contains(audio) && res.contains(video)) {
+                        /* Video-Gruss: Kamera und Mikrofon zusammen */
+                        val perms = arrayOf(Manifest.permission.CAMERA, Manifest.permission.RECORD_AUDIO)
+                        if (perms.all { ContextCompat.checkSelfPermission(this@MainActivity, it) == PackageManager.PERMISSION_GRANTED }) request.grant(arrayOf(video, audio))
+                        else { pendingWebPerm?.deny(); pendingWebPerm = request; askCamMic.launch(perms) }
+                        return@runOnUiThread
+                    }
                     val (perm, grant) = when {
                         res.contains(audio) && !res.contains(video) -> Manifest.permission.RECORD_AUDIO to audio
                         res.contains(video) && !res.contains(audio) -> Manifest.permission.CAMERA to video
