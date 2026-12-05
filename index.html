@@ -2876,6 +2876,19 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 /* Patchwork und Adoption (153) */
 .tree-svg .ln[data-k="a"]{stroke-dasharray:8 6}
 .tree-svg .ln[data-k="f"]{stroke-dasharray:1.5 6}
+.tree-svg .ln[data-k="g"],.tree-svg .cp.gh{stroke-dasharray:5 6;opacity:.45}
+.gnode{position:absolute;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}
+.gnode .gn-c{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed currentColor;flex:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.gnode .gn-c .ic{width:20px;height:20px}
+.gnode .gn-t{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
+.gnode .gn-w{font-weight:600;font-size:.82rem;margin-top:6px;line-height:1.2}
+.gnode .gn-s{font-size:.7rem;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.gnode:hover,.gnode:focus-visible{opacity:1;color:var(--accent)}
+.gnode.st-card,.gnode.st-compact{flex-direction:row;gap:8px;padding:0 10px;border:2px dashed currentColor;border-radius:14px}
+.gnode.st-card .gn-c,.gnode.st-compact .gn-c{border:0;background:none}
+.gnode.st-card .gn-t,.gnode.st-compact .gn-t{align-items:flex-start}
+.gnode.st-card .gn-w,.gnode.st-compact .gn-w{margin-top:0}
+.gnode.st-compact .gn-s{display:none}
 .tree-svg .cp[data-x]{stroke:var(--muted);stroke-dasharray:6 5;opacity:.75}
 .tree-svg .heart[data-x]{fill:var(--muted);animation:none}
 .tree-svg .heart-c{fill:none;stroke:var(--bg);stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
@@ -6980,6 +6993,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'luecken', d: '2026-12-05', ic: () => I.plus,
+    t: ['Leere Plätze im Baum', 'Vende bosh në trung', 'Empty places in the tree'],
+    x: ['Im Baum zeigen blasse Plätze, wer noch fehlt: Vater und Mutter ganz oben und bei den Vorfahren, der zweite Elternteil bei Kindern, bei denen erst einer eingetragen ist. Antippen, Namen eintippen, speichern: Verwandtschaft, Nachname und Herkunft sind schon ausgefüllt. Im Pinsel-Menü abschaltbar.', 'Në trung vende të zbehta tregojnë kush mungon: baba dhe nana në krye dhe te paraardhësit, prindi i dytë te fëmijët që kanë vetëm një prind. Prek, shkruaj emrin, ruaj: farefisnia, mbiemri dhe prejardhja janë plotësuar. Mund të fiket te menyja e penelit.', 'Faint places in the tree show who is missing: father and mother at the top and among the ancestors, the second parent of children who have only one. Tap, type the name, save: relationship, last name and origin are already filled in. Can be turned off in the brush menu.'] },
   { id: 'dna', d: '2026-12-05', ic: () => ICN_DNA,
     t: ['DNA in der Familie', 'ADN në familje', 'DNA in the family'],
     x: ['Haplogruppen der Vater- und Mutterlinie (z. B. E-V13, J2b-L283) eintragen: Sie gelten für die ganze Linie und erscheinen im Profil, im Baum und bei den Familien. Dazu DNA-Treffer mit Abgleich zum Stammbaum, die erwartete DNA bei «Wie sind wir verwandt?», Herkunftsanteile und der Vergleich zweier Rohdaten-Dateien auf dem Gerät. Alles privat verschlüsselt, standardmässig nur für dich.', 'Shto haplogrupet e linjës atërore dhe amtare (p.sh. E-V13, J2b-L283): vlejnë për krejt linjën dhe dalin në profil, në trung dhe te familjet. Edhe përputhjet e ADN-së me krahasim me trungun, ADN-ja e pritur te «Si jemi farefis?», përqindjet e prejardhjes dhe krahasimi i dy skedarëve me të dhëna në pajisje. Krejt e enkriptuar privatisht, zakonisht veç për ty.', 'Add haplogroups of the paternal and maternal line (e.g. E-V13, J2b-L283): they apply to the whole line and appear in the profile, the tree and the families. Plus DNA matches checked against the tree, the expected DNA in «How are we related?», origin estimates and comparing two raw data files on the device. All privately encrypted, by default only for you.'] },
@@ -7084,6 +7100,7 @@ async function appNewsGo(id) {
     case 'privacy': return openPrivacy();
     case 'parcels': return openParcels();
     case 'dna': return openDna();
+    case 'luecken': LS.set('ghosts', '1'); if (!['nach', 'beide', 'vor'].includes(S.treeMode)) { S.treeMode = 'nach'; LS.set('mode', 'nach'); } S.centeredFor = null; return setView('baum');
     case 'sprachen':
     case 'toene': return openGlossary();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
@@ -10606,6 +10623,146 @@ function giAnimMount(root) {
   });
 }
 
+/* ---------- 236 · Leere Plätze im Baum ----------
+ * Blasse Plätze zeigen, wer noch fehlt: fehlende Eltern ganz oben im Baum und bei den Vorfahren, der fehlende
+ * zweite Elternteil neben einem Elternteil, der Kinder allein eingetragen hat. Antippen öffnet das Formular,
+ * schon verbunden und vorbelegt (Nachname, Herkunft, Fis …). Nur für Mitglieder mit «Bearbeiten»,
+ * nur in den Ansichten Nachkommen, Beide Seiten und Vorfahren; im Pinsel-Menü abschaltbar.
+ * Technik: Für die Berechnung des Baums kommen vorübergehend Platzhalter-Personen dazu (g:f:ID, g:m:ID, g:o:ID);
+ * danach werden sie aus den Knoten genommen und als eigene, blasse Knöpfe gezeichnet. Gespeichert wird nichts.
+ */
+const GHOST_MAP = new Map();
+let ghDown = null, ghFired = 0;
+function ghostsWanted() { return LS.get('ghosts') !== '0'; }
+function ghostsOn() { return ghostsWanted() && !!S.canWrite && ['nach', 'beide', 'vor'].includes(S.treeMode) && !(typeof simpleOn === 'function' && simpleOn()); }
+function ghostPlan(subj) {
+  const ghosts = new Map(), patch = new Map();
+  const live = p => (p && p.parentIds || []).filter(x => S.people.has(x));
+  const addTo = (pid, gid) => { if (!patch.has(pid)) patch.set(pid, []); if (!patch.get(pid).includes(gid)) patch.get(pid).push(gid); };
+  const both = pid => {
+    const p = P(pid); if (!p || live(p).length) return;
+    [['f', 'm'], ['m', 'w']].forEach(([t, g]) => { const id = `g:${t}:${pid}`; ghosts.set(id, { id, t, of: pid, gender: g }); addTo(pid, id); });
+  };
+  /* Beide Eltern fehlen: ganz oben (Nachkommen) bzw. bei den Vorfahren bis zur 4. Generation */
+  if (S.treeMode === 'nach') both(subj);
+  else {
+    const seen = new Map([[subj, 0]]), q = [subj];
+    while (q.length) {
+      const x = q.shift(), d = seen.get(x), ps = live(P(x));
+      if (!ps.length) { if (S.treeMode === 'vor' || d > 0) both(x); continue; }
+      if (d < 4) ps.forEach(y => { if (!seen.has(y)) { seen.set(y, d + 1); q.push(y); } });
+    }
+  }
+  /* Nur ein Elternteil eingetragen: ein gemeinsamer Platz neben diesem Elternteil für alle seine Kinder ohne zweiten */
+  for (const p of S.people.values()) {
+    const ps = live(p); if (ps.length !== 1) continue;
+    const Q = P(ps[0]), id = 'g:o:' + Q.id;
+    if (!ghosts.has(id)) ghosts.set(id, { id, t: 'o', of: Q.id, kids: [], gender: isM(Q) ? 'w' : isW(Q) ? 'm' : '' });
+    ghosts.get(id).kids.push(p.id); addTo(p.id, id);
+  }
+  return { ghosts, patch };
+}
+/* Baum mit Platzhaltern berechnen (mk = Layout-Funktion) */
+function withGhosts(subj, mk) {
+  GHOST_MAP.clear();
+  if (!ghostsOn()) return mk(subj);
+  const plan = ghostPlan(subj);
+  if (!plan.ghosts.size) return mk(subj);
+  const real = S.people, aug = new Map(real);
+  plan.ghosts.forEach(g => aug.set(g.id, { id: g.id, treeId: S.treeId, firstName: '', lastName: '', gender: g.gender, parentIds: [], partnerIds: g.t === 'o' ? [g.of] : [], ghost: true, createdAt: 0 }));
+  plan.patch.forEach((ids, pid) => { const p = real.get(pid); aug.set(pid, Object.assign({}, p, { parentIds: [...(p.parentIds || []), ...ids] })); });
+  let lay;
+  S.people = aug;
+  try { lay = mk(S.treeMode === 'nach' && plan.ghosts.has('g:f:' + subj) ? 'g:f:' + subj : subj); }
+  finally { S.people = real; }
+  lay.ghosts = new Map();
+  [...lay.nodes.keys()].forEach(k => {
+    const id = String(k).split('#')[0]; if (!id.startsWith('g:')) return;
+    const g = plan.ghosts.get(id); lay.ghosts.set(k, { pos: lay.nodes.get(k), g }); lay.nodes.delete(k); GHOST_MAP.set(id, g);
+  });
+  if (String(lay.rootId || '').startsWith('g:')) lay.rootId = subj;
+  if (lay.dups) [...lay.dups].forEach(k => { if (String(k).startsWith('g:')) lay.dups.delete(k); });
+  return lay;
+}
+function isGhostId(id) { return String(id || '').startsWith('g:'); }
+function ghostWord(g) {
+  const gg = g.t === 'f' ? 'm' : g.t === 'm' ? 'w' : g.gender;
+  return gg === 'm' ? DL('Vater', 'Baba', 'Father') : gg === 'w' ? DL('Mutter', 'Nana', 'Mother') : DL('Elternteil', 'Prindi', 'Parent');
+}
+function ghostWho(g) {
+  const names = g.t === 'o' ? g.kids.map(P).filter(Boolean).map(callName) : [callName(P(g.of))];
+  const s = names.length > 2 ? `${names.slice(0, 2).join(', ')} …` : names.join(', ');
+  return uiLang() === 'sq' ? `(${s})` : DL('von ', '', 'of ') + s;
+}
+function ghostNodeHtml({ pos, g }, tst) {
+  if (!g) return '';
+  const sz = tst === 'compact' ? 22 : tst === 'card' ? 34 : Math.max(36, Math.round(AV_R * 1.7));
+  const word = ghostWord(g), who = ghostWho(g);
+  const top = tst === 'round' || tst === 'polaroid' ? `margin-top:${Math.max(0, AV_CY - sz / 2)}px;` : '';
+  return `<button type="button" class="gnode st-${tst}" data-ghost="${esc(g.id)}" translate="no" style="left:${pos.x + PAD}px;top:${pos.y + PAD}px;width:${NODE_W}px;height:${NODE_H}px" aria-label="${esc(DL(`${word} ${who} hinzufügen`, `Shto: ${word} ${who}`, `Add ${word.toLowerCase()} ${who}`))}"><span class="gn-c" style="width:${sz}px;height:${sz}px;${top}">${I.plus}</span><span class="gn-t"><span class="gn-w">${esc(word)}</span><span class="gn-s">${esc(who)}</span></span></button>`;
+}
+/* Antippen (nicht beim Verschieben des Baums) */
+function ghostBind(vp) {
+  if (!vp || vp._ghostBound) return; vp._ghostBound = 1;
+  let vpTouches = 0;
+  vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') vpTouches++; const g = e.target.closest('.gnode'); ghDown = g && vpTouches <= 1 ? { id: g.dataset.ghost, x: e.clientX, y: e.clientY, n: e.pointerId } : null; }, true);
+  ['pointerup', 'pointercancel'].forEach(t => vp.addEventListener(t, e => { if (e.pointerType === 'touch') setTimeout(() => { vpTouches = Math.max(0, vpTouches - 1); }, 0); }, true));
+  vp.addEventListener('pointerup', e => {
+    const d = ghDown; ghDown = null; if (!d || d.n !== e.pointerId) return;
+    /* Der Baum hält den Zeiger fest (pointer capture), darum zählt nur, wo es angefangen hat und wie weit es ging */
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 12 && !(e.pointerType === 'touch' && vpTouches > 1)) { ghFired = Date.now(); act(() => ghostTap(d.id)); }
+  }, true);
+  vp.addEventListener('pointercancel', () => { ghDown = null; }, true);
+  vp.addEventListener('click', e => { const g = e.target.closest('.gnode'); if (!g || Date.now() - ghFired < 900) return; if (e.detail === 0) act(() => ghostTap(g.dataset.ghost)); });
+}
+async function ghostTap(id) {
+  const g = GHOST_MAP.get(id); if (!g || !S.canWrite) return;
+  const of = P(g.of); if (!of) return;
+  if (g.t === 'f' || g.t === 'm') {
+    const gg = g.t === 'f' ? 'm' : 'w', preset = { gender: gg };
+    if (gg === 'm') preset.lastName = of.lastName || '';
+    const note = smartPreset(of, 'parent', gg, preset);
+    const wasRoot = S.treeMode === 'nach' && treeSubject() === of.id;
+    const rid = await personForm({ preset, title: gg === 'm' ? `Vater von ${callName(of)}` : `Mutter von ${callName(of)}`, rel: { pid: of.id, kind: 'parent' }, note });
+    if (!rid) return;
+    linkRelative(of.id, 'parent', rid, true);
+    if (wasRoot) { S.nachRoot = rid; S.centerTarget = rid; S.centeredFor = null; }
+    renderMain();
+    toast(DL(`${callName(P(rid))} ist jetzt ${gg === 'm' ? 'Vater' : 'Mutter'} von ${callName(of)}`, `${callName(P(rid))} tash është ${gg === 'm' ? 'baba' : 'nana'} e ${callName(of)}`, `${callName(P(rid))} is now the ${gg === 'm' ? 'father' : 'mother'} of ${callName(of)}`));
+    return;
+  }
+  /* Zweiter Elternteil für Kinder, bei denen nur einer eingetragen ist */
+  const kids = (g.kids || []).map(P).filter(Boolean); if (!kids.length) return;
+  const names = kids.map(callName).join(', '), word = ghostWord(g);
+  const title = DL(`${word} von ${names}`, `${word} e ${names}`, `${word} of ${names}`);
+  const parts = partnersOf(of).filter(q => !kids.some(k => k.id === q.id));
+  let choice = 'new';
+  if (parts.length) {
+    choice = await actionSheet(title, [
+      ...parts.map(q => ({ value: 'p:' + q.id, label: fullName(q), sub: DL(`Partner/in von ${callName(of)} · auch Elternteil`, `Partner/e e ${callName(of)} · edhe prind`, `Partner of ${callName(of)} · also a parent`), icon: I.rings })),
+      { value: 'new', label: DL('Neue Person anlegen', 'Krijo person të re', 'Add new person'), icon: I.plus },
+      { value: 'pick', label: DL('Vorhandene Person wählen', 'Zgjidh person ekzistues', 'Choose existing person'), icon: I.people },
+    ]);
+    if (!choice) return;
+  }
+  let rid = '';
+  if (choice.startsWith('p:')) rid = choice.slice(2);
+  else if (choice === 'pick') { rid = await pickPerson({ title, exclude: new Set([of.id, ...kids.map(k => k.id)]) }); if (!rid) return; }
+  else {
+    const preset = { gender: g.gender, partnerIds: [of.id] };
+    if (g.gender === 'm') preset.lastName = kids[0].lastName || of.lastName || '';
+    rid = await personForm({ preset, title, rel: { pid: of.id, kind: 'partner' } });
+    if (!rid) return;
+  }
+  kids.forEach(k => linkRelative(rid, 'child', k.id, true));
+  if (!arePartners(of.id, rid)) { addPartnerRef(of.id, rid); addPartnerRef(rid, of.id); changed(); }
+  toast(DL(`${callName(P(rid))} ist jetzt Elternteil von ${names}`, `${callName(P(rid))} tash është prind i ${names}`, `${callName(P(rid))} is now a parent of ${names}`));
+}
+function ghostCheckHtml() {
+  if (!S.canWrite) return '';
+  return `<label class="check big-check" translate="no"><input type="checkbox" data-ghosts${ghostsWanted() ? ' checked' : ''}> <span>${esc(DL('Leere Plätze zeigen', 'Shfaq vendet bosh', 'Show empty places'))}</span><small>${esc(DL('Blasse Plätze für fehlende Eltern; antippen zum Ergänzen', 'Vende të zbehta për prindërit që mungojnë; prek për t\'i shtuar', 'Faint places for missing parents; tap to add'))}</small></label>`;
+}
+
 /* ---------- Gartenkalender übernehmen: PDF, Text oder CSV → eigene Pflanzen mit Arbeiten ----------
  * Erkannt werden Monats-Überschriften («MÄRZ», «November - Januar», «Anfang April»), Tabellen mit Pflanze und Arbeit
  * und Zeilen wie «Rosen – Hauptschnitt» oder «März;Rosen;schneiden». Vor dem Speichern zeigt die App alles zum Prüfen.
@@ -13364,6 +13521,7 @@ function openTreeLook() {
       ${S.treeMode === 'sonne' ? `<p class="hint">In der Sonnen-Ansicht sind die Personen immer rund, ohne Generationen-Bänder.</p>` : ''}
       <label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>
       ${nodeInfoChecks()}
+      ${ghostCheckHtml()}
       ${kumbNetCheck()}
       ${treeBgPicker()}
       <div class="dlg-btns"><button type="button" class="btn primary" data-act="close">Fertig</button></div></div>`;
@@ -13380,6 +13538,7 @@ function openTreeLook() {
     if (e.target.closest('[data-gb]')) { LS.set('genBands', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-nage]')) { LS.set('nodeAge', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
     if (e.target.closest('[data-njob]')) { LS.set('nodeJob', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
+    if (e.target.closest('[data-ghosts]')) { LS.set('ghosts', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-ndna]')) { LS.set('nodeDna', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
     if (e.target.closest('[data-kn]')) { LS.set('kumbNet', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-lta]')) { LS.set('ltAnim', e.target.checked ? '1' : '0'); renderMain(); }
@@ -16181,7 +16340,7 @@ function fosterRel(a, b) {
 }
 /* Linien im Baum: «~a» adoptiert (gestrichelt), «~f» Pflege (gepunktet) */
 function lnSvg(d) { return d.charCodeAt(0) === 126 ? `<path class="ln" data-k="${d[1]}" d="${d.slice(2)}"/>` : `<path class="ln" d="${d}"/>`; }
-function lnKindOf(childId, a, b) { const k = linkKind(childId, a) || (b ? linkKind(childId, b) : null); return k ? '~' + k.t : ''; }
+function lnKindOf(childId, a, b) { if (isGhostId(a) && (!b || isGhostId(b))) return '~g'; const k = linkKind(childId, a) || (b ? linkKind(childId, b) : null); return k ? '~' + k.t : ''; }
 /* Legende über dem Baum, nur wenn es solche Linien gibt */
 function paintKindLegend(lay) {
   const el = document.getElementById('kindLegend'); if (!el) return;
@@ -23107,6 +23266,7 @@ function coupleYear(a, b) {
   return y ? String(y) : '';
 }
 function coupleGeom(lx, rx, y, straight, a, b) {
+  if (isGhostId(a) || isGhostId(b)) { const r = coupleGeom(lx, rx, y, straight); return { svg: r.svg.replace(/<path class="heart[^>]*\/>|<text class="cpy"[^<]*<\/text>/g, '').replace(/class="cp"/g, 'class="cp gh"'), start: r.start }; }
   const cy = y + AV_CY, ex = a && b && coupleEnded(a, b), ey = ex ? yrOf(coupleInfo(a, b).end) : '';
   const yr0 = coupleYear(a, b), yr = ex ? (yr0 || ey ? `${yr0}–${ey}` : '') : yr0;
   const X = ex ? ' data-x="1"' : '';
@@ -23246,6 +23406,7 @@ function renderTreeView(main) {
         <button type="button" data-z="look" aria-label="Darstellung des Baums">${ICN9.brush}</button>
       </div>${treeDockHtml()}</div>`, true);
     bindTree();
+    ghostBind($('#treeVp'));
   }
   main.querySelectorAll('[data-mode]').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === S.treeMode)));
   applyTreeBg();
@@ -23254,7 +23415,7 @@ function renderTreeView(main) {
   const subj = treeSubject();
   const sp = P(subj);
   if (S.famOnly === undefined) S.famOnly = LS.get('famOnly') || null;
-  const lay = S.treeMode === 'alle' ? layoutFamilies(S.famOnly) : S.treeMode === 'vor' ? layoutAncestors(subj) : S.treeMode === 'beide' ? layoutBothSides(subj) : S.treeMode === 'leben' ? layoutLifeTree(subj) : S.treeMode === 'sonne' ? layoutSun(subj) : layoutDescendants(subj);
+  const lay = S.treeMode === 'alle' ? layoutFamilies(S.famOnly) : S.treeMode === 'vor' ? withGhosts(subj, layoutAncestors) : S.treeMode === 'beide' ? withGhosts(subj, layoutBothSides) : S.treeMode === 'leben' ? layoutLifeTree(subj) : S.treeMode === 'sonne' ? layoutSun(subj) : withGhosts(subj, layoutDescendants);
   if (S.treeMode === 'alle') { const fo = lay.fams && lay.famKey != null ? lay.fams.byKey.get(lay.famKey) : null; $('#treePersonChip').innerHTML = `${fo ? `<span class="fam-dot" style="--fh:${fo.hue < 0 ? 0 : fo.hue}"></span>` : I.people}<span>${esc(fo ? famLabel(fo) : 'Alle Familien')}</span>${I.chevD}`; }
   else $('#treePersonChip').innerHTML = `${avatar(sp, 34)}<span>${S.treeMode === 'vor' ? 'Von' : S.treeMode === 'beide' ? 'Familie von' : 'Ab'} ${esc(fullName(sp))}</span>${I.chevD}`;
   paintFamLegend(lay);
@@ -23278,6 +23439,7 @@ function renderTreeView(main) {
     const p = P(id);
     html += `<button type="button"${lay.gens && lay.gens.has(key) ? ` data-g="${lay.gens.get(key)}"` : ''} class="node${id === home && !dup ? ' home' : ''}${id === S.focusId && !dup ? ' focus' : ''}${dup ? ' dup' : ''}${p.gender === 'w' ? ' ng-w' : p.gender === 'm' ? ' ng-m' : ''}${isDead(p) ? ' dead' : ''}" data-id="${id}" style="left:${pos.x + PAD}px;top:${pos.y + PAD}px;${nodeExtra(p, tst, key)}${lay.anim ? ltSwayVars(lay.anim.sway.get(key)) : ''}" aria-label="${esc(fullName(p))}">${nodeInner(p, tst, dup)}${nodeFxHtml(p, dup)}</button>`;
   });
+  if (lay.ghosts) lay.ghosts.forEach(v => { html += ghostNodeHtml(v, tst); });
   if (/class="(heart|cpy)"/.test(loveIn) || lay.svgTop) html += `<svg class="tree-svg tree-love" width="${W}" height="${H}" aria-hidden="true"><g transform="translate(${PAD},${PAD})">${loveIn}${lay.svgTop || ''}</g></svg>`;
   html += kumbNetHtml(lay, W, H);
   world.innerHTML = html;
