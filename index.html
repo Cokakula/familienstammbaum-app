@@ -2713,8 +2713,12 @@ button.bv-banner{padding:12px 14px}
 .lang-grid .opt{min-height:44px;padding:8px 12px;border-radius:12px}
 .lang-grid .opt.on{background:var(--accent-soft);font-weight:700}
 .lang-note{font-size:.82rem}
+.lang-sub{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:12px 2px 0}
+.lang-grid.dia{grid-template-columns:1fr}
+.lang-grid .opt .flag{margin-right:8px}
 .wl-chips.seg4{grid-template-columns:repeat(4,1fr)}
 .wl-chips.seg4 button{font-size:.8rem}
+@media (max-width:560px){.wl-chips.seg4{grid-template-columns:1fr 1fr}.wl-chips.seg4 button:nth-child(3){border-left:0}.wl-chips.seg4 button:nth-child(n+3){border-top:1px solid var(--line)}}
 [dir="rtl"] #treeVp,[dir="rtl"] .tree-svg,[dir="rtl"] #treeWorld,[dir="rtl"] .lb-stage,[dir="rtl"] canvas,[dir="rtl"] .map-host,[dir="rtl"] .fr-img,[dir="rtl"] .famzoom{direction:ltr}
 [dir="rtl"] .layer-head .icon-btn svg,[dir="rtl"] .row>.ic:last-child{transform:scaleX(-1)}
 .ct-btn .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -3734,6 +3738,7 @@ function openOnThisDay() {
 function bdayOf(p) { return upcomingBirthdays(366).find(x => x.p.id === p.id) || null; }
 function cardText1(p, l, age) {
   const n = callName(p);
+  if (isDia(l)) return diaCard(p, l, age);
   if (l === 'en') return { head: 'Happy birthday', name: `${n}!`, age: age ? `On your ${ordEn(age)} birthday` : '', wish: 'We wish you health, happiness and many lovely moments with the family.', from: 'From' };
   if (l === 'sq') return { head: 'Gëzuar ditëlindjen', name: `${n}!`, age: age ? `${age} vjet` : '', wish: 'Të urojmë shëndet, fat e shumë momente të bukura me familjen.', from: 'Nga' };
   return { head: 'Alles Gute zum Geburtstag', name: `${n}!`, age: age ? `Zum ${age}. Geburtstag` : '', wish: 'Wir wünschen dir Gesundheit, Glück und viele schöne Momente mit der Familie.', from: 'Von' };
@@ -4823,6 +4828,7 @@ async function speakText(id, text, lang) {
   if (speakFor === id) { stopSpeak(); return; }
   stopSpeak(); stopAudio();
   text = String(text || '').trim(); if (!text) return;
+  if (isDia(lang)) lang = 'de';
   if (NATIVE && NATIVE.speak) {
     const r = NATIVE.speak(id, text, lang);
     if (r === 'nolang') throw { code: 'user', message: lang === 'sq' ? NO_SQ_VOICE : lang === 'en' ? 'Auf diesem Gerät gibt es keine englische Stimme zum Vorlesen.' : 'Auf diesem Gerät gibt es keine deutsche Stimme zum Vorlesen.' };
@@ -5858,6 +5864,7 @@ const WD_LONG = { de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag'
 function babyText1(p, l) {
   const par = parentsOf(p).sort((a, b) => (a.gender === 'w' ? 0 : 1) - (b.gender === 'w' ? 0 : 1)).map(callName);
   const wd = l => WD_LONG[l][new Date(p.birthDate + 'T12:00:00').getDay()];
+  if (isDia(l)) return diaBaby(p, l, par);
   if (l === 'en') return { head: 'Welcome to the world', date: `${wd('en')}, ${fmtDateLang(p.birthDate, 'en')}`, time: p.birthTime || '', parents: par.length ? `The happy parents ${par.join(' & ')}` : '', wish: 'We are overjoyed with our little treasure.' };
   if (l === 'sq') return { head: 'Mirë se erdhe në jetë', date: `${wd('sq')}, ${fmtDateLang(p.birthDate, 'sq')}`, time: p.birthTime ? `ora ${p.birthTime}` : '', parents: par.length ? `Prindërit e lumtur ${par.join(' & ')}` : '', wish: 'Jemi shumë të lumtur për thesarin tonë të vogël.' };
   return { head: 'Willkommen auf der Welt', date: `${wd('de')}, ${fmtDateLang(p.birthDate, 'de')}`, time: p.birthTime ? `${p.birthTime} Uhr` : '', parents: par.length ? `Die glücklichen Eltern ${par.join(' & ')}` : '', wish: 'Wir sind überglücklich über unseren kleinen Schatz.' };
@@ -6670,7 +6677,7 @@ function holDecor(x, k, W, H, th, hasImg) {
   }
 }
 /* Gruss, Untertitel und Wunsch eines Feiertags in einer Sprache */
-function holText(h, n, l) { return l === 'sq' ? { greet: h.greetSq, sub: n ? h.subSq(n) : '', wish: h.wishSq } : withLang(l, () => ({ greet: h.greetDe, sub: n ? h.subDe(n) : '', wish: h.wishDe })); }
+function holText(h, n, l) { if (isDia(l)) { const d = diaHol(h, n, l); if (d) return d; } return l === 'sq' ? { greet: h.greetSq, sub: n ? h.subSq(n) : '', wish: h.wishSq } : withLang(l, () => ({ greet: h.greetDe, sub: n ? h.subDe(n) : '', wish: h.wishDe })); }
 async function drawHolidayCard(x0, opt, img) {
   const W = 1080, H = 1350, k = x0.h.k, th = HOL_THEME[k];
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -7642,7 +7649,7 @@ function askOne(hit) { return hit && hit.ids.length === 1 ? P(hit.ids[0]) : null
 
 /* Die Frage verstehen und beantworten. Ergebnis: { text, ids, rows, acts, pick } */
 function askAnswer(q, fix) {
-  let nq = askNorm(q); if (askEnglish(nq)) nq = askFromEn(nq);
+  let nq = askNorm(diaNorm(q)); if (askEnglish(nq)) nq = askFromEn(nq);
   const words = nq.split(' ').filter(Boolean);
   if (!words.length) return null;
   const has = re => re.test(nq);
@@ -7861,7 +7868,7 @@ function openQuest(q0) {
   setTimeout(() => { const i = L.el.querySelector('#qa-in'); if (i && !q0) i.focus(); }, 250);
 }
 /* In der Personensuche: sieht der Text wie eine Frage aus, kann man ihn dem Stammbaum stellen */
-function askLooksLikeQuestion(q) { const n = askNorm(q); return n.length >= 6 && (/\?\s*$/.test(q) || /^(wer|wie|wann|wo|woher|was|welche|kush|si|kur|ku|sa|cka|cili|cila|who|how|when|where|what|which|whose) /.test(n)); }
+function askLooksLikeQuestion(q) { const n = askNorm(q); return n.length >= 6 && (/\?\s*$/.test(q) || /^(wer|wär|wänn|wievil|wieviu|wie|wann|wo|woher|was|welche|kush|si|kur|ku|sa|cka|cili|cila|who|how|when|where|what|which|whose) /.test(n)); }
 function askHintRow() {
   if (!S.q || !askLooksLikeQuestion(S.q)) return '';
   return `<button type="button" class="card qa-hint" data-act="qa-open">${I.chat}<span><b>Frag den Stammbaum</b><small translate="no">${esc(S.q)}</small></span></button>`;
@@ -9316,6 +9323,106 @@ document.addEventListener('click', e => {
   const el = s.closest('.layer'), inp = el && el.querySelector(s.dataset.ctset);
   if (inp) { inp.value = s.dataset.ctval; ctFire(inp); const f = inp.closest('.field'); f.classList.add('ct-ok'); f.querySelectorAll('.ct-sugg').forEach(x => x.remove()); }
 });
+
+/* ---------- Schweizerdeutsch: Züri (allgemein), Baseldytsch, Bärndütsch ----------
+ * Drei eigene Sprachen der Oberfläche (Sprachpakete lang/gsw*.json). Was ein Paket nicht kennt, erscheint auf Hochdeutsch.
+ * Dazu hier: Karten (Geburtstag, Geburt, Feiertage), Kinderbuch und das Verstehen von Mundart in «Einfach sagen»
+ * und «Frag den Stammbaum». Vorlesen geht mit der Schweizer Stimme des Handys auf Hochdeutsch (keine Mundart-Stimmen).
+ */
+const LANG_D = new Set(['gsw', 'gsw-bs', 'gsw-be']);
+const DIA_LABEL = { gsw: 'Schwiizerdütsch (Züri)', 'gsw-bs': 'Baseldytsch', 'gsw-be': 'Bärndütsch' };
+const DIA_SHORT = { gsw: 'Züritüütsch', 'gsw-bs': 'Baseldytsch', 'gsw-be': 'Bärndütsch' };
+function isDia(l) { return LANG_D.has(l === undefined ? uiLang() : l); }
+/* Weitere Sprachen mit Datum, Monaten usw. vom Browser (Mundart: wie Hochdeutsch) */
+function XI(l) { return LANG_X.has(l) && !LANG_D.has(l); }
+const DIA = {
+  gsw: {
+    art: (M, W) => M ? 'de ' : W ? 'd ' : '', er: (M, W) => M ? 'Er' : W ? 'Si' : 'Er/Si', din: W => W ? 'dini' : 'din',
+    isch: 'isch', wohnt: 'wohnt', chunnt: 'chunnt us', hat: (d, m) => `hät am ${d}. ${m} Geburi`, dead: (er, M, W) => `${er} läbt nümme. Mir dänked oft a ${M ? 'ihn' : W ? 'sie' : 'ihn/sie'}.`,
+    end: n => `Und das bisch du, ${n}! Mir händ dich alli gärn.`, title: 'Mini Familie',
+    card: { head: 'Alles Gueti zum Geburi', age: a => `Zum ${a}. Geburi`, wish: 'Mir wünsched dir Gsundheit, Glück und vill schöni Momänt mit de Familie.', from: 'Vo' },
+    baby: { head: 'Willkomme uf de Wält', time: t => `${t} Uhr`, parents: p => `Di glückliche Eltere ${p}`, wish: 'Mir sind überglücklich über üses chliine Schätzli.' },
+    wd: ['Sunntig', 'Mäntig', 'Ziischtig', 'Mittwuch', 'Dunschtig', 'Friitig', 'Samschtig'],
+    hol: { indep: ['Alles Gueti zum Unabhängigkeitstag!', n => `${n} Jahr Kosovo`, 'Herzlichi Grüess vo üsere ganze Familie.'], xmas: ['Schöni Wiehnachte!', null, 'Mir wünsched eu schöni und gsägneti Wiehnachte im Kreis vo de Familie.'], easter: ['Schöni Oschtere!', null, 'Schöni und gsägneti Oschtertäg für di ganz Familie.'] },
+    wishLbl: 'Wunsch uf Züritüütsch', tod: { morning: 'Guete Morge', day: 'Grüezi', evening: 'Guete Abig', night: 'Guet Nacht' },
+  },
+  'gsw-bs': {
+    art: (M, W) => M ? 'dr ' : W ? 'd ' : '', er: (M, W) => M ? 'Är' : W ? 'Si' : 'Är/Si', din: W => W ? 'dyni' : 'dy',
+    isch: 'isch', wohnt: 'wohnt', chunnt: 'kunnt us', hat: (d, m) => `het am ${d}. ${m} Geburtstag`, dead: (er, M, W) => `${er} läbt nimm. Mir dängge oft an ${M ? 'en' : W ? 'si' : 'en/si'}.`,
+    end: n => `Und das bisch du, ${n}! Mir hän di alli gärn.`, title: 'Myni Familie',
+    card: { head: 'Alles Gueti zum Geburtstag', age: a => `Zum ${a}. Geburtstag`, wish: 'Mir winsche dir Gsundhait, Glügg und vyyl scheeni Momänt mit dr Familie.', from: 'Vo' },
+    baby: { head: 'Willkomme uff dr Wält', time: t => `${t} Uhr`, parents: p => `Di glyggligge Eltere ${p}`, wish: 'Mir sin iberglügglig iber unser glai Schätzli.' },
+    wd: ['Sunntig', 'Määntig', 'Zyschtig', 'Mittwuch', 'Dunnschtig', 'Frytig', 'Samschtig'],
+    hol: { indep: ['Alles Gueti zum Unabhängigkaitstag!', n => `${n} Joor Kosovo`, 'Härzligi Griess vo unserer ganze Familie.'], xmas: ['Scheeni Wienachte!', null, 'Mir winsche eich scheeni und gsägneti Wienachte im Krais vo dr Familie.'], easter: ['Scheeni Oschtere!', null, 'Scheeni und gsägneti Oschterdääg fir di ganzi Familie.'] },
+    wishLbl: 'Wunsch uff Baseldytsch', tod: { morning: 'Guete Morge', day: 'Guete Daag', evening: 'Guete Oobe', night: 'Guet Nacht' },
+  },
+  'gsw-be': {
+    art: (M, W) => M ? 'dr ' : W ? 'd ' : '', er: (M, W) => M ? 'Är' : W ? 'Si' : 'Är/Si', din: W => W ? 'dyni' : 'dy',
+    isch: 'isch', wohnt: 'wohnt', chunnt: 'chunnt us', hat: (d, m) => `het am ${d}. ${m} Geburi`, dead: (er, M, W) => `${er} läbt nümm. Mir dänke viu a ${M ? 'ne' : W ? 'se' : 'ne/se'}.`,
+    end: n => `U das bisch du, ${n}! Mir hei di aui gärn.`, title: 'Myni Familie',
+    card: { head: 'Aus Guete zum Geburi', age: a => `Zum ${a}. Geburi`, wish: 'Mir wünsche dir Gsundheit, Glück u viu schöni Momänte mit dr Familie.', from: 'Vo' },
+    baby: { head: 'Willkomme uf dr Wäut', time: t => `${t} Uhr`, parents: p => `D glücklechen Eltere ${p}`, wish: 'Mir si überglücklech über üse chlyne Schatz.' },
+    wd: ['Sunntig', 'Mändig', 'Zyschtig', 'Mittwuch', 'Donnschtig', 'Fritig', 'Samschtig'],
+    hol: { indep: ['Aus Guete zum Unabhängigkeitstag!', n => `${n} Jahr Kosovo`, 'Härzlechi Grüess vo üsere ganze Familie.'], xmas: ['Schöni Wiehnachte!', null, 'Mir wünsche öich schöni u gsägneti Wiehnachte im Kreis vo dr Familie.'], easter: ['Schöni Oschtere!', null, 'Schöni u gsägneti Oschtertage für di ganzi Familie.'] },
+    wishLbl: 'Wunsch uf Bärndütsch', tod: { morning: 'Guete Morge', day: 'Grüessech', evening: 'Guete Abe', night: 'Guet Nacht' },
+  },
+};
+function diaOf(l) { return DIA[l] || DIA.gsw; }
+/* Karten */
+function diaCard(p, l, age) { const c = diaOf(l).card; return { head: c.head, name: `${callName(p)}!`, age: age ? c.age(age) : '', wish: c.wish, from: c.from }; }
+function diaBaby(p, l, par) {
+  const D = diaOf(l), b = D.baby, d = new Date(p.birthDate + 'T12:00:00');
+  return { head: b.head, date: `${D.wd[d.getDay()]}, ${fmtDateLang(p.birthDate, 'de')}`, time: p.birthTime ? b.time(p.birthTime) : '', parents: par.length ? b.parents(par.join(' & ')) : '', wish: b.wish };
+}
+function diaHol(h, n, l) { const x = diaOf(l).hol[h.k]; if (!x) return null; return { greet: x[0], sub: n && x[1] ? x[1](n) : (n && h.subDe ? h.subDe(n) : ''), wish: x[2] }; }
+/* Ort mit «z» (Städte, Dörfer) oder «in» (Länder) */
+function diaIn(place, isLand) { return isLand ? `in ${place}` : `z ${place}`; }
+/* Kinderbuch: eine Seite in Mundart (Verwandtschaftswort aus dem Sprachpaket) */
+function diaKbFact(p, l) {
+  const D = diaOf(l), M = isM(p), W = isW(p), er = D.er(M, W);
+  if (isDead(p)) return D.dead(er, M, W);
+  const out = [], lw = liveWhere(p), place = lw ? (lw.place || lw.land) : '';
+  if (place) out.push(`${er} ${D.wohnt} ${diaIn(place, lw && !lw.place)}.`);
+  else if (p.originPlace) out.push(`${er} ${D.chunnt} ${p.originPlace}.`);
+  const b = parseIso(p.birthDate);
+  if (b && b.d && b.m) out.push(`${er} ${D.hat(b.d, MONTHS[b.m - 1])}.`);
+  return out.join(' ');
+}
+function diaKbText(cid, pid, l) {
+  const D = diaOf(l), p = P(pid), r = relation0(cid, pid), nm = callName(p), M = isM(p), W = isW(p);
+  const w = r ? trText(r.de, l) : '', side = r && r.deSide ? ' ' + trText(r.deSide, l) : '';
+  const rel = w ? `${D.din(W)} ${w}${side}` : '';
+  return `Das ${D.isch} ${D.art(M, W)}${nm}. ${rel ? `${D.er(M, W)} ${D.isch} ${rel}. ` : ''}${diaKbFact(p, l)}`.trim();
+}
+/* ---------- Mundart verstehen (Einfach sagen, Frag den Stammbaum) ----------
+ * Häufige Mundartwörter werden vor dem Auswerten in Hochdeutsch übersetzt. Namen bleiben unberührt.
+ */
+const DIA_WORDS = {
+  isch: 'ist', ish: 'ist', hät: 'hat', het: 'hat', händ: 'haben', hei: 'haben', hän: 'haben',
+  wär: 'wer', wänn: 'wann', wenn: 'wann', wie: 'wie', wo: 'wo', wievil: 'wie viele', wievill: 'wie viele', wieviu: 'wie viele', wiviel: 'wie viele', wiu: 'wie viele',
+  gebore: 'geboren', geboore: 'geboren', gstorbe: 'gestorben', gstorben: 'gestorben', verstorbe: 'verstorben', gschtorbe: 'gestorben',
+  wohnt: 'wohnt', läbt: 'lebt', laebt: 'lebt', chunnt: 'kommt', kunnt: 'kommt', schaffet: 'arbeitet', schafft: 'arbeitet', schaffed: 'arbeitet',
+  vo: 'von', vom: 'vom', vor: 'vor', bi: 'bei', mit: 'mit', uf: 'auf', uff: 'auf', us: 'aus', uss: 'aus', zu: 'zu', zue: 'zu', für: 'für', fir: 'für',
+  min: 'mein', mini: 'meine', my: 'mein', myni: 'meine', din: 'dein', dini: 'deine', dy: 'dein', dyni: 'deine',
+  alt: 'alt', aut: 'alt', jahr: 'jahre', joor: 'jahre', geburi: 'geburtstag', geburtstag: 'geburtstag', telefonnummere: 'telefonnummer', nummere: 'nummer',
+  vatter: 'vater', vater: 'vater', ätti: 'vater', papi: 'papa', bappe: 'vater', mueter: 'mutter', muetter: 'mutter', mami: 'mama', mammi: 'mama',
+  grossvatter: 'grossvater', grossätti: 'grossvater', grossbappe: 'grossvater', grossbappi: 'grossvater', neni: 'grossvater', grosi: 'grossmutter', grossmammi: 'grossmutter', grossmueter: 'grossmutter', grossmami: 'grossmutter',
+  brüeder: 'bruder', brueder: 'bruder', schwöschter: 'schwester', schweschter: 'schwester', schwöster: 'schwester', gschwüschterti: 'geschwister', gschwischter: 'geschwister',
+  chind: 'kind', ching: 'kind', kind: 'kind', chinder: 'kinder', kinder: 'kinder', meitli: 'tochter', meitschi: 'tochter', maitli: 'tochter', bueb: 'sohn', suhn: 'sohn', dochter: 'tochter',
+  grosschind: 'enkel', grossching: 'enkel', grosskind: 'enkel', unggle: 'onkel', tanti: 'tante', götti: 'pate', gotte: 'patin',
+  maa: 'mann', ma: 'mann', frou: 'frau', ghüratet: 'verheiratet', ghürotet: 'verheiratet', ghürate: 'verheiratet', hüratet: 'heiratete',
+  hüt: 'heute', hit: 'heute', morn: 'morgen', geschter: 'gestern', nächschte: 'nächste', negschte: 'nächste', eltischt: 'älteste', eltischte: 'älteste', äutischt: 'älteste', jüngscht: 'jüngste', jingscht: 'jüngste',
+};
+function diaNorm(s) {
+  return String(s || '').split(/(\s+)/).map(w => {
+    const m = /^([«"']?)(.*?)([.,;:!?»"']*)$/.exec(w); if (!m || !m[2]) return w;
+    const k = m[2].toLowerCase();
+    if (Object.prototype.hasOwnProperty.call(DIA_WORDS, k) && DIA_WORDS[k] !== k) { const t = DIA_WORDS[k]; return m[1] + (/^[A-ZÄÖÜ]/.test(m[2]) && t !== 'ist' ? t.charAt(0).toUpperCase() + t.slice(1) : t) + m[3]; }
+    return w;
+  }).join('')
+    /* «z Basel», «in d Schwiiz», «am 3. März gebore» */
+    .replace(/(^|\s)z\s+(?=[A-ZÄÖÜ])/g, '$1in ').replace(/\bi\s+de\s+/gi, 'in der ').replace(/\b(?:de|dr)\s+(?=[A-ZÄÖÜ][a-zäöüë])/g, '').replace(/\bd\s+(?=[A-ZÄÖÜ][a-zäöüë])/g, '');
+}
 
 /* ---------- DNA (Vorschläge 231–235) ----------
  * 231 Haplogruppen: Y-DNA (Vaterlinie) und mtDNA (Mutterlinie). Ein Ergebnis gilt für alle in derselben Linie;
@@ -14239,18 +14346,22 @@ function kbText(cid, pid) {
   const enW = r ? (r.en || trText(r.de, 'en')) : '', enS = r ? (r.enSide || '') : '';
   const enRel = enW ? `your ${enW.charAt(0).toLowerCase() + enW.slice(1)}${enS ? ` (${enS.replace(/^\(|\)$/g, '')})` : ''}` : '';
   const en = `This is ${nm}. ${enRel ? `${M ? 'He is' : W ? 'She is' : 'They are'} ${enRel}. ` : ''}${kbFact(p, 'en')}`.trim();
-  return { de, sq, en, word: sqW };
+  const out = { de, sq, en, word: sqW };
+  if (isDia()) out[uiLang()] = diaKbText(cid, pid, uiLang());
+  return out;
 }
 function kbEndText(cid) {
   const c = P(cid), nm = callName(c);
-  return { de: `Und das bist du, ${nm}! Wir haben dich alle lieb.`, sq: `Dhe ${isW(c) ? 'kjo' : 'ky'} je ti, ${nm}! Të duam shumë.`, en: `And this is you, ${nm}! We all love you.` };
+  const out = { de: `Und das bist du, ${nm}! Wir haben dich alle lieb.`, sq: `Dhe ${isW(c) ? 'kjo' : 'ky'} je ti, ${nm}! Të duam shumë.`, en: `And this is you, ${nm}! We all love you.` };
+  if (isDia()) out[uiLang()] = diaOf(uiLang()).end(nm);
+  return out;
 }
-const KB_TITLE = { de: 'Meine Familie', sq: 'Familja ime', en: 'My family' };
+const KB_TITLE = { de: 'Meine Familie', sq: 'Familja ime', en: 'My family', gsw: 'Mini Familie', 'gsw-bs': 'Myni Familie', 'gsw-be': 'Myni Familie' };
 /* Sprachen des Kinderbuchs: eigene Wahl, sonst wie bei «Wörter und Karten» */
 function kbLangs() {
-  const v = LS.get('kbLangs'); if (v) { const a = v.split(',').filter(l => WL.includes(l)); if (a.length) return langsOrder(a); }
+  const v = LS.get('kbLangs'); if (v) { const a = v.split(',').filter(l => CLx().includes(l)); if (a.length) return langsOrder(a); }
   const old = LS.get('kbLang'), prim = isEn() ? 'en' : 'de';
-  return old === 'de' ? [prim] : old === 'sq' ? ['sq'] : old === 'both' ? langsOrder([prim, 'sq']) : (wordLangs().filter(l => WL.includes(l)).length ? wordLangs().filter(l => WL.includes(l)) : [prim]);
+  return old === 'de' ? [prim] : old === 'sq' ? ['sq'] : old === 'both' ? langsOrder([prim, 'sq']) : (wordLangs().filter(l => CLx().includes(l)).length ? wordLangs().filter(l => CLx().includes(l)) : [prim]);
 }
 function kbKey(cid, pid) { return `book.${cid}.${pid}`; }
 function openKidBook(cid) {
@@ -14298,7 +14409,7 @@ function openKidBook(cid) {
     /* Vorlesen: Kosovarisch, wenn gewählt, sonst die erste Sprache; fehlt die Stimme, die nächste */
     const order = langs.includes('sq') ? ['sq', ...langs.filter(l => l !== 'sq')] : langs;
     let err = null;
-    for (const l of order) { try { return await speakText('kb:' + pid, t[l], l); } catch (e) { err = e; } }
+    for (const l of order) { try { return await speakText('kb:' + pid, isDia(l) ? t.de : t[l], isDia(l) ? 'de' : l); } catch (e) { err = e; } }
     if (err) throw err;
   };
   const startRec = async pid => {
@@ -14575,8 +14686,8 @@ function relLine(r) { return r ? [...new Set(relWordsIn(r))].join(' / ') : ''; }
 function txIn(l, de, sq) { return l === 'sq' ? (sq != null ? sq : de) : l === 'de' ? de : trTo(l, de); }
 /* Chips zum Wählen: einzeln oder kombiniert, mindestens eine */
 function langChipsHtml(sel, attr = 'data-wl') {
-  const L = attr === 'data-wl' ? WLx() : WL;
-  return `<div class="segctl seg${L.length} wl-chips" role="group" translate="no">${L.map(l => `<button type="button" ${attr}="${l}" aria-pressed="${sel.includes(l)}">${flagHtml(l)}${WL_NAME[l] || langName(l)}</button>`).join('')}</div>`;
+  const L = attr === 'data-wl' ? WLx() : CLx();
+  return `<div class="segctl seg${L.length} wl-chips" role="group" translate="no">${L.map(l => `<button type="button" ${attr}="${l}" aria-pressed="${sel.includes(l)}">${flagHtml(l)}${WL_NAME[l] || (isDia(l) ? DIA_SHORT[l] : langName(l))}</button>`).join('')}</div>`;
 }
 function langToggle(sel, l) {
   const has = sel.includes(l);
@@ -14587,11 +14698,13 @@ function langToggle(sel, l) {
 /* ---------- Karten: Sprachen und Wünsche pro Sprache ----------
  * Alle Karten (Glückwunsch, Geburt, Feiertag) merken sich gemeinsam die zuletzt gewählten Sprachen.
  */
-function cardLangs() { const v = LS.get('cardLangs'); const a = v ? v.split(',').filter(l => WL.includes(l)) : []; const d = wordLangs().filter(l => WL.includes(l)); return langsOrder(a.length ? a : d.length ? d : [isEn() || LANG_X.has(uiLang()) ? 'en' : 'de']); }
+/* Karten und Kinderbuch: Deutsch, Kosovarisch, Englisch, dazu Schweizerdeutsch, wenn es die Sprache der App ist */
+function CLx() { const u = uiLang(); return isDia(u) ? [...WL, u] : WL; }
+function cardLangs() { const v = LS.get('cardLangs'); const a = v ? v.split(',').filter(l => CLx().includes(l)) : []; const d = wordLangs().filter(l => CLx().includes(l)); return langsOrder(a.length ? a : d.length ? d : [isEn() || XI(uiLang()) ? 'en' : 'de']); }
 function setCardLangs(a) { if (a.length) LS.set('cardLangs', langsOrder(a).join(',')); }
 const WISH_LBL = { de: ['Wunsch auf Deutsch', 'Urimi në gjermanisht', 'Wish in German'], sq: ['Wunsch auf Kosovarisch', 'Urimi në shqip', 'Wish in Albanian'], en: ['Wunsch auf Englisch', 'Urimi në anglisht', 'Wish in English'] };
 function wishFieldsHtml(id, langs, wishOf, rows = 3) {
-  return langs.map(l => `<div class="field"><label for="${id}-${l}">${esc(wkL(...WISH_LBL[l]))}</label><textarea id="${id}-${l}" data-wish="${l}" rows="${rows}" autocapitalize="sentences" lang="${l}" translate="no">${esc(wishOf(l))}</textarea></div>`).join('');
+  return langs.map(l => `<div class="field"><label for="${id}-${l}">${esc(WISH_LBL[l] ? wkL(...WISH_LBL[l]) : isDia(l) ? diaOf(l).wishLbl : langName(l))}</label><textarea id="${id}-${l}" data-wish="${l}" rows="${rows}" autocapitalize="sentences" lang="${l}" translate="no">${esc(wishOf(l))}</textarea></div>`).join('');
 }
 /* Wunschzeilen auf der Karte: pro Sprache gleich viel Platz, die erste in der Hauptfarbe */
 function drawWishes(x, wishes, opt) {
@@ -16919,7 +17032,7 @@ function applyMood() {
   if (g) {
     const me = P(myPersonId()), t = TOD_TXT[todNow()];
     g.hidden = !(todOn() && S.loaded && S.treeId);
-    if (!g.hidden) g.textContent = `${L3(t[0], t[1])}${me ? ', ' + callName(me) : ''} ${t[2]}`;
+    if (!g.hidden) g.textContent = `${isDia() ? diaOf(uiLang()).tod[todNow()] : L3(t[0], t[1])}${me ? ', ' + callName(me) : ''} ${t[2]}`;
   }
   const kind = S.loaded ? holDecoKind() : '';
   let box = $('#holDeco');
@@ -21480,7 +21593,7 @@ function sayFindPeople(word, next) {
   return best >= 2 ? ids : [];
 }
 function sayParse(text) {
-  const t = String(text || '').replace(/\s+/g, ' ').trim();
+  const t = diaNorm(String(text || '')).replace(/\s+/g, ' ').trim();
   const n = ' ' + askNorm(t) + ' ';
   const res = { text: t, fields: {}, rel: null, subj: null, gender: '', cand: [] };
   if (!t) return res;
@@ -22603,7 +22716,7 @@ const FLAG_SVG = {
   de: `<svg viewBox="0 0 60 60" aria-hidden="true"><rect width="60" height="60" rx="7" fill="#D52B1E"/><path d="M24 12h12v12h12v12H36v12H24V36H12V24h12z" fill="#fff"/></svg>`,
   en: `<svg viewBox="0 0 60 36" aria-hidden="true"><rect width="60" height="36" rx="4" fill="#012169"/><path d="M2 2l56 32M58 2L2 34" stroke="#fff" stroke-width="7"/><path d="M2 2l56 32M58 2L2 34" stroke="#C8102E" stroke-width="2.4"/><path d="M30 0v36M0 18h60" stroke="#fff" stroke-width="11"/><path d="M30 0v36M0 18h60" stroke="#C8102E" stroke-width="6.5"/></svg>`,
 };
-function flagHtml(code) { return FLAG_SVG[code] ? `<span class="flag fl-${code}">${FLAG_SVG[code]}</span>` : ''; }
+function flagHtml(code) { if (/^gsw/.test(code || '')) code = 'de'; return FLAG_SVG[code] ? `<span class="flag fl-${code}">${FLAG_SVG[code]}</span>` : ''; }
 /* ui: Sprache der Oberfläche (Deutsch bleibt Schweizer Fahne); sonst Inhalts-Sprache, wo «de» in der englischen Oberfläche Englisch bedeutet */
 function langLbl(v, t, ui) { const d = !ui && isEn() ? 'en' : 'de'; return v === 'both' ? `<span class="flag-pair">${flagHtml(d)}${flagHtml('sq')}</span>${t}` : `${flagHtml(v === 'de' ? d : v)}${t}`; }
 
@@ -25773,9 +25886,9 @@ const MONTHS_SQ = ['janar', 'shkurt', 'mars', 'prill', 'maj', 'qershor', 'korrik
 const MONTHS_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
 const MON_X = {};
 function intlFmt(o, d) { try { return new Intl.DateTimeFormat(locTag(), o).format(d); } catch (e) { return ''; } }
-function MON() { const u = uiLang(); if (LANG_X.has(u)) return MON_X[u] || (MON_X[u] = MONTHS_EN.map((x, i) => intlFmt({ month: 'long' }, new Date(2000, i, 15)) || x)); return u === 'sq' ? MONTHS_SQ : u === 'en' ? MONTHS_EN : MONTHS; }
-function dayMonth(d, m) { const u = uiLang(); if (LANG_X.has(u)) return intlFmt({ day: 'numeric', month: 'long' }, new Date(2000, m - 1, d)) || `${d}.${m}.`; return u === 'sq' ? `${d} ${MONTHS_SQ[m - 1]}` : u === 'en' ? `${d} ${MONTHS_EN[m - 1]}` : `${d}. ${MONTHS[m - 1]}`; }
-function fmtDate(iso, long) { const p = parseIso(iso); if (!p) return ''; if (!long) return toInput(iso); if (LANG_X.has(uiLang()) && p.m) { const r = intlFmt(p.d ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' }, new Date(p.y, p.m - 1, p.d || 15)); if (r) return r; } return p.d ? `${dayMonth(p.d, p.m)} ${p.y}` : p.m ? `${MON()[p.m - 1]} ${p.y}` : `${p.y}`; }
+function MON() { const u = uiLang(); if (XI(u)) return MON_X[u] || (MON_X[u] = MONTHS_EN.map((x, i) => intlFmt({ month: 'long' }, new Date(2000, i, 15)) || x)); return u === 'sq' ? MONTHS_SQ : u === 'en' ? MONTHS_EN : MONTHS; }
+function dayMonth(d, m) { const u = uiLang(); if (XI(u)) return intlFmt({ day: 'numeric', month: 'long' }, new Date(2000, m - 1, d)) || `${d}.${m}.`; return u === 'sq' ? `${d} ${MONTHS_SQ[m - 1]}` : u === 'en' ? `${d} ${MONTHS_EN[m - 1]}` : `${d}. ${MONTHS[m - 1]}`; }
+function fmtDate(iso, long) { const p = parseIso(iso); if (!p) return ''; if (!long) return toInput(iso); if (XI(uiLang()) && p.m) { const r = intlFmt(p.d ? { day: 'numeric', month: 'long', year: 'numeric' } : { month: 'long', year: 'numeric' }, new Date(p.y, p.m - 1, p.d || 15)); if (r) return r; } return p.d ? `${dayMonth(p.d, p.m)} ${p.y}` : p.m ? `${MON()[p.m - 1]} ${p.y}` : `${p.y}`; }
 function isoOf(d) { return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`; }
 function gedDate(iso) { const p = parseIso(iso); if (!p) return ''; return p.d ? `${p.d} ${GED_M[p.m - 1]} ${p.y}` : p.m ? `${GED_M[p.m - 1]} ${p.y}` : `${p.y}`; }
 function ageInfo(p) {
@@ -26173,7 +26286,7 @@ let LANG_OVR = null;   /* kurz eine andere Sprache, z. B. für Mitteilungen an G
 function withLang(l, fn) { const o = LANG_OVR; LANG_OVR = l === 'sq' || l === 'en' || l === 'de' ? l : null; try { return fn(); } finally { LANG_OVR = o; } }
 /* Weitere Sprachen der Oberfläche (seit 05.12.2026, in Etappen übersetzt): Texte aus einem Sprachpaket (lang/xx.json),
    was dort noch fehlt, erscheint auf Englisch. Das Paket liegt zusätzlich im Gerät (localStorage), damit es auch offline da ist. */
-const UI_MORE = [['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pt', 'Português'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['sv', 'Svenska'], ['nb', 'Norsk'], ['fi', 'Suomi'], ['et', 'Eesti'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['pl', 'Polski'], ['cs', 'Čeština'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['hr', 'Hrvatski'], ['hu', 'Magyar'], ['ro', 'Română'], ['bg', 'Български'], ['el', 'Ελληνικά'], ['mt', 'Malti'], ['ga', 'Gaeilge'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['zh', '中文'], ['ja', '日本語']];
+const UI_MORE = [['gsw', 'Schwiizerdütsch (Züri)'], ['gsw-bs', 'Baseldytsch'], ['gsw-be', 'Bärndütsch'], ['fr', 'Français'], ['it', 'Italiano'], ['es', 'Español'], ['pt', 'Português'], ['nl', 'Nederlands'], ['da', 'Dansk'], ['sv', 'Svenska'], ['nb', 'Norsk'], ['fi', 'Suomi'], ['et', 'Eesti'], ['lv', 'Latviešu'], ['lt', 'Lietuvių'], ['pl', 'Polski'], ['cs', 'Čeština'], ['sk', 'Slovenčina'], ['sl', 'Slovenščina'], ['hr', 'Hrvatski'], ['hu', 'Magyar'], ['ro', 'Română'], ['bg', 'Български'], ['el', 'Ελληνικά'], ['mt', 'Malti'], ['ga', 'Gaeilge'], ['ru', 'Русский'], ['uk', 'Українська'], ['ar', 'العربية'], ['zh', '中文'], ['ja', '日本語']];
 const LANG_X = new Set(UI_MORE.map(x => x[0]));
 function XL(l) { return LANG_X.has(l); }
 function uiLang() { if (LANG_OVR) return LANG_OVR; const v = LS.get('ui'); if (v === 'sq' || v === 'de' || v === 'en' || LANG_X.has(v)) return v; return /^sq\b/i.test(navigator.language || '') ? 'sq' : 'de'; }
@@ -26209,11 +26322,12 @@ function lpStart() {
 function lpWk(de, en) {
   const lg = window.__trlog; if (lg) lg.add('W\t' + de);
   if (LP && LP.c === uiLang()) { if (Object.prototype.hasOwnProperty.call(LP.ex, de)) return LP.ex[de]; const r = trCore(de, 0, LP.c); if (r != null) return r; }
-  return en;
+  return isDia() ? de : en;
 }
 async function pickMoreLang() {
   const ul = uiLang();
-  const v = await dialog(`<div class="dlg-title" translate="no">🌐 Sprache · Gjuha · Language</div><div class="lang-grid" translate="no">${UI_MORE.map(([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}><span>${n}</span></button>`).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Diese Sprachen werden in Etappen übersetzt. Was noch fehlt, erscheint auf Englisch.', 'Këto gjuhë përkthehen me radhë. Çka mungon ende, shfaqet në anglisht.', 'These languages are being translated in stages. Anything missing appears in English.'))}</p><button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
+  const btn = ([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}>${isDia(c) ? flagHtml('de') : ''}<span>${n}</span></button>`;
+  const v = await dialog(`<div class="dlg-title" translate="no">🌐 Sprache · Gjuha · Language</div><div class="lang-sub" translate="no">Schwiizerdütsch</div><div class="lang-grid dia" translate="no">${UI_MORE.filter(([c]) => isDia(c)).map(btn).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Mundart: was noch fehlt, steht auf Hochdeutsch. Vorlesen geht auf Hochdeutsch.', 'Dialekti zviceran: çka mungon, shfaqet në gjermanisht standarde.', 'Swiss German: anything missing appears in standard German.'))}</p><div class="lang-sub" translate="no">${esc(wkL('Weitere Sprachen', 'Gjuhë të tjera', 'More languages'))}</div><div class="lang-grid" translate="no">${UI_MORE.filter(([c]) => !isDia(c)).map(([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}><span>${n}</span></button>`).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Diese Sprachen werden in Etappen übersetzt. Was noch fehlt, erscheint auf Englisch.', 'Këto gjuhë përkthehen me radhë. Çka mungon ende, shfaqet në anglisht.', 'These languages are being translated in stages. Anything missing appears in English.'))}</p><button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
   if (v && LANG_X.has(v)) return setUiLang(v);
 }
 /* Übersetzungstabellen: Deutsch → Shqip bzw. Deutsch → Englisch */
@@ -26228,10 +26342,10 @@ function trCore(c, depth = 0, lang = uiLang()) {
   if (Object.prototype.hasOwnProperty.call(tb.ex, c)) return tb.ex[c];
   const hasSep = / · | – /.test(c);
   for (const [re, tpl, sepIn] of tb.rx) { const m = re.exec(c); if (m && hasSep && !sepIn && m.slice(1).some(g => g && / · | – /.test(g))) continue; if (m) return tpl.replace(/\{(\d)\}/g, (_, i) => { const g = m[+i + 1] || ''; if (Object.prototype.hasOwnProperty.call(tb.ex, g)) return tb.ex[g]; if (LANG_X.has(lang) && Object.prototype.hasOwnProperty.call(EN_EXACT, g)) return EN_EXACT[g]; if (depth < 2 && /[A-Za-zÄÖÜäöü]{3}/.test(g)) { const mm = /^(\s*)([\s\S]*?)(\s*)$/.exec(g); const r = trCore(mm[2], depth + 1, lang); if (r != null) return mm[1] + r + mm[3]; } return g.replace(/ und /g, tb.und).replace(/^ von /, tb.von); }); }
-  for (const sep of [' · ', ' – ']) if (c.includes(sep)) { let any = false; const out = c.split(sep).map(x => { let r = trCore(x.trim(), depth + 1, lang); if (r == null && LANG_X.has(lang)) r = trCore(x.trim(), depth + 1, 'en'); if (r != null) { any = true; return r; } return x; }); if (any) return out.join(sep); }
+  for (const sep of [' · ', ' – ']) if (c.includes(sep)) { let any = false; const out = c.split(sep).map(x => { let r = trCore(x.trim(), depth + 1, lang); if (r == null && XI(lang)) r = trCore(x.trim(), depth + 1, 'en'); if (r != null) { any = true; return r; } return x; }); if (any) return out.join(sep); }
   return null;
 }
-function trText(t, lang = uiLang()) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t); if (!m[2]) return t; let r = trCore(m[2], 0, lang); if (r == null && LANG_X.has(lang)) r = trCore(m[2], 0, 'en'); return r == null ? t : m[1] + r + m[3]; }
+function trText(t, lang = uiLang()) { const m = /^(\s*)([\s\S]*?)(\s*)$/.exec(t); if (!m[2]) return t; let r = trCore(m[2], 0, lang); if (r == null && XI(lang)) r = trCore(m[2], 0, 'en'); return r == null ? t : m[1] + r + m[3]; }
 function T(t) { return uiLang() !== 'de' ? trText(String(t == null ? '' : t)) : t; }
 /* Ausdrücklich in eine Sprache (z. B. Karten in der gewählten Sprache) */
 function trTo(lang, t) { return lang === 'sq' || lang === 'en' || LANG_X.has(lang) ? trText(String(t == null ? '' : t), lang) : t; }
@@ -26244,7 +26358,7 @@ function decC(s) { return isEn() ? String(s) : String(s).replace('.', ','); }
 function DE(s) { return uiTr() ? trText(String(s == null ? '' : s)) : s; }
 function ordEn(n) { const s = ['th', 'st', 'nd', 'rd'], v = n % 100; return n + (s[(v - 20) % 10] || s[v] || s[0]); }
 /* Sprache für Datumsangaben des Browsers */
-function locTag() { const u = uiLang(); return u === 'sq' ? 'sq' : u === 'en' ? 'en-GB' : LANG_X.has(u) ? ({ nb: 'nb-NO', zh: 'zh-CN', pt: 'pt-PT', ar: 'ar-u-nu-latn' })[u] || u : 'de-CH'; }
+function locTag() { const u = uiLang(); return u === 'sq' ? 'sq' : u === 'en' ? 'en-GB' : XI(u) ? ({ nb: 'nb-NO', zh: 'zh-CN', pt: 'pt-PT', ar: 'ar-u-nu-latn' })[u] || u : 'de-CH'; }
 const TR_SKIP = 'script,style,textarea,input,[translate="no"],[lang="sq"]:not(html),.gl,.code-box,.st-text,.st-title,.cm-t,.notes,.lb-cap,.ask-preview,.node .nm,.hero h1,.bday .bn,.lb-chip,.st-chip,.link-box';
 const trDone = new WeakMap();
 function trNode(n) {
@@ -29594,7 +29708,7 @@ async function buildWallCalendar(opt) {
   txtTo(c, String(opt.year), W / 2, H * 0.62 + M + 120, 44, true, C.ink, 'c');
   txtTo(c, t ? t.name : '', W / 2, H * 0.62 + M + 158, 15, false, C.muted, 'c');
   pages.push({ w: W, h: H, content: c.join('\n') });
-  const WD = sq ? WD_SQ : isEn() ? WD_EN : LANG_X.has(uiLang()) ? [0, 1, 2, 3, 4, 5, 6].map(i => intlFmt({ weekday: 'short' }, new Date(2000, 0, 3 + i)) || WD_EN[i]) : WD_DE;
+  const WD = sq ? WD_SQ : isEn() ? WD_EN : XI(uiLang()) ? [0, 1, 2, 3, 4, 5, 6].map(i => intlFmt({ weekday: 'short' }, new Date(2000, 0, 3 + i)) || WD_EN[i]) : WD_DE;
   for (let m = 1; m <= 12; m++) {
     c = mk();
     const ph = photos[m];
