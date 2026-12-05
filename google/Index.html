@@ -2504,6 +2504,19 @@ body.who-open .up-pill{display:none}
 /* 91 · Aus Kontakten */
 .ct-bar{margin:0 0 14px}
 .ct-btn{display:flex;align-items:center;gap:10px;width:100%;min-height:48px;padding:10px 14px;border-radius:14px;background:var(--accent-soft);color:var(--accent);font-weight:700;text-align:left}
+.ocr-bar{margin-top:8px}
+.ct-btn small{display:block;font-weight:500;font-size:.78rem;opacity:.8;margin-top:1px}
+.ct-btn > span{display:flex;flex-direction:column}
+.ocr-top{display:grid;grid-template-columns:110px 1fr;gap:12px;align-items:start}
+.ocr-img{width:110px;border-radius:10px;object-fit:cover;max-height:180px;background:var(--line)}
+.ocr-tf textarea{width:100%;font:500 .9rem/1.4 ui-monospace,SFMono-Regular,Menlo,monospace;min-height:120px}
+.ocr-tf .mini-btn{margin-top:6px}
+.ocr-card{padding:12px 14px;margin-bottom:10px}
+.ocr-card.on{outline:2px solid var(--accent)}
+.ocr-ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.ocr-pk{display:flex;align-items:center;gap:8px;font-weight:600}
+.ocr-ex{font-size:.8rem;color:var(--muted)}
+.ocr-rel{margin-top:4px}
 .ct-btn .ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .ct-head{display:flex;align-items:center;gap:10px;min-height:48px;padding:8px 8px 8px 14px;border-radius:14px;background:var(--accent-soft)}
 .ct-ic{width:26px;height:26px;border-radius:50%;background:var(--accent);color:#fff;display:grid;place-items:center;flex:none}
@@ -6984,6 +6997,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'scannen', d: '2026-12-05', ic: () => I.camera,
+    t: ['Grabstein oder Liste scannen', 'Skano gurin e varrit ose listën', 'Scan a gravestone or list'],
+    x: ['Im Formular einer Person (Plus oben rechts) gibt es «Text scannen»: Grabstein, Urkunde oder eine gedruckte Liste fotografieren, die App liest Namen und Daten und füllt das Formular. Im Menü unter Ahnenforschung legt «Scannen» mehrere Personen auf einmal an. Die Schrift wird im Gerät erkannt; das Foto wird nicht hochgeladen.', 'Në formularin e një personi (plus lart djathtas) ka «Skano tekstin»: fotografo gurin e varrit, dokumentin ose një listë të shtypur, aplikacioni lexon emrat dhe datat dhe plotëson formularin. Në meny te Kërkimi i paraardhësve «Skano» krijon disa persona njëherësh. Shkrimi njihet në pajisje; fotoja nuk ngarkohet.', 'The person form (plus at the top right) has «Scan text»: photograph a gravestone, certificate or a printed list, the app reads names and dates and fills the form. In the menu under family history research, «Scan» adds several people at once. The text is recognised on the device; the photo is not uploaded.'] },
   { id: 'luecken', d: '2026-12-05', ic: () => I.plus,
     t: ['Leere Plätze im Baum', 'Vende bosh në trung', 'Empty places in the tree'],
     x: ['Im Baum zeigen blasse Plätze, wer noch fehlt: Vater und Mutter ganz oben und bei den Vorfahren, der zweite Elternteil bei Kindern, bei denen erst einer eingetragen ist. Antippen, Namen eintippen, speichern: Verwandtschaft, Nachname und Herkunft sind schon ausgefüllt. Im Pinsel-Menü abschaltbar.', 'Në trung vende të zbehta tregojnë kush mungon: baba dhe nana në krye dhe te paraardhësit, prindi i dytë te fëmijët që kanë vetëm një prind. Prek, shkruaj emrin, ruaj: farefisnia, mbiemri dhe prejardhja janë plotësuar. Mund të fiket te menyja e penelit.', 'Faint places in the tree show who is missing: father and mother at the top and among the ancestors, the second parent of children who have only one. Tap, type the name, save: relationship, last name and origin are already filled in. Can be turned off in the brush menu.'] },
@@ -7091,6 +7107,7 @@ async function appNewsGo(id) {
     case 'privacy': return openPrivacy();
     case 'parcels': return openParcels();
     case 'dna': return openDna();
+    case 'scannen': return act(async () => { const id = await personForm({}); if (id) openPerson(id); });
     case 'luecken': LS.set('ghosts', '1'); if (!['nach', 'beide', 'vor'].includes(S.treeMode)) { S.treeMode = 'nach'; LS.set('mode', 'nach'); } S.centeredFor = null; return setView('baum');
     case 'sprachen':
     case 'toene': return openGlossary();
@@ -14568,7 +14585,7 @@ const MENU_GROUPS = [
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'parcels', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'gaps', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna'] },
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'quiz', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
@@ -14576,7 +14593,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -15533,6 +15550,284 @@ function nsSetMount(el) {
     openNightstand(false);
   });
   el.addEventListener('change', e => { if (e.target.matches('[data-nsdim]')) LS.set('nsDim', e.target.checked ? '1' : '0'); });
+}
+
+/* ---------- 245 · Grabstein, Urkunde oder Liste scannen ----------
+ * Foto wählen oder aufnehmen → die Schrift wird im Gerät erkannt (Tesseract.js, Ordner «ocr/» der Webversion,
+ * Sprachen Kosovarisch und Deutsch, bei englischer Oberfläche auch Englisch) → Namen und Daten werden zu
+ * Vorschlägen, die man prüft und ändert. Beim ersten Mal lädt die App die Texterkennung (etwa 9 MB) von der
+ * eigenen Webseite; danach geht es auch ohne Internet. Das Foto verlässt das Gerät nicht.
+ * Im Formular einer Person: «Text scannen» füllt das Formular. Im Menü: mehrere Personen auf einmal anlegen.
+ */
+const OCR = { worker: null, langs: '', script: null };
+function ocrBase() { return (IS_WEB ? new URL('./', location.href).href : WEB_URL).replace(/\/?$/, '/') + 'ocr/'; }
+function ocrScript() {
+  if (window.Tesseract) return Promise.resolve();
+  if (!OCR.script) OCR.script = new Promise((res, rej) => { const s = document.createElement('script'); s.src = ocrBase() + 'tesseract.min.js'; s.onload = () => res(); s.onerror = () => { OCR.script = null; rej({ code: 'user', message: DL('Die Texterkennung liess sich nicht laden. Beim ersten Mal braucht es Internet.', 'Njohja e tekstit nuk u ngarkua. Herën e parë duhet internet.', 'The text recognition could not be loaded. The first time it needs internet.') }); }; document.head.appendChild(s); });
+  return OCR.script;
+}
+async function ocrWorker(onMsg) {
+  const langs = uiLang() === 'en' ? 'sqi+deu+eng' : 'sqi+deu';
+  if (OCR.worker && OCR.langs === langs) return OCR.worker;
+  await ocrScript();
+  if (OCR.worker) { try { await OCR.worker.terminate(); } catch (e) {} OCR.worker = null; }
+  const base = ocrBase();
+  OCR.worker = await window.Tesseract.createWorker(langs, 1, { workerPath: base + 'worker.min.js', corePath: base + 'core/', langPath: base + 'lang', logger: m => { try { onMsg && onMsg(m); } catch (e) {} } });
+  OCR.langs = langs;
+  return OCR.worker;
+}
+function ocrPickImage() {
+  return new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*'; inp.hidden = true;
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); res(f || null); });
+    document.body.appendChild(inp); inp.click();
+  });
+}
+/* Bild vorbereiten: verkleinern, grau, Kontrast strecken; helle Schrift auf dunklem Stein umkehren */
+async function ocrPrep(file) {
+  let bmp;
+  try { bmp = await createImageBitmap(file, { imageOrientation: 'from-image' }); }
+  catch (e) { bmp = await new Promise((res, rej) => { const im = new Image(); im.onload = () => res(im); im.onerror = () => rej({ code: 'user', message: DL('Das Bild liess sich nicht öffnen.', 'Fotoja nuk u hap.', 'The image could not be opened.') }); im.src = URL.createObjectURL(file); }); }
+  const w0 = bmp.width, h0 = bmp.height, big = Math.max(w0, h0);
+  const k = big > 2200 ? 2200 / big : big < 900 ? 900 / big : 1;
+  const w = Math.round(w0 * k), h = Math.round(h0 * k);
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const x = c.getContext('2d', { willReadFrequently: true }); x.drawImage(bmp, 0, 0, w, h);
+  const id = x.getImageData(0, 0, w, h), d = id.data, hist = new Uint32Array(256);
+  for (let i = 0; i < d.length; i += 4) { const g = (d[i] * 299 + d[i + 1] * 587 + d[i + 2] * 114) / 1000 | 0; d[i] = g; hist[g]++; }
+  const n = w * h, pct = p => { let s = 0; for (let v = 0; v < 256; v++) { s += hist[v]; if (s >= n * p) return v; } return 255; };
+  const lo = pct(0.02), hi = Math.max(lo + 1, pct(0.98)), med = pct(0.5), inv = med < 105;
+  for (let i = 0; i < d.length; i += 4) { let g = (d[i] - lo) * 255 / (hi - lo); g = g < 0 ? 0 : g > 255 ? 255 : g; if (inv) g = 255 - g; d[i] = d[i + 1] = d[i + 2] = g; }
+  x.putImageData(id, 0, 0);
+  const t = document.createElement('canvas'), tk = Math.min(1, 520 / Math.max(w, h)); t.width = Math.round(w * tk); t.height = Math.round(h * tk);
+  t.getContext('2d').drawImage(bmp, 0, 0, t.width, t.height);
+  return { canvas: c, thumb: t.toDataURL('image/jpeg', 0.8), inverted: inv };
+}
+/* Foto → erkannter Text */
+async function ocrRun() {
+  const f = await ocrPickImage(); if (!f) return null;
+  const first = !OCR.worker;
+  showBusy(DL('Bild wird vorbereitet …', 'Fotoja po përgatitet …', 'Preparing image …'));
+  try {
+    const prep = await ocrPrep(f);
+    const msg = m => {
+      const p = Math.round((m.progress || 0) * 100);
+      const t = /recogniz/.test(m.status || '') ? DL(`Text wird gelesen … ${p} %`, `Teksti po lexohet … ${p} %`, `Reading text … ${p} %`)
+        : first ? DL('Texterkennung wird geladen (einmalig etwa 9 MB) …', 'Njohja e tekstit po ngarkohet (një herë, rreth 9 MB) …', 'Loading text recognition (once, about 9 MB) …') : DL('Texterkennung startet …', 'Njohja e tekstit po niset …', 'Starting text recognition …');
+      const b = $('#busyText'); if (b) b.textContent = t;
+    };
+    msg({ status: 'loading' });
+    const wk = await ocrWorker(msg);
+    const r = await wk.recognize(prep.canvas);
+    const text = String((r && r.data && r.data.text) || '').trim();
+    return { text, thumb: prep.thumb, conf: r && r.data ? r.data.confidence : 0 };
+  } finally { hideBusy(); }
+}
+
+/* ---------- Text → Personen ---------- */
+const OCR_STOP = new Set(['geb', 'geboren', 'gest', 'gestorben', 'hier', 'ruht', 'ruhen', 'in', 'im', 'frieden', 'ruhe', 'unser', 'unsere', 'unserem', 'lieber', 'liebe', 'lieben', 'vater', 'mutter', 'opa', 'oma', 'sohn', 'tochter', 'born', 'died', 'rest', 'peace', 'lindi', 'lind', 'vdiq', 'u', 'prehje', 'prehen', 'prehemi', 'pushojne', 'pushojnë', 'paqe', 'pushofte', 'ruhen', 'kujtojme', 'kujtojmë', 'ne', 'i', 'e', 'te', 'dhe', 'und', 'and', 'the', 'familie', 'familja', 'kujtim', 'kujtimi', 'zum', 'gedenken', 'an', 'ndjere', 'ndjeri', 'baba', 'nana', 'babai', 'nena', 'ketu', 'prehet', 'pushon', 'qetesi', 'amen', 'vjec', 'vjet', 'jahre', 'jahr', 'alt', 'mit', 'von', 'nga', 'fur', 'per', 'zu', 'am', 'den', 'der', 'die', 'das', 'des', 'dem', 'ein', 'eine', 'nr', 'no', 'name', 'emri', 'mbiemri', 'vorname', 'nachname', 'datum', 'data', 'ort', 'vendi', 'gemeinde', 'komuna', 'fshati', 'dorf', 'urkunde', 'certifikate', 'certifikata', 'lindjes', 'vdekjes', 'geburtsurkunde', 'gott', 'zoti', 'allah', 'rahmet', 'shpirt', 'shpirti', 'xhenet', 'xhenneti', 'gedenkt', 'vergessen', 'herz', 'zemra']);
+const OCR_BIRTH = /(^|\s)(\*|geb(?:oren)?\.?|b\.|born|lindi|u\s+lind|lind(?:ur)?\.?)(?=\s|\d|$)/i;
+const OCR_DEATH = /(^|\s)(†|\+|gest(?:orben)?\.?|d\.|died|vdiq|vdekur|ndërroi\s+jetë|ndrroi\s+jet)(?=\s|\d|$)/i;
+function ocrTitle(w) { return w.split(/([-’'])/).map(p => p.length > 1 && p === p.toUpperCase() ? p.charAt(0) + p.slice(1).toLowerCase() : p).join(''); }
+function ocrDatesIn(l) {
+  const out = []; const re = /(\d{1,2})\s*[.\/-]\s*(\d{1,2})\s*[.\/-]\s*(\d{4})|\b(1[6-9]\d\d|20[0-3]\d)\b/g; let m;
+  while ((m = re.exec(l))) {
+    let iso, y;
+    if (m[3]) { y = +m[3]; const d = +m[1], mo = +m[2]; iso = d >= 1 && d <= 31 && mo >= 1 && mo <= 12 ? `${y}-${String(mo).padStart(2, '0')}-${String(d).padStart(2, '0')}` : String(y); }
+    else { y = +m[4]; iso = String(y); }
+    if (y > new Date().getFullYear()) continue;
+    const before = l.slice(Math.max(0, m.index - 14), m.index);
+    out.push({ iso, at: m.index, kind: OCR_DEATH.test(before) ? 'd' : OCR_BIRTH.test(before) ? 'b' : '' });
+  }
+  return out;
+}
+function ocrDatesOf(l) {
+  const ds = ocrDatesIn(l); if (!ds.length) return {};
+  let birth = (ds.find(x => x.kind === 'b') || {}).iso || '', death = (ds.find(x => x.kind === 'd') || {}).iso || '';
+  const free = ds.filter(x => !x.kind);
+  if (!birth && !death && free.length === 1 && (OCR_DEATH.test(l) && !OCR_BIRTH.test(l))) death = free[0].iso;
+  else { free.forEach(x => { if (!birth) birth = x.iso; else if (!death && x.iso !== birth) death = x.iso; }); }
+  return { birth, death };
+}
+function ocrNameOf(l) {
+  let s = l.replace(/\([^)]*\)/g, ' ').replace(/\d{1,2}\s*[.\/-]\s*\d{1,2}\s*[.\/-]\s*\d{2,4}|\b\d{4}\b/g, ' ').replace(/[†*+–—\-,;:]/g, ' ');
+  const words = s.split(/\s+/).filter(Boolean);
+  if (!words.length || words.length > 7) return null;
+  const isName = w => /^[A-ZÀ-ÖØ-ÞÇË][A-Za-zÀ-ÖØ-öø-ÿÇçËë’'.-]{1,}$/.test(w) && !OCR_STOP.has(norm(w.replace(/\.$/, '')));
+  const nm = [];
+  for (const w of words) { if (isName(w)) nm.push(ocrTitle(w.replace(/\.$/, ''))); else if (nm.length) break; }
+  const stopish = words.filter(w => OCR_STOP.has(norm(w.replace(/\.$/, '')))).length;
+  if (!nm.length || nm.length > 4 || nm.length + stopish < words.length * 0.6) return null;
+  if (nm.length === 1 && placeIdx().exact.has(pnorm(nm[0]))) return null;
+  return nm.length === 1 ? { first: nm[0], last: '' } : { first: nm.slice(0, -1).join(' '), last: nm[nm.length - 1] };
+}
+function ocrPlaceOf(l) {
+  const m = /(?:^|\s)(?:in|në|ne|aus|nga|at)\s+([A-ZÀ-ÖØ-ÞÇË][A-Za-zÀ-ÖØ-öø-ÿÇçËë-]+(?:\s[A-ZÀ-ÖØ-ÞÇË][A-Za-zÀ-ÖØ-öø-ÿÇçËë-]+)?)/.exec(l);
+  if (m) return ocrTitle(m[1]);
+  const w = l.trim(); if (/^[A-ZÀ-ÖØ-ÞÇË][A-Za-zÀ-ÖØ-öø-ÿÇçËë -]{2,24}$/.test(w) && placeIdx().exact.has(pnorm(w))) return '~' + ocrTitle(w);
+  return '';
+}
+function ocrParse(text) {
+  const lines = String(text || '').split(/\r?\n/).map(l => l.replace(/[|_~«»"“”„=<>{}\[\]]/g, ' ').replace(/\s+/g, ' ').trim()).filter(l => l.length > 1);
+  const out = []; let pend = null;
+  const push = p => { if (p && (p.first || p.last)) out.push(p); };
+  for (const l of lines) {
+    const d = ocrDatesOf(l), nm = ocrNameOf(l), pl = ocrPlaceOf(l), place = pl.replace(/^~/, ''), pk = pl.startsWith('~') ? 'o' : 'b';
+    const last = out[out.length - 1];
+    if (nm && (d.birth || d.death)) { push(pend); pend = null; push(Object.assign({ place, pk }, nm, d)); }
+    /* Ein einzelnes Wort ohne Daten nach einer Person mit Daten ist meist der Ort (z. B. «ROGOVË» auf dem Grabstein) */
+    else if (nm && !nm.last && !pend && last && (last.birth || last.death) && !last.place) { last.place = nm.first; last.pk = 'o'; }
+    else if (nm) { push(pend); pend = Object.assign({ place, pk }, nm); }
+    else if ((d.birth || d.death) && pend && !pend.birth && !pend.death) { Object.assign(pend, d); if (place && !pend.place) { pend.place = place; pend.pk = pk; } push(pend); pend = null; }
+    else if ((d.birth || d.death) && last && !last.birth && !last.death && !pend) Object.assign(last, d);
+    else if (place && pend && !pend.place) { pend.place = place; pend.pk = pk; }
+    else if (place && !pend && last && !last.place) { last.place = place; last.pk = pk; }
+  }
+  push(pend);
+  const seen = new Set();
+  /* Nur ein Wort ohne Daten (Überschrift, Ort) ist keine Person */
+  return out.filter(p => p.last || p.birth || p.death).filter(p => { const k = norm(`${p.first} ${p.last} ${p.birth || ''}`); if (seen.has(k)) return false; seen.add(k); return true; })
+    .map(p => { const e = nameMeaning(p.first); return Object.assign({ birth: '', death: '', place: '', pk: 'b', gender: e ? e[1] : '' }, p); });
+}
+function ocrExisting(s) {
+  const k = norm(`${s.first} ${s.last}`).trim(); if (!k) return null;
+  return [...S.people.values()].find(p => norm(fullName(p)) === k && (!s.birth || !p.birthDate || String(p.birthDate).slice(0, 4) === String(s.birth).slice(0, 4))) || null;
+}
+
+/* ---------- Prüfen ---------- */
+/* mode 'form': eine Person ins Formular übernehmen (Rückgabe: Vorschlag); sonst mehrere anlegen (Rückgabe: Anzahl) */
+async function ocrReview(res, mode) {
+  let text = res.text, sugg = ocrParse(text).map(s => Object.assign(s, { on: !ocrExisting(s), rel: null }));
+  let pick = Math.max(0, sugg.findIndex(s => s.birth || s.death)), couple = true;
+  return new Promise(resolve => {
+    const L = mkLayer('layer', 'ocr'); let done = false;
+    L.onClose = () => { if (!done) resolve(null); };
+    const read = () => {
+      const ta = L.el.querySelector('#ocr-t'); if (ta) text = ta.value;
+      L.el.querySelectorAll('.ocr-card').forEach(c => {
+        const s = sugg[+c.dataset.i]; if (!s) return;
+        const v = k => (c.querySelector(`[data-f="${k}"]`) || {}).value;
+        s.first = (v('first') || '').trim(); s.last = (v('last') || '').trim(); s.place = (v('place') || '').trim();
+        s.birth = fromInputLoose(v('birth')); s.death = fromInputLoose(v('death'));
+        const cb = c.querySelector('[data-on]'); if (cb) s.on = cb.checked;
+      });
+      const cp = L.el.querySelector('#ocr-couple'); if (cp) couple = cp.checked;
+    };
+    const relTxt = s => !s.rel ? DL('Ohne Verbindung', 'Pa lidhje', 'No link') : `${ocrRelWord(s.rel.kind)} ${callName(P(s.rel.pid))}`;
+    const draw = () => {
+      const on = sugg.filter(s => s.on), two = mode !== 'form' && on.length === 2;
+      L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(DL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2 translate="no">${esc(DL('Gescannt', 'U skanua', 'Scanned'))}</h2></div>
+        <div class="layer-body narrow" translate="no">
+          <div class="ocr-top"><img class="ocr-img" src="${res.thumb}" alt=""><div class="field ocr-tf"><label for="ocr-t">${esc(DL('Erkannter Text (zum Korrigieren)', 'Teksti i njohur (për ta korrigjuar)', 'Recognised text (to correct)'))}</label><textarea id="ocr-t" rows="6">${esc(text)}</textarea><button type="button" class="mini-btn" data-act="reparse">${I.refresh} ${esc(DL('Neu auswerten', 'Vlerëso sërish', 'Read again'))}</button></div></div>
+          <h3 class="section-h">${esc(sugg.length ? DL(`${sugg.length} ${sugg.length === 1 ? 'Person' : 'Personen'} gefunden`, `U gjetën ${sugg.length} persona`, `${sugg.length} ${sugg.length === 1 ? 'person' : 'people'} found`) : DL('Keine Namen gefunden', 'Nuk u gjetën emra', 'No names found'))}</h3>
+          ${!sugg.length ? `<p class="empty-note">${esc(DL('Korrigiere den Text oben (eine Person pro Zeile, z. B. «Rexhep Palushi 1920 – 1988») und tippe «Neu auswerten». Am besten klappt gedruckte Schrift; Handschrift erkennt die App nur schlecht.', 'Korrigjo tekstin sipër (një person për rresht, p.sh. «Rexhep Palushi 1920 – 1988») dhe prek «Vlerëso sërish». Më së miri shkon shkrimi i shtypur; dorëshkrimin aplikacioni e njeh dobët.', 'Correct the text above (one person per line, e.g. «Rexhep Palushi 1920 – 1988») and tap «Read again». Printed text works best; handwriting is hard to recognise.'))}</p>` : ''}
+          ${sugg.map((s, i) => { const ex = ocrExisting(s); return `<div class="card ocr-card${mode === 'form' && pick === i ? ' on' : ''}" data-i="${i}">
+            <div class="ocr-ch">${mode === 'form' ? `<label class="ocr-pk"><input type="radio" name="ocr-pick" data-pick="${i}"${pick === i ? ' checked' : ''}> <span>${esc(DL('Diese Person übernehmen', 'Merr këtë person', 'Use this person'))}</span></label>` : `<label class="ocr-pk"><input type="checkbox" data-on${s.on ? ' checked' : ''}> <span>${esc(DL('Anlegen', 'Krijo', 'Add'))}</span></label>`}
+              ${ex ? `<span class="ocr-ex">${esc(DL(`Gibt es schon: ${fullName(ex)}`, `Ekziston: ${fullName(ex)}`, `Already there: ${fullName(ex)}`))}</span>` : ''}</div>
+            <div class="two"><div class="field"><label>${esc(DL('Vorname', 'Emri', 'First name'))}</label><input data-f="first" value="${esc(s.first)}"></div><div class="field"><label>${esc(DL('Nachname', 'Mbiemri', 'Last name'))}</label><input data-f="last" value="${esc(s.last)}"></div></div>
+            <div class="two"><div class="field"><label>${esc(DL('Geboren', 'Lindur', 'Born'))}</label><input data-f="birth" inputmode="decimal" value="${esc(toInput(s.birth))}" placeholder="${esc(DL('TT.MM.JJJJ oder Jahr', 'DD.MM.VVVV ose viti', 'DD.MM.YYYY or year'))}"></div><div class="field"><label>${esc(DL('Gestorben', 'Vdekur', 'Died'))}</label><input data-f="death" inputmode="decimal" value="${esc(toInput(s.death))}"></div></div>
+            <div class="field"><label>${esc(s.pk === 'o' ? DL('Herkunftsort / Dorf', 'Vendlindja / fshati', 'Place of origin / village') : DL('Geburtsort', 'Vendi i lindjes', 'Place of birth'))}</label><input data-f="place" value="${esc(s.place)}"></div>
+            ${mode !== 'form' ? `<button type="button" class="mini-btn ocr-rel" data-rel="${i}">${I.link} ${esc(relTxt(s))}</button>` : ''}
+          </div>`; }).join('')}
+          ${two ? `<label class="check"><input type="checkbox" id="ocr-couple"${couple ? ' checked' : ''}> ${esc(DL('Die beiden sind ein Paar (z. B. gemeinsamer Grabstein)', 'Të dy janë çift (p.sh. gur varri i përbashkët)', 'The two are a couple (e.g. shared gravestone)'))}</label>` : ''}
+          <p class="hint">${I.lock} ${esc(DL('Erkannt wurde auf diesem Gerät. Das Foto wird nicht hochgeladen und nicht gespeichert.', 'Njohja u bë në këtë pajisje. Fotoja nuk ngarkohet dhe nuk ruhet.', 'Recognised on this device. The photo is neither uploaded nor saved.'))}</p>
+        </div>
+        <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(DL('Abbrechen', 'Anulo', 'Cancel'))}</button>${sugg.length ? (mode === 'form'
+          ? `<button type="button" class="btn primary" data-act="take">${esc(DL('Ins Formular', 'Në formular', 'Fill the form'))}</button>`
+          : `<button type="button" class="btn primary" data-act="save">${esc(on.length === 1 ? DL('1 Person anlegen', 'Krijo 1 person', 'Add 1 person') : DL(`${on.length} Personen anlegen`, `Krijo ${on.length} persona`, `Add ${on.length} people`))}</button>`) : ''}</div>`;
+    };
+    L.el.addEventListener('change', e => {
+      if (e.target.matches('[data-on]')) { read(); draw(); }
+      if (e.target.matches('[data-pick]')) { read(); pick = +e.target.dataset.pick; draw(); }
+    });
+    L.el.addEventListener('click', e => {
+      const b = e.target.closest('[data-act],[data-rel]'); if (!b) return;
+      if (b.dataset.rel !== undefined) return act(async () => { read(); const s = sugg[+b.dataset.rel]; s.rel = await ocrPickRel(s); draw(); });
+      const a = b.dataset.act;
+      if (a === 'close') return closeLayer(L);
+      if (a === 'reparse') { read(); sugg = ocrParse(text).map(s => Object.assign(s, { on: !ocrExisting(s), rel: null })); pick = Math.max(0, sugg.findIndex(s => s.birth || s.death)); return draw(); }
+      if (a === 'take') { read(); done = true; resolve(sugg[pick]); closeLayer(L); return; }
+      if (a === 'save') return act(async () => {
+        read();
+        const on = sugg.filter(s => s.on && (s.first || s.last));
+        if (!on.length) return toast(DL('Bitte mindestens eine Person wählen.', 'Ju lutem zgjidhni të paktën një person.', 'Please choose at least one person.'));
+        const ids = on.map(s => ocrCreate(s));
+        on.forEach((s, i) => { if (s.rel) linkRelative(s.rel.pid, s.rel.kind, ids[i], true); });
+        if (on.length === 2 && couple && L.el.querySelector('#ocr-couple')) { addPartnerRef(ids[0], ids[1]); addPartnerRef(ids[1], ids[0]); }
+        changed(); done = true; resolve(ids.length); closeLayer(L);
+        toast(DL(`${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} angelegt`, `U krijuan ${ids.length} persona`, `${ids.length} ${ids.length === 1 ? 'person' : 'people'} added`));
+      });
+    });
+    pushLayer(L); draw();
+  });
+}
+function ocrRelWord(kind) { return kind === 'parent' ? DL('Elternteil von', 'Prind i', 'Parent of') : kind === 'child' ? DL('Kind von', 'Fëmijë i', 'Child of') : DL('Partner/in von', 'Partner/e e', 'Partner of'); }
+/* Verbindung wählen: «Vater/Mutter von …», «Kind von …», «Partner/in von …» */
+async function ocrPickRel(s) {
+  const k = await actionSheet(DL(`Wie gehört ${s.first || s.last} dazu?`, `Si lidhet ${s.first || s.last}?`, `How is ${s.first || s.last} related?`), [
+    { value: 'parent', label: DL('Elternteil von …', 'Prind i …', 'Parent of …'), icon: I.up },
+    { value: 'child', label: DL('Kind von …', 'Fëmijë i …', 'Child of …'), icon: I.people },
+    { value: 'partner', label: DL('Partner/in von …', 'Partner/e e …', 'Partner of …'), icon: I.rings },
+    { value: 'none', label: DL('Ohne Verbindung', 'Pa lidhje', 'No link'), icon: I.close },
+  ]);
+  if (!k || k === 'none') return null;
+  const pid = await pickPerson({ title: ocrRelWord(k) + ' …' }); if (!pid) return null;
+  /* linkRelative(pid, kind, neu): «neu ist Elternteil von pid» heisst kind 'parent' bei pid */
+  return { pid, kind: k };
+}
+function fromInputLoose(v) {
+  v = String(v || '').trim(); if (!v) return '';
+  let m;
+  if ((m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(v))) return `${m[3]}-${m[2].padStart(2, '0')}-${m[1].padStart(2, '0')}`;
+  if ((m = /^(\d{4})(-\d{2}(-\d{2})?)?$/.exec(v))) return v;
+  return '';
+}
+function ocrCreate(s) {
+  const id = newId(), now = Date.now();
+  put('people', { id, treeId: S.treeId, firstName: s.first || '', lastName: s.last || '', gender: s.gender || '', birthDate: s.birth || '', deathDate: s.death || '', deceased: !!s.death, birthPlace: s.pk === 'o' ? '' : s.place || '', originPlace: s.pk === 'o' ? s.place || '' : '', parentIds: [], partnerIds: [], phone: '', email: '', address: '', notes: '', avatarPhotoId: '', createdAt: now, updatedAt: now });
+  rebuild();
+  return id;
+}
+
+/* ---------- Im Formular einer Person ---------- */
+function ocrFormBtn() {
+  return `<div class="ct-bar ocr-bar"><button type="button" class="ct-btn" data-ocrform>${I.camera}<span>${esc(DL('Text scannen', 'Skano tekstin', 'Scan text'))}<small>${esc(DL('Grabstein, Urkunde oder Liste fotografieren', 'Fotografo gurin e varrit, dokumentin ose listën', 'Photograph a gravestone, certificate or list'))}</small></span></button></div>`;
+}
+async function ocrFillForm(el) {
+  const res = await ocrRun(); if (!res) return;
+  const s = await ocrReview(res, 'form'); if (!s) return;
+  const took = [];
+  const fire = inp => { if (typeof ctFire === 'function') ctFire(inp); else { inp.dispatchEvent(new Event('input', { bubbles: true })); inp.dispatchEvent(new Event('change', { bubbles: true })); } };
+  const set = (sel, val, label) => {
+    const inp = el.querySelector(sel); val = String(val || '').trim(); if (!inp || !val) return;
+    const fld = inp.closest('.field'); if (fld) fld.querySelectorAll('.ct-sugg').forEach(x => x.remove());
+    const cur = inp.value.trim();
+    if (!cur) { inp.value = val; fire(inp); if (fld) fld.classList.add('ct-ok'); took.push(label); }
+    else if (cur !== val && fld) fld.insertAdjacentHTML('beforeend', `<button type="button" class="ct-sugg" data-ctset="${esc(sel)}" data-ctval="${esc(val)}">${esc(DL('Gescannt:', 'U skanua:', 'Scanned:'))} <b translate="no">${esc(val)}</b> · ${esc(DL('Übernehmen', 'Merr', 'Use'))}</button>`);
+  };
+  set('#f-first', s.first, DL('Vorname', 'Emri', 'First name'));
+  set('#f-last', s.last, DL('Nachname', 'Mbiemri', 'Last name'));
+  set('#f-bd', toInput(s.birth), DL('Geburt', 'Lindja', 'Birth'));
+  if (s.pk === 'o') set('#f-or', s.place, DL('Herkunft', 'Prejardhja', 'Origin')); else set('#f-bp', s.place, DL('Geburtsort', 'Vendi i lindjes', 'Place of birth'));
+  if (s.death) {
+    const dec = el.querySelector('#f-dec'); if (dec && !dec.checked) { dec.checked = true; dec.dispatchEvent(new Event('change', { bubbles: true })); }
+    set('#f-dd', toInput(s.death), DL('Tod', 'Vdekja', 'Death'));
+  }
+  if (s.gender) { const g = el.querySelector(`[data-g="${s.gender}"]`), cur = el.querySelector('[data-g][aria-pressed="true"]'); if (g && (!cur || !cur.dataset.g)) g.click(); }
+  toast(took.length ? DL(`Übernommen: ${took.join(', ')}`, `U morën: ${took.join(', ')}`, `Taken: ${took.join(', ')}`) : DL('Nichts Neues übernommen', 'Asgjë e re', 'Nothing new taken'));
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest && e.target.closest('[data-ocrform]'); if (!b) return;
+  e.preventDefault(); const el = b.closest('.layer'); if (el) act(() => ocrFillForm(el));
+});
+/* Menü: mehrere Personen auf einmal */
+async function openOcrScan() {
+  if (!S.canWrite) return;
+  const res = await ocrRun(); if (!res) return;
+  await ocrReview(res, 'bulk');
+}
+function ocrMenuRow() {
+  return S.canWrite ? `<button type="button" class="opt" data-v="ocr">${I.camera}<span>${esc(DL('Scannen: Grabstein, Urkunde, Liste', 'Skano: gur varri, dokument, listë', 'Scan: gravestone, certificate, list'))}<small>${esc(DL('Namen und Daten vom Foto übernehmen, im Gerät erkannt', 'Emrat dhe datat nga fotoja, të njohura në pajisje', 'Take names and dates from a photo, recognised on the device'))}</small></span></button>` : '';
 }
 
 /* ---------- Orte einer Person: Geboren in · Lebt in · Herkunft ----------
@@ -23868,7 +24163,7 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="cancel" aria-label="Abbrechen">${I.close}</button><h2>${esc(title || (prev ? 'Person bearbeiten' : 'Neue Person'))}</h2></div>
       <form class="layer-body narrow" novalidate>
         ${note ? `<p class="prefill-note">${I.spark}<span>${esc(note)}</span></p>` : ''}
-        ${contactsBtn()}
+        ${contactsBtn()}${ocrFormBtn()}
         <div>
         <div class="two">
           <div class="field"><label for="f-first">Vorname</label><input id="f-first" autocomplete="off" autocapitalize="words" enterkeyhint="next"></div>
@@ -24479,6 +24774,7 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
       ${dnaMenuRow()}
+      ${ocrMenuRow()}
       <button type="button" class="opt" data-v="stats">${I.chart}<span>Statistik<small>Generationen, Namen, Geburtstage, wo die Familie lebt</small></span></button>
       <div class="dlg-sec">Einstellungen und Verwaltung</div>` : ''}
     ${t ? `<button type="button" class="opt" data-v="bdn">${BDN_BELL}<span>Geburtstags-Erinnerungen<small>${(() => { const c = bdnCfg(); return c ? (c.circle === 'close' ? 'Engste Familie' : c.circle === 'wide' ? 'Mit Onkel, Tanten und Cousins' : 'Alle') + (c.round !== false ? ' und runde Geburtstage' : '') : 'An alle Geburtstage'; })()}</small></span></button>` : ''}
@@ -24548,6 +24844,7 @@ async function openTreeMenu() {
   if (v === 'mg') return act(() => openMorgengruss(null));
   if (v === 'health') return openHealth();
   if (v === 'dna') return openDna();
+  if (v === 'ocr') return act(() => openOcrScan());
   if (v === 'flink') return openFamLinks();
   if (v === 'fest') return act(async () => {
     const evs = eventsSorted().filter(e => e.fest || !e.date || e.date >= isoOf(new Date(Date.now() - 30 * 864e5))).slice(-12).reverse();
