@@ -2580,6 +2580,55 @@ body.who-open .up-pill{display:none}
 .tr-vis{grid-template-columns:repeat(4,1fr)}
 .tr-vis button{font-size:.78rem}
 @media (max-width:380px){.tr-arts{grid-template-columns:repeat(4,1fr)}}
+/* 252 · Freunde der Familie, 254 · Freunde auf Fotos, 255 · Freundes-Zugang */
+.fr-nick{font-weight:400;color:var(--muted)}
+.fr-row .fr-bd{color:var(--accent);display:flex;align-items:center;gap:4px}
+.fr-row .fr-bd .ic{width:14px;height:14px}
+.fr-strip{display:flex;gap:10px;overflow-x:auto;margin:0 -16px 6px;padding:2px 16px 8px;scrollbar-width:none}
+.fr-strip::-webkit-scrollbar{display:none}
+.fr-pill{flex:0 0 auto;display:flex;flex-direction:column;align-items:center;gap:4px;width:72px;background:none;border:0;padding:0;color:var(--ink);font-size:.8rem}
+.fr-pill > span{max-width:72px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fr-pill small{color:var(--accent);font-size:.7rem;display:flex;align-items:center;gap:2px}
+.fr-pill small .ic{width:12px;height:12px}
+.fr-tag{display:inline-flex;align-items:center;gap:6px;margin:6px auto 0;padding:5px 12px;border-radius:999px;background:color-mix(in srgb,var(--fc) 13%,var(--surface));color:color-mix(in srgb,var(--fc) 80%,var(--ink));font-size:.88rem;font-weight:600}
+.fr-tag .ic{width:18px;height:18px}
+.fr-sub{color:var(--muted);font-size:.85rem;margin-top:4px}
+.fr-cats{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:10px 0 8px}
+.fr-cats .tr-artb{flex-direction:row;justify-content:center;padding:8px 6px;font-size:.74rem}
+.fr-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:var(--tc,var(--fc,#888));flex:0 0 auto}
+.fr-filt .fchip .fr-dot{margin-right:4px;background:var(--fc)}
+.fr-empty-ic{width:64px;height:64px;margin:0 auto 12px;border-radius:20px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent)}
+.fr-empty-ic .ic{width:34px;height:34px}
+.fr-search{position:static;margin:0 0 10px;padding:0}
+.pick-sec{display:flex;align-items:center;gap:8px;padding:12px 16px 6px;color:var(--muted);font-size:.8rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;border-top:1px solid var(--line)}
+.pick-sec .ic{width:16px;height:16px}
+.fr-fchip .ic{width:15px;height:15px;vertical-align:-3px}
+.fr-adot{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 14%,var(--surface));color:var(--accent);flex:0 0 auto;margin-right:2px}
+.fr-adot .ic{width:13px;height:13px}
+.fr-acc{padding:14px 16px}
+.fr-acc p{margin:0 0 10px;line-height:1.45}
+.fr-acc .kv-acts{display:flex;gap:8px;flex-wrap:wrap}
+.fr-sh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:8px 0}
+.fr-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 12%,var(--surface));color:var(--accent);font-size:.75rem;font-weight:600}
+.fr-badge .ic{width:13px;height:13px}
+.fr-aud{margin-top:6px}
+.fr-aud .segctl{margin-top:4px}
+@media (max-width:380px){.fr-cats{grid-template-columns:repeat(3,1fr)}}
+.fr-audseg{grid-template-columns:repeat(4,1fr);margin:6px 0 12px}
+.fr-audseg button{font-size:.84rem;padding-left:4px;padding-right:4px}
+.fr-ev{padding:14px 16px;margin:0 0 10px}
+.fr-ev .ev-title{font-size:1.1rem;font-weight:700;margin-bottom:4px}
+.fr-ev .ev-when{display:flex;align-items:center;gap:6px;color:var(--muted);font-size:.92rem;margin-top:2px}
+.fr-ev .ev-when .ic{width:16px;height:16px}
+.fr-note{margin:8px 0 0;line-height:1.45}
+.fr-hello{text-align:center;padding:10px 4px 4px}
+.fr-hello h1{margin:4px 0 6px}
+.fr-hello p{color:var(--muted);margin:0 0 6px}
+.fr-foot{display:flex;justify-content:center;margin:10px 0 16px}
+.fr-mode #treeBtn > .ic,.fr-mode #treeBtn svg{display:none}
+.lb-fr{margin:4px 0}
+.lb-acts [data-act="frshare"].on .qi{color:var(--accent)}
+.icon-btn.fr-on{color:var(--accent)}
 /* 248 Geburtstagsfilm */
 .bv-banner{padding:0;overflow:hidden}
 div.bv-banner{display:flex;align-items:center;padding-right:6px}
@@ -7159,6 +7208,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'freunde', d: '2026-12-05', ic: () => ICN_FR,
+    t: ['Freunde der Familie', 'Miqtë e familjes', 'Friends of the family'],
+    x: ['Schulfreunde, Komshi, Mik i shpisë: mit Geburtstag und wie ihr euch kennt, auf Fotos markierbar, aber nicht im Stammbaum. Mit eigenem Zugang sehen sie nur, was ihr für Freunde freigebt.', 'Shokët e shkollës, komshinjtë, miku i shpisë: me ditëlindje dhe si njiheni, mund të shënohen në foto, por jo në trung. Me qasje të veçantë shohin veç atë që e ndani me miqtë.', 'School friends, neighbours, family friends: with birthdays and how you know each other, taggable in photos, but not in the tree. With their own access they only see what you share with friends.'] },
   { id: 'schaetze', d: '2026-12-05', ic: () => trIcon('qilim'),
     t: ['Familienschätze', 'Thesaret e familjes', 'Family treasures'],
     x: ['Qilim, Plis, Schmuck, die Uhr oder der Kuran: mit Fotos, Geschichte, durch wessen Hände es ging und wer es einmal bekommen soll. Verschlüsselt mit eigenem Schlüssel; standardmässig sehen es nur Besitzer und Erben.', 'Qilimi, plisi, stolitë, ora ose Kurani: me foto, histori, nëpër duart e kujt ka kaluar dhe kush do ta marrë një ditë. I koduar me çelës të veçantë; zakonisht e shohin veç pronarët dhe trashëgimtarët.', 'Kilim, plis, jewellery, the watch or the Quran: with photos, story, whose hands it passed through and who should get it one day. Encrypted with its own key; by default only owners and heirs see it.'] },
@@ -7278,6 +7330,7 @@ async function appNewsGo(id) {
     case 'privacy': return openPrivacy();
     case 'parcels': return openParcels();
     case 'dna': return openDna();
+    case 'freunde': return openFriends();
     case 'schaetze': return openTreasures();
     case 'gebfilm': return openBvideo();
     case 'gesichter': return openFaces();
@@ -8157,6 +8210,8 @@ function mcalEntries(y, m) {
     const dd = parseIso(p.deathDate);
     if (F.mem && isDead(p) && dd && dd.m && dd.d && dd.y <= y) add(p.deathDate, { k: 'mem', p, years: dd.y > 1000 ? y - dd.y : null });
   });
+  /* 252 · Geburtstage der Freunde (wenn «im Familienkalender» gewählt) */
+  if (F.bday && typeof frList === 'function') frList().forEach(f => { if (f.bdOn === false) return; const b = parseIso(f.birthDate); if (b && b.m && b.d && (!b.y || b.y <= y)) add(f.birthDate, { k: 'bday', p: f, fr: 1, age: b.y > 1000 ? y - b.y : null }); });
   if (F.wed) { const seen = new Set(); S.people.forEach(p => partnersOf(p).forEach(q => { const key = [p.id, q.id].sort().join(); if (seen.has(key)) return; seen.add(key); if (isDead(p) || isDead(q)) return; const mm = marriageOf(p, q.id) || marriageOf(q, p.id); const w = mm && parseIso(mm.date); if (w && w.m && w.d && w.y <= y) add(mm.date, { k: 'wed', p, q, years: y - w.y }); })); }
   if (F.hol && typeof holidaysIn === 'function') holidaysIn(y).forEach(x => add(x.date, { k: 'hol', h: x.h, n: x.n }));
   if (F.ev) S.events.forEach(ev => { const e = parseIso(ev.date); if (e && e.y === y) add(ev.date, { k: 'ev', ev }); });
@@ -8165,7 +8220,7 @@ function mcalEntries(y, m) {
 }
 function mcalRow(e) {
   const sq = uiLang() === 'sq';
-  if (e.k === 'bday') return `<button type="button" class="row" data-open="${esc(e.p.id)}">${avatar(e.p, 42)}<span class="meta"><span class="t" translate="no">${esc(fullName(e.p))}</span><span class="s">${I.cake} ${e.age != null ? `<span>${e.age === 0 ? 'Geburt' : 'wird'}</span> ${e.age || ''}${e.round ? ' 🎉' : ''}` : '<span>Geburtstag</span>'}</span></span>${I.chevR}</button>`;
+  if (e.k === 'bday') return `<button type="button" class="row" data-open="${esc(e.p.id)}">${avatar(e.p, 42)}<span class="meta"><span class="t" translate="no">${esc(fullName(e.p))}</span><span class="s">${I.cake} ${e.age != null ? `<span>${e.age === 0 ? 'Geburt' : 'wird'}</span> ${e.age || ''}${e.round ? ' 🎉' : ''}` : '<span>Geburtstag</span>'}${e.fr ? ` · ${esc(frWord(e.p))}` : ''}</span></span>${I.chevR}</button>`;
   if (e.k === 'wed') return `<button type="button" class="row" data-open="${esc(e.p.id)}"><span class="mc-pair">${avatar(e.p, 34)}${avatar(e.q, 34)}</span><span class="meta"><span class="t" translate="no">${esc(callName(e.p))} &amp; ${esc(callName(e.q))}</span><span class="s">${I.rings} <span>Hochzeitstag</span>${e.years ? ` · <span>${e.years} ${e.years === 1 ? 'Jahr verheiratet' : 'Jahre verheiratet'}</span>` : ''}</span></span>${I.chevR}</button>`;
   if (e.k === 'mem') return `<button type="button" class="row" data-open="${esc(e.p.id)}">${avatar(e.p, 42)}<span class="meta"><span class="t" translate="no">${esc(fullName(e.p))}</span><span class="s">${I.candle} <span>Gedenktag</span>${e.years ? ` · <span>vor ${e.years} ${e.years === 1 ? 'Jahr' : 'Jahren'}</span>` : ''}</span></span>${I.chevR}</button>`;
   if (e.k === 'hol') return `<div class="row"><span class="av mc-ic" style="--size:42px">${e.h.k === 'indep' ? flagHtml('sq') : e.h.k === 'xmas' ? '🎄' : '🥚'}</span><span class="meta"><span class="t" translate="no">${esc(sq ? e.h.sq : e.h.de)}</span><span class="s">${esc(sq ? e.h.de : e.h.sq)}</span></span></div>`;
@@ -10334,19 +10389,19 @@ function faceHit(f, t) { const [x, y, w, h] = f.b, mx = w * 0.25, my = h * 0.25;
 function faceNear(fs, t) { let best = null, bd = 9; fs.forEach(f => { if (!faceHit(f, t)) return; const cx = f.b[0] + f.b[2] / 2, cy = f.b[1] + f.b[3] / 2, d = Math.hypot(cx - t.x, cy - t.y); if (d < bd) { bd = d; best = f; } }); return best; }
 function faceLabels(ph, fs) {
   const out = new Map();
-  const tags = (ph.tags || []).filter(t => t && S.people.has(t.pid));
+  const tags = (ph.tags || []).filter(t => t && isPerson(t.pid));
   tags.forEach(t => { const f = faceNear(fs, t); if (f && !out.has(f)) out.set(f, t.pid); });
   if (!tags.length && fs.length === 1) {
-    const ids = (ph.personIds || []).filter(id => S.people.has(id));
-    const av = [...S.people.values()].filter(p => p.avatarPhotoId === ph.id).map(p => p.id);
+    const ids = (ph.personIds || []).filter(id => isPerson(id));
+    const av = [...S.people.values(), ...S.friends.values()].filter(p => p.avatarPhotoId === ph.id).map(p => p.id);
     const one = ids.length === 1 ? ids[0] : av.length === 1 ? av[0] : '';
     if (one) out.set(fs[0], one);
   }
   return out;
 }
 function faceLearnable() {
-  const av = new Set([...S.people.values()].map(p => p.avatarPhotoId).filter(Boolean));
-  return [...S.photos.values()].filter(ph => ph.full && BK.has(ph.full) && ((ph.tags || []).some(t => t && S.people.has(t.pid)) || (ph.personIds || []).filter(id => S.people.has(id)).length === 1 || av.has(ph.id)))
+  const av = new Set([...S.people.values(), ...S.friends.values()].map(p => p.avatarPhotoId).filter(Boolean));
+  return [...S.photos.values()].filter(ph => ph.full && BK.has(ph.full) && ((ph.tags || []).some(t => t && isPerson(t.pid)) || (ph.personIds || []).filter(id => isPerson(id)).length === 1 || av.has(ph.id)))
     .sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, FACE_LEARN_MAX);
 }
 async function faceLearn(onProg) {
@@ -10366,7 +10421,7 @@ async function faceLearn(onProg) {
 function faceDist(a, b) { let s = 0; for (let i = 0; i < 128; i++) { const x = a[i] - b[i]; s += x * x; } return Math.sqrt(s); }
 /* Vorschläge für die Gesichter eines Fotos: jede Person höchstens einmal, schon markierte Gesichter bleiben */
 function faceMatch(ph, fs, gal) {
-  const tags = (ph.tags || []).filter(t => t && S.people.has(t.pid)), taken = new Set(tags.map(t => t.pid));
+  const tags = (ph.tags || []).filter(t => t && isPerson(t.pid)), taken = new Set(tags.map(t => t.pid));
   const known = new Set(tags.map(t => faceNear(fs, t)).filter(Boolean));
   const pairs = [];
   fs.forEach((f, i) => { if (known.has(f)) return; gal.forEach((arr, pid) => { if (taken.has(pid)) return; let best = 9; arr.forEach(g => { if (g.ph === ph.id) return; const d = faceDist(f.d, g.d); if (d < best) best = d; }); if (best < FACE_MAYBE) pairs.push({ i, pid, dist: best }); }); });
@@ -10381,8 +10436,8 @@ function faceApply(items) {
   let n = 0;
   items.forEach(({ phId, faces }) => {
     const cur = G.photos.get(phId); if (!cur) return;
-    const ok = faces.filter(f => f.on && f.pid && S.people.has(f.pid)); if (!ok.length) return;
-    let tags = (cur.tags || []).filter(t => t && S.people.has(t.pid)), ids = (cur.personIds || []).filter(id => S.people.has(id)), pAt = cur.pAt;
+    const ok = faces.filter(f => f.on && f.pid && isPerson(f.pid)); if (!ok.length) return;
+    let tags = (cur.tags || []).filter(t => t && isPerson(t.pid)), ids = (cur.personIds || []).filter(id => isPerson(id)), pAt = cur.pAt;
     ok.forEach(f => {
       if (tags.some(t => t.pid === f.pid)) return;
       tags.push({ pid: f.pid, x: +(f.b[0] + f.b[2] / 2).toFixed(4), y: +(f.b[1] + f.b[3] / 2).toFixed(4) });
@@ -10446,7 +10501,7 @@ function openFaceReview(res, opts = {}) {
     const b = e.target.closest('[data-act],[data-frf],[data-frfix]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.act === 'fr-all') { const n = faceApply(items); done = true; toast(wkL(`${n} ${n === 1 ? 'Gesicht' : 'Gesichter'} markiert`, `${n} fytyra u shënuan`, `${n} ${n === 1 ? 'face' : 'faces'} tagged`)); return closeLayer(L); }
-    const pickFor = async (x, f) => { const id = await pickPerson({ title: wkL('Wer ist das?', 'Kush është?', 'Who is it?') }); if (!id) return; x.faces.forEach(g => { if (g !== f && g.pid === id) { g.pid = ''; g.on = false; } }); Object.assign(f, { pid: id, on: true, sure: true, dist: 0 }); draw(); };
+    const pickFor = async (x, f) => { const id = await pickPerson({ title: wkL('Wer ist das?', 'Kush është?', 'Who is it?'), friends: true }); if (!id) return; x.faces.forEach(g => { if (g !== f && g.pid === id) { g.pid = ''; g.on = false; } }); Object.assign(f, { pid: id, on: true, sure: true, dist: 0 }); draw(); };
     if (b.dataset.frf) { const [k, i] = b.dataset.frf.split(':').map(Number), x = items[k], f = x && x.faces[i]; if (!f) return; if (!f.pid) return act(() => pickFor(x, f)); f.on = !f.on; return draw(); }
     if (b.dataset.frfix !== undefined) return act(async () => {
       const x = items[+b.dataset.frfix]; const opts2 = x.faces.map((f, i) => f.pid ? { value: String(i), label: callName(P(f.pid)), sub: f.sure ? wkL('sicher', 'i sigurt', 'sure') : wkL('vielleicht', 'ndoshta', 'maybe'), icon: I.userc } : null).filter(Boolean);
@@ -11190,6 +11245,630 @@ function nodeFxHtml(p, dup) {
   if (isNewPerson(p)) h += '<span class="nd-new">Neu</span><span class="nd-spark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>';
   if (bdayToday(p)) { const c = ['#F25C6E', '#4EA8DE', '#FFC93C', '#8ED081', '#B892FF'][hue(p) % 5]; h += `<span class="nd-balloon" aria-hidden="true"><svg viewBox="0 0 30 64"><path d="M15 33c-3 6 4 10 0 16s3 9 0 14" fill="none" stroke="#8A8F98" stroke-width="1.2"/><ellipse cx="15" cy="15" rx="12" ry="14.5" fill="${c}"/><path d="M15 29.5l-3 3.5h6z" fill="${c}"/><ellipse cx="10.5" cy="9.5" rx="2.6" ry="4.6" fill="#fff" opacity=".45" transform="rotate(-20 10.5 9.5)"/></svg></span>`; }
   return h;
+}
+
+/* ---------- 252 · Freunde der Familie, 254 · Freunde auf Fotos ----------
+ * Freunde sind keine Personen im Stammbaum: eigene Art «friends» (Code F). Sie stehen nicht im Baum und zählen nicht
+ * bei Verwandtschaft, Statistik, Familien oder Exporten. Auf Fotos lassen sie sich markieren (auch von der
+ * Gesichtserkennung). Verschlüsselt wie alles andere; mit einer eigenen Einladung (255) sehen sie nur, was
+ * ausdrücklich für Freunde freigegeben ist, nie den Stammbaum.
+ */
+const FR_CATS = [
+  ['schule', 'Schule, Studium', 'Shkollë, studime', 'School, studies'],
+  ['arbeit', 'Arbeit', 'Punë', 'Work'],
+  ['komshi', 'Nachbarschaft', 'Komshi', 'Neighbours'],
+  ['mik', 'Familienfreund', 'Mik i shpisë', 'Family friend'],
+  ['kind', 'Kindheit', 'Fëmijëri', 'Childhood'],
+  ['verein', 'Sport, Verein', 'Sport, shoqatë', 'Sport, club'],
+  ['tjeter', 'Andere', 'Tjetër', 'Other'],
+];
+const FR_COL = { schule: '#4F7CAC', arbeit: '#8A6D3B', komshi: '#3F8F6B', mik: '#B8860B', kind: '#C0587A', verein: '#2E8B9A', tjeter: '#7A7F87' };
+const ICN_FR = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="8.5" cy="8" r="3.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="16.5" cy="9.5" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M2.8 19.5c.6-3.4 3-5.3 5.7-5.3s5.1 1.9 5.7 5.3M14.6 14.4c.6-.2 1.2-.3 1.9-.3 2.2 0 4.1 1.5 4.7 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function frCat(k) { return FR_CATS.find(c => c[0] === k) || FR_CATS[FR_CATS.length - 1]; }
+function frCatL(k) { const c = frCat(k); return wkL(c[1], c[2], c[3]); }
+function isFriend(id) { return !!(id && S.friends && S.friends.has(id)); }
+/* Person im Stammbaum oder Freund/in (für Fotos, Markierungen, Gesichter) */
+function isPerson(id) { return !!(id && (S.people.has(id) || isFriend(id))); }
+function frList() { return [...((S.friends && S.friends.values()) || [])].sort(byName); }
+function frOf(pid) { return frList().filter(f => (f.of || []).includes(pid)); }
+function frWord(f) { return gw(f, wkL('Freund', 'Shok', 'Friend'), wkL('Freundin', 'Shoqe', 'Friend'), wkL('Freund/in', 'Shok/shoqe', 'Friend')); }
+function frJoin(names) {
+  if (names.length < 2) return names.join('');
+  const and = wkL('und', 'dhe', 'and');
+  return names.slice(0, -1).join(', ') + ' ' + and + ' ' + names[names.length - 1];
+}
+function frOfLine(f) {
+  const of = (f.of || []).map(P).filter(q => q && !isFriend(q.id)).map(callName);
+  if (!of.length) return wkL('Freund/in der Familie', 'Mik i familjes', 'Friend of the family');
+  const w = frWord(f);
+  return uiLang() === 'sq' ? `${w} · ${of.join(', ')}` : wkL(`${w} von ${frJoin(of)}`, `${w} · ${of.join(', ')}`, `${w} of ${frJoin(of)}`);
+}
+function frLine(f) {
+  return [frOfLine(f), f.cat && f.cat !== 'tjeter' ? frCatL(f.cat) : '', f.since ? wkL(`seit ${f.since}`, `që nga ${f.since}`, `since ${f.since}`) : ''].filter(Boolean).join(' · ');
+}
+/* Geburtstag einer Freundin, eines Freundes (wie bei upcomingBirthdays); aus, wenn «im Kalender» abgewählt */
+function frBday(f) {
+  if (!f || f.bdOn === false) return null;
+  const b = parseIso(f.birthDate); if (!b || !b.m || !b.d) return null;
+  const t = new Date(); t.setHours(0, 0, 0, 0);
+  const mkD = y => { let d = b.d; if (b.m === 2 && d === 29 && new Date(y, 1, 29).getMonth() !== 1) d = 28; return new Date(y, b.m - 1, d); };
+  let next = mkD(t.getFullYear()); if (next < t) next = mkD(t.getFullYear() + 1);
+  return { p: f, days: Math.round((next - t) / 86400000), age: b.y ? next.getFullYear() - b.y : null, label: dayMonth(b.d, b.m) };
+}
+function frUpcoming(maxDays) { return frList().map(frBday).filter(x => x && x.days <= maxDays).sort((a, b) => a.days - b.days); }
+function frBdText(x) {
+  if (!x) return '';
+  if (x.days === 0) return wkL('hat heute Geburtstag', 'e ka ditëlindjen sot', 'birthday today');
+  if (x.days === 1) return wkL('morgen Geburtstag', 'nesër ditëlindja', 'birthday tomorrow');
+  return wkL(`in ${x.days} Tagen Geburtstag`, `ditëlindja për ${x.days} ditë`, `birthday in ${x.days} days`);
+}
+function frRow(f, opt) {
+  const bd = frBday(f), soon = bd && bd.days <= 14;
+  const sub = (opt && opt.sub) || frLine(f);
+  const row = `<button type="button" class="row fr-row" data-open="${esc(f.id)}">${avatar(f, 46)}<span class="meta"><span class="t" translate="no">${esc(fullName(f))}${f.nickname ? ` <span class="fr-nick">«${esc(f.nickname)}»</span>` : ''}</span><span class="s">${esc(sub)}</span>${soon ? `<span class="s fr-bd">${I.cake} ${esc(frBdText(bd))}</span>` : ''}</span>${typeof frAccessDot === 'function' ? frAccessDot(f) : ''}${I.chevR}</button>`;
+  return f.phone ? `<div class="rw">${row}<a class="rw-call" href="tel:${esc(telHref(f.phone))}" target="_blank" rel="noopener" aria-label="${esc(wkL('Anrufen', 'Thirr', 'Call'))}">${I.phone}</a></div>` : row;
+}
+function frMenuRow() {
+  const n = S.friends ? S.friends.size : 0;
+  return `<button type="button" class="opt" data-v="friends">${ICN_FR}<span>${esc(wkL('Freunde der Familie', 'Miqtë e familjes', 'Friends of the family'))}<small>${esc(n ? wkL(`${n} ${n === 1 ? 'Freund/in' : 'Freunde'} · nicht im Stammbaum`, `${n} ${n === 1 ? 'mik' : 'miq'} · jo në trung`, `${n} ${n === 1 ? 'friend' : 'friends'} · not in the tree`) : wkL('Shok, Komshi, Mik i shpisë: ohne Verwandtschaft, auf Fotos markierbar', 'Shok, komshi, mik i shpisë: pa farefisni, mund të shënohen në foto', 'Friends, neighbours, family friends: not related, can be tagged in photos'))}</small></span></button>`;
+}
+function frChip(p) {
+  if (!p || !S.canWrite || frOf(p.id).length) return '';
+  return `<button type="button" class="tool-chip" data-act="fr-add">${ICN_FR}<span>${esc(wkL('Freund/in', 'Shok/shoqe', 'Friend'))}</span></button>`;
+}
+/* Abschnitt im Profil einer Person aus dem Stammbaum */
+function frSection(p) {
+  const list = p ? frOf(p.id) : [];
+  if (!list.length) return '';
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Freunde', 'Shokët', 'Friends'))} · ${list.length}</h3><span class="sec-btns">${S.canWrite ? `<button type="button" class="mini-btn" data-act="fr-add">${I.plus} ${esc(wkL('Freund/in', 'Shok/shoqe', 'Friend'))}</button>` : ''}</span></div>
+    <div class="card list">${list.map(f => frRow(f, { sub: [frCatL(f.cat), f.since ? wkL(`seit ${f.since}`, `që nga ${f.since}`, `since ${f.since}`) : ''].filter(Boolean).join(' · ') })).join('')}</div>`;
+}
+/* In der Personenliste: Freunde unter den Verwandten (ohne Suche eine Reihe, mit Suche die Treffer) */
+function frListHtml(q) {
+  if (!S.friends || !S.friends.size) return '';
+  if (q) {
+    const hits = fzFilter(frList(), q, f => norm(frSearchText(f)).includes(q));
+    return hits.length ? `<h2 class="section-h">${esc(wkL('Freunde', 'Shokët', 'Friends'))} · ${hits.length}</h2><div class="card list">${hits.map(f => frRow(f)).join('')}</div>` : '';
+  }
+  const list = frList(), bd = frUpcoming(14);
+  const show = [...bd.map(x => x.p), ...list.filter(f => !bd.some(x => x.p.id === f.id))].slice(0, 12);
+  return `<div class="sec-row"><h2 class="section-h">${esc(wkL('Freunde der Familie', 'Miqtë e familjes', 'Friends of the family'))} · ${list.length}</h2><button type="button" class="mini-btn" data-act="friends">${esc(wkL('Alle', 'Të gjithë', 'All'))} ${I.chevR}</button></div>
+    <div class="fr-strip">${show.map(f => { const b = frBday(f); return `<button type="button" class="fr-pill" data-open="${esc(f.id)}">${avatar(f, 52)}<span translate="no">${esc(callName(f))}</span>${b && b.days <= 14 ? `<small>${I.cake} ${esc(b.days === 0 ? wkL('heute', 'sot', 'today') : b.days === 1 ? wkL('morgen', 'nesër', 'tomorrow') : b.label)}</small>` : ''}</button>`; }).join('')}</div>`;
+}
+function frSearchText(f) { return [f.firstName, f.lastName, f.nickname, f.city, f.how, f.note, frCatL(f.cat), ...(f.of || []).map(P).filter(Boolean).map(callName)].filter(Boolean).join(' '); }
+
+/* ---------- Übersicht ---------- */
+function openFriends(pidFilter) {
+  const L = mkLayer('layer fr-layer', 'friends');
+  let filt = pidFilter ? 'p:' + pidFilter : '', q = '';
+  const me = myPersonId();
+  const draw = () => {
+    const all = frList();
+    const list = all.filter(f => !filt || (filt === 'me' ? (f.of || []).includes(me) : filt.startsWith('p:') ? (f.of || []).includes(filt.slice(2)) : filt.startsWith('c:') ? (f.cat || 'tjeter') === filt.slice(2) : true));
+    const hits = q ? fzFilter(list, q, f => norm(frSearchText(f)).includes(q)) : list;
+    const mine = me ? all.filter(f => (f.of || []).includes(me)).length : 0;
+    const cats = FR_CATS.filter(c => all.some(f => (f.cat || 'tjeter') === c[0]));
+    const fp = filt.startsWith('p:') && P(filt.slice(2));
+    const bd = frUpcoming(30);
+    const body = L.el.querySelector('[data-body]');
+    body.innerHTML = all.length ? `
+      ${all.length > 6 ? `<div class="layer-search fr-search"><span class="search-ic">${I.search}</span><input type="search" data-frq value="${esc(q)}" placeholder="${esc(wkL('Name, Ort, Schule …', 'Emri, vendi, shkolla …', 'Name, place, school …'))}" autocomplete="off"></div>` : ''}
+      <div class="chips-row fr-filt"><button type="button" class="fchip${!filt ? ' on' : ''}" data-frf="">${esc(wkL('Alle', 'Të gjithë', 'All'))} · ${all.length}</button>${mine ? `<button type="button" class="fchip${filt === 'me' ? ' on' : ''}" data-frf="me">${esc(wkL('Meine', 'Të mitë', 'Mine'))} · ${mine}</button>` : ''}${fp ? `<button type="button" class="fchip on" data-frf="${esc(filt)}" translate="no">${esc(callName(fp))} · ${list.length}</button>` : ''}${cats.length > 1 ? cats.map(c => `<button type="button" class="fchip${filt === 'c:' + c[0] ? ' on' : ''}" data-frf="c:${c[0]}" style="--fc:${FR_COL[c[0]]}"><i class="fr-dot"></i>${esc(frCatL(c[0]))}</button>`).join('') : ''}</div>
+      ${bd.length && !filt && !q ? `<h3 class="section-h">${esc(wkL('Bald Geburtstag', 'Ditëlindje së shpejti', 'Birthdays soon'))}</h3><div class="fr-strip">${bd.slice(0, 10).map(x => `<button type="button" class="fr-pill" data-open="${esc(x.p.id)}">${avatar(x.p, 52)}<span translate="no">${esc(callName(x.p))}</span><small>${I.cake} ${esc(x.days === 0 ? wkL('heute', 'sot', 'today') : x.days === 1 ? wkL('morgen', 'nesër', 'tomorrow') : x.label)}</small></button>`).join('')}</div>` : ''}
+      ${hits.length ? `<div class="card list">${hits.map(f => frRow(f)).join('')}</div>` : `<p class="empty-note">${esc(wkL('Niemand gefunden.', 'S\'u gjet askush.', 'Nobody found.'))}</p>`}
+      ${typeof frShareEntry === 'function' ? frShareEntry() : ''}
+      <p class="hint">${I.lock} ${esc(wkL('Freunde stehen nicht im Stammbaum. Ihre Angaben sind verschlüsselt wie alles andere. Mit einem eigenen Zugang sehen sie nur, was ihr ausdrücklich für Freunde freigebt, nie den Stammbaum.', 'Miqtë nuk janë në trung. Të dhënat e tyre janë të koduara si gjithçka tjetër. Me qasje të veçantë shohin veç atë që e ndani posaçërisht me miqtë, kurrë trungun.', 'Friends aren\'t in the family tree. Their details are encrypted like everything else. With their own access they only see what you explicitly share with friends, never the tree.'))}</p>`
+      : `<div class="tr-empty fr-empty"><div class="fr-empty-ic">${ICN_FR}</div>
+        <p>${esc(wkL('Schulfreunde, Komshi, Arbeitskollegen, der Mik i shpisë, der seit Jahrzehnten zu jedem Fest kommt: Halte fest, wer zu wem gehört, woher man sich kennt und wann sie Geburtstag haben. Auf Fotos lassen sie sich markieren wie die Familie.', 'Shokët e shkollës, komshinjtë, kolegët, miku i shpisë që vjen në çdo festë prej dekadash: shëno kush i kujt është, nga njiheni dhe kur e kanë ditëlindjen. Në foto mund t\'i shënosh si familjen.', 'School friends, neighbours, colleagues, the family friend who has come to every celebration for decades: note who belongs to whom, how you know each other and when their birthday is. You can tag them in photos like the family.'))}</p>
+        ${S.canWrite ? `<button type="button" class="btn primary" data-act="fr-new">${I.plus}<span>${esc(wkL('Ersten Freund eintragen', 'Shto mikun e parë', 'Add the first friend'))}</span></button>` : ''}</div>`;
+    hydrateSoon(); glowPaint && glowPaint(body);
+    const inp = body.querySelector('[data-frq]');
+    if (inp && L.refocus) { inp.focus(); inp.setSelectionRange(inp.value.length, inp.value.length); L.refocus = false; }
+  };
+  L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Freunde der Familie', 'Miqtë e familjes', 'Friends of the family'))}</h2>${S.canWrite ? `<button type="button" class="icon-btn" data-act="fr-new" aria-label="${esc(wkL('Freund/in eintragen', 'Shto mik', 'Add friend'))}">${I.plus}</button>` : ''}</div><div class="layer-body narrow" data-body></div>`;
+  L.render = draw;
+  L.el.addEventListener('input', e => { if (e.target.dataset.frq !== undefined) { q = norm(e.target.value); L.refocus = true; draw(); } });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-open],[data-frf],[data-frs]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'fr-new') return openFriendForm(null, draw, filt.startsWith('p:') ? filt.slice(2) : null);
+    if (b.dataset.frs !== undefined) return typeof openFrShared === 'function' && openFrShared();
+    if (b.dataset.open) return openPerson(b.dataset.open);
+    if (b.dataset.frf !== undefined) { filt = filt === b.dataset.frf && b.dataset.frf ? '' : b.dataset.frf; return draw(); }
+  });
+  pushLayer(L); draw();
+}
+
+/* ---------- Eine Freundin, ein Freund ---------- */
+function openFriend(id) {
+  if (!isFriend(id)) return;
+  glowSeen('p:' + id);
+  const L = mkLayer('layer fr-view', 'friend');
+  L.id = id; L.live = true;
+  const draw = () => {
+    const f = S.friends.get(id); if (!f) return closeLayer(L);
+    const photos = photosOf(id), bd = frBday(f), tel = telHref(f.phone), wa = f.phone ? waHref(f.phone) : '';
+    const bdb = parseIso(f.birthDate);
+    const bar = [
+      f.phone ? `<a class="pb" href="tel:${esc(tel)}" target="_blank" rel="noopener"><span class="pbi">${I.phone}</span><span>${esc(wkL('Anrufen', 'Thirr', 'Call'))}</span></a>` : '',
+      wa ? `<a class="pb" href="${esc(wa)}" target="_blank" rel="noopener"><span class="pbi">${I.chat}</span><span>WhatsApp</span></a>` : '',
+      f.email ? `<a class="pb" href="mailto:${esc(f.email)}" target="_blank" rel="noopener"><span class="pbi">${I.mail}</span><span>E-Mail</span></a>` : '',
+      `<button type="button" class="pb" data-act="fr-photos"><span class="pbi">${I.photos}</span><span>${esc(wkL('Fotos', 'Fotot', 'Photos'))}${photos.length ? ` <b class="pbn">${photos.length}</b>` : ''}</span></button>`,
+    ].join('');
+    const kv = [];
+    if (f.phone) kv.push(`<div class="kv"><div class="k">${esc(wkL('Telefon', 'Telefoni', 'Phone'))}</div><div class="v num">${esc(f.phone)}</div><div class="acts"><button type="button" class="mini-btn" data-copy="${esc(f.phone)}">${I.copy} ${esc(wkL('Kopieren', 'Kopjo', 'Copy'))}</button></div></div>`);
+    if (f.email) kv.push(`<div class="kv"><div class="k">E-Mail</div><div class="v">${esc(f.email)}</div></div>`);
+    if (f.city) kv.push(`<div class="kv"><div class="k">${esc(wkL('Wohnort', 'Vendbanimi', 'Lives in'))}</div><div class="v" translate="no">${esc(f.city)}</div></div>`);
+    if (bdb) kv.push(`<div class="kv"><div class="k">${esc(wkL('Geburtstag', 'Ditëlindja', 'Birthday'))}</div><div class="v">${esc(fmtDate(f.birthDate, true))}${bdb.y && bdb.m ? ` · ${esc(wkL(`${(ageInfo(f) || {}).years} Jahre`, `${(ageInfo(f) || {}).years} vjeç`, `${(ageInfo(f) || {}).years} years`))}` : ''}${f.bdOn === false ? ` · <span class="muted">${esc(wkL('nicht im Kalender', 'jo në kalendar', 'not in calendar'))}</span>` : ''}</div></div>`);
+    const cat = f.cat || 'tjeter';
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2 translate="no">${esc(callName(f))}</h2>${S.canWrite ? `<button type="button" class="icon-btn" data-act="fr-edit" aria-label="${esc(wkL('Bearbeiten', 'Ndrysho', 'Edit'))}">${I.edit}</button>` : ''}</div>
+      <div class="layer-body narrow">
+        <section class="hero fr-hero">
+          <button type="button" class="hero-av" data-act="fr-hero">${avatar(f, 116)}${!photos.length && S.canWrite ? `<span class="cam">${I.camera}</span>` : ''}</button>
+          <h1 translate="no">${esc(fullName(f))}</h1>
+          ${f.nickname ? `<div class="bname" translate="no">«${esc(f.nickname)}»</div>` : ''}
+          <div class="fr-tag" style="--fc:${FR_COL[cat]}">${ICN_FR}<span>${esc(frOfLine(f))}</span></div>
+          <div class="fr-sub">${esc([frCatL(cat), f.since ? wkL(`seit ${f.since}`, `që nga ${f.since}`, `since ${f.since}`) : ''].filter(Boolean).join(' · '))}</div>
+          ${bd && bd.days <= 14 ? `<span class="bday-chip${bd.days === 0 ? ' today' : ''}">${I.cake}${esc(bd.days === 0 ? wkL(`Hat heute Geburtstag${bd.age ? ` und wird ${bd.age}` : ''}!`, `Sot e ka ditëlindjen${bd.age ? ` dhe mbush ${bd.age}` : ''}!`, `Birthday today${bd.age ? `, turning ${bd.age}` : ''}!`) : frBdText(bd))}</span>` : ''}
+        </section>
+        <div class="pcard-bar"><div class="pbar">${bar}</div></div>
+        ${f.how ? `<h3 class="section-h">${esc(wkL('Wie wir uns kennen', 'Si njihemi', 'How we know each other'))}</h3><div class="card notes" translate="no">${esc(f.how)}</div>` : ''}
+        ${kv.length ? `<h3 class="section-h">${esc(wkL('Kontakt', 'Kontakti', 'Contact'))}</h3><div class="card">${kv.join('')}</div>` : ''}
+        ${(f.of || []).filter(x => S.people.has(x)).length ? `<h3 class="section-h">${esc(wkL('Gehört zu', 'I përket', 'Belongs to'))}</h3><div class="card list">${(f.of || []).map(P).filter(q => q && S.people.has(q.id)).map(q => `<button type="button" class="row" data-open="${esc(q.id)}">${avatar(q, 40)}<span class="meta"><span class="t" translate="no">${esc(fullName(q))}</span><span class="s">${esc(relLine(relation(refId(), q.id)) || '')}</span></span>${I.chevR}</button>`).join('')}</div>` : ''}
+        <div class="sec-row"><h3 class="section-h">${esc(wkL('Fotos', 'Fotot', 'Photos'))}${photos.length ? ` · ${photos.length}` : ''}</h3>${S.canWrite ? `<span class="sec-btns"><button type="button" class="mini-btn" data-act="fr-upload">${I.camera} ${esc(wkL('Hinzufügen', 'Shto', 'Add'))}</button></span>` : ''}</div>
+        ${photos.length ? `<div class="grid">${photos.map((ph, i) => `<button type="button" data-frph="${i}">${imgTag(ph.thumb)}</button>`).join('')}</div>` : `<p class="empty-note">${esc(wkL('Noch keine Fotos. Markiere die Person auf einem Familienfoto oder lade eines hoch.', 'Ende s\'ka foto. Shënoje në një foto të familjes ose ngarko një.', 'No photos yet. Tag them on a family photo or upload one.'))}</p>`}
+        ${f.note ? `<h3 class="section-h">${esc(wkL('Notizen', 'Shënime', 'Notes'))}</h3><div class="card notes" translate="no">${esc(f.note)}</div>` : ''}
+        ${typeof frAccessHtml === 'function' ? frAccessHtml(f) : ''}
+        ${f.createdBy ? `<p class="author-note">${esc(wkL(`Erfasst von ${f.createdBy}`, `Shtuar nga ${f.createdBy}`, `Added by ${f.createdBy}`))}</p>` : ''}
+      </div>`;
+    hydrateSoon();
+  };
+  L.render = draw;
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-open],[data-frph],[data-copy]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (b.dataset.copy) return copyText(b.dataset.copy);
+    if (a === 'fr-edit') return openFriendForm(id, draw);
+    if (b.dataset.open) { closeLayer(L); return openPerson(b.dataset.open); }
+    if (b.dataset.frph !== undefined) return openLightbox(photosOf(id).map(p => p.id), +b.dataset.frph);
+    if (a === 'fr-photos') { const ph = photosOf(id); if (ph.length) return openLightbox(ph.map(p => p.id), 0); if (S.canWrite) return startUpload(id); return; }
+    if (a === 'fr-upload' && S.canWrite) return startUpload(id);
+    if (a === 'fr-hero') { const ph = photosOf(id); if (ph.length) { const i = Math.max(0, ph.findIndex(x => x.id === S.friends.get(id).avatarPhotoId)); return openLightbox(ph.map(p => p.id), i); } if (S.canWrite) return startUpload(id); return; }
+    if (typeof onFrAccessClick === 'function' && onFrAccessClick(b, id, draw)) return;
+  });
+  pushLayer(L); draw();
+}
+
+/* ---------- Formular ---------- */
+function openFriendForm(id, onDone, presetPid) {
+  const old = id ? S.friends.get(id) : null; if (id && !old) return;
+  const me = myPersonId();
+  const pre = presetPid && S.people.has(presetPid) ? presetPid : me;
+  const st = old ? JSON.parse(JSON.stringify(old)) : { firstName: '', lastName: '', nickname: '', gender: '', birthDate: '', bdOn: true, cat: 'schule', of: pre ? [pre] : [], since: '', how: '', phone: '', email: '', city: '', note: '' };
+  if (!Array.isArray(st.of)) st.of = [];
+  const L = mkLayer('layer', 'frform'); let saved = false;
+  const f = s => L.el.querySelector(s);
+  const read = () => {
+    if (!f('#fr-first')) return;
+    ['first', 'last', 'nick', 'since', 'how', 'phone', 'email', 'city', 'note', 'bd'].forEach(k => {
+      const v = f('#fr-' + k).value.trim();
+      if (k === 'first') st.firstName = v; else if (k === 'last') st.lastName = v; else if (k === 'nick') st.nickname = v; else if (k === 'bd') st.bdIn = v; else st[k] = v;
+    });
+    st.bdOn = !!f('#fr-bdon').checked;
+  };
+  const draw = () => {
+    const of = st.of.map(P).filter(q => q && S.people.has(q.id));
+    const bdIn = st.bdIn != null ? st.bdIn : toInput(st.birthDate);
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(old ? wkL('Freund/in bearbeiten', 'Ndrysho mikun', 'Edit friend') : wkL('Freund/in eintragen', 'Shto mik', 'Add friend'))}</h2></div>
+      <div class="layer-body narrow fr-form">
+        <div class="pc-two"><div class="field"><label for="fr-first">${esc(wkL('Vorname', 'Emri', 'First name'))}</label><input id="fr-first" value="${esc(st.firstName)}" autocomplete="off" maxlength="60"></div>
+          <div class="field"><label for="fr-last">${esc(wkL('Nachname', 'Mbiemri', 'Last name'))}</label><input id="fr-last" value="${esc(st.lastName)}" autocomplete="off" maxlength="60"></div></div>
+        <div class="pc-two"><div class="field"><label for="fr-nick">${esc(wkL('Spitzname', 'Nofka', 'Nickname'))}</label><input id="fr-nick" value="${esc(st.nickname)}" autocomplete="off" maxlength="40"></div>
+          <div class="field"><span class="lbl">${esc(wkL('Geschlecht', 'Gjinia', 'Gender'))}</span><div class="segctl seg3" role="group">${[['m', wkL('Mann', 'Burrë', 'Man')], ['w', wkL('Frau', 'Grua', 'Woman')], ['', '–']].map(([v, t]) => `<button type="button" data-frg="${v}" aria-pressed="${(st.gender || '') === v}">${esc(t)}</button>`).join('')}</div></div></div>
+        <h3 class="section-h">${esc(wkL('Freund/in von', 'Mik i', 'Friend of'))}</h3>
+        <div class="pv-chips">${of.map(q => `<span class="pv-chip on">${avatar(q, 22)}<span translate="no">${esc(callName(q))}</span><button type="button" class="pc-x" data-frdel="${esc(q.id)}" aria-label="${esc(wkL('Entfernen', 'Hiqe', 'Remove'))}">×</button></span>`).join('')}<button type="button" class="mini-btn" data-act="fr-of">${I.plus} ${esc(wkL('Person', 'Person', 'Person'))}</button></div>
+        <p class="hint">${esc(wkL('Leer lassen, wenn sie oder er mit der ganzen Familie befreundet ist.', 'Lëre bosh nëse është mik i gjithë familjes.', 'Leave empty if they\'re a friend of the whole family.'))}</p>
+        <div class="fr-cats">${FR_CATS.map(c => `<button type="button" class="tr-artb${st.cat === c[0] ? ' on' : ''}" data-frc="${c[0]}" style="--tc:${FR_COL[c[0]]}" aria-pressed="${st.cat === c[0]}"><i class="fr-dot"></i><span>${esc(frCatL(c[0]))}</span></button>`).join('')}</div>
+        <div class="pc-two"><div class="field"><label for="fr-since">${esc(wkL('Befreundet seit', 'Miq që nga', 'Friends since'))}</label><input id="fr-since" value="${esc(st.since)}" placeholder="${esc(wkL('z. B. 1998', 'p.sh. 1998', 'e.g. 1998'))}" maxlength="30" inputmode="numeric"></div>
+          <div class="field"><label for="fr-bd">${esc(wkL('Geburtstag', 'Ditëlindja', 'Birthday'))}</label><input id="fr-bd" data-dt value="${esc(bdIn)}" placeholder="${esc(wkL('TT.MM.JJJJ', 'DD.MM.VVVV', 'DD.MM.YYYY'))}" maxlength="12"></div></div>
+        <label class="check"><input type="checkbox" id="fr-bdon"${st.bdOn !== false ? ' checked' : ''}> <span>${esc(wkL('Geburtstag im Familienkalender zeigen', 'Shfaq ditëlindjen në kalendarin e familjes', 'Show birthday in the family calendar'))}</span></label>
+        <div class="field"><label for="fr-how">${esc(wkL('Wie habt ihr euch kennengelernt?', 'Si jeni njohur?', 'How did you meet?'))}</label><textarea id="fr-how" rows="3" maxlength="2000" placeholder="${esc(wkL('z. B. in der 3. Klasse in Gjakova, seither jeden Sommer zusammen', 'p.sh. në klasën e 3-të në Gjakovë, që atëherë çdo verë bashkë', 'e.g. in third grade in Gjakova, together every summer since'))}">${esc(st.how)}</textarea></div>
+        <h3 class="section-h">${esc(wkL('Kontakt', 'Kontakti', 'Contact'))}</h3>
+        <div class="pc-two"><div class="field"><label for="fr-phone">${esc(wkL('Telefon', 'Telefoni', 'Phone'))}</label><input id="fr-phone" type="tel" value="${esc(st.phone)}" maxlength="40"></div>
+          <div class="field"><label for="fr-email">E-Mail</label><input id="fr-email" type="email" value="${esc(st.email)}" maxlength="80"></div></div>
+        <div class="field"><label for="fr-city">${esc(wkL('Wohnort', 'Vendbanimi', 'Lives in'))}</label><input id="fr-city" value="${esc(st.city)}" placeholder="${esc(wkL('z. B. Zürich', 'p.sh. Prishtinë', 'e.g. Zurich'))}" maxlength="60"></div>
+        <div class="field"><label for="fr-note">${esc(wkL('Notizen', 'Shënime', 'Notes'))}</label><textarea id="fr-note" rows="2" maxlength="2000">${esc(st.note)}</textarea></div>
+        <p class="hint">${I.lock} ${esc(wkL('Verschlüsselt wie alles im Stammbaum. Die Person sieht davon nichts, ausser ihr gebt ihr einen eigenen Zugang.', 'E koduar si gjithçka në trung. Personi s\'sheh asgjë, përveç nëse i jepni qasje të veçantë.', 'Encrypted like everything in the tree. The person sees none of it unless you give them their own access.'))}</p>
+      </div>
+      <div class="layer-foot">${old ? `<button type="button" class="btn ghost danger" data-act="fr-del" aria-label="${esc(wkL('Löschen', 'Fshije', 'Delete'))}">${I.trash}</button>` : ''}<button type="button" class="btn primary" data-act="fr-save">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`;
+    if (typeof dateKeys === 'function') dateKeys(L.el);
+  };
+  const save = () => {
+    read();
+    if (!st.firstName && !st.lastName) { toast(wkL('Bitte einen Namen eingeben.', 'Shkruaj një emër.', 'Please enter a name.')); f('#fr-first').focus(); return; }
+    const bd = parseDateInput(st.bdIn != null ? st.bdIn : toInput(st.birthDate));
+    if (bd === null) { toast(wkL('Geburtstag bitte als TT.MM.JJJJ oder nur das Jahr.', 'Ditëlindjen si DD.MM.VVVV ose veç vitin.', 'Birthday as DD.MM.YYYY or just the year, please.')); f('#fr-bd').focus(); return; }
+    const o = Object.assign({}, old || { id: newId(), treeId: S.treeId }, {
+      firstName: st.firstName.slice(0, 60), lastName: st.lastName.slice(0, 60), nickname: st.nickname.slice(0, 40), gender: st.gender || '',
+      birthDate: bd || '', bdOn: st.bdOn !== false, cat: st.cat || 'tjeter', of: st.of.filter(x => S.people.has(x)),
+      since: st.since.slice(0, 30), how: st.how.slice(0, 2000), phone: st.phone.slice(0, 40), email: st.email.slice(0, 80), city: st.city.slice(0, 60), note: st.note.slice(0, 2000),
+    });
+    delete o.bdIn;
+    put('friends', o); changed();
+    saved = true; toast(wkL('Gespeichert', 'U ruajt', 'Saved'));
+    closeLayer(L);
+    if (!old) setTimeout(() => openFriend(o.id), 80);
+  };
+  L.onClose = () => { if (onDone) onDone(); };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-frg],[data-frc],[data-frdel]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    act(async () => {
+      read();
+      if (b.dataset.frg !== undefined) { st.gender = b.dataset.frg; return draw(); }
+      if (b.dataset.frc) { st.cat = b.dataset.frc; return draw(); }
+      if (b.dataset.frdel) { st.of = st.of.filter(x => x !== b.dataset.frdel); return draw(); }
+      const a = b.dataset.act;
+      if (a === 'fr-of') { const ids = await pickPerson({ title: wkL('Freund/in von wem?', 'Mik i kujt?', 'Friend of whom?'), multi: true, selected: st.of }); if (ids) st.of = ids; return draw(); }
+      if (a === 'fr-save') return save();
+      if (a === 'fr-del') {
+        if (!await confirmDialog({ title: wkL(`${fullName(old)} löschen?`, `Me fshi ${fullName(old)}?`, `Delete ${fullName(old)}?`), text: wkL('Kommt in den Papierkorb (30 Tage). Die Fotos bleiben.', 'Shkon në kosh (30 ditë). Fotot mbesin.', 'Goes to the bin (30 days). The photos stay.'), ok: wkL('Löschen', 'Fshije', 'Delete'), danger: true })) return;
+        if (typeof frAccessGone === 'function') await frAccessGone(old);
+        saved = true; trash('friends', old.id); changed(); closeLayer(L); toast(wkL('Im Papierkorb', 'Në kosh', 'In the bin'));
+      }
+    });
+  });
+  pushLayer(L); draw();
+}
+
+/* ---------- 254 · Fotos: Filter «Mit Freunden» ---------- */
+function frPhotoHas(ph) { return (ph.personIds || []).some(isFriend); }
+
+/* ---------- 255 · Freundes-Zugang ----------
+ * Freunde bekommen eine eigene Einladung mit der Rolle «friend». Sie erhalten nie den Familienschlüssel:
+ * Ihr Zugang verpackt nur den Freundes-Schlüssel FK (liegt für die Familie verschlüsselt im Eintrag «fkey»).
+ * Was die Familie für Freunde freigibt (Pinnwand-Beitrag, Foto, Treffen), schreibt ein Familiengerät als eigenen
+ * Spiegel-Eintrag «fr<ID>» im Format f1:… (Server ab Version 9): aussen mit FK verschlüsselt, innen mit einem
+ * eigenen Schlüssel pro Eintrag, verpackt nur für die Geräte der berechtigten Freunde. Der Server gibt Freunden
+ * nur diese Einträge; vom Stammbaum sehen sie nichts. Google sieht nur unlesbare Daten.
+ */
+const FRS = { rows: new Map(), busy: false, timer: 0, again: false };
+const FRV = { items: [] };
+const FR_KINDS = ['posts', 'photos', 'events'];
+const FR_SRV = 9;
+function frKeyRec() { return G.fkeys.get('fkey') || null; }
+async function frKeyGet(create) {
+  let r = frKeyRec();
+  if (!r && create) { r = { id: 'fkey', v: 1, raw: FSC.b64u(FSC.rnd(32)) }; put('fkeys', r); await flush(); }
+  return r && r.raw ? { v: 'f' + (r.v || 1), raw: FSC.unb64u(r.raw) } : null;
+}
+async function frSealMirror(id, outer, fk) { return 'f1:' + FSC.b64u(await FSC.seal(await FSC.aesKey(fk.raw), FSC.TE.encode(JSON.stringify(outer)), 'f|' + id)); }
+async function frOpenMirror(id, d, fk) {
+  const m = /^f\d+:([A-Za-z0-9_-]+)$/.exec(d || ''); if (!m || !fk) return null;
+  try { return JSON.parse(FSC.TD.decode(await FSC.unseal(await FSC.aesKey(fk.raw), FSC.unb64u(m[1]), 'f|' + id))); } catch (e) { return null; }
+}
+const frIsRow = x => /^f\d+:/.test(x || '');
+/* Freunde (im Stammbaum des Eintrags), die einen Zugang haben: Zugang -> öffentlicher Schlüssel */
+function frCredsOf(f) { const out = []; (f.linkedBy || []).forEach(c => { const pub = f.linkPubs && f.linkPubs[c]; if (pub) out.push([c, pub]); }); return out; }
+function frHasAccess(f) { return !!(f && (f.linkedBy || []).length); }
+function frAudience(o) {
+  const fr = o.fr || {}, tid = o.treeId;
+  const all = [...G.friends.values()].filter(f => f.treeId === tid);
+  if (fr.aud === 'sel') return all.filter(f => (fr.ids || []).includes(f.id));
+  if (fr.aud === 'mine') return all.filter(f => fr.by && (f.of || []).includes(fr.by));
+  return all;
+}
+function frRecipients(o) { const m = new Map(); frAudience(o).forEach(f => frCredsOf(f).forEach(([c, pub]) => m.set(c, pub))); return m; }
+function frPh(x) { return x && x.full ? { full: x.full, fk: x.fk || '', thumb: x.thumb || '', tk: x.tk || '', w: x.w || 0, h: x.h || 0 } : null; }
+/* Was Freunde vom Eintrag sehen (nicht mehr) */
+function frProject(kind, o) {
+  const t = G.trees.get(o.treeId), fr = o.fr || {};
+  const base = { t: kind === 'posts' ? 'post' : kind === 'photos' ? 'photo' : 'event', tn: (t && t.name) || '', at: o.createdAt || 0, by: fr.bn || '' };
+  if (kind === 'posts') return Object.assign(base, { text: String(o.text || '').slice(0, 4000), ph: frPh(o.photo) });
+  if (kind === 'photos') {
+    const who = (o.personIds || []).map(id => G.people.get(id) || G.friends.get(id)).filter(Boolean).map(callName);
+    return Object.assign(base, { ph: frPh(o), cap: o.caption || '', date: o.date || '', place: o.place || '', album: o.album || '', who });
+  }
+  return Object.assign(base, { title: o.title || '', date: o.date || '', time: o.time || '', place: o.place || '', note: o.note || '' });
+}
+/* Spiegel-Einträge abgleichen (jedes Familiengerät mit Schreibrechten; nur was sich geändert hat) */
+async function frSync() {
+  if (S.friendMode || !S.loaded || !S.canWrite || S.offline || (S.serverV && S.serverV < FR_SRV)) return;
+  if (FRS.busy) { FRS.again = true; return; }
+  const want = new Map();
+  for (const kind of FR_KINDS) for (const o of G[kind].values()) if (o.fr && !isPriv(o)) want.set('fr' + o.id, { kind, o });
+  if (!want.size && !FRS.rows.size) return;
+  const fk = await frKeyGet(false); if (!fk) return;
+  FRS.busy = true;
+  try {
+    const puts = [], dels = [];
+    for (const [mid, { kind, o }] of want) {
+      const rc = frRecipients(o);
+      if (!rc.size) { if (FRS.rows.has(mid)) dels.push(mid); continue; }
+      const content = frProject(kind, o);
+      const sig = (await FSC.sha256hex(JSON.stringify([content, [...rc].sort((a, b) => a[0] < b[0] ? -1 : 1)]))).slice(0, 32);
+      const cur = FRS.rows.get(mid);
+      if (cur) { const outer = await frOpenMirror(mid, cur, fk); if (outer && outer.s === sig) continue; }
+      const rk = FSC.rnd(32), pw = {};
+      for (const [c, pub] of rc) pw[c] = await FSC.sealTo(pub, rk, 'fk|' + mid);
+      const pc = FSC.b64u(await FSC.seal(await FSC.aesKey(rk), FSC.TE.encode(JSON.stringify(content)), 'fp|' + mid));
+      puts.push([mid, await frSealMirror(mid, { s: sig, pw, pc }, fk)]);
+    }
+    for (const mid of FRS.rows.keys()) if (!want.has(mid)) dels.push(mid);
+    if (puts.length || dels.length) {
+      await commitEntries(puts, dels);
+      puts.forEach(([id, d]) => FRS.rows.set(id, d)); dels.forEach(id => FRS.rows.delete(id));
+    }
+  } catch (e) { console.warn(e); }
+  finally { FRS.busy = false; if (FRS.again) { FRS.again = false; frSyncSoon(); } }
+}
+function frSyncSoon(ms) { clearTimeout(FRS.timer); FRS.timer = setTimeout(() => { frSync().catch(e => console.warn(e)); }, ms || 2500); }
+
+/* ---------- Freigeben: Beitrag, Foto, Treffen ---------- */
+function frShareBadge(o) { return o && o.fr ? `<span class="fr-badge">${ICN_FR}<span>${esc(frAudText(o))}</span></span>` : ''; }
+function frAudText(o) {
+  const fr = o.fr || {};
+  if (fr.aud === 'sel') { const n = (fr.ids || []).map(id => G.friends.get(id)).filter(Boolean).map(callName); return wkL(`Für ${n.join(', ') || 'ausgewählte Freunde'}`, `Për ${n.join(', ') || 'miq të zgjedhur'}`, `For ${n.join(', ') || 'selected friends'}`); }
+  if (fr.aud === 'mine') { const p = G.people.get(fr.by); return wkL(`Für die Freunde von ${p ? callName(p) : fr.bn || '…'}`, `Për miqtë e ${p ? callName(p) : fr.bn || '…'}`, `For ${p ? callName(p) : fr.bn || '…'}'s friends`); }
+  return wkL('Für alle Freunde', 'Për të gjithë miqtë', 'For all friends');
+}
+async function frShareDialog(kind, id) {
+  const o = G[kind].get(id); if (!o || !S.canWrite) return;
+  if (isPriv(o)) { toast(wkL('Geschützt durch die Privatsphäre: Das kann nicht mit Freunden geteilt werden.', 'E mbrojtur nga privatësia: nuk mund të ndahet me miqtë.', 'Protected by privacy settings: this can\'t be shared with friends.')); return; }
+  const fr = o.fr || {}, me = myPersonId();
+  const tfr = [...G.friends.values()].filter(f => f.treeId === o.treeId);
+  const withAcc = tfr.filter(frHasAccess);
+  const st = { aud: o.fr ? fr.aud || 'all' : 'none', ids: [...(fr.ids || [])] };
+  const albumN = kind === 'photos' && o.album ? [...G.photos.values()].filter(p => p.treeId === o.treeId && p.album === o.album && !isPriv(p)).length : 0;
+  const L = mkLayer('layer', 'frshare'); let done = false;
+  const draw = () => {
+    const sel = st.ids.map(x => G.friends.get(x)).filter(Boolean);
+    const reach = st.aud === 'none' ? [] : frAudience(Object.assign({}, o, { fr: { aud: st.aud, ids: st.ids, by: me } }));
+    const ra = reach.filter(frHasAccess);
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Mit Freunden teilen', 'Ndaje me miqtë', 'Share with friends'))}</h2></div>
+      <div class="layer-body narrow">
+        <p class="hint">${esc(kind === 'photos' ? wkL('Freunde mit eigenem Zugang sehen dieses Foto, die Beschreibung und die Vornamen der Markierten. Den Stammbaum sehen sie nie.', 'Miqtë me qasje të veçantë e shohin këtë foto, përshkrimin dhe emrat e të shënuarve. Trungun s\'e shohin kurrë.', 'Friends with their own access see this photo, its caption and the first names of the people tagged. They never see the tree.') : kind === 'posts' ? wkL('Freunde mit eigenem Zugang sehen diesen Beitrag mit Foto. Kommentare und Herzen der Familie sehen sie nicht.', 'Miqtë me qasje të veçantë e shohin këtë postim me foto. Komentet dhe zemrat e familjes nuk i shohin.', 'Friends with their own access see this post and photo, not the family\'s comments and hearts.') : wkL('Freunde mit eigenem Zugang sehen Titel, Datum, Zeit, Ort und Hinweis. Wer aus der Familie kommt, sehen sie nicht.', 'Miqtë me qasje të veçantë shohin titullin, datën, orën, vendin dhe shënimin. Kush nga familja vjen nuk e shohin.', 'Friends with their own access see title, date, time, place and note, not who in the family is coming.'))}</p>
+        <div class="segctl fr-audseg" role="group">${[['none', wkL('Nein', 'Jo', 'No')], ['all', wkL('Alle', 'Të gjithë', 'All')], ['mine', wkL('Meine', 'Të mitë', 'Mine')], ['sel', wkL('Auswahl', 'Zgjedhje', 'Selected')]].map(([v, t]) => `<button type="button" data-fra="${v}" aria-pressed="${st.aud === v}"${v === 'mine' && !me ? ' disabled' : ''}>${esc(t)}</button>`).join('')}</div>
+        ${st.aud === 'sel' ? `<div class="pv-chips">${sel.map(f => `<span class="pv-chip on">${avatar(f, 22)}<span translate="no">${esc(callName(f))}</span></span>`).join('')}<button type="button" class="mini-btn" data-act="fra-pick">${I.plus} ${esc(sel.length ? wkL('Ändern', 'Ndrysho', 'Change') : wkL('Freunde wählen', 'Zgjidh miqtë', 'Choose friends'))}</button></div>` : ''}
+        ${st.aud !== 'none' ? `<p class="hint fr-aud">${ra.length ? `${I.lock} ${esc(wkL(`Sichtbar für ${ra.length} ${ra.length === 1 ? 'Person' : 'Personen'} mit Zugang: ${ra.map(callName).join(', ')}.`, `E dukshme për ${ra.length} me qasje: ${ra.map(callName).join(', ')}.`, `Visible to ${ra.length} with access: ${ra.map(callName).join(', ')}.`))}` : esc(wkL('Noch hat niemand davon einen Zugang. Sobald ein Admin sie einlädt (Freunde der Familie → Person → Zugang), sehen sie es.', 'Ende askush s\'ka qasje. Sapo një admin t\'i ftojë (Miqtë e familjes → personi → Qasja), do ta shohin.', 'Nobody in this group has access yet. As soon as an admin invites them (Friends of the family → person → Access), they\'ll see it.'))}${reach.length > ra.length && ra.length ? ' ' + esc(wkL(`${reach.length - ra.length} weitere ohne Zugang.`, `${reach.length - ra.length} të tjerë pa qasje.`, `${reach.length - ra.length} more without access.`)) : ''}</p>` : ''}
+        ${albumN > 1 ? `<label class="check"><input type="checkbox" data-fralb> <span>${esc(wkL(`Für das ganze Album «${o.album}» (${albumN} Fotos)`, `Për krejt albumin «${o.album}» (${albumN} foto)`, `For the whole album «${o.album}» (${albumN} photos)`))}</span></label>` : ''}
+        ${!tfr.length ? `<p class="empty-note">${esc(wkL('Noch keine Freunde eingetragen.', 'Ende s\'ka miq të shënuar.', 'No friends added yet.'))}</p>` : !withAcc.length ? `<p class="hint">${esc(wkL('Noch hat kein Freund einen eigenen Zugang.', 'Ende asnjë mik s\'ka qasje të veçantë.', 'No friend has their own access yet.'))}</p>` : ''}
+        <p class="hint">${I.lock} ${esc(wkL('Ende-zu-Ende-verschlüsselt, nur für die Geräte dieser Freunde. Google sieht nichts davon.', 'E koduar skaj më skaj, veç për pajisjet e këtyre miqve. Google s\'sheh asgjë.', 'End-to-end encrypted, only for these friends\' devices. Google sees none of it.'))}</p>
+      </div>
+      <div class="layer-foot"><button type="button" class="btn primary" data-act="fra-save">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`;
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-fra]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    act(async () => {
+      if (b.dataset.fra) { st.aud = b.dataset.fra; if (st.aud === 'sel' && !st.ids.length) await pick(); return draw(); }
+      if (b.dataset.act === 'fra-pick') { await pick(); return draw(); }
+      if (b.dataset.act === 'fra-save') {
+        if (st.aud === 'sel' && !st.ids.length) st.aud = 'none';
+        const nfr = st.aud === 'none' ? null : { aud: st.aud, ids: st.aud === 'sel' ? st.ids : [], by: me || '', bn: myName(), at: Date.now() };
+        const alb = L.el.querySelector('[data-fralb]');
+        const list = alb && alb.checked ? [...G.photos.values()].filter(p => p.treeId === o.treeId && p.album === o.album && !isPriv(p)) : [G[kind].get(id)];
+        list.forEach(x => { const n = Object.assign({}, x); if (nfr) n.fr = nfr; else delete n.fr; put(kind, n); });
+        changed(); frSyncSoon(800); done = true;
+        toast(nfr ? wkL('Für Freunde freigegeben', 'U nda me miqtë', 'Shared with friends') : wkL('Nicht mehr für Freunde', 'S\'është më për miqtë', 'No longer shared with friends'));
+        closeLayer(L);
+      }
+    });
+  });
+  async function pick() {
+    const ids = await pickFriends(wkL('Welche Freunde?', 'Cilët miq?', 'Which friends?'), st.ids, o.treeId);
+    if (ids) st.ids = ids;
+  }
+  L.onClose = () => { if (done) scheduleRender(); };
+  pushLayer(L); draw();
+}
+/* Freunde auswählen (mit Zeichen, wer einen Zugang hat) */
+function pickFriends(title, selected, tid) {
+  const all = [...G.friends.values()].filter(f => f.treeId === (tid || S.treeId)).sort(byName);
+  return new Promise(res => {
+    const L = mkLayer('layer', 'frpick'); const sel = new Set(selected || []); L.result = null; L.onClose = () => res(L.result);
+    const draw = () => {
+      L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}">${I.close}</button><h2>${esc(title)}</h2><button type="button" class="btn primary sm" data-act="done">${esc(wkL('Fertig', 'Gati', 'Done'))}</button></div>
+        <div class="layer-body narrow"><div class="card list">${all.map(f => `<button type="button" class="row" data-frp="${esc(f.id)}" role="checkbox" aria-checked="${sel.has(f.id)}">${avatar(f, 44)}<span class="meta"><span class="t" translate="no">${esc(fullName(f))}</span><span class="s">${esc(frHasAccess(f) ? wkL('hat Zugang', 'ka qasje', 'has access') : wkL('noch ohne Zugang', 'ende pa qasje', 'no access yet'))}</span></span><span class="tick${sel.has(f.id) ? ' on' : ''}">${I.check}</span></button>`).join('') || `<div class="row"><span class="muted">${esc(wkL('Noch keine Freunde eingetragen.', 'Ende s\'ka miq.', 'No friends yet.'))}</span></div>`}</div></div>`;
+    };
+    L.el.addEventListener('click', e => {
+      const b = e.target.closest('[data-act],[data-frp]'); if (!b) return;
+      if (b.dataset.frp) { const x = b.dataset.frp; if (sel.has(x)) sel.delete(x); else sel.add(x); return draw(); }
+      if (b.dataset.act === 'done') { L.result = [...sel]; closeLayer(L); }
+      if (b.dataset.act === 'close') closeLayer(L);
+    });
+    pushLayer(L); draw();
+  });
+}
+/* Übersicht: was Freunde gerade sehen */
+function frSharedList() { const out = []; FR_KINDS.forEach(k => (S[k] || new Map()).forEach(o => { if (o.fr && !isPriv(o)) out.push({ kind: k, o }); })); return out.sort((a, b) => (b.o.fr.at || 0) - (a.o.fr.at || 0)); }
+function frShareEntry() {
+  const n = frSharedList().length, acc = frList().filter(frHasAccess).length;
+  if (!n && !acc) return '';
+  return `<button type="button" class="hint-btn soft" data-frs>${ICN_FR}<span>${esc(wkL('Was Freunde sehen', 'Çka shohin miqtë', 'What friends see'))}<small>${esc(wkL(`${n} ${n === 1 ? 'Eintrag' : 'Einträge'} freigegeben · ${acc} mit Zugang`, `${n} të ndara · ${acc} me qasje`, `${n} shared · ${acc} with access`))}</small></span></button>`;
+}
+function openFrShared() {
+  const L = mkLayer('layer', 'frshared');
+  const draw = () => {
+    const list = frSharedList();
+    const row = ({ kind, o }) => {
+      const ph = kind === 'photos' ? o : kind === 'posts' ? o.photo : null;
+      const t = kind === 'photos' ? (o.caption || wkL('Foto', 'Foto', 'Photo')) : kind === 'posts' ? String(o.text || wkL('Beitrag', 'Postim', 'Post')).slice(0, 70) : (o.title || wkL('Treffen', 'Takim', 'Gathering'));
+      const k = kind === 'photos' ? wkL('Foto', 'Foto', 'Photo') : kind === 'posts' ? wkL('Pinnwand', 'Muri', 'Board') : wkL('Treffen', 'Takim', 'Gathering');
+      return `<button type="button" class="row" data-frk="${kind}" data-frid="${esc(o.id)}">${ph && ph.thumb ? `<span class="av trash-ph" style="--size:44px">${imgTag(ph.thumb)}</span>` : `<span class="av" style="--size:44px">${kind === 'events' ? I.cal : I.board}</span>`}<span class="meta"><span class="t" translate="no">${esc(t)}</span><span class="s">${esc(k)} · ${esc(frAudText(o))}</span></span>${I.chevR}</button>`;
+    };
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Was Freunde sehen', 'Çka shohin miqtë', 'What friends see'))}</h2></div>
+      <div class="layer-body narrow">${list.length ? `<div class="card list">${list.map(row).join('')}</div>` : `<p class="empty-note">${esc(wkL('Noch nichts für Freunde freigegeben. Bei einem Foto, einem Pinnwand-Beitrag oder einem Treffen auf «Freunde» tippen.', 'Ende asgjë e ndarë me miqtë. Te një foto, postim ose takim prek «Miqtë».', 'Nothing shared with friends yet. Tap «Friends» on a photo, board post or gathering.'))}</p>`}
+        <p class="hint">${I.lock} ${esc(wkL('Antippen, um die Freigabe zu ändern oder zurückzunehmen.', 'Prek për ta ndryshuar ose hequr ndarjen.', 'Tap to change or withdraw sharing.'))}</p></div>`;
+    hydrateSoon();
+  };
+  L.render = draw;
+  L.el.addEventListener('click', e => { const b = e.target.closest('[data-act],[data-frid]'); if (!b) return; if (b.dataset.act === 'close') return closeLayer(L); if (b.dataset.frid) act(() => frShareDialog(b.dataset.frk, b.dataset.frid)); });
+  pushLayer(L); draw();
+}
+
+/* ---------- Einladen, Zugang entfernen (nur Admins) ---------- */
+function frAccessDot(f) { return frHasAccess(f) ? `<span class="fr-adot" title="${esc(wkL('Hat Zugang', 'Ka qasje', 'Has access'))}">${I.lock}</span>` : ''; }
+function frAccessHtml(f) {
+  if (!S.isAdmin && !frHasAccess(f)) return '';
+  const has = frHasAccess(f), pend = has && !Object.keys(f.linkPubs || {}).length, n = frSharedList().filter(x => frAudience(x.o).some(y => y.id === f.id)).length;
+  return `<h3 class="section-h">${esc(wkL('Zugang', 'Qasja', 'Access'))}</h3><div class="card fr-acc">
+    ${pend ? `<p class="hint">${esc(wkL('Einladung verschickt, noch nicht geöffnet.', 'Ftesa u dërgua, ende e pahapur.', 'Invitation sent, not opened yet.'))}</p>` : ''}
+    <p>${esc(has ? wkL(`${callName(f)} hat einen eigenen Zugang und sieht ${n} ${n === 1 ? 'freigegebenen Eintrag' : 'freigegebene Einträge'}, nie den Stammbaum.`, `${callName(f)} ka qasje të veçantë dhe sheh ${n} hyrje të ndara, kurrë trungun.`, `${callName(f)} has their own access and sees ${n} shared ${n === 1 ? 'item' : 'items'}, never the tree.`) : wkL(`Mit einem eigenen Zugang sieht ${callName(f)} Fotos, Beiträge und Treffen, die ihr für Freunde freigebt. Den Stammbaum, Adressen und Telefonnummern sieht sie oder er nie.`, `Me qasje të veçantë ${callName(f)} sheh fotot, postimet dhe takimet që i ndani me miqtë. Trungun, adresat dhe numrat s'i sheh kurrë.`, `With their own access ${callName(f)} sees photos, posts and gatherings you share with friends. Never the tree, addresses or phone numbers.`))}</p>
+    ${S.isAdmin ? `<div class="kv-acts">${has ? `<button type="button" class="mini-btn" data-act="fra-new">${I.refresh} ${esc(wkL('Neue Einladung', 'Ftesë e re', 'New invitation'))}</button><button type="button" class="mini-btn danger" data-act="fra-rm">${I.trash} ${esc(wkL('Zugang entfernen', 'Hiqe qasjen', 'Remove access'))}</button>` : `<button type="button" class="mini-btn" data-act="fra-inv">${I.mail} ${esc(wkL('Zugang einladen', 'Fto me qasje', 'Invite with access'))}</button>`}</div>` : ''}</div>`;
+}
+function onFrAccessClick(b, id, redraw) {
+  const a = b.dataset.act; if (!a || !/^fra-/.test(a)) return false;
+  const f = S.friends.get(id); if (!f || !S.isAdmin) return true;
+  if (a === 'fra-inv' || a === 'fra-new') act(async () => { await frInvite(f, a === 'fra-new'); redraw(); });
+  if (a === 'fra-rm') act(async () => { if (await frRemoveAccess(f)) redraw(); });
+  return true;
+}
+function frNeedServer() {
+  if (!S.serverV || S.serverV >= FR_SRV) return false;
+  dialog(`<div class="dlg-title">${esc(wkL('Google-Code aktualisieren', 'Përditëso kodin e Google', 'Update the Google code'))}</div><div class="dlg-text">${esc(wkL(`Der Freundes-Zugang braucht den Google-Code Version ${FR_SRV} (jetzt ${S.serverV}). Er sorgt dafür, dass Freunde nur die freigegebenen Einträge bekommen.`, `Qasja e miqve kërkon kodin e Google versionin ${FR_SRV} (tani ${S.serverV}). Ai kujdeset që miqtë të marrin veç hyrjet e ndara.`, `Friend access needs Google code version ${FR_SRV} (now ${S.serverV}). It makes sure friends only receive the shared entries.`))}</div><div class="dlg-text">${esc(wkL('Anleitung: github.com/Cokakula/familienstammbaum-app → google/Code.gs (Raw) kopieren → script.google.com → Code.gs ersetzen → Speichern → Bereitstellen → Bereitstellungen verwalten → Neue Version.', 'Udhëzimi: github.com/Cokakula/familienstammbaum-app → google/Code.gs (Raw) kopjo → script.google.com → zëvendëso Code.gs → Ruaj → Vendos → Menaxho vendosjet → Version i ri.', 'Steps: github.com/Cokakula/familienstammbaum-app → copy google/Code.gs (Raw) → script.google.com → replace Code.gs → Save → Deploy → Manage deployments → New version.'))}</div><div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">OK</button></div>`);
+  return true;
+}
+async function frInvite(f, replace) {
+  if (frNeedServer()) return;
+  if (!f.firstName && !f.lastName) return;
+  const fk = await frKeyGet(true);
+  const secret = FSC.b64u(FSC.rnd(32));
+  const oldCred = replace ? (f.linkedBy || [])[0] : null;
+  const c = await FSC.makeCred(secret, fk, oldCred || undefined);
+  c.m = await FSC.encMeta(c.id, { name: fullName(f), me: { [f.treeId]: f.id }, fr: 1 });
+  await api('apiAddCred', Object.assign(credOut(c), { r: 'friend', s: 'inv' }));
+  /* Gleich verknüpfen: Die Einladung zählt schon (öffentlicher Schlüssel kommt nach dem Einlösen) */
+  put('friends', Object.assign({}, G.friends.get(f.id), { linkedBy: [c.id], linkPubs: {} })); changed();
+  const link = secretLink('i', secret);
+  const t = G.trees.get(f.treeId), tn = (t && t.name) || 'Familienstammbaum';
+  const text = wkL(`Hallo ${callName(f)}! Die Familie ${tn} teilt Fotos und Neuigkeiten mit dir, verschlüsselt. Öffne den Link auf deinem Handy (er funktioniert nur einmal):\n${link}`, `Përshëndetje ${callName(f)}! Familja ${tn} ndan me ty foto dhe të reja, të koduara. Hape lidhjen në telefon (funksionon veç një herë):\n${link}`, `Hi ${callName(f)}! The ${tn} family is sharing photos and news with you, encrypted. Open the link on your phone (it only works once):\n${link}`);
+  await dialog(`<div class="dlg-title">${esc(wkL(`Einladung für ${callName(f)}`, `Ftesa për ${callName(f)}`, `Invitation for ${callName(f)}`))}</div>
+    <div class="dlg-text">${esc(wkL('Der Link funktioniert nur einmal und nur auf dem Gerät, auf dem er geöffnet wird. Freunde sehen nur, was ihr für Freunde freigebt.', 'Lidhja funksionon veç një herë dhe veç në pajisjen ku hapet. Miqtë shohin veç atë që ua ndani.', 'The link only works once and only on the device where it\'s opened. Friends only see what you share with friends.'))}</div>
+    <div class="qr-box" data-frqr></div>
+    <div class="dlg-btns"><a class="btn" href="${esc(waLink(text))}" target="_blank" rel="noopener">WhatsApp</a><button type="button" class="btn" data-v="copy">${esc(wkL('Kopieren', 'Kopjo', 'Copy'))}</button><button type="button" class="btn primary" data-v="__cancel">${esc(wkL('Fertig', 'Gati', 'Done'))}</button></div>`,
+  { onOpen: el => { try { const q = el.querySelector('[data-frqr]'); if (q) q.innerHTML = QR.svg(link, { border: 2, color: '#16201B' }); } catch (e) {} }, map: (v) => { if (v === 'copy') { copyText(text); return undefined; } return v; } });
+}
+async function frRemoveAccess(f) {
+  const ok = await confirmDialog({ title: wkL(`Zugang von ${callName(f)} entfernen?`, `Me ia hequr qasjen ${callName(f)}?`, `Remove ${callName(f)}'s access?`), text: wkL('Das Gerät bekommt danach nichts mehr. Die freigegebenen Einträge werden ohne diese Person neu verschlüsselt.', 'Pajisja nuk merr më asgjë. Hyrjet e ndara kodohen sërish pa këtë person.', 'The device won\'t receive anything after that. Shared entries are re-encrypted without this person.'), ok: wkL('Entfernen', 'Hiqe', 'Remove'), danger: true });
+  if (!ok) return false;
+  await frAccessGone(f);
+  toast(wkL(`${callName(f)} hat keinen Zugang mehr`, `${callName(f)} s'ka më qasje`, `${callName(f)} no longer has access`));
+  return true;
+}
+/* Zugang beim Server löschen (ohne neuen Familienschlüssel: Freunde hatten ihn nie) und Spiegel neu verpacken */
+async function frAccessGone(f) {
+  const creds = [...(f.linkedBy || [])];
+  for (const c of creds) { try { await api('apiDelCred', c); } catch (e) { console.warn(e); } }
+  const cur = G.friends.get(f.id);
+  if (cur && creds.length) { const n = Object.assign({}, cur); delete n.linkedBy; delete n.linkPubs; put('friends', n); changed(); }
+  await flush(); await frSync();
+}
+/* Admin: Freundes-Zugänge mit den Einträgen verknüpfen (öffentliche Schlüssel nach dem Einlösen) */
+function frMarkLinks(creds) {
+  const map = new Map(), pubs = {};
+  for (const c of creds || []) {
+    if (c.r !== 'friend') continue;
+    const me = (c.meta && c.meta.me) || {};
+    Object.values(me).forEach(fid => { if (G.friends.has(fid)) { if (!map.has(fid)) map.set(fid, []); map.get(fid).push(c.id); if (c.s === 'dev' && c.pub) pubs[c.id] = c.pub; } });
+  }
+  const ser = o => JSON.stringify(Object.keys(o || {}).sort().map(k => [k, o[k]]));
+  let n = 0;
+  quietPut = true;
+  try {
+    for (const f of [...G.friends.values()]) {
+      const want = [...new Set(map.get(f.id) || [])].sort(), have = [...(f.linkedBy || [])].sort();
+      const lp = {}; want.forEach(c => { if (pubs[c]) lp[c] = pubs[c]; });
+      if (want.join() !== have.join() || ser(lp) !== ser(f.linkPubs)) {
+        const x = { ...f }; if (want.length) x.linkedBy = want; else delete x.linkedBy; if (Object.keys(lp).length) x.linkPubs = lp; else delete x.linkPubs;
+        put('friends', x); n++;
+      }
+    }
+  } finally { quietPut = false; }
+  if (n) frSyncSoon(1500);
+}
+function frCredRows(all) {
+  const fr = (all || []).filter(c => c.r === 'friend');
+  if (!fr.length) return '';
+  return `<h3 class="section-h">${esc(wkL('Freunde mit Zugang', 'Miq me qasje', 'Friends with access'))}</h3><div class="card list">${fr.map(c => {
+    const f = Object.values((c.meta && c.meta.me) || {}).map(id => G.friends.get(id)).find(Boolean);
+    return `<button type="button" class="row" data-frcred="${esc(c.id)}">${f ? avatar(f, 44) : `<span class="av" style="--size:44px">${ICN_FR}</span>`}<span class="meta"><span class="t" translate="no">${esc((f && fullName(f)) || c.name || wkL('Freund/in', 'Mik', 'Friend'))}</span><span class="s">${esc(c.s === 'inv' ? wkL('Einladung noch nicht geöffnet', 'Ftesa ende e pahapur', 'Invitation not opened yet') : wkL(`Sieht nur Freigegebenes${c.l ? ' · zuletzt ' + fmtSeen(c.l) : ''}`, `Sheh veç të ndarat${c.l ? ' · herën e fundit ' + fmtSeen(c.l) : ''}`, `Only sees shared items${c.l ? ' · last ' + fmtSeen(c.l) : ''}`))}</span></span>${I.chevR}</button>`;
+  }).join('')}</div>`;
+}
+async function frCredClick(c) {
+  const f = Object.values((c.meta && c.meta.me) || {}).map(id => G.friends.get(id)).find(Boolean);
+  if (f) { if (f.treeId !== S.treeId) switchTree(f.treeId); return openFriend(f.id); }
+  if (await confirmDialog({ title: wkL('Zugang entfernen?', 'Me hequr qasjen?', 'Remove access?'), text: wkL('Dieser Freundes-Zugang gehört zu keinem Eintrag mehr.', 'Kjo qasje nuk i përket më asnjë hyrjeje.', 'This friend access no longer belongs to an entry.'), ok: wkL('Entfernen', 'Hiqe', 'Remove'), danger: true })) { await api('apiDelCred', c.id); await frSync(); return true; }
+}
+
+/* ---------- Ansicht für Freunde (nur Freigegebenes, keine Menüs) ---------- */
+async function frFriendLoad(d, sess) {
+  const fk = await FSC.openCred(sess.secret, d.cred);
+  S.priv = await FSC.privOf(sess.secret, d.cred.pk).catch(() => null); S.myPub = d.cred.pub || '';
+  S.me = { id: d.me.id, role: 'friend', name: '', meta: {} };
+  S.role = 'friend'; S.canWrite = false; S.isAdmin = false; S.friendMode = true;
+  const items = [];
+  for (const [id, x] of d.e || []) {
+    if (!frIsRow(x)) continue;
+    const outer = await frOpenMirror(id, x, fk); const box = outer && outer.pw && outer.pw[d.me.id];
+    if (!box || !S.priv) continue;
+    try {
+      const rk = await FSC.openFrom(S.priv, box, 'fk|' + id);
+      const c = JSON.parse(FSC.TD.decode(await FSC.unseal(await FSC.aesKey(rk), FSC.unb64u(outer.pc), 'fp|' + id)));
+      c.id = id; items.push(c); if (c.ph) noteBlobKeys(c.ph);
+    } catch (e) { /* nicht für dieses Gerät */ }
+  }
+  FRV.items = items;
+  G.trees = new Map(); G.people = new Map(); G.photos = new Map(); S.treeId = null; rebuild();
+  S.denied = false; S.needClaim = false; S.denyMsg = ''; S.loaded = true; S.loadError = null; S.slow = false; lastLoad = Date.now();
+  if (d.v) { S.serverV = d.v; serverV = d.v; }
+  scheduleRender();
+}
+function frTopFriend() {
+  const tn = frvFamily();
+  $('#treeName').textContent = tn ? wkL(`Familie ${tn}`, `Familja ${tn}`, `The ${tn} family`) : wkL('Familienstammbaum', 'Trungu familjar', 'Family tree');
+  $('#treeBtn').disabled = true; $('#menuBtn').hidden = true; $('#addBtn').hidden = true;
+  document.body.classList.add('fr-mode');
+  const ban = $('#banner'); if (ban) ban.hidden = true;
+}
+function frvFamily() { const m = new Map(); FRV.items.forEach(c => { if (c.tn) m.set(c.tn, (m.get(c.tn) || 0) + 1); }); return [...m.entries()].sort((a, b) => b[1] - a[1]).map(x => x[0])[0] || ''; }
+function renderFriendHome() {
+  const it = FRV.items, today = isoOf(new Date());
+  const evs = it.filter(c => c.t === 'event' && c.date >= today).sort((a, b) => (a.date + (a.time || '')).localeCompare(b.date + (b.time || '')));
+  const posts = it.filter(c => c.t === 'post').sort((a, b) => (b.at || 0) - (a.at || 0));
+  const phs = it.filter(c => c.t === 'photo' && c.ph).sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.at || 0) - (a.at || 0));
+  FRV.phs = phs;
+  const fam = frvFamily();
+  const evCard = c => `<div class="card fr-ev"><div class="ev-title" translate="no">${esc(c.title)}</div><div class="ev-when">${I.cal} ${esc([fmtDate(c.date, true), c.time].filter(Boolean).join(' · '))}</div>${c.place ? `<div class="ev-when" translate="no">${I.pin} ${esc(c.place)}</div>` : ''}${c.note ? `<p class="fr-note" translate="no">${esc(c.note)}</p>` : ''}</div>`;
+  const postCard = c => `<article class="card post"><div class="post-h"><span class="av" style="--size:40px">${esc(memberInitials(c.by || fam))}</span><div class="post-w"><b translate="no">${esc(c.by || fam)}</b><small>${esc(fmtWhen(c.at))}</small></div></div>${c.text ? `<div class="post-text st-text" translate="no">${esc(c.text)}</div>` : ''}${c.ph ? `<button type="button" class="post-img" data-frvp="${esc(c.id)}">${imgTag(c.ph.full || c.ph.thumb, { big: true })}</button>` : ''}</article>`;
+  const html = `<div class="view fr-home">
+    <div class="fr-hello"><div class="fr-empty-ic">${ICN_FR}</div><h1>${esc(wkL('Willkommen!', 'Mirë se erdhe!', 'Welcome!'))}</h1><p>${esc(fam ? wkL(`Das teilt die Familie ${fam} mit dir.`, `Këtë e ndan familja ${fam} me ty.`, `This is what the ${fam} family shares with you.`) : wkL('Hier siehst du, was die Familie mit dir teilt.', 'Këtu sheh çka ndan familja me ty.', 'Here you see what the family shares with you.'))}</p></div>
+    ${evs.length ? `<h2 class="section-h">${esc(wkL('Treffen', 'Takimet', 'Gatherings'))}</h2>${evs.map(evCard).join('')}` : ''}
+    ${phs.length ? `<h2 class="section-h">${esc(wkL('Fotos', 'Fotot', 'Photos'))} · ${phs.length}</h2><div class="grid">${phs.map((c, i) => `<button type="button" data-frvi="${i}">${imgTag(c.ph.thumb)}</button>`).join('')}</div>` : ''}
+    ${posts.length ? `<h2 class="section-h">${esc(wkL('Neuigkeiten', 'Të rejat', 'News'))}</h2>${posts.map(postCard).join('')}` : ''}
+    ${!it.length ? `<p class="empty-note">${esc(wkL('Noch nichts geteilt. Sobald die Familie etwas für dich freigibt, siehst du es hier.', 'Ende asgjë e ndarë. Sapo familja të ndajë diçka me ty, e sheh këtu.', 'Nothing shared yet. As soon as the family shares something with you, you\'ll see it here.'))}</p>` : ''}
+    <p class="hint">${I.lock} ${esc(wkL('Ende-zu-Ende-verschlüsselt. Du siehst nur, was die Familie für dich freigegeben hat.', 'E koduar skaj më skaj. Sheh veç atë që familja e ka ndarë me ty.', 'End-to-end encrypted. You only see what the family has shared with you.'))}</p>
+    <div class="fr-foot"><button type="button" class="btn" data-act="fr-reload">${I.refresh} ${esc(wkL('Neu laden', 'Ringarko', 'Reload'))}</button></div>
+    ${langSwitch('act')}
+  </div>`;
+  const main = $('#main');
+  if (main.dataset.v === 'frhome' && main.dataset.h === String(it.length) + uiLang()) return;
+  setMain('frhome', html); main.dataset.h = String(it.length) + uiLang();
+  if (!main.dataset.frb) {
+    main.dataset.frb = '1';
+    main.addEventListener('click', e => {
+      if (!S.friendMode) return;
+      const b = e.target.closest('[data-frvi],[data-frvp],[data-act="fr-reload"]'); if (!b) return;
+      e.stopPropagation();
+      if (b.dataset.act === 'fr-reload') return load(false);
+      const list = FRV.phs || [];
+      const cap = i => { const c = list[i]; return c ? [c.cap, c.date ? fmtDate(c.date, true) : '', (c.who || []).join(', ')].filter(Boolean).join(' · ') : ''; };
+      if (b.dataset.frvi !== undefined) return trPhotoView(list.map(c => c.ph), +b.dataset.frvi, cap);
+      if (b.dataset.frvp) { const c = FRV.items.find(x => x.id === b.dataset.frvp); if (c && c.ph) trPhotoView([c.ph], 0, c.text ? String(c.text).slice(0, 120) : ''); }
+    }, true);
+  }
+  hydrateSoon();
 }
 
 /* ---------- 59 · Suche verzeiht Tippfehler und andere Schreibweisen ----------
@@ -15467,7 +16146,7 @@ const MENU_GROUPS = [
   { k: 'neu', n: ['Neu und Pinnwand', 'Të reja dhe muri', 'News and board'], s: ['Was ist neu, Beiträge, Rückblick', 'Çka ka të re, postime, retrospektivë', 'What\'s new, posts, review'], ic: () => I.spark,
     items: ['news', 'pin', 'otd', 'chron', 'year', 'appnews'] },
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
-    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
+    items: ['askq', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
     items: ['ask', 'mg', 'faces', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
@@ -15483,7 +16162,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -18154,7 +18833,8 @@ function postCard(po) {
   return `<article class="card post" id="post-${esc(po.id)}">
     <div class="post-h">${who ? `<button type="button" class="post-av" data-open="${esc(who.id)}">${avatar(who, 42)}</button>` : `<span class="av" style="--size:42px">${esc(memberInitials(name))}</span>`}
       <div class="post-w"><b translate="no">${esc(name)}</b><small>${esc(fmtWhen(po.createdAt))}${po.editedAt ? ' · ' + esc(T('bearbeitet')) : ''}</small></div>
-      ${canEdit ? `<button type="button" class="icon-btn sm" data-pin-edit="${esc(po.id)}" aria-label="Bearbeiten">${I.edit}</button>` : ''}</div>
+      ${canEdit ? `<button type="button" class="icon-btn sm${po.fr ? ' fr-on' : ''}" data-pin-fr="${esc(po.id)}" aria-label="${esc(wkL('Mit Freunden teilen', 'Ndaje me miqtë', 'Share with friends'))}">${ICN_FR}</button><button type="button" class="icon-btn sm" data-pin-edit="${esc(po.id)}" aria-label="Bearbeiten">${I.edit}</button>` : ''}</div>
+    ${po.fr && S.canWrite ? `<div class="fr-sh">${frShareBadge(po)}</div>` : ''}
     ${po.text ? `<div class="post-text st-text">${esc(po.text)}</div>` : ''}
     ${po.photo ? `<button type="button" class="post-img" data-pin-photo="${esc(po.id)}" aria-label="Foto gross ansehen">${imgTag(po.photo.full || po.photo.thumb, { big: true })}</button>` : ''}
     ${reactBar(po.id)}
@@ -18175,7 +18855,7 @@ function renderPinView(main) {
     main._pinBound = true;
     main.addEventListener('click', e => {
       if (S.view !== 'pinnwand' || simpleOn()) return;
-      const b = e.target.closest('[data-heart],[data-comments],[data-pin-edit],[data-pin-photo],[data-act="pin-new"],[data-pinmode],[data-pnn],[data-act="pin-more"]'); if (!b || !main.contains(b)) return;
+      const b = e.target.closest('[data-heart],[data-comments],[data-pin-edit],[data-pin-fr],[data-pin-photo],[data-act="pin-new"],[data-pinmode],[data-pnn],[data-act="pin-more"]'); if (!b || !main.contains(b)) return;
       e.stopPropagation();
       if (b.dataset.pinmode) { LS.set('pinMode', b.dataset.pinmode); S.pinLimit = 40; return renderMain(); }
       if (b.dataset.pnn) return act(() => pinNewsOpen(+b.dataset.pnn));
@@ -18183,6 +18863,7 @@ function renderPinView(main) {
       if (b.dataset.heart) return act(async () => { await toggleHeart(b.dataset.heart); renderMain(); });
       if (b.dataset.comments) return openComments(b.dataset.comments);
       if (b.dataset.pinEdit) return act(() => postForm({ id: b.dataset.pinEdit }));
+      if (b.dataset.pinFr) return act(() => frShareDialog('posts', b.dataset.pinFr));
       if (b.dataset.pinPhoto) return openPostPhoto(b.dataset.pinPhoto);
       if (b.dataset.act === 'pin-new') return act(() => postForm({}));
     }, true);
@@ -21512,7 +22193,7 @@ function secondAdminHint(list) {
   return `<div class="tip-card">${I.shield}<div><b>Nur du bist Admin</b><p>Bestimme eine zweite Person als Admin, zum Beispiel ein Geschwister. Falls dein Handy verloren geht, kann sie neue Einladungen erstellen und Sicherungen machen.</p><button type="button" class="mini-btn primary" data-act="second-admin">${I.people} Zweiten Admin bestimmen</button></div></div>`;
 }
 async function pickSecondAdmin(list) {
-  const cands = list.filter(c => c.s === 'dev' && c.r !== 'admin' && c.id !== (S.me && S.me.id));
+  const cands = list.filter(c => c.s === 'dev' && c.r !== 'admin' && c.r !== 'friend' && c.id !== (S.me && S.me.id));
   if (!cands.length) { toast('Lade zuerst jemanden ein. Sobald die Einladung angenommen ist, kannst du die Person zum Admin machen.'); return false; }
   const id = await actionSheet('Wer soll auch Admin sein?', cands.map(c => ({ value: c.id, label: c.name || 'Ohne Namen', sub: ROLE_DE[c.r], icon: I.userc })));
   if (!id) return false;
@@ -21883,9 +22564,9 @@ function trPhotoView(phs, i, cap) {
   const draw = () => {
     const ph = phs[idx], tu = IMG.get(ph.thumb);
     L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><span class="count">${idx + 1} / ${phs.length}</span><span style="width:48px"></span></div>
-      <div class="lb-stage" data-thumb="${esc(ph.thumb)}"${tu ? ` style="background-image:url('${tu}')"` : ''}>${imgTag(ph.full, { big: true, alt: cap || '', lazy: false })}
+      <div class="lb-stage" data-thumb="${esc(ph.thumb)}"${tu ? ` style="background-image:url('${tu}')"` : ''}>${imgTag(ph.full, { big: true, alt: typeof cap === 'function' ? '' : cap || '', lazy: false })}
         ${phs.length > 1 ? `<button type="button" class="lb-nav prev" data-act="prev" aria-label="${esc(wkL('Vorheriges Foto', 'Foto e mëparshme', 'Previous photo'))}">${I.back}</button><button type="button" class="lb-nav next" data-act="next" aria-label="${esc(wkL('Nächstes Foto', 'Foto tjetër', 'Next photo'))}">${I.chevR}</button>` : ''}</div>
-      ${cap ? `<div class="lb-info"><div class="lb-cap" translate="no">${esc(cap)}</div></div>` : ''}`;
+      ${(() => { const c = typeof cap === 'function' ? cap(idx) : cap; return c ? `<div class="lb-info"><div class="lb-cap" translate="no">${esc(c)}</div></div>` : ''; })()}`;
     hydrateSoon();
   };
   L.el.addEventListener('click', e => {
@@ -22413,7 +23094,7 @@ function upqBatchCheck() {
     if (b.items.some(x => x.st === 'wait' || x.st === 'run' || x.st === 'net')) return true;
     const ok = b.items.filter(x => x.st === 'ok');
     const pids = b.items[0] ? b.items[0].personIds : [];
-    if (ok.length && pids.length === 1) { const p = G.people.get(pids[0]); if (p && !p.avatarPhotoId) upd(p.id, { avatarPhotoId: ok[0].id }); }
+    if (ok.length && pids.length === 1) { const p = G.people.get(pids[0]) || G.friends.get(pids[0]); if (p && !p.avatarPhotoId) upd(p.id, { avatarPhotoId: ok[0].id }); }
     /* 83 · danach fragen, wer drauf ist (nicht beim einzelnen Profilbild) */
     if (ok.length && S.canWrite && !simpleOn() && !(pids.length === 1 && ok.length === 1)) {
       const w = UPQ.whoOn || { ids: [], pids: [] };
@@ -23090,7 +23771,7 @@ function openWelt() {
 function whoOnSuggest(ids, pre) {
   const phs = ids.map(id => G.photos.get(id)).filter(Boolean);
   const score = new Map();
-  const add = (pid, w) => { if (!pid || !S.people.has(pid) || pre.includes(pid) || isDead(P(pid))) return; score.set(pid, (score.get(pid) || 0) + w); };
+  const add = (pid, w) => { if (!pid || !isPerson(pid) || pre.includes(pid) || isDead(P(pid))) return; score.set(pid, (score.get(pid) || 0) + w); };
   const days = new Set(phs.map(p => String(p.date || '').slice(0, 10)).filter(d => d.length === 10));
   const albums = new Set(phs.map(p => p.album).filter(Boolean));
   S.photos.forEach(ph => {
@@ -23115,7 +23796,7 @@ function whoOnApply(ids, pids) {
   let n = 0;
   ids.forEach(id => {
     const ph = G.photos.get(id); if (!ph) return;
-    const cur = (ph.personIds || []).filter(x => S.people.has(x)), add = pids.filter(p => !cur.includes(p));
+    const cur = (ph.personIds || []).filter(x => isPerson(x)), add = pids.filter(p => !cur.includes(p));
     if (!add.length) return;
     const pAt = Object.assign({}, ph.pAt || {}); add.forEach(p => { pAt[p] = [now, cred, nm]; });
     put('photos', Object.assign({}, ph, { personIds: [...cur, ...add], pAt })); n++;
@@ -23132,7 +23813,7 @@ async function whoOnSheet() {
   const w = UPQ.whoOn; if (!w) return;
   const ids = w.ids.filter(id => G.photos.has(id));
   if (!ids.length || !S.canWrite) { UPQ.whoOn = null; return; }
-  const pre = (w.pids || []).filter(id => S.people.has(id));
+  const pre = (w.pids || []).filter(id => isPerson(id));
   const sel = new Set(), sugg = whoOnSuggest(ids, pre), n = ids.length;
   /* 246: Gesichter erkennen (wenn eingeschaltet) */
   let fr = null, frBusy = typeof faceOn === 'function' && faceOn() && S.canWrite;
@@ -23158,7 +23839,7 @@ async function whoOnSheet() {
     const b = e.target.closest('[data-act],[data-wpid],[data-wadd]'); if (!b) return;
     if (b.dataset.wpid) { const id = b.dataset.wpid; if (sel.has(id)) sel.delete(id); else sel.add(id); return draw(); }
     if (b.hasAttribute('data-wadd')) return act(async () => {
-      const id = await pickPerson({ title: wkL('Wer ist drauf?', 'Kush është në foto?', 'Who\'s in them?'), exclude: new Set(pre) });
+      const id = await pickPerson({ title: wkL('Wer ist drauf?', 'Kush është në foto?', 'Who\'s in them?'), exclude: new Set(pre), friends: true });
       if (!id) return; if (!sugg.includes(id)) sugg.unshift(id); sel.add(id); draw();
     });
     if (b.dataset.act === 'close' || b.dataset.act === 'later') { done(); return closeLayer(L); }
@@ -23311,7 +23992,7 @@ function zipSeen(l) { const t = l ? Date.parse(String(l).replace(' ', 'T')) : Na
 function zipWaiting(creds) {
   const now = Date.now(), out = [];
   for (const c of creds || []) {
-    if (c.s !== 'dev') continue;
+    if (c.s !== 'dev' || c.r === 'friend') continue;
     const self = S.me && c.id === S.me.id;
     const seen = self ? now : zipSeen(c.l); if (!seen || now - seen > 45 * 864e5) continue;
     const m = self ? Object.assign({}, c.meta || {}, { zc: zipCap(), apk: zipApk() }) : (c.meta || {});
@@ -23551,8 +24232,8 @@ const ART = `<svg class="art" viewBox="0 0 260 170" aria-hidden="true">
 </svg>`;
 
 /* ---------- Zustand ---------- */
-const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'chores', 'sfplans', 'pfields', 'parcels', 'dna', 'treasures', 'clips'];
-const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), chores: new Map(), sfplans: new Map(), pfields: new Map(), parcels: new Map(), dna: new Map(), treasures: new Map(), clips: new Map(), links: {} };
+const KINDS = ['trees', 'people', 'photos', 'stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'chores', 'sfplans', 'pfields', 'parcels', 'dna', 'treasures', 'clips', 'friends', 'fkeys'];
+const G = { trees: new Map(), people: new Map(), photos: new Map(), stories: new Map(), docs: new Map(), comments: new Map(), hearts: new Map(), hist: new Map(), events: new Map(), rsvp: new Map(), recipes: new Map(), calls: new Map(), gifts: new Map(), wichtel: new Map(), words: new Map(), candles: new Map(), posts: new Map(), miles: new Map(), greets: new Map(), health: new Map(), flinks: new Map(), chores: new Map(), sfplans: new Map(), pfields: new Map(), parcels: new Map(), dna: new Map(), treasures: new Map(), clips: new Map(), friends: new Map(), fkeys: new Map(), links: {} };
 const TRASH = new Map();   /* gelöschte Einträge (30 Tage wiederherstellbar): id -> { kind, o } */
 const TRASH_DAYS = 30;
 const S = {
@@ -23606,7 +24287,7 @@ const LS = {
   get(k) { try { return localStorage.getItem('stammbaum.' + k); } catch (e) { return null; } },
   set(k, v) { try { localStorage.setItem('stammbaum.' + k, v); } catch (e) {} },
 };
-const P = id => (id ? S.people.get(id) : undefined);
+const P = id => (id ? S.people.get(id) || (S.friends && S.friends.get(id)) : undefined);
 const gw = (p, m, w, n) => (p && p.gender === 'm') ? m : (p && p.gender === 'w') ? w : n;
 
 function fullName(p) { if (!p) return 'Unbekannt'; return [p.firstName, p.lastName].filter(Boolean).join(' ') || 'Ohne Namen'; }
@@ -24294,8 +24975,8 @@ function saveSession(x) { LS.set('sess', JSON.stringify(Object.assign({ exec: EX
 function clearSession() { try { localStorage.removeItem('stammbaum.sess'); } catch (e) {} S.auth = ''; try { NATIVE && NATIVE.clearSession && NATIVE.clearSession(); } catch (e) {} idb.clear(); }
 
 /* Änderungen werden sofort angezeigt und kurz danach verschlüsselt an Google geschickt */
-const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z', chores: 'q', sfplans: 'u', pfields: 'n', parcels: 'j', dna: 'i', treasures: 'T', clips: 'V' };
-const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks', q: 'chores', u: 'sfplans', n: 'pfields', j: 'parcels', i: 'dna', T: 'treasures', V: 'clips' };
+const KIND_CODE = { trees: 't', people: 'p', photos: 'f', stories: 's', docs: 'd', comments: 'c', hearts: 'h', hist: 'v', events: 'e', rsvp: 'r', recipes: 'k', calls: 'a', gifts: 'g', wichtel: 'w', words: 'o', candles: 'l', posts: 'b', miles: 'm', greets: 'x', health: 'y', flinks: 'z', chores: 'q', sfplans: 'u', pfields: 'n', parcels: 'j', dna: 'i', treasures: 'T', clips: 'V', friends: 'F', fkeys: 'K' };
+const CODE_KIND = { t: 'trees', p: 'people', f: 'photos', s: 'stories', d: 'docs', c: 'comments', h: 'hearts', v: 'hist', e: 'events', r: 'rsvp', k: 'recipes', a: 'calls', g: 'gifts', w: 'wichtel', o: 'words', l: 'candles', b: 'posts', m: 'miles', x: 'greets', y: 'health', z: 'flinks', q: 'chores', u: 'sfplans', n: 'pfields', j: 'parcels', i: 'dna', T: 'treasures', V: 'clips' , F: 'friends', K: 'fkeys' };
 const Q = { put: new Map(), del: new Set(), blobs: new Set() };
 function hasPending() { return Q.put.size > 0 || Q.del.size > 0 || Q.blobs.size > 0; }
 function myName() { return (S.me && (S.me.name || (myPersonId() && callName(P(myPersonId()))))) || ''; }
@@ -24330,12 +25011,12 @@ function rebuild() {
   S.trees = G.trees;
   S.people = new Map([...G.people].filter(([, p]) => p.treeId === tid));
   S.photos = new Map([...G.photos].filter(([, p]) => p.treeId === tid));
-  for (const k of ['stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'sfplans', 'pfields', 'parcels', 'dna', 'treasures', 'clips']) S[k] = new Map([...G[k]].filter(([, p]) => p.treeId === tid));
+  for (const k of ['stories', 'docs', 'comments', 'hearts', 'hist', 'events', 'rsvp', 'recipes', 'calls', 'gifts', 'wichtel', 'words', 'candles', 'posts', 'miles', 'greets', 'health', 'flinks', 'sfplans', 'pfields', 'parcels', 'dna', 'treasures', 'clips', 'friends']) S[k] = new Map([...G[k]].filter(([, p]) => p.treeId === tid));
   if (typeof pvOverlay === 'function') pvOverlay();
   markSeen();
 }
-function changed() { rebuild(); scheduleRender(); flushSoon(); flSoon(); }
-async function upd(id, patch) { const c = G.people.get(id); if (!c) return; put('people', { ...c, ...patch, updatedAt: Date.now() }); changed(); }
+function changed() { rebuild(); scheduleRender(); flushSoon(); flSoon(); frSyncSoon(); }
+async function upd(id, patch) { const c = G.people.get(id); if (!c) { const fr = G.friends.get(id); if (fr) { put('friends', { ...fr, ...patch }); changed(); } return; } put('people', { ...c, ...patch, updatedAt: Date.now() }); changed(); }
 async function updPhoto(id, patch) { const c = G.photos.get(id); if (!c) return; put('photos', { ...c, ...patch }); changed(); }
 async function updTree(patch, id = S.treeId) { const c = G.trees.get(id); if (!c) return; put('trees', { ...c, ...patch }); changed(); }
 
@@ -24557,7 +25238,7 @@ function geoMaps(g) { return 'https://www.google.com/maps/search/?api=1&query=' 
 function marriageOf(p, q) { const m = p && p.marriages && p.marriages[q]; return m && (m.date || m.place) ? m : null; }
 function fmtWhen(ts) { if (!ts) return ''; const d = new Date(ts); const iso = isoOf(d); const today = isoOf(new Date()); const y = isoOf(new Date(Date.now() - 864e5)); const hm = `${pad(d.getHours())}:${pad(d.getMinutes())}`; const sq = uiLang() === 'sq', en = isEn(); return iso === today ? `${sq ? 'sot' : en ? 'today' : 'heute'} ${hm}` : iso === y ? `${sq ? 'dje' : en ? 'yesterday' : 'gestern'} ${hm}` : fmtDate(iso, true); }
 function jobLine(p) { return [p.job, p.employer].filter(Boolean).join(' · '); }
-function pickPerson({ title = 'Person wählen', exclude = new Set(), multi = false, selected = [] } = {}) {
+function pickPerson({ title = 'Person wählen', exclude = new Set(), multi = false, selected = [], friends = false } = {}) {
   return new Promise(resolve => {
     const L = mkLayer('layer', 'picker');
     const sel = new Set(selected);
@@ -24569,7 +25250,10 @@ function pickPerson({ title = 'Person wählen', exclude = new Set(), multi = fal
     const draw = () => {
       const q = norm(input.value);
       const ppl = q ? fzFilter(sortedPeople().filter(p => !exclude.has(p.id)), q, p => norm(searchText(p)).includes(q)) : sortedPeople().filter(p => !exclude.has(p.id));
-      list.innerHTML = ppl.length ? ppl.map(p => `<button type="button" class="row" data-pick="${p.id}"${multi ? ` role="checkbox" aria-checked="${sel.has(p.id)}"` : ''}>${avatar(p, 44)}<span class="meta"><span class="t">${esc(fullName(p))}</span><span class="s">${esc([relLine(relation(homeId(), p.id)), lifeShort(p)].filter(Boolean).join(' · '))}</span></span>${multi ? `<span class="tick${sel.has(p.id) ? ' on' : ''}">${I.check}</span>` : ''}</button>`).join('')
+      /* 254 · Freunde (nicht im Stammbaum) für Fotos und Markierungen */
+      const frs = friends ? (q ? fzFilter(frList().filter(f => !exclude.has(f.id)), q, f => norm(frSearchText(f)).includes(q)) : frList().filter(f => !exclude.has(f.id))) : [];
+      const frRows = frs.length ? `<div class="pick-sec">${ICN_FR}<span>${esc(wkL('Freunde', 'Shokët', 'Friends'))}</span></div>` + frs.map(f => `<button type="button" class="row" data-pick="${f.id}"${multi ? ` role="checkbox" aria-checked="${sel.has(f.id)}"` : ''}>${avatar(f, 44)}<span class="meta"><span class="t">${esc(fullName(f))}</span><span class="s">${esc(frOfLine(f))}</span></span>${multi ? `<span class="tick${sel.has(f.id) ? ' on' : ''}">${I.check}</span>` : ''}</button>`).join('') : '';
+      list.innerHTML = (ppl.length || frRows) ? ppl.map(p => `<button type="button" class="row" data-pick="${p.id}"${multi ? ` role="checkbox" aria-checked="${sel.has(p.id)}"` : ''}>${avatar(p, 44)}<span class="meta"><span class="t">${esc(fullName(p))}</span><span class="s">${esc([relLine(relation(homeId(), p.id)), lifeShort(p)].filter(Boolean).join(' · '))}</span></span>${multi ? `<span class="tick${sel.has(p.id) ? ' on' : ''}">${I.check}</span>` : ''}</button>`).join('') + frRows
         : '<div class="row"><span class="muted">Keine passende Person gefunden.</span></div>';
     };
     input.addEventListener('input', draw);
@@ -24614,6 +25298,7 @@ function render() {
   layers.forEach(L => { if (L.live && L.render) L.render(); });
 }
 function renderTop() {
+  if (S.friendMode) return frTopFriend();
   const t = curTree();
   try { applyMood(); } catch (e) {}
   $('#treeName').textContent = t ? (t.name || 'Stammbaum') : 'Familienstammbaum';
@@ -24647,6 +25332,7 @@ function setMain(key, html, noScroll) {
 }
 function renderMain() {
   const main = $('#main');
+  if (S.friendMode && S.loaded) return renderFriendHome();
   if (S.busy) { if (main.dataset.v === 'busy' && main.dataset.t === S.busy) return; setMain('busy', `<div class="state">${treeLoader()}<p style="margin-top:16px">${esc(S.busy)}</p></div>`); main.dataset.t = S.busy; return; }
   if (S.needClaim) {
     if (main.dataset.v === 'claim') return;
@@ -24704,7 +25390,7 @@ function onMainClick(e) {
   if (t.dataset.open) return openPerson(t.dataset.open);
   if (t.dataset.photo !== undefined) return openLightbox(filteredPhotos().map(p => p.id), +t.dataset.photo);
   if (t.dataset.upload !== undefined) return startUpload(t.dataset.upload || null);
-  if (t.dataset.pf) { S.photoFilter = S.photoFilter === t.dataset.pf && t.dataset.pf.startsWith('album:') ? 'all' : t.dataset.pf; return renderMain(); }
+  if (t.dataset.pf) { S.photoFilter = S.photoFilter === t.dataset.pf && (t.dataset.pf.startsWith('album:') || t.dataset.pf === 'friends') ? 'all' : t.dataset.pf; return renderMain(); }
   if (t.dataset.mode) { if (t.dataset.mode !== S.treeMode) treeFlipPrep(); S.treeMode = t.dataset.mode; LS.set('mode', S.treeMode); return renderMain(); }
   if (t.dataset.phsort) { LS.set('phSort', t.dataset.phsort); return renderMain(); }
   if (t.dataset.z) return zoomBtn(t.dataset.z);
@@ -24718,6 +25404,7 @@ function onMainClick(e) {
     case 'feat-next': return appNewsNext(t.dataset.f);
     case 'feat-x': return appNewsDone();
     case 'otd': return openOnThisDay();
+    case 'friends': return openFriends();
     case 'welcome': return openWelcome(false);
     case 'welcome-x': LS.set('welcomeBan.' + S.treeId, '1'); return renderMain();
     case 'round': return openRoundFeasts();
@@ -25130,21 +25817,24 @@ function renderPeopleList() {
     if (b.length) html += `<div class="sec-row"><h2 class="section-h">Nächste Geburtstage</h2><button type="button" class="mini-btn bdn-mini" data-act="bdn" aria-label="Geburtstags-Erinnerungen">${BDN_BELL}</button></div><div class="bday-row">${b.map(x => `<button type="button" class="bday${x.days === 0 ? ' today' : ''}${isRoundAge(x.age) ? ' round' : ''}" data-open="${x.p.id}">${avatar(x.p, 40)}<span class="when">${x.days === 0 ? 'Heute 🎉' : x.days === 1 ? 'Morgen' : `in ${x.days} Tagen`}</span><span class="bn">${esc(fullName(x.p))}</span><span class="bs">${isRoundAge(x.age) ? '🎉 ' : ''}wird ${x.age} · ${esc(x.label)}</span></button>`).join('')}</div>`;
   }
   if (!q) html += memorialsHtml();
+  const frHtml = frListHtml(q);
   const list = q ? fzFilter(all, q, p => norm(searchText(p)).includes(q) || relMatch(home, p, q)) : all;
   html += `<h2 class="section-h">${q ? `${list.length} Treffer${list.similar ? ` · ${wkL(`${list.similar} ähnlich geschrieben`, `${list.similar} të shkruar ngjashëm`, `${list.similar} with similar spelling`)}` : ''}` : `${all.length} ${all.length === 1 ? 'Person' : 'Personen'}`}</h2>`;
-  html += list.length ? `<div class="card list">${list.map(p => q && p.phone ? `<div class="rw">${rowHtml(p, home)}<a class="rw-call" href="tel:${esc(telHref(p.phone))}" data-callp="${esc(p.id)}" target="_blank" rel="noopener" aria-label="Anrufen">${I.phone}</a></div>` : rowHtml(p, home)).join('')}</div>` : '<p class="empty-note">Niemand gefunden.</p>';
+  html += list.length ? `<div class="card list">${list.map(p => q && p.phone ? `<div class="rw">${rowHtml(p, home)}<a class="rw-call" href="tel:${esc(telHref(p.phone))}" data-callp="${esc(p.id)}" target="_blank" rel="noopener" aria-label="Anrufen">${I.phone}</a></div>` : rowHtml(p, home)).join('')}</div>` : frHtml ? '' : '<p class="empty-note">Niemand gefunden.</p>';
+  html += frHtml;
   el.innerHTML = html;
   hstackRestore(el);
   glowPaint(el);
 }
 
 /* ---------- Ansicht: Fotos ---------- */
-function untaggedPhoto(p) { return !(p.personIds || []).some(id => S.people.has(id)); }
+function untaggedPhoto(p) { return !(p.personIds || []).some(isPerson); }
 function albumsOf() { const m = new Map(); S.photos.forEach(ph => { if (ph.album) m.set(ph.album, (m.get(ph.album) || 0) + 1); }); return [...m.entries()].sort((a, b) => a[0].localeCompare(b[0], 'de')); }
 function photosByDate(list) { return [...list].sort((a, b) => (a.date || '9999').localeCompare(b.date || '9999') || (a.createdAt || 0) - (b.createdAt || 0)); }
 function filteredPhotos() {
   const all = sortedPhotos();
   if (S.photoFilter === 'untagged') return all.filter(untaggedPhoto);
+  if (S.photoFilter === 'friends') return phSortYear() ? photosByYearDesc(all.filter(frPhotoHas)) : all.filter(frPhotoHas);
   if (S.photoFilter && S.photoFilter.startsWith('album:')) { const a = S.photoFilter.slice(6); return photosByDate(all.filter(ph => ph.album === a)); }
   return phSortYear() ? photosByYearDesc(all) : all;
 }
@@ -25154,9 +25844,11 @@ function renderPhotosView(main) {
   const untagged = all.filter(untaggedPhoto).length;
   const list = filteredPhotos();
   const albums = albumsOf();
+  const nfr = all.filter(frPhotoHas).length;
   if (S.photoFilter && S.photoFilter.startsWith('album:') && !albums.some(([a]) => 'album:' + a === S.photoFilter)) S.photoFilter = 'all';
+  if (S.photoFilter === 'friends' && !nfr) S.photoFilter = 'all';
   $('#phHead').innerHTML = `<div class="seg" role="group" aria-label="Filter"><button type="button" data-pf="all" aria-pressed="${S.photoFilter === 'all'}">Alle ${all.length}</button><button type="button" data-pf="untagged" aria-pressed="${S.photoFilter === 'untagged'}">Ohne Person ${untagged}</button></div>` +
-    (albums.length ? `<div class="chips-row albums-row">${albums.map(([a, n]) => `<button type="button" class="fchip${S.photoFilter === 'album:' + a ? ' on' : ''}" data-pf="album:${esc(a)}">${I.album} ${esc(a)} · ${n}</button>`).join('')}</div>` : '') +
+    (albums.length || nfr ? `<div class="chips-row albums-row">${nfr ? `<button type="button" class="fchip fr-fchip${S.photoFilter === 'friends' ? ' on' : ''}" data-pf="friends">${ICN_FR} ${esc(wkL('Mit Freunden', 'Me miqtë', 'With friends'))} · ${nfr}</button>` : ''}${albums.map(([a, n]) => `<button type="button" class="fchip${S.photoFilter === 'album:' + a ? ' on' : ''}" data-pf="album:${esc(a)}">${I.album} ${esc(a)} · ${n}</button>`).join('')}</div>` : '') +
     (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>` : '') +
     (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
   $('#phGrid').innerHTML = list.length
@@ -25168,6 +25860,7 @@ function renderPhotosView(main) {
 
 /* ---------- Personenblatt ---------- */
 function openPerson(id) {
+  if (S.friends && S.friends.has(id)) return openFriend(id);
   if (!S.people.has(id)) return;
   glowSeen('p:' + id);
   if (peekTop()) { closeLayer(peekTop()).then(() => openPerson(id)); return; }
@@ -25282,13 +25975,14 @@ function renderPersonSheet(L) {
     ${S.people.size > 1 ? `<button type="button" class="hint-btn soft" data-act="howrel">${I.link}<span>Wie sind wir verwandt?<small>${p.id === ref ? 'Verwandtschaft zu einer anderen Person herausfinden' : `Verbindung zwischen ${esc(callName(p))} und ${hp ? esc(p.id === me ? 'jemand anderem' : me ? 'dir' : callName(hp)) : 'jemand anderem'}`}</small></span></button>` : ''}
     ${viewAsBtn(p)}
     ${giftsSection(p)}
-    <div class="tool-row">${pcChip(p)}${trChip(p)}${kidBookChip(p)}${birthCardChip(p)}${milesChip(p)}${sibsChip(p)}${greetChip(p)}${bvChip(p)}${lkChip(p)}${mgChip(p)}${askChip(p)}${ivChip(p)}${kumbarChip(p)}${eduChip(p)}${filmChip(p)}${hbChip(p)}${growChip(p)}${termsChip(p)}${callChip(p)}<button type="button" class="tool-chip" data-act="fan">${ICN.fan}<span>Vorfahren-Fächer</span></button><button type="button" class="tool-chip" data-act="life">${ICN.life}<span>Lebenslinien</span></button>${isDead(p) && (S.canWrite || p.memorial) ? `<button type="button" class="tool-chip" data-act="memorial">${I.candle}<span>${p.memorial ? 'Gedenkseite' : 'Gedenkseite erstellen'}</span></button>` : ''}</div>
+    <div class="tool-row">${pcChip(p)}${trChip(p)}${kidBookChip(p)}${birthCardChip(p)}${milesChip(p)}${sibsChip(p)}${greetChip(p)}${bvChip(p)}${lkChip(p)}${mgChip(p)}${askChip(p)}${ivChip(p)}${kumbarChip(p)}${frChip(p)}${eduChip(p)}${filmChip(p)}${hbChip(p)}${growChip(p)}${termsChip(p)}${callChip(p)}<button type="button" class="tool-chip" data-act="fan">${ICN.fan}<span>Vorfahren-Fächer</span></button><button type="button" class="tool-chip" data-act="life">${ICN.life}<span>Lebenslinien</span></button>${isDead(p) && (S.canWrite || p.memorial) ? `<button type="button" class="tool-chip" data-act="memorial">${I.candle}<span>${p.memorial ? 'Gedenkseite' : 'Gedenkseite erstellen'}</span></button>` : ''}</div>
     <div class="sec-row" data-psec="photos"><h3 class="section-h">Fotos${photos.length ? ` · ${photos.length}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-scan="${p.id}">${ICN.scan} Papierfoto</button><button type="button" class="mini-btn" data-upload="${p.id}">${I.camera} Hinzufügen</button>` : ''}</div>
     ${photos.length ? `<div class="grid">${photos.map((ph, i) => `<button type="button" data-pphoto="${i}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>` : '<p class="empty-note">Noch keine Fotos zugeordnet.</p>'}
     ${p.notes ? `<h3 class="section-h">Notizen</h3><div class="card notes">${esc(p.notes)}</div>` : ''}
     ${eduSection(p)}
     ${milesSection(p)}
     ${kumbarSection(p)}
+    ${frSection(p)}
     ${dnaSection(p)}
     <span data-psec="stories"></span>${storiesSection(p)}
     ${docsSection(p)}
@@ -25361,6 +26055,7 @@ function onPersonClick(e, L) {
     case 'bv-film': return act(() => openBvFilm(id, t.dataset.bvday));
     case 'ask': return openAsk(id);
     case 'kumbar-add': return act(() => kumbarAdd(id));
+    case 'fr-add': return openFriendForm(null, null, id);
     case 'kumbar-tree': return kumbNetShow(id);
     case 'dna-open': return openDna({ pid: id });
     case 'edu-add': return act(() => eduAdd(id));
@@ -25819,7 +26514,7 @@ function renderLightbox(L) {
   if (ph) glowSeen('f:' + ph.id);
   const ppl = (ph.personIds || []).map(P).filter(Boolean);
   const tu = IMG.get(ph.thumb);
-  const tags = (ph.tags || []).filter(t => S.people.has(t.pid));
+  const tags = (ph.tags || []).filter(t => isPerson(t.pid));
   L.el.innerHTML = `
     <div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="count">${L.index + 1} / ${L.ids.length}</span><span style="width:48px"></span></div>
     <div class="lb-stage${L.tagMode ? ' tagging' : ''}" data-thumb="${esc(ph.thumb)}"${tu ? ` style="background-image:url('${tu}')"` : ''}>${!dataSaver() || L.fullOk === ph.id || IMG.get(ph.full) ? imgTag(ph.full, { big: true, alt: ph.caption || 'Foto', lazy: false }) : `${imgTag(ph.thumb, { alt: ph.caption || 'Foto', lazy: false })}<button type="button" class="lb-full" data-act="fullimg">${I.photos}<span>${wkL('Volle Grösse laden', 'Ngarko madhësinë e plotë', 'Load full size')}</span></button>`}
@@ -25828,6 +26523,7 @@ function renderLightbox(L) {
       ${L.ids.length > 1 ? `<button type="button" class="lb-nav prev" data-act="prev" aria-label="Vorheriges Foto">${I.back}</button><button type="button" class="lb-nav next" data-act="next" aria-label="Nächstes Foto">${I.chevR}</button>` : ''}</div>
     <div class="lb-info">
       ${ph.caption ? `<div class="lb-cap">${esc(ph.caption)}</div>` : ''}
+      ${ph.fr && S.canWrite ? `<div class="lb-fr">${frShareBadge(ph)}</div>` : ''}
       ${ph.date || ph.album ? `<div class="lb-date">${esc([ph.date ? fmtDate(ph.date, true) : '', ph.album ? 'Album: ' + ph.album : ''].filter(Boolean).join(' · '))}</div>` : ''}
       ${L.tagMode ? '' : reactBar(ph.id, true)}
       ${(() => { const pl = placeOf(ph); return pl ? `<a class="lb-place" href="${esc(pl.url)}" target="_blank" rel="noopener">${I.map}<span>${esc(pl.label)}</span></a>` : ''; })()}
@@ -25837,6 +26533,7 @@ function renderLightbox(L) {
         <button type="button" data-act="faces"><span class="qi">${I.tag}</span>Markieren</button>
         <button type="button" data-act="tag"><span class="qi">${I.people}</span>Personen</button>
         <button type="button" data-act="avatar"><span class="qi">${I.userc}</span>Profilbild</button>
+        <button type="button" data-act="frshare"${ph.fr ? ' class="on"' : ''}><span class="qi">${ICN_FR}</span>${esc(wkL('Freunde', 'Miqtë', 'Friends'))}</button>
         <button type="button" data-act="edit"><span class="qi">${I.text}</span>Angaben</button>
         <button type="button" data-act="del"><span class="qi">${I.trash}</span>Löschen</button>
       </div>` : ''}
@@ -25859,12 +26556,12 @@ async function tagAt(L, ph, ev) {
   const r = im.getBoundingClientRect();
   const x = (ev.clientX - r.left) / r.width, y = (ev.clientY - r.top) / r.height;
   if (x < 0 || x > 1 || y < 0 || y > 1) return;
-  const pid = await pickPerson({ title: 'Wer ist das?' });
+  const pid = await pickPerson({ title: 'Wer ist das?', friends: true });
   if (!pid) return;
   const cur = S.photos.get(ph.id) || ph;
-  const tags = (cur.tags || []).filter(t => t.pid !== pid && S.people.has(t.pid));
+  const tags = (cur.tags || []).filter(t => t.pid !== pid && isPerson(t.pid));
   tags.push({ pid, x: +x.toFixed(4), y: +y.toFixed(4) });
-  const ids = [...new Set([...(cur.personIds || []).filter(id => S.people.has(id)), pid])];
+  const ids = [...new Set([...(cur.personIds || []).filter(id => isPerson(id)), pid])];
   await updPhoto(ph.id, { tags, personIds: ids, pAt: pAtWith(cur, pid) });
   L.render();
   toast(`${callName(P(pid))} markiert`);
@@ -25876,7 +26573,7 @@ function onLbClick(e, L) {
   if (L.tagMode && S.canWrite && !t && e.target.closest('.lb-stage')) { const ph0 = S.photos.get(L.ids[L.index]); if (ph0) act(() => tagAt(L, ph0, e)); return; }
   if (!t) return;
   if (t.dataset.ftag !== undefined) {
-    const ph1 = S.photos.get(L.ids[L.index]); const tg = ph1 && (ph1.tags || []).filter(x => S.people.has(x.pid))[+t.dataset.ftag]; if (!tg) return;
+    const ph1 = S.photos.get(L.ids[L.index]); const tg = ph1 && (ph1.tags || []).filter(x => isPerson(x.pid))[+t.dataset.ftag]; if (!tg) return;
     if (!L.tagMode) return openPerson(tg.pid);
     return act(async () => {
       const v = await actionSheet(fullName(P(tg.pid)), [{ label: 'Markierung entfernen', value: 'rm', icon: I.trash }, { label: 'Profil öffnen', value: 'open', icon: I.userc }]);
@@ -25896,16 +26593,17 @@ function onLbClick(e, L) {
   if (t.dataset.act === 'fullimg') { L.fullOk = L.ids[L.index]; return L.render(); }
   const ph = S.photos.get(L.ids[L.index]); if (!ph || !S.canWrite) return;
   switch (t.dataset.act) {
-    case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', multi: true, selected: (ph.personIds || []).filter(x => S.people.has(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
+    case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', friends: true, multi: true, selected: (ph.personIds || []).filter(x => isPerson(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
     case 'avatar': return act(() => setAvatarFromPhoto(ph));
+    case 'frshare': return act(() => frShareDialog('photos', ph.id));
     case 'edit': return act(() => editPhoto(ph));
     case 'del': return act(() => deletePhoto(ph));
   }
 }
 async function setAvatarFromPhoto(ph) {
-  const cands = (ph.personIds || []).filter(id => S.people.has(id));
+  const cands = (ph.personIds || []).filter(id => isPerson(id));
   let target;
-  if (!cands.length) { target = await pickPerson({ title: 'Profilbild für …' }); if (!target) return; await updPhoto(ph.id, { personIds: [target] }); }
+  if (!cands.length) { target = await pickPerson({ title: 'Profilbild für …', friends: true }); if (!target) return; await updPhoto(ph.id, { personIds: [target] }); }
   else if (cands.length === 1) target = cands[0];
   else { target = await actionSheet('Profilbild für …', cands.map(id => ({ label: fullName(P(id)), value: id, icon: avatar(P(id), 34) }))); if (!target) return; }
   await upd(target, { avatarPhotoId: ph.id });
@@ -26011,7 +26709,7 @@ async function openTreeMenu() {
       ${choresMenuRow()}
       ${nsMenuRow()}
       <button type="button" class="opt" data-v="recipes">${I.bowl}<span>Familienrezepte<small>Flija, Pite und Co. mit Foto</small></span></button>
-      ${trMenuRow()}
+      ${trMenuRow()}${frMenuRow()}
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
       ${dnaMenuRow()}
@@ -26117,6 +26815,7 @@ async function openTreeMenu() {
   if (v === 'graves') return openGraves();
   if (v === 'parcels') return openParcels();
   if (v === 'treasures') return openTreasures();
+  if (v === 'friends') return openFriends();
   if (v === 'bvideo') return openBvideo();
   if (v === 'faces') return openFaces();
   if (v === 'lookalike') return openLookalike();
@@ -26173,6 +26872,7 @@ async function deleteTree() {
   for (const r of [...G.dna.values()]) if (r.treeId === tid) remove('dna', r.id);
   for (const r of [...G.parcels.values()]) if (r.treeId === tid) { remove('parcels', r.id); (r.docs || []).forEach(d => d.id && Q.blobs.add(d.id)); }
   for (const r of [...G.treasures.values()]) if (r.treeId === tid) { remove('treasures', r.id); (r.photos || []).forEach(dropPhotoFiles); }
+  for (const r of [...G.friends.values()]) if (r.treeId === tid) remove('friends', r.id);
   for (const r of [...G.clips.values()]) if (r.treeId === tid) { remove('clips', r.id); if (r.blob) Q.blobs.add(r.blob); if (r.thumb) Q.blobs.add(r.thumb); }
   for (const r of [...G.flinks.values()]) if (r.treeId === tid) { if (r.dir === 'out') api('apiLinkDel', r.lid).catch(() => {}); remove('flinks', r.id); }
   for (const [id, e] of [...TRASH]) if (e.o.treeId === tid) finalDelete(id);
@@ -26229,7 +26929,7 @@ async function openMembers() {
     const all = L.data; if (!all) return;
     const rec = all.find(c => c.s === 'rec' && !/^vt/.test(c.id));
     const trusted = all.filter(c => c.s === 'rec' && /^vt/.test(c.id));
-    const rows = all.filter(c => c.s !== 'rec').sort((a, b) => (a.id === S.me.id ? -1 : b.id === S.me.id ? 1 : 0) || (ROLE_ORDER[a.r] - ROLE_ORDER[b.r]) || String(a.name).localeCompare(String(b.name), 'de'));
+    const rows = all.filter(c => c.s !== 'rec' && c.r !== 'friend').sort((a, b) => (a.id === S.me.id ? -1 : b.id === S.me.id ? 1 : 0) || (ROLE_ORDER[a.r] - ROLE_ORDER[b.r]) || String(a.name).localeCompare(String(b.name), 'de'));
     body.innerHTML = `
       <button type="button" class="btn primary block" data-act="invite" style="margin-top:4px">${I.plus} Person einladen</button>
       <button type="button" class="btn block" data-act="selfinvite" style="margin-top:10px">${I.copy} Auf weiterem Gerät öffnen</button>
@@ -26240,6 +26940,7 @@ async function openMembers() {
       <div class="card list">
         ${rows.map(m => `<button type="button" class="row" data-member="${esc(m.id)}"><span class="av" style="--size:44px;--h:${hue({ id: m.id })}">${m.id === S.me.id ? I.star : esc(memberInitials(m.name))}</span><span class="meta"><span class="t">${esc(m.id === S.me.id ? `${m.name || 'Du'} (du, dieses Gerät)` : m.name || 'Ohne Namen')}</span><span class="s">${esc([linkedName(m.meta), m.s === 'inv' ? 'Einladung noch nicht geöffnet' : m.l ? 'zuletzt ' + fmtSeen(m.l) : 'aktiv'].filter(Boolean).join(' · '))}</span></span><span class="role-pill r-${esc(m.r)}">${esc(ROLE_DE[m.r] || m.r)}</span></button>`).join('')}
       </div>
+      ${frCredRows(all)}
       <h3 class="section-h">Notfall-Schlüssel</h3>
       <div class="card" style="padding:14px 16px">
         <p class="gl-note" style="margin-top:0">${rec ? `Erstellt am ${esc(fmtSeen(rec.c))}. ` : 'Noch keiner vorhanden. '}Damit kommst du als Admin an den Stammbaum und an Sicherungsdateien, auch wenn alle Geräte weg sind.</p>
@@ -26257,9 +26958,10 @@ async function openMembers() {
   };
   const refresh = async () => { L.data = await loadCreds(); draw(); syncMemberLinks(L.data).catch(() => {}); };
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-act],[data-member],[data-untrust]'); if (!b) return;
+    const b = e.target.closest('[data-act],[data-member],[data-untrust],[data-frcred]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
     act(async () => {
+      if (b.dataset.frcred) { const c = L.data.find(x => x.id === b.dataset.frcred); if (c && await frCredClick(c)) await refresh(); return; }
       if (b.dataset.act === 'trusted') { if (await addTrusted()) await refresh(); return; }
       if (b.dataset.act === 'second-admin') { if (await pickSecondAdmin(L.data)) await refresh(); return; }
       if (b.dataset.untrust) {
@@ -26396,7 +27098,7 @@ async function rotateKeys() {
     for (const c of r.creds) metas[c.id] = await FSC.decMeta(c.id, c.m);
     const { nk, chain } = await FSC.nextKey();
     const kws = {};
-    for (const c of r.creds) kws[c.id] = await FSC.wrapKey(c.pub, nk);
+    for (const c of r.creds) if (c.r !== 'friend') kws[c.id] = await FSC.wrapKey(c.pub, nk);   /* 255 · Freunde bekommen den Familienschlüssel nie */
     const newChain = Object.assign({}, oldChain, { [old.v]: chain });
     await FSC.setKeyring(nk, newChain);
     try {
@@ -27699,7 +28401,7 @@ function openEvent(id) {
     const canEdit = S.canWrite && (S.isAdmin || mineEntry(e));
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Familientreffen</h2>${canEdit ? `<button type="button" class="icon-btn" data-act="edit" aria-label="Bearbeiten">${I.edit}</button>` : ''}</div>
       <div class="layer-body narrow"><div class="ev-hero"><div class="ev-title">${esc(e.title)}</div><div class="ev-when">${I.cal} ${esc(evWhen(e))}</div>${e.place ? `<div class="ev-when">${I.pin} ${esc(e.place)}</div>` : ''}${e.note ? `<p class="ev-note">${esc(e.note)}</p>` : ''}
-        <div class="ev-acts">${festChip(e)}<button type="button" class="mini-btn" data-act="ics">${I.cal} In meinen Kalender</button>${e.place || e.placeGeo ? `<a class="mini-btn" href="${esc(e.placeGeo ? geoMaps(e.placeGeo) : mapsUrl(e.place))}" target="_blank" rel="noopener">${I.map} Karte</a>` : ''}</div>
+        ${e.fr && S.canWrite ? `<div class="fr-sh">${frShareBadge(e)}</div>` : ''}<div class="ev-acts">${festChip(e)}${canEdit ? `<button type="button" class="mini-btn" data-act="frshare">${ICN_FR} ${esc(wkL('Für Freunde', 'Për miqtë', 'For friends'))}</button>` : ''}<button type="button" class="mini-btn" data-act="ics">${I.cal} In meinen Kalender</button>${e.place || e.placeGeo ? `<a class="mini-btn" href="${esc(e.placeGeo ? geoMaps(e.placeGeo) : mapsUrl(e.place))}" target="_blank" rel="noopener">${I.map} Karte</a>` : ''}</div>
         <div class="ev-by">${esc(e.createdBy ? 'geplant von ' + e.createdBy : '')}</div></div>
       ${S.canWrite ? `<h3 class="section-h">Kommst du?</h3><div class="segctl seg3 rsvp-seg" role="group">${[['yes', 'Ich komme'], ['maybe', 'Vielleicht'], ['no', 'Komme nicht']].map(([k, t]) => `<button type="button" data-rs="${k}" aria-pressed="${!!mine && mine.s === k}">${t}</button>`).join('')}</div>
         ${mine && mine.s !== 'no' ? `<div class="two" style="margin-top:10px"><div class="field"><label for="rs-n">Wie viele Personen?</label><input id="rs-n" type="number" min="1" max="30" inputmode="numeric" value="${mine.n || 1}"></div><div class="field"><label for="rs-b">Ich bringe mit</label><input id="rs-b" autocomplete="off" placeholder="z.B. Pite, Getränke" value="${esc(mine.bring || '')}"></div></div><button type="button" class="mini-btn" data-act="rs-save">${I.check} Speichern</button>` : ''}` : ''}
@@ -27713,6 +28415,7 @@ function openEvent(id) {
     if (b.dataset.comments) return openComments(b.dataset.comments);
     if (b.dataset.act === 'edit') return act(async () => { await eventForm(id); draw(); });
     if (b.dataset.act === 'fest') return act(() => openFest(id));
+    if (b.dataset.act === 'frshare') return act(() => frShareDialog('events', id));
     if (b.dataset.act === 'ics') { const ev = S.events.get(id); return act(() => saveFile(`${slugify(ev.title)}.ics`, new Blob([eventIcs(ev)], { type: 'text/calendar' }))); }
     if (b.dataset.rs) return act(async () => { const m = myRsvp(id); put('rsvp', Object.assign({ id: m ? m.id : await rsvpId(id), treeId: S.treeId, ev: id, n: 1, bring: '' }, m || {}, { s: b.dataset.rs })); rebuild(); changed(); draw(); toast(b.dataset.rs === 'yes' ? 'Schön, dass du kommst!' : 'Gespeichert'); });
     if (b.dataset.act === 'rs-save') { const m = myRsvp(id); if (!m) return; put('rsvp', { ...m, n: Math.max(1, Math.min(30, +L.el.querySelector('#rs-n').value || 1)), bring: L.el.querySelector('#rs-b').value.trim().slice(0, 200) }); rebuild(); changed(); draw(); toast('Gespeichert'); }
@@ -27927,6 +28630,7 @@ function trashLabel(e) {
   if (e.kind === 'events') return { t: o.title || 'Familientreffen', s: 'Familientreffen', av: `<span class="av" style="--size:44px">${I.cal}</span>` };
   if (e.kind === 'parcels') return { t: o.name || o.nr || 'Grundstück', s: 'Grundstück', av: `<span class="av" style="--size:44px">${pcIcon(o.use)}</span>` };
   if (e.kind === 'treasures') return { t: o.name || 'Familienschatz', s: 'Familienschatz', av: o.photos && o.photos[0] ? `<span class="av trash-ph" style="--size:44px">${imgTag(o.photos[0].thumb)}</span>` : `<span class="av" style="--size:44px">${trIcon(o.art)}</span>` };
+  if (e.kind === 'friends') return { t: fullName(o), s: wkL('Freund/in', 'Mik', 'Friend'), av: avatar(o, 44) };
   if (e.kind === 'clips') return { t: 'Video-Gruss', s: 'Geburtstagsfilm', av: o.thumb ? `<span class="av trash-ph" style="--size:44px">${imgTag(o.thumb)}</span>` : `<span class="av" style="--size:44px">${I.play}</span>` };
   if (e.kind === 'sfplans') return { t: o.name || 'Ferienplan', s: 'Ferienplan', av: `<span class="av" style="--size:44px">${I.cal}</span>` };
   if (e.kind === 'recipes') return { t: o.title || 'Rezept', s: 'Rezept', av: o.photo && o.photo.thumb ? `<span class="av trash-ph" style="--size:44px">${imgTag(o.photo.thumb)}</span>` : `<span class="av" style="--size:44px">${I.book}</span>` };
@@ -28063,6 +28767,7 @@ async function syncMemberLinks(creds) {
     Object.values(me).forEach(pid => { if (G.people.has(pid)) { if (!map.has(pid)) map.set(pid, []); map.get(pid).push(c.id); } });
   }
   markLinks(map, pubs);
+  frMarkLinks(creds);
   if (typeof pvSyncRecPubs === 'function') pvSyncRecPubs(creds);
   rebuild(); changed();
   healPriv();
@@ -29101,6 +29806,8 @@ async function load(initial) {
       G.trees = new Map(); G.people = new Map(); G.photos = new Map(); rebuild(); scheduleRender(); return;
     }
     if (d.url) S.execUrl = d.url;
+    if (d.me.r === 'friend') { await frFriendLoad(d, sess); return; }   /* 255 · nur Freigegebenes */
+    S.friendMode = false;
     const K = await FSC.openCred(sess.secret, d.cred);
     await FSC.setKeyring(K, d.chain || {});
     S.chain = d.chain || {};
@@ -29113,8 +29820,10 @@ async function load(initial) {
     const fresh = Object.fromEntries(KINDS.map(k => [k, new Map()]));
     TRASH.clear(); LOCKED.clear();
     let bad = 0;
-    zipNote(d.e || []);
+    FRS.rows = new Map();
+    zipNote((d.e || []).filter(r => !frIsRow(r[1])));
     await Promise.all((d.e || []).map(async ([id, x]) => {
+      if (frIsRow(x)) { FRS.rows.set(id, x); return; }
       try { const de = await decEntry(id, x); if (!de) return; const { kind, o } = de; if (o._del) TRASH.set(id, { kind, o }); else fresh[kind].set(id, o); }
       catch (e) { bad++; }
     }));
@@ -29143,6 +29852,7 @@ async function load(initial) {
     if (S.newsOnLoad) { const t = S.newsOnLoad; S.newsOnLoad = null; openNewsFromNative(t); }
     if (S.goOnLoad) { const g = S.goOnLoad; S.goOnLoad = null; if (g.go === 'haus') setTimeout(() => openChores(), 400); else { if (g.t && G.trees.has(g.t) && g.t !== S.treeId) switchTree(g.t); setTimeout(() => storyOrNews(), 400); } }
     setTimeout(() => choresSync().catch(e => console.warn(e)), 2500);
+    frSyncSoon(5000);
     if (!cached) setTimeout(() => zipAfterLoad().catch(e => console.warn(e)), 6000);
     nsWatch();
     if (S.pairOnLoad) { const pc = S.pairOnLoad; S.pairOnLoad = null; setTimeout(() => openPairPhone(pc), 500); }
