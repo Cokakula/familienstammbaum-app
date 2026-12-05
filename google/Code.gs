@@ -20,8 +20,9 @@
 const DIR_NAME = 'FS';
 const DATA_NAME = 'FS Daten';
 const DRIVE_HTML_NAME = 'Familienstammbaum-App.html';
-const ROLES = ['view', 'edit', 'admin'];
-const RANK = { view: 1, edit: 2, admin: 3 };
+const ROLES = ['view', 'edit', 'admin', 'friend'];
+const RANK = { friend: 0.5, view: 1, edit: 2, admin: 3 };   // friend (ab Version 9): sieht nur die für Freunde freigegebenen Einträge (f1:…), nie den Stammbaum
+const FR_ROW = /^f\d+:/;
 const TABLES = {
   E: ['id', 'd', 't'],                                         // Einträge: Stammbäume, Personen, Fotos (verschlüsselt)
   Z: ['id', 'h', 'r', 's', 'pub', 'pk', 'kw', 'm', 'c', 'l'],  // Zugänge: Prüfwert, Rechte, Status, Schlüsselpaket, Name (verschlüsselt)
@@ -46,7 +47,7 @@ const API_ = {
   apiPushSub: apiPushSub, apiPush: apiPush,
   apiRemindSet: apiRemindSet,
 };
-const VERSION = 8;
+const VERSION = 9;
 const SNAP_DAYS = 7;      // automatische Sicherung höchstens einmal pro Woche (beim Öffnen durch ein Mitglied)
 const SNAP_KEEP = 12;     // so viele automatische Sicherungen bleiben erhalten (etwa drei Monate)
 const TRUSTED_RE = /^vt/; // Notfall-Schlüssel von Vertrauenspersonen (es kann mehrere geben)
@@ -267,8 +268,10 @@ function apiLoad(a, since, ep) {
   };
   if (z.s === 'dev') {
     touch_(me);
-    snapIfDue_();
-    const rows = rows_('E').filter(function (x) { return x.id; });
+    const fr = z.r === 'friend';
+    if (!fr) snapIfDue_();
+    /* Freunde bekommen nur ihre Spiegel-Einträge (f1:…, für sie verpackt); alles andere bleibt bei der Familie */
+    const rows = rows_('E').filter(function (x) { return x.id && (!fr || FR_ROW.test(String(x.d))); });
     const now = Date.now(), cur = P.getProperty('FS_EPOCH') || '0';
     since = Number(since) || 0;
     out.now = now; out.ep = cur;
@@ -280,7 +283,7 @@ function apiLoad(a, since, ep) {
     } else out.e = rows.map(function (x) { return [x.id, x.d]; });
     out.legacy = z.r === 'admin' && legacy_();
     out.v = VERSION;
-    out.push = pushRows_();
+    out.push = fr ? [] : pushRows_();
     out.rt = P.getProperty('REMIND_ON') ? 1 : 0;
     out.rl = Number(P.getProperty('REMIND_LAST') || 0);
   }
@@ -323,7 +326,7 @@ function cleanPut_(list) {
   const t = String(Date.now());
   return (list || []).map(function (x) {
     const id = String(x && x[0] || ''), d = String(x && x[1] || '');
-    if (!ID_RE.test(id) || !/^v\d+:[A-Za-z0-9_-]+$/.test(d)) throw new Error('Ungültiger Eintrag.');
+    if (!ID_RE.test(id) || !/^[vf]\d+:[A-Za-z0-9_-]+$/.test(d)) throw new Error('Ungültiger Eintrag.');
     return { id: id, d: str_(d, 49000), t: t };
   });
 }
@@ -332,12 +335,12 @@ function cleanPut_(list) {
  * verschlüsselt wie immer. Ohne «zuletzt gesehen» und ohne Sicherung, damit die Abfrage im Hintergrund leicht bleibt.
  */
 function apiNews(a, since) {
-  need_(a, 'view');
+  const me = need_(a, 'friend');
   const now = Date.now();
   since = Number(since) || 0;
   const kv = Number(props_().getProperty('FS_KV') || 0);
   if (since <= 0 || since > now) return { now: now, kv: kv, e: [] };
-  const e = rows_('E').filter(function (x) { return Number(x.t) > since; }).map(function (x) { return [x.id, x.d]; });
+  const e = rows_('E').filter(function (x) { return Number(x.t) > since && (me.r !== 'friend' || FR_ROW.test(String(x.d))); }).map(function (x) { return [x.id, x.d]; });
   return { now: now, kv: kv, e: e.length > 300 ? e.slice(e.length - 300) : e };
 }
 function apiCommit(a, b) {
@@ -376,7 +379,7 @@ function apiHasBlobs(a, ids) {
   return (ids || []).filter(function (id) { return !!m[id]; });
 }
 function apiGetBlobs(a, ids) {
-  need_(a, 'view');
+  need_(a, 'friend');   /* Dateien sind einzeln verschlüsselt; den Schlüssel haben Freunde nur für Freigegebenes */
   const m = blobMap_();
   const out = {};
   (ids || []).slice(0, 20).forEach(function (id) {
@@ -438,7 +441,7 @@ function apiUpdCred(a, id, patch) {
     const z = rows_('Z').filter(function (x) { return x.id === id; })[0];
     if (!z) throw new Error('Zugang nicht gefunden.');
     if (patch.r !== undefined) {
-      if (ROLES.indexOf(patch.r) < 0 || z.s === 'rec') throw new Error('Ungültige Rechte.');
+      if (ROLES.indexOf(patch.r) < 0 || z.s === 'rec' || (z.r === 'friend') !== (patch.r === 'friend')) throw new Error('Ungültige Rechte.');
       if (z.id === me.id && patch.r !== 'admin') throw new Error('Du kannst dir die Admin-Rechte nicht selbst entziehen.');
       z.r = patch.r;
     }
@@ -488,12 +491,12 @@ function apiRotate(a, x) {
     if (!/^[A-Za-z0-9_-]{40,200}$/.test(String(x.chain || ''))) throw new Error('Ungültiger Schlüssel.');
     const kws = x.kws || {}, ms = x.ms || {};
     const all = rows_('Z');
-    if (all.some(function (z) { return !kws[z.id]; })) throw new Error('Die Mitglieder haben sich inzwischen geändert. Bitte nochmals versuchen.');
+    if (all.some(function (z) { return z.r !== 'friend' && !kws[z.id]; })) throw new Error('Die Mitglieder haben sich inzwischen geändert. Bitte nochmals versuchen.');
     const put = cleanPut_(x.put);
     const chain = JSON.parse(P.getProperty('FS_CHAIN') || '{}');
     chain[kv] = String(x.chain);
     P.setProperty('FS_CHAIN', JSON.stringify(chain));
-    all.forEach(function (z) { z.kw = str_(kws[z.id], 1200); if (ms[z.id] !== undefined) z.m = str_(ms[z.id], 4000); });
+    all.forEach(function (z) { if (z.r !== 'friend') z.kw = str_(kws[z.id], 1200); if (ms[z.id] !== undefined) z.m = str_(ms[z.id], 4000); });
     save_('Z', all);
     P.setProperty('FS_KV', String(kv + 1));
     save_('E', put);
