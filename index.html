@@ -2715,6 +2715,12 @@ button.bv-banner{padding:12px 14px}
 .lang-note{font-size:.82rem}
 .lang-sub{font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:12px 2px 0}
 .lang-grid.dia{grid-template-columns:1fr}
+.lang-quick{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px;margin-right:8px;border-radius:20px;background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);font-weight:800;font-size:.8rem;letter-spacing:.03em;color:var(--ink)}
+.lang-quick .flag svg{width:18px;height:auto;display:block;border-radius:2px}
+.lf-pair{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
+.lf-pair select{flex:1;min-width:0;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px}
+.lf-x{color:var(--muted);font-weight:700}
+.wl-chips.seg5{grid-template-columns:repeat(3,1fr)}
 .lang-grid .opt .flag{margin-right:8px}
 .wl-chips.seg4{grid-template-columns:repeat(4,1fr)}
 .wl-chips.seg4 button{font-size:.8rem}
@@ -7356,6 +7362,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'zweisprachen', d: '2026-12-05', ic: () => flagHtml('de'),
+    t: ['Zwei Sprachen, ein Tipp', 'Dy gjuhë, një prekje', 'Two languages, one tap'],
+    x: ['Unter Sprache & Darstellung zwei Lieblingssprachen wählen, z. B. Bärndütsch und Kosovarisht: Oben wechselt ein kleiner Knopf mit einem Tipp. Schweizerdeutsch gibt es dort auch für Wörter, Karten und Kinderbuch, wenn die App auf Hochdeutsch steht.', 'Te Gjuha & pamja zgjidh dy gjuhë të preferuara: lart një buton i vogël ndërron me një prekje.', 'Pick two favourite languages under Language & display: a small button at the top switches with one tap.'] },
   { id: 'sagen', d: '2026-12-05', ok: () => S.canWrite, ic: () => I.mic,
     t: ['Einfach sagen', 'Thjesht thuaje', 'Just say it'],
     x: ['Ein Satz statt eines Formulars: «Liri ist die Tochter von Arta, geboren 3.3.2024 in Prizren». Die App zeigt, was sie verstanden hat, und trägt nach deinem Okay ein. Auch gesprochen, auf Shqip, Deutsch oder Englisch.', 'Një fjali në vend të formularit: «Liri është vajza e Artës, lindi më 3.3.2024 në Prizren». Aplikacioni tregon çka kuptoi dhe e shënon pas pëlqimit tënd. Edhe me zë, shqip, gjermanisht ose anglisht.', 'One sentence instead of a form: «Liri is the daughter of Arta, born 3.3.2024 in Prizren». The app shows what it understood and saves after you confirm. Spoken too.'] },
@@ -7495,6 +7504,7 @@ async function appNewsGo(id) {
     case 'dna': return openDna();
     case 'freunde': return openFriends();
     case 'sagen': return openSay();
+    case 'zweisprachen': return openGlossary();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
     case 'albumscan': return openAlbumScan();
     case 'besprechen': return setView('fotos');
@@ -14347,13 +14357,13 @@ function kbText(cid, pid) {
   const enRel = enW ? `your ${enW.charAt(0).toLowerCase() + enW.slice(1)}${enS ? ` (${enS.replace(/^\(|\)$/g, '')})` : ''}` : '';
   const en = `This is ${nm}. ${enRel ? `${M ? 'He is' : W ? 'She is' : 'They are'} ${enRel}. ` : ''}${kbFact(p, 'en')}`.trim();
   const out = { de, sq, en, word: sqW };
-  if (isDia()) out[uiLang()] = diaKbText(cid, pid, uiLang());
+  CLx().filter(l => isDia(l)).forEach(l => { out[l] = diaKbText(cid, pid, l); });
   return out;
 }
 function kbEndText(cid) {
   const c = P(cid), nm = callName(c);
   const out = { de: `Und das bist du, ${nm}! Wir haben dich alle lieb.`, sq: `Dhe ${isW(c) ? 'kjo' : 'ky'} je ti, ${nm}! Të duam shumë.`, en: `And this is you, ${nm}! We all love you.` };
-  if (isDia()) out[uiLang()] = diaOf(uiLang()).end(nm);
+  CLx().filter(l => isDia(l)).forEach(l => { out[l] = diaOf(l).end(nm); });
   return out;
 }
 const KB_TITLE = { de: 'Meine Familie', sq: 'Familja ime', en: 'My family', gsw: 'Mini Familie', 'gsw-bs': 'Myni Familie', 'gsw-be': 'Myni Familie' };
@@ -14645,7 +14655,7 @@ async function kumbNetShow(id) {
 const WL = ['de', 'sq', 'en'];
 const WL_NAME = { de: 'Deutsch', sq: 'Kosovarisht', en: 'English' };
 /* Mit einer weiteren Oberflächensprache (z. B. Français) kommt diese dazu */
-function WLx() { const u = uiLang(); return LANG_X.has(u) ? [...WL, u] : WL; }
+function WLx() { const u = uiLang(), d = wDia(), a = LANG_X.has(u) ? [...WL, u] : [...WL]; if (d && !a.includes(d)) a.push(d); return a; }
 function langsOrder(arr) {
   const ui = uiLang(), set = [...new Set((arr || []).filter(l => WLx().includes(l)))];
   return set.sort((a, b) => (a === ui ? -1 : b === ui ? 1 : WLx().indexOf(a) - WLx().indexOf(b)));
@@ -14699,7 +14709,7 @@ function langToggle(sel, l) {
  * Alle Karten (Glückwunsch, Geburt, Feiertag) merken sich gemeinsam die zuletzt gewählten Sprachen.
  */
 /* Karten und Kinderbuch: Deutsch, Kosovarisch, Englisch, dazu Schweizerdeutsch, wenn es die Sprache der App ist */
-function CLx() { const u = uiLang(); return isDia(u) ? [...WL, u] : WL; }
+function CLx() { const u = uiLang(), d = wDia(), a = [...WL]; if (isDia(u)) a.push(u); if (d && !a.includes(d)) a.push(d); return a; }
 function cardLangs() { const v = LS.get('cardLangs'); const a = v ? v.split(',').filter(l => CLx().includes(l)) : []; const d = wordLangs().filter(l => CLx().includes(l)); return langsOrder(a.length ? a : d.length ? d : [isEn() || XI(uiLang()) ? 'en' : 'de']); }
 function setCardLangs(a) { if (a.length) LS.set('cardLangs', langsOrder(a).join(',')); }
 const WISH_LBL = { de: ['Wunsch auf Deutsch', 'Urimi në gjermanisht', 'Wish in German'], sq: ['Wunsch auf Kosovarisch', 'Urimi në shqip', 'Wish in Albanian'], en: ['Wunsch auf Englisch', 'Urimi në anglisht', 'Wish in English'] };
@@ -14722,6 +14732,91 @@ function drawWishes(x, wishes, opt) {
   let y = y0;
   wls.forEach((wl, i) => { if (i) y += 8; x.fillStyle = i ? cols[1] : cols[0]; wl.forEach(l => { x.fillText(l, W / 2, y); y += lh; }); });
   return y;
+}
+
+/* ---------- 285 · Zwei Sprachen: schnell wechseln, Mundart für Wörter und Karten ----------
+ * 1. Zwei Lieblingssprachen (z. B. Bärndütsch und Kosovarisht): oben ein kleiner Knopf wechselt mit einem Tipp.
+ *    Ohne eigene Wahl gelten die aktuelle und die zuletzt benutzte Sprache.
+ * 2. Schweizerdeutsch für Wörter, Karten und Kinderbuch auch dann, wenn die App auf Hochdeutsch (oder einer anderen
+ *    Sprache) steht. Das Mundart-Paket liegt dafür zusätzlich im Gerät.
+ */
+const LQ_CODE = { de: 'DE', sq: 'SQ', en: 'EN', gsw: 'ZH', 'gsw-bs': 'BS', 'gsw-be': 'BE' };
+function allUiLangs() { return [['de', 'Deutsch'], ['sq', 'Kosovarisht'], ['en', 'English'], ...UI_MORE]; }
+function lqValid(l) { return l === 'de' || l === 'sq' || l === 'en' || LANG_X.has(l); }
+function lqFav() { const v = (LS.get('uiFav') || '').split(',').filter(lqValid); return v.length === 2 && v[0] !== v[1] ? v : null; }
+function lqPair() {
+  const f = lqFav(); if (f) return f;
+  const u = uiLang(), p = LS.get('uiPrev');
+  return lqValid(p) && p !== u ? [u, p] : null;
+}
+function lqOn() { return LS.get('uiQuick') !== '0'; }
+function lqTarget() { const pr = lqPair(); if (!pr) return ''; const u = uiLang(); return pr[0] === u ? pr[1] : pr[1] === u ? pr[0] : pr[0]; }
+function lqShort(l) { return LQ_CODE[l] || String(l).slice(0, 2).toUpperCase(); }
+function lqPaint() {
+  const top = document.querySelector('header.top'); if (!top) return;
+  let b = document.getElementById('langQuick');
+  const tg = lqTarget();
+  const show = !!tg && lqOn() && S.loaded && !S.friendMode && !(typeof simpleOn === 'function' && simpleOn());
+  if (!show) { if (b) b.hidden = true; return; }
+  if (!b) {
+    b = document.createElement('button'); b.type = 'button'; b.id = 'langQuick'; b.className = 'lang-quick'; b.setAttribute('translate', 'no');
+    const add = document.getElementById('addBtn'); top.insertBefore(b, add || null);
+    b.addEventListener('click', () => { const t = lqTarget(); if (t) act(() => setUiLang(t)); });
+  }
+  b.hidden = false;
+  const html = `${flagHtml(tg)}<span>${esc(lqShort(tg))}</span>`;
+  if (b.innerHTML !== html) b.innerHTML = html;
+  b.setAttribute('aria-label', `${wkL('Sprache wechseln zu', 'Ndërro gjuhën në', 'Switch language to')} ${langName(tg)}`);
+}
+/* Mundart für Wörter und Karten (unabhängig von der Sprache der App) */
+function wDia() { const v = LS.get('wDia'); return LANG_D.has(v) ? v : ''; }
+function wDiaLoad() {
+  const d = wDia(); if (!d || d === uiLang()) return;
+  try { const j = JSON.parse(localStorage.getItem('stammbaum.dpack') || 'null'); if (j && j.c === d) tabFromPack(j); } catch (e) {}
+  if (TR_TAB[d]) return;
+  fetch(langBase() + d + '.json', { cache: 'no-cache' }).then(r => r.ok ? r.json() : null).then(j => {
+    if (!j || j.c !== d) return;
+    try { localStorage.setItem('stammbaum.dpack', JSON.stringify(j)); } catch (e) {}
+    tabFromPack(j); scheduleRender();
+  }).catch(() => {});
+}
+function tabFromPack(j) { TR_TAB[j.c] = { ex: j.ex || {}, rx: (j.rx || []).map(([r, t]) => [new RegExp(r), t, /·|–/.test(r) || trLit(r) >= 14]), und: j.und || ' & ', von: j.von || ' ' }; }
+async function wDiaSet(d) {
+  const old = wDia();
+  if (!d) { LS.set('wDia', ''); setWordLangs(wordLangs().filter(l => l !== old)); return; }
+  if (d !== uiLang()) {
+    showBusy('…');
+    try { const r = await fetch(langBase() + d + '.json', { cache: 'no-cache' }); const j = r.ok ? await r.json() : null; if (!j || j.c !== d) throw new Error('lang'); try { localStorage.setItem('stammbaum.dpack', JSON.stringify(j)); } catch (e) {} tabFromPack(j); }
+    catch (e) { throw { code: 'user', message: wkL('Die Mundart konnte nicht geladen werden. Bitte mit Internet nochmals versuchen.', 'Dialekti nuk u ngarkua. Provo sërish me internet.', 'The dialect could not be loaded. Please try again online.') }; }
+    finally { hideBusy(); }
+  }
+  LS.set('wDia', d);
+  setWordLangs([...wordLangs().filter(l => l !== old), d]);
+}
+/* Einstellungen unter Sprache & Darstellung */
+function lfavSetMount(el, onChange) {
+  if (!el) return;
+  const draw = () => {
+    const f = lqFav(), pr = lqPair() || [uiLang(), ''], a = f ? f[0] : pr[0], b2 = f ? f[1] : pr[1], wd = wDia();
+    const opts = sel => allUiLangs().map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
+    el.innerHTML = `<h3 class="section-h">${esc(wkL('Zwei Sprachen', 'Dy gjuhë', 'Two languages'))}</h3>
+      <div class="field" style="margin-top:4px"><span class="lbl">${esc(wkL('Schnell wechseln zwischen', 'Ndërro shpejt mes', 'Switch quickly between'))}</span>
+        <div class="lf-pair"><select data-lf="0" translate="no">${opts(a)}</select><span class="lf-x">⇄</span><select data-lf="1" translate="no"><option value="">${esc(wkL('– wählen –', '– zgjidh –', '– choose –'))}</option>${opts(b2)}</select></div>
+        <label class="check big-check"><input type="checkbox" data-lfq${lqOn() ? ' checked' : ''}> <span>${esc(wkL('Knopf oben zum Wechseln', 'Butoni lart për ndërrim', 'Switch button at the top'))}</span><small>${esc(wkL('Ein Tipp wechselt zur anderen Sprache.', 'Një prekje ndërron në gjuhën tjetër.', 'One tap switches to the other language.'))}</small></label></div>
+      <div class="field"><span class="lbl">${esc(wkL('Schweizerdeutsch für Wörter, Karten und Kinderbuch', 'Gjermanishtja zvicerane për fjalë, karta dhe librin', 'Swiss German for words, cards and the children\'s book'))}</span>
+        <div class="segctl seg4" role="group" translate="no">${[['', wkL('Aus', 'Jo', 'Off')], ['gsw', 'Züri'], ['gsw-bs', 'Basel'], ['gsw-be', 'Bärn']].map(([v, t]) => `<button type="button" data-wdia="${v}" aria-pressed="${wd === v}">${v ? flagHtml(v) : ''}${esc(t)}</button>`).join('')}</div>
+        <p class="gl-note">${esc(wkL('Auch wenn die App auf Hochdeutsch steht: Verwandtschaftswörter, Glückwunsch-, Geburts- und Feiertagskarten und das Kinderbuch gibt es dann zusätzlich in Mundart, z. B. «Grossätti · Gjyshi».', 'Edhe kur aplikacioni është në gjermanisht: fjalët e farefisnisë, kartat dhe libri edhe në dialekt zviceran.', 'Even with the app in German: relationship words, cards and the children\'s book also in Swiss German.'))}</p></div>`;
+  };
+  draw();
+  el.addEventListener('change', e => {
+    const s = e.target.closest('[data-lf]');
+    if (s) { const v = [el.querySelector('[data-lf="0"]').value, el.querySelector('[data-lf="1"]').value]; if (v[0] && v[1] && v[0] !== v[1]) LS.set('uiFav', v.join(',')); else if (!v[1]) LS.set('uiFav', ''); lqPaint(); return; }
+    if (e.target.matches('[data-lfq]')) { LS.set('uiQuick', e.target.checked ? '1' : '0'); lqPaint(); }
+  });
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-wdia]'); if (!b) return;
+    act(async () => { await wDiaSet(b.dataset.wdia); draw(); if (onChange) onChange(); scheduleRender(); });
+  });
 }
 
 /* ---------- Familienlink: zwei Stammbäume verbinden ----------
@@ -26254,11 +26349,13 @@ function openGlossary() {
       <div data-nsset></div>
       <div data-thset></div>
       <div class="field" style="margin-top:4px"><span class="lbl" data-wl-lbl translate="no"></span><div data-langs></div><p class="gl-note" data-wl-note translate="no"></p></div>
+      <div data-lfset></div>
       <p class="gl-note">Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel <span lang="sq">Axha</span> <span>statt</span> <span lang="sq">Xhaxhai</span>, <span lang="sq">Nana</span> <span>statt</span> <span lang="sq">Nëna</span> <span>und</span> <span lang="sq">Çika</span> <span>statt</span> <span lang="sq">Vajza</span>. <span>Je nach Region im Kosovo kann es abweichen.</span></p>
       <div data-gloss></div>
     </div>`;
   perfSetMount(L.el.querySelector('[data-perfset]'));
   nsSetMount(L.el.querySelector('[data-nsset]'));
+  lfavSetMount(L.el.querySelector('[data-lfset]'), paint);
   thSetMount(L.el.querySelector('[data-thset]'));
   uiSetMount(L.el.querySelector('[data-uiset]'));
   L.el.addEventListener('click', e => {
@@ -26308,6 +26405,7 @@ async function lpFetch(code) {
 }
 /* Beim Start: Paket aus dem Gerät, dann im Hintergrund nach einer neueren Fassung fragen */
 function lpStart() {
+  try { wDiaLoad(); } catch (e) {}
   const u = uiLang(); if (!LANG_X.has(u)) return;
   try { const j = JSON.parse(localStorage.getItem('stammbaum.langpack') || 'null'); if (j && j.c === u) setLP(j); } catch (e) {}
   const had = !!LP;
@@ -26386,6 +26484,7 @@ function applyUiLang() {
 async function setUiLang(v) {
   const was = uiLang();
   if (v === 'more') return pickMoreLang();
+  if (v !== was && lqValid(v)) LS.set('uiPrev', was);
   if (LANG_X.has(v)) {
     showBusy('…'); try { await lpFetch(v); } catch (e) { hideBusy(); toast(wkL('Die Sprache konnte nicht geladen werden. Bitte mit Internet nochmals versuchen.', 'Gjuha s\'u ngarkua. Provo përsëri me internet.', 'The language could not be loaded. Please try again with internet.')); return; }
     LS.set('ui', v); location.reload(); return;
@@ -26773,6 +26872,7 @@ function renderTop() {
   $('#menuBtn').hidden = !S.loaded;
   $('#menuBtn').classList.toggle('nudge', !!S.loaded && !LS.get('menuSeen') && !simpleOn());
   $('#addBtn').hidden = !(t && S.loaded && S.canWrite);
+  try { lqPaint(); } catch (e) {}
   try { viewAsBar(); } catch (e) {}
   const ban = $('#banner');
   if (ban) { const ro = S.loaded && !S.canWrite; ban.hidden = !ro; if (ro) ban.textContent = 'Du kannst diesen Stammbaum ansehen. Zum Ändern braucht es mehr Rechte vom Admin.'; }
