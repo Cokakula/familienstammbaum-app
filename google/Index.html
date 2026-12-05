@@ -1676,6 +1676,17 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .pc-docopen .s{font-size:.78rem;color:var(--muted)}
 .pc-notefield{margin-top:12px}
 .pc-form .hint .ic{width:14px;height:14px;vertical-align:-2px}
+.wl-chips{display:grid;grid-template-columns:repeat(3,1fr)}
+.wl-chips button{display:inline-flex;align-items:center;justify-content:center;gap:6px}
+.wl-chips .flag{width:18px;height:auto;flex:none}
+.wl-chips .flag svg{width:18px;height:auto;display:block;border-radius:2px}
+.gl-row>span{flex:1;min-width:0}
+.gl-row>span:last-child{text-align:right}
+.gl-row.c3>span:nth-child(2){text-align:center}
+.gl-en{color:var(--muted);font-size:.9rem}
+.gl-row .gl-sq{font-weight:600}
+.kb-txt .kb-en{color:#2F5F8A}
+.mini .r[lang="en"]{color:var(--muted)}
 .snd-night{margin-top:10px}
 .snd-try{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
 .snd-try-l{font-size:.85rem;color:var(--muted);margin-right:2px}
@@ -2173,7 +2184,7 @@ html.kb .layer-body{padding-bottom:16px}
 .kb-layer{background:#FFF8EC}
 .kb-bar{display:flex;align-items:center;gap:8px;padding:0 12px 8px;flex-wrap:wrap}
 .kb-child{display:inline-flex;align-items:center;gap:6px}
-.kb-lang{flex:1;min-width:220px}
+.kb-lang{flex:1 1 100%;min-width:220px}
 .kb-lang button{min-height:38px}
 .kb-pages{flex:1;min-height:0;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
 .kb-pages::-webkit-scrollbar{display:none}
@@ -3277,12 +3288,16 @@ function openOnThisDay() {
 
 /* ---------- Glückwunschkarte ---------- */
 function bdayOf(p) { return upcomingBirthdays(366).find(x => x.p.id === p.id) || null; }
-function cardTexts(p, lang, age) {
+function cardText1(p, l, age) {
   const n = callName(p);
-  const de = isEn() ? { head: 'Happy birthday', name: `${n}!`, age: age ? `On your ${ordEn(age)} birthday` : '', wish: 'We wish you health, happiness and many lovely moments with the family.', from: 'From' }
-    : { head: 'Alles Gute zum Geburtstag', name: `${n}!`, age: age ? `Zum ${age}. Geburtstag` : '', wish: 'Wir wünschen dir Gesundheit, Glück und viele schöne Momente mit der Familie.', from: 'Von' };
-  const sq = { head: 'Gëzuar ditëlindjen', name: `${n}!`, age: age ? `${age} vjet` : '', wish: 'Të urojmë shëndet, fat e shumë momente të bukura me familjen.', from: 'Nga' };
-  return lang === 'sq' ? sq : lang === 'de' ? de : { head: de.head, head2: sq.head, name: `${n}!`, age: age ? `${de.age} · ${sq.age}` : '', wish: de.wish, wish2: sq.wish, from: `${de.from} · Nga` };
+  if (l === 'en') return { head: 'Happy birthday', name: `${n}!`, age: age ? `On your ${ordEn(age)} birthday` : '', wish: 'We wish you health, happiness and many lovely moments with the family.', from: 'From' };
+  if (l === 'sq') return { head: 'Gëzuar ditëlindjen', name: `${n}!`, age: age ? `${age} vjet` : '', wish: 'Të urojmë shëndet, fat e shumë momente të bukura me familjen.', from: 'Nga' };
+  return { head: 'Alles Gute zum Geburtstag', name: `${n}!`, age: age ? `Zum ${age}. Geburtstag` : '', wish: 'Wir wünschen dir Gesundheit, Glück und viele schöne Momente mit der Familie.', from: 'Von' };
+}
+/* Texte für eine oder mehrere Sprachen: erste Sprache gross, die anderen darunter */
+function cardTexts(p, langs, age) {
+  const t = langs.map(l => cardText1(p, l, age));
+  return { heads: t.map(x => x.head), name: `${callName(p)}!`, age: age ? t.map(x => x.age).join(' · ') : '', from: t.map(x => x.from).join(' · ') };
 }
 async function cardPhotoImg(p) {
   const ph = avatarPhoto(p); if (!ph) return null;
@@ -3328,21 +3343,14 @@ async function drawCard(p, opt, img) {
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   const t = opt.texts; let y = design === 'collage' && imgs.length >= 2 ? 780 : 760;
   const line = (text, weight, size, col, gap, min) => { if (!text) return; fitFont(x, text, weight, size, W - 140, min); x.fillStyle = col; x.fillText(text, W / 2, y); y += gap; };
-  line(t.head, 700, 68, C.head, t.head2 ? 72 : 100);
-  if (t.head2) line(t.head2, 700, 58, C.head2, 94);
-  line(t.name, 800, 112, C.name, 80, 50);
-  if (t.age) line(t.age, 600, 44, C.age, 70);
+  const hs = t.heads || [];
+  line(hs[0], 700, 68, C.head, hs.length > 1 ? (hs.length > 2 ? 60 : 72) : 100);
+  hs.slice(1).forEach((h, i, a) => line(h, 700, a.length > 1 ? 48 : 58, C.head2, i === a.length - 1 ? (a.length > 1 ? 98 : 94) : 58));
+  line(t.name, 800, hs.length > 2 ? 100 : 112, C.name, 80, 50);
+  if (t.age) line(t.age, 600, hs.length > 2 ? 36 : 44, C.age, 70, 24);
   /* Wunsch so setzen, dass er nicht mit «Von …» überlappt */
   const fromY = H - (design === 'tradita' ? 104 : 52), room = (opt.from ? fromY - 56 : fromY) - y + 36;
-  let fs = 36, wl = [], wl2 = [], lh = 48;
-  for (fs of [36, 33, 30, 27, 24]) {
-    x.font = `400 ${fs}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; lh = Math.round(fs * 1.33);
-    wl = wrapCanvas(x, opt.wish, W - 200).slice(0, t.wish2 ? 3 : 4); wl2 = t.wish2 && opt.wish2 ? wrapCanvas(x, opt.wish2, W - 200).slice(0, 3) : [];
-    if ((wl.length + wl2.length) * lh + (wl2.length ? 6 : 0) <= room) break;
-  }
-  while ((wl.length + wl2.length) * lh + (wl2.length ? 6 : 0) > room && (wl2.length > 1 || wl.length > 1)) { if (wl2.length > 1) wl2.pop(); else wl.pop(); }
-  x.fillStyle = C.wish; wl.forEach(l => { x.fillText(l, W / 2, y); y += lh; });
-  if (wl2.length) { y += 6; x.fillStyle = C.wish2; wl2.forEach(l => { x.fillText(l, W / 2, y); y += lh; }); }
+  y = drawWishes(x, opt.wishes || [], { W, y0: y, room, maxW: W - 200, cols: [C.wish, C.wish2] });
   if (opt.from) { x.font = 'italic 500 40px system-ui, sans-serif'; x.fillStyle = C.from; x.fillText(`${t.from} ${opt.from}`, W / 2, Math.min(fromY, y + 40)); }
   return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.9));
 }
@@ -3364,17 +3372,16 @@ async function greetingCard(pid) {
   const p = P(pid); if (!p) return;
   const bd = bdayOf(p);
   const age = bd ? bd.age : 0;
-  let lang = uiLang() === 'sq' ? 'sq' : 'both';
+  let langs = cardLangs();
   const img = await cardPhotoImg(p);
   const L = mkLayer('layer', 'card');
-  let url = '', blob = null, wish = '', wish2 = '', from = myName(), design = cardDesign(), imgs = null;
-  const texts = () => cardTexts(p, lang, age);
-  const resetWish = () => { const t = texts(); wish = t.wish; wish2 = t.wish2 || ''; };
-  resetWish();
+  let url = '', blob = null, from = myName(), design = cardDesign(), imgs = null;
+  const wishes = {}, wishOf = l => (wishes[l] != null ? wishes[l] : cardText1(p, l, age).wish);
+  const texts = () => cardTexts(p, langs, age);
   L.onClose = () => { if (url) URL.revokeObjectURL(url); };
   const paint = async () => {
     if (design === 'collage' && !imgs) imgs = await personPhotoImgs(p, 4);
-    blob = await drawCard(p, { texts: texts(), wish, wish2, from, design, imgs: imgs || [] }, img);
+    blob = await drawCard(p, { texts: texts(), wishes: langs.map(wishOf), from, design, imgs: imgs || [] }, img);
     if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
     const im = L.el.querySelector('.card-prev img'); if (im) im.src = url;
   };
@@ -3382,30 +3389,28 @@ async function greetingCard(pid) {
     <div class="layer-body narrow">
       <div class="card-prev"><img alt="Glückwunschkarte für ${esc(callName(p))}"></div>
       <div class="field"><span class="lbl">Design</span><div class="cd-designs" role="group" data-designs></div></div>
-      <div class="field"><span class="lbl">Sprache</span><div class="segctl seg3" role="group" data-clang translate="no"></div></div>
-      <div class="field"><label for="gc-wish">Wunsch</label><textarea id="gc-wish" rows="3" autocapitalize="sentences"></textarea></div>
-      <div class="field" data-w2><label for="gc-wish2" lang="sq">Urimi në shqip</label><textarea id="gc-wish2" rows="3" autocapitalize="sentences" lang="sq"></textarea></div>
+      <div class="field"><span class="lbl">${wkL('Sprachen', 'Gjuhët', 'Languages')}</span><div data-clang></div></div>
+      <div data-wishes></div>
       <div class="field"><label for="gc-from">Von</label><input id="gc-from" autocomplete="off" autocapitalize="words" placeholder="z.B. Mark und Familie"></div>
       ${img ? '' : `<p class="hint">${esc(callName(p))} hat noch kein Profilbild. Mit Profilbild wird die Karte persönlicher.</p>`}
     </div>
     <div class="layer-foot"><button type="button" class="btn" data-act="save">${I.save} Speichern</button><button type="button" class="btn primary" data-act="share">${ICN.share} Teilen</button></div>`;
   const f = q => L.el.querySelector(q);
   const paintLang = () => {
-    f('[data-clang]').innerHTML = [['de', isEn() ? 'English' : 'Deutsch'], ['sq', 'Kosovarisht'], ['both', 'Beides']].map(([v, t]) => `<button type="button" data-cl="${v}" aria-pressed="${lang === v}">${t}</button>`).join('');
-    f('[data-w2]').hidden = lang !== 'both';
-    f('#gc-wish').value = wish; f('#gc-wish2').value = wish2; f('#gc-from').value = from;
+    f('[data-clang]').innerHTML = langChipsHtml(langs, 'data-cl');
+    f('[data-wishes]').innerHTML = wishFieldsHtml('gc-wish', langs, wishOf, 3);
+    f('#gc-from').value = from;
     f('[data-designs]').innerHTML = CARD_DESIGNS.map(([k, n, c]) => `<button type="button" class="cd-des" data-des="${k}" aria-pressed="${design === k}" style="--dc:${c}"><i></i><span${k === 'tradita' ? ' translate="no"' : ''}>${n}</span></button>`).join('');
   };
   paintLang();
   let tm = 0; const soon = () => { clearTimeout(tm); tm = setTimeout(() => act(paint), 250); };
-  f('#gc-wish').addEventListener('input', e => { wish = e.target.value; soon(); });
-  f('#gc-wish2').addEventListener('input', e => { wish2 = e.target.value; soon(); });
+  f('[data-wishes]').addEventListener('input', e => { const w = e.target.dataset.wish; if (w) { wishes[w] = e.target.value; soon(); } });
   f('#gc-from').addEventListener('input', e => { from = e.target.value.trim(); soon(); });
   const fname = () => `Geburtstag-${slugify(callName(p))}.jpg`;
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act],[data-cl],[data-des]'); if (!b) return;
     if (b.dataset.des) { design = b.dataset.des; LS.set('cardDesign', design); paintLang(); return act(paint); }
-    if (b.dataset.cl) { lang = b.dataset.cl; resetWish(); paintLang(); return act(paint); }
+    if (b.dataset.cl) { langs = langToggle(langs, b.dataset.cl); setCardLangs(langs); paintLang(); return act(paint); }
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.act === 'share') return act(async () => { await paint(); await shareImage(blob, fname(), ''); });
     if (b.dataset.act === 'save') return act(async () => { await paint(); if (await saveFile(fname(), blob)) toast('Karte gespeichert'); });
@@ -5403,15 +5408,17 @@ async function babyForm(preset) {
 
 /* Geburtskarte (Bild 1080 × 1350) */
 const WD_LONG = { de: ['Sonntag', 'Montag', 'Dienstag', 'Mittwoch', 'Donnerstag', 'Freitag', 'Samstag'], sq: ['E diel', 'E hënë', 'E martë', 'E mërkurë', 'E enjte', 'E premte', 'E shtunë'], en: ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'] };
-function babyTexts(p, lang) {
+function babyText1(p, l) {
   const par = parentsOf(p).sort((a, b) => (a.gender === 'w' ? 0 : 1) - (b.gender === 'w' ? 0 : 1)).map(callName);
   const wd = l => WD_LONG[l][new Date(p.birthDate + 'T12:00:00').getDay()];
-  const de = isEn() ? { head: 'Welcome to the world', date: `${wd('en')}, ${fmtDateLang(p.birthDate, 'en')}`, time: p.birthTime || '', parents: par.length ? `The happy parents ${par.join(' & ')}` : '', wish: 'We are overjoyed with our little treasure.' }
-    : { head: 'Willkommen auf der Welt', date: `${wd('de')}, ${fmtDateLang(p.birthDate, 'de')}`, time: p.birthTime ? `${p.birthTime} Uhr` : '', parents: par.length ? `Die glücklichen Eltern ${par.join(' & ')}` : '', wish: 'Wir sind überglücklich über unseren kleinen Schatz.' };
-  const sq = { head: 'Mirë se erdhe në jetë', date: `${wd('sq')}, ${fmtDateLang(p.birthDate, 'sq')}`, time: p.birthTime ? `ora ${p.birthTime}` : '', parents: par.length ? `Prindërit e lumtur ${par.join(' & ')}` : '', wish: 'Jemi shumë të lumtur për thesarin tonë të vogël.' };
-  if (lang === 'de') return de;
-  if (lang === 'sq') return sq;
-  return { head: de.head, head2: sq.head, date: de.date, date2: sq.date, time: p.birthTime || '', parents: de.parents, parents2: sq.parents, wish: de.wish, wish2: sq.wish };
+  if (l === 'en') return { head: 'Welcome to the world', date: `${wd('en')}, ${fmtDateLang(p.birthDate, 'en')}`, time: p.birthTime || '', parents: par.length ? `The happy parents ${par.join(' & ')}` : '', wish: 'We are overjoyed with our little treasure.' };
+  if (l === 'sq') return { head: 'Mirë se erdhe në jetë', date: `${wd('sq')}, ${fmtDateLang(p.birthDate, 'sq')}`, time: p.birthTime ? `ora ${p.birthTime}` : '', parents: par.length ? `Prindërit e lumtur ${par.join(' & ')}` : '', wish: 'Jemi shumë të lumtur për thesarin tonë të vogël.' };
+  return { head: 'Willkommen auf der Welt', date: `${wd('de')}, ${fmtDateLang(p.birthDate, 'de')}`, time: p.birthTime ? `${p.birthTime} Uhr` : '', parents: par.length ? `Die glücklichen Eltern ${par.join(' & ')}` : '', wish: 'Wir sind überglücklich über unseren kleinen Schatz.' };
+}
+/* Eine oder mehrere Sprachen: erste Sprache gross, die anderen darunter */
+function babyTexts(p, langs) {
+  const t = langs.map(l => babyText1(p, l));
+  return { heads: t.map(x => x.head), dates: t.map(x => x.date), time: p.birthTime ? t[0].time : '', parents: t.map(x => x.parents).filter(Boolean) };
 }
 async function drawBabyCard(p, opt, img) {
   const W = 1080, H = 1350;
@@ -5433,10 +5440,10 @@ async function drawBabyCard(p, opt, img) {
   x.globalAlpha = 1;
   const t = opt.texts;
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
-  let y = 120;
+  const hs = t.heads || [];
+  let y = hs.length > 2 ? 92 : 120;
   const line = (text, weight, size, col, gap, min, italic) => { if (!text) return; fitFont(x, text, weight, size, W - 140, min); if (italic) x.font = 'italic ' + x.font; x.fillStyle = col; x.fillText(text, W / 2, y); y += gap; };
-  line(t.head, 700, 60, pal.acc, t.head2 ? 62 : 0);
-  if (t.head2) line(t.head2, 600, 50, pal.ink, 0);
+  hs.forEach((h, i) => line(h, i ? 600 : 700, hs.length > 2 ? (i ? 40 : 52) : (i ? 50 : 60), i ? pal.ink : pal.acc, hs.length > 2 ? (i ? 46 : 52) : 62, 26));
   /* Foto im Kreis */
   const R = 230, cx = W / 2, cy = 470;
   x.save(); x.beginPath(); x.arc(cx, cy, R + 18, 0, Math.PI * 2); x.fillStyle = '#fff'; x.shadowColor = 'rgba(40,30,40,.22)'; x.shadowBlur = 30; x.fill(); x.restore();
@@ -5447,58 +5454,54 @@ async function drawBabyCard(p, opt, img) {
   x.restore();
   y = 820;
   line(callName(p), 800, 124, pal.ink, 74, 60);
-  line(t.date, 600, 40, pal.acc, t.date2 ? 50 : 58);
-  if (t.date2) line(t.date2, 500, 36, pal.ink, 58);
+  const ds = t.dates || [];
+  ds.forEach((d, i) => line(d, i ? 500 : 600, i ? 34 : 40, i ? pal.ink : pal.acc, i === ds.length - 1 ? 58 : 46, 22));
   const facts = [t.time, opt.weight, opt.length].filter(Boolean).join('   ·   ');
   if (facts) line(facts, 700, 46, pal.ink, 56);
   if (p.birthPlace) line(p.birthPlace, 500, 34, pal.ink, 60);
   x.font = '400 34px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; x.fillStyle = pal.ink; x.globalAlpha = 0.85;
-  wrapCanvas(x, opt.wish, W - 220).slice(0, 2).forEach(l => { x.fillText(l, W / 2, y); y += 44; });
-  if (t.wish2 && opt.wish2) wrapCanvas(x, opt.wish2, W - 220).slice(0, 2).forEach(l => { x.fillText(l, W / 2, y); y += 44; });
+  const wsh = (opt.wishes || []).filter(w => w && String(w).trim()), per = wsh.length > 2 ? 1 : 2;
+  wsh.forEach(w => wrapCanvas(x, w, W - 220).slice(0, per).forEach(l => { x.fillText(l, W / 2, y); y += 44; }));
   x.globalAlpha = 1;
-  y = Math.max(y + 20, H - (t.parents2 ? 110 : 70));
-  line(t.parents, 500, 38, pal.acc, 50, 26, true);
-  if (t.parents2) line(t.parents2, 500, 34, pal.ink, 0, 24, true);
+  const ps = t.parents || [];
+  y = Math.max(y + 20, H - (ps.length > 2 ? 150 : ps.length > 1 ? 110 : 70));
+  ps.forEach((pp, i) => line(pp, 500, i ? 32 : 38, i ? pal.ink : pal.acc, i === ps.length - 1 ? 0 : (i ? 42 : 50), 24, true));
   return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.9));
 }
 async function birthCard(pid) {
   const p = P(pid); if (!p) return;
-  let lang = uiLang() === 'sq' ? 'sq' : 'both';
+  let langs = cardLangs();
   const img = await cardPhotoImg(p);
   const L = mkLayer('layer', 'bcard');
-  let url = '', blob = null, wish = '', wish2 = '';
-  const texts = () => babyTexts(p, lang);
-  const resetWish = () => { const t = texts(); wish = t.wish; wish2 = t.wish2 || ''; };
-  resetWish();
+  let url = '', blob = null;
+  const wishes = {}, wishOf = l => (wishes[l] != null ? wishes[l] : babyText1(p, l).wish);
+  const texts = () => babyTexts(p, langs);
   L.onClose = () => { if (url) URL.revokeObjectURL(url); };
   const paint = async () => {
-    blob = await drawBabyCard(p, { texts: texts(), wish, wish2, weight: fmtWeight(+p.birthWeight), length: fmtCm(+p.birthLength) }, img);
+    blob = await drawBabyCard(p, { texts: texts(), wishes: langs.map(wishOf), weight: fmtWeight(+p.birthWeight), length: fmtCm(+p.birthLength) }, img);
     if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob);
     const im = L.el.querySelector('.card-prev img'); if (im) im.src = url;
   };
   L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Geburtskarte</h2></div>
     <div class="layer-body narrow">
       <div class="card-prev"><img alt="Geburtskarte für ${esc(callName(p))}"></div>
-      <div class="field"><span class="lbl">Sprache</span><div class="segctl seg3" role="group" data-clang translate="no"></div></div>
-      <div class="field"><label for="bc-wish">Ein paar Worte</label><textarea id="bc-wish" rows="2" autocapitalize="sentences"></textarea></div>
-      <div class="field" data-w2><label for="bc-wish2" lang="sq">Në shqip</label><textarea id="bc-wish2" rows="2" autocapitalize="sentences" lang="sq"></textarea></div>
+      <div class="field"><span class="lbl">${wkL('Sprachen', 'Gjuhët', 'Languages')}</span><div data-clang></div></div>
+      <div data-wishes></div>
       ${img ? '' : `<p class="hint">Mit einem Foto von ${esc(callName(p))} wird die Karte noch schöner: auf der Personenkarte unter «Fotos» hinzufügen.</p>`}
     </div>
     <div class="layer-foot"><button type="button" class="btn" data-act="save">${I.save} Speichern</button><button type="button" class="btn primary" data-act="share">${ICN.share} Teilen</button></div>`;
   const f = q => L.el.querySelector(q);
   const paintLang = () => {
-    f('[data-clang]').innerHTML = [['de', isEn() ? 'English' : 'Deutsch'], ['sq', 'Kosovarisht'], ['both', 'Beides']].map(([v, t]) => `<button type="button" data-cl="${v}" aria-pressed="${lang === v}">${t}</button>`).join('');
-    f('[data-w2]').hidden = lang !== 'both';
-    f('#bc-wish').value = wish; f('#bc-wish2').value = wish2;
+    f('[data-clang]').innerHTML = langChipsHtml(langs, 'data-cl');
+    f('[data-wishes]').innerHTML = wishFieldsHtml('bc-wish', langs, wishOf, 2);
   };
   paintLang();
   let tm = 0; const soon = () => { clearTimeout(tm); tm = setTimeout(() => act(paint), 250); };
-  f('#bc-wish').addEventListener('input', e => { wish = e.target.value; soon(); });
-  f('#bc-wish2').addEventListener('input', e => { wish2 = e.target.value; soon(); });
+  f('[data-wishes]').addEventListener('input', e => { const w = e.target.dataset.wish; if (w) { wishes[w] = e.target.value; soon(); } });
   const fname = () => `Geburt-${slugify(callName(p))}.jpg`;
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act],[data-cl]'); if (!b) return;
-    if (b.dataset.cl) { lang = b.dataset.cl; resetWish(); paintLang(); return act(paint); }
+    if (b.dataset.cl) { langs = langToggle(langs, b.dataset.cl); setCardLangs(langs); paintLang(); return act(paint); }
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.act === 'share') return act(async () => { await paint(); await shareImage(blob, fname(), ''); });
     if (b.dataset.act === 'save') return act(async () => { await paint(); if (await saveFile(fname(), blob)) toast('Karte gespeichert'); });
@@ -6219,6 +6222,8 @@ function holDecor(x, k, W, H, th, hasImg) {
     }
   }
 }
+/* Gruss, Untertitel und Wunsch eines Feiertags in einer Sprache */
+function holText(h, n, l) { return l === 'sq' ? { greet: h.greetSq, sub: n ? h.subSq(n) : '', wish: h.wishSq } : withLang(l, () => ({ greet: h.greetDe, sub: n ? h.subDe(n) : '', wish: h.wishDe })); }
 async function drawHolidayCard(x0, opt, img) {
   const W = 1080, H = 1350, k = x0.h.k, th = HOL_THEME[k];
   const c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -6228,11 +6233,9 @@ async function drawHolidayCard(x0, opt, img) {
   x.textAlign = 'center'; x.textBaseline = 'alphabetic';
   let y = k === 'xmas' || k === 'indep' ? 175 : 150;
   const line = (text, weight, size, col, gap, min, italic) => { if (!text) return; fitFont(x, text, weight, size, W - 140, min); if (italic) x.font = 'italic ' + x.font; x.fillStyle = col; x.fillText(text, W / 2, y); y += gap; };
-  const lang = opt.lang;
-  const head = lang === 'de' ? x0.h.greetDe : x0.h.greetSq, head2 = lang === 'both' ? x0.h.greetDe : '';
-  line(head, 800, 76, th.head, head2 ? 66 : 40, 40);
-  if (head2) line(head2, 600, 50, th.head2, 30, 30);
-  const sub = x0.n ? (lang === 'de' ? x0.h.subDe(x0.n) : lang === 'sq' ? x0.h.subSq(x0.n) : `${x0.h.subSq(x0.n)} · ${x0.h.subDe(x0.n)}`) : '';
+  const tx = (opt.langs || ['sq']).map(l => holText(x0.h, x0.n, l)), nl = tx.length;
+  tx.forEach((t, i) => line(t.greet, i ? 600 : 800, i ? (nl > 2 ? 44 : 50) : 76, i ? th.head2 : th.head, i === nl - 1 ? (nl > 1 ? 30 : 40) : (i ? 56 : 66), 30));
+  const sub = x0.n ? tx.map(t => t.sub).join(' · ') : '';
   /* Foto */
   const pw = 860, ph = img ? Math.min(600, Math.round(pw * img.naturalHeight / img.naturalWidth)) : 0, px = (W - pw) / 2, py = y + 20;
   if (img) {
@@ -6250,8 +6253,8 @@ async function drawHolidayCard(x0, opt, img) {
   }
   if (sub) line(sub, 700, 44, th.acc === '#111111' ? '#FFFFFF' : th.acc, 70, 28);
   x.font = '400 38px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif'; x.fillStyle = th.soft;
-  wrapCanvas(x, opt.wish, W - 200).slice(0, 3).forEach(l => { x.fillText(l, W / 2, y); y += 50; });
-  if (lang === 'both' && opt.wish2) { y += 6; wrapCanvas(x, opt.wish2, W - 200).slice(0, 3).forEach(l => { x.fillText(l, W / 2, y); y += 50; }); }
+  const wsh = (opt.wishes || []).filter(w => w && String(w).trim()), per = wsh.length > 2 ? 2 : 3;
+  wsh.forEach((w, i) => { if (i) y += 6; wrapCanvas(x, w, W - 200).slice(0, per).forEach(l => { x.fillText(l, W / 2, y); y += 50; }); });
   if (opt.from) { y = Math.max(y + 30, H - 90); line(opt.from, 600, 44, th.head, 0, 26, true); }
   return new Promise(res => c.toBlob(b => res(b), 'image/jpeg', 0.9));
 }
@@ -6260,42 +6263,38 @@ async function holidayCard(k, date) {
   const y = date ? +date.slice(0, 4) : new Date().getFullYear();
   const x0 = { h, date: date || (h.easter ? easterDate(y) : `${y}-${pad(h.m)}-${pad(h.d)}`), n: h.since ? y - h.since : 0 };
   LS.set('holSeen', JSON.stringify([...holSeen().filter(z => z !== k + x0.date), k + x0.date].slice(-8))); scheduleRender();
-  let lang = uiLang() === 'sq' ? 'sq' : 'both';
+  let langs = cardLangs();
   let photo = familyPhotoGuess(), img = photo ? await loadFullImg(photo) : null;
   const t = curTree();
   let from = t && t.name ? t.name : myName();
-  let wish = '', wish2 = '';
-  const resetWish = () => { wish = lang === 'de' ? h.wishDe : h.wishSq; wish2 = lang === 'both' ? h.wishDe : ''; };
-  resetWish();
+  const wishes = {}, wishOf = l => (wishes[l] != null ? wishes[l] : holText(h, x0.n, l).wish);
   const L = mkLayer('layer', 'holcard');
   let url = '', blob = null;
   L.onClose = () => { if (url) URL.revokeObjectURL(url); };
-  const paint = async () => { blob = await drawHolidayCard(x0, { lang, wish, wish2, from }, img); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); const im = L.el.querySelector('.card-prev img'); if (im) im.src = url; };
+  const paint = async () => { blob = await drawHolidayCard(x0, { langs, wishes: langs.map(wishOf), from }, img); if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); const im = L.el.querySelector('.card-prev img'); if (im) im.src = url; };
   L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2 translate="no">${esc(h.short)}</h2></div>
     <div class="layer-body narrow">
       <div class="card-prev"><img alt="${esc(h.de)}"></div>
-      <div class="field"><span class="lbl">Sprache</span><div class="segctl seg3" role="group" data-clang translate="no"></div></div>
+      <div class="field"><span class="lbl">${wkL('Sprachen', 'Gjuhët', 'Languages')}</span><div data-clang></div></div>
       <div class="field"><span class="lbl">Foto</span><div class="tn-open"><button type="button" class="mini-btn" data-act="photo">${I.photos} <span>Anderes Foto</span></button><button type="button" class="mini-btn" data-act="nophoto">${I.close} <span>Ohne Foto</span></button></div></div>
-      <div class="field"><label for="hc-wish">Gruss</label><textarea id="hc-wish" rows="2" autocapitalize="sentences"></textarea></div>
-      <div class="field" data-w2><label for="hc-wish2">Auf Deutsch</label><textarea id="hc-wish2" rows="2" autocapitalize="sentences"></textarea></div>
+      <div data-wishes></div>
       <div class="field"><label for="hc-from">Von</label><input id="hc-from" autocomplete="off" autocapitalize="words"></div>
     </div>
     <div class="layer-foot"><button type="button" class="btn" data-act="save">${I.save} Speichern</button><button type="button" class="btn primary" data-act="share">${ICN.share} Teilen</button></div>`;
   const f = q => L.el.querySelector(q);
   const paintLang = () => {
-    f('[data-clang]').innerHTML = [['de', isEn() ? 'English' : 'Deutsch'], ['sq', 'Kosovarisht'], ['both', 'Beides']].map(([v, tt]) => `<button type="button" data-cl="${v}" aria-pressed="${lang === v}">${tt}</button>`).join('');
-    f('[data-w2]').hidden = lang !== 'both';
-    f('#hc-wish').value = wish; f('#hc-wish2').value = wish2; f('#hc-from').value = from;
+    f('[data-clang]').innerHTML = langChipsHtml(langs, 'data-cl');
+    f('[data-wishes]').innerHTML = wishFieldsHtml('hc-wish', langs, wishOf, 2);
+    f('#hc-from').value = from;
   };
   paintLang();
   let tm = 0; const soon = () => { clearTimeout(tm); tm = setTimeout(() => act(paint), 250); };
-  f('#hc-wish').addEventListener('input', e => { wish = e.target.value; soon(); });
-  f('#hc-wish2').addEventListener('input', e => { wish2 = e.target.value; soon(); });
+  f('[data-wishes]').addEventListener('input', e => { const w = e.target.dataset.wish; if (w) { wishes[w] = e.target.value; soon(); } });
   f('#hc-from').addEventListener('input', e => { from = e.target.value.trim(); soon(); });
   const fname = () => `${slugify(h.de)}-${y}.jpg`;
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act],[data-cl]'); if (!b) return;
-    if (b.dataset.cl) { lang = b.dataset.cl; resetWish(); paintLang(); return act(paint); }
+    if (b.dataset.cl) { langs = langToggle(langs, b.dataset.cl); setCardLangs(langs); paintLang(); return act(paint); }
     switch (b.dataset.act) {
       case 'close': return closeLayer(L);
       case 'photo': return act(async () => { const ph = await pickPhoto('Foto für die Karte'); if (ph === undefined) return; photo = ph; img = ph ? await loadFullImg(ph) : null; await paint(); });
@@ -6903,6 +6902,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'sprachen', d: '2026-12-05', ic: () => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h9M7.5 3v2M5 5c.6 3 2.8 5.6 6 7M10 5c-.7 3.3-3 6-6 7.5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/><path d="M12 21l4.5-10 4.5 10M13.6 17.5h5.8" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>',
+    t: ['Sprachen frei kombinieren', 'Gjuhët si të duash', 'Mix the languages'],
+    x: ['Deutsch, Kosovarisch und Englisch einzeln oder zusammen: für die Verwandtschaftswörter (z. B. Vater · Baba · Father), die Glückwunsch-, Geburts- und Feiertagskarten, das Kinderbuch und die Fragen zum Erzählen. Einstellbar unter Sprache & Darstellung und direkt auf jeder Karte.', 'Shqip, gjermanisht dhe anglisht veç e veç ose bashkë: për fjalët e farefisnisë (p.sh. Baba · Vater · Father), kartat e urimit, të lindjes dhe të festave, librin e fëmijëve dhe pyetjet për rrëfim. Rregullohet te Gjuha dhe pamja dhe drejt në çdo kartë.', 'German, Kosovar and English alone or together: for relationship words (e.g. Father · Baba · Vater), birthday, birth and holiday cards, the children’s book and storytelling questions. Set it under Language & display and right on each card.'] },
   { id: 'toene', d: '2026-12-05', ic: () => '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>',
     t: ['Töne bei Meldungen', 'Tinguj te njoftimet', 'Sounds for messages'],
     x: ['Kurze, leise Töne in der App: bei «Gespeichert», bei Neuem von anderen, am Geburtstag mit Feuerwerk, beim Herz. Einstellbar unter Sprache & Darstellung → Töne (Aus, Leise, Normal, nachts still).', 'Tinguj të shkurtër e të qetë në aplikacion: te «U ruajt», te të rejat nga të tjerët, në ditëlindje me fishekzjarre, te zemra. Rregullohet te Gjuha dhe pamja → Tingujt (Fikur, Ulët, Normal, natën pa zë).', 'Short, quiet sounds in the app: for «Saved», news from others, birthdays with fireworks, hearts. Set them under Language & display → Sounds (off, quiet, normal, quiet at night).'] },
@@ -7000,6 +7002,7 @@ async function appNewsGo(id) {
     case 'sfplan': return openSfSettings();
     case 'privacy': return openPrivacy();
     case 'parcels': return openParcels();
+    case 'sprachen':
     case 'toene': return openGlossary();
     case 'kumbnet': LS.set('kumbNet', '1'); S.treeMode = 'alle'; S.famOnly = null; S.centeredFor = null; setView('baum'); return;
     case 'sides': setView('personen'); return;
@@ -11412,7 +11415,19 @@ function kbPeople(cid) {
   return [...d.entries()].filter(([id, x]) => id !== cid && x <= 4.2 && relation(cid, id) && (!isDead(P(id)) || x <= 3))
     .sort((a, b) => a[1] - b[1] || (P(a[0]).birthDate || '9').localeCompare(P(b[0]).birthDate || '9')).slice(0, 18).map(([id]) => id);
 }
+const KB_MON_EN = ['January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December'];
+function kbFactEn(p) {
+  const M = isM(p), W = isW(p), he = M ? 'He' : W ? 'She' : 'They', his = M ? 'His' : W ? 'Her' : 'Their';
+  if (isDead(p)) return `${he} ${M || W ? 'is' : 'are'} no longer with us. We often think of ${M ? 'him' : W ? 'her' : 'them'}.`;
+  const out = [], lw = liveWhere(p), place = lw ? (lw.place || lw.land) : '';
+  if (place) out.push(`${he} ${M || W ? 'lives' : 'live'} in ${place}.`);
+  else if (p.originPlace) out.push(`${he} ${M || W ? 'comes' : 'come'} from ${p.originPlace}.`);
+  const b = parseIso(p.birthDate);
+  if (b && b.d && b.m) out.push(`${his} birthday is on ${b.d} ${KB_MON_EN[b.m - 1]}.`);
+  return out.join(' ');
+}
 function kbFact(p, lang) {
+  if (lang === 'en') return kbFactEn(p);
   const M = isM(p), W = isW(p);
   const er = lang === 'sq' ? (M ? 'Ai' : W ? 'Ajo' : 'Ai/Ajo') : (M ? 'Er' : W ? 'Sie' : 'Er/Sie');
   if (isDead(p)) return lang === 'sq' ? `${er} nuk jeton më. E kujtojmë shpesh.` : `${er} lebt nicht mehr. Wir denken oft an ${M ? 'ihn' : W ? 'sie' : 'ihn/sie'}.`;
@@ -11432,17 +11447,27 @@ function kbText(cid, pid) {
   const deRel = r ? `${W ? 'deine' : 'dein'} ${r.de}${r.deSide ? ' ' + r.deSide : ''}` : '';
   const de = `Das ist ${nm}. ${deRel ? `${M ? 'Er' : W ? 'Sie' : 'Das'} ist ${deRel}. ` : ''}${kbFact(p, 'de')}`.trim();
   const sq = `${W ? 'Kjo' : 'Ky'} është ${nm}. ${sqRel ? `${M ? 'Ai' : W ? 'Ajo' : 'Ai/Ajo'} është ${sqRel}. ` : ''}${kbFact(p, 'sq')}`.trim();
-  return { de, sq, word: sqW };
+  const enW = r ? (r.en || trText(r.de, 'en')) : '', enS = r ? (r.enSide || '') : '';
+  const enRel = enW ? `your ${enW.charAt(0).toLowerCase() + enW.slice(1)}${enS ? ` (${enS.replace(/^\(|\)$/g, '')})` : ''}` : '';
+  const en = `This is ${nm}. ${enRel ? `${M ? 'He is' : W ? 'She is' : 'They are'} ${enRel}. ` : ''}${kbFact(p, 'en')}`.trim();
+  return { de, sq, en, word: sqW };
 }
 function kbEndText(cid) {
   const c = P(cid), nm = callName(c);
-  return { de: `Und das bist du, ${nm}! Wir haben dich alle lieb.`, sq: `Dhe ${isW(c) ? 'kjo' : 'ky'} je ti, ${nm}! Të duam shumë.` };
+  return { de: `Und das bist du, ${nm}! Wir haben dich alle lieb.`, sq: `Dhe ${isW(c) ? 'kjo' : 'ky'} je ti, ${nm}! Të duam shumë.`, en: `And this is you, ${nm}! We all love you.` };
+}
+const KB_TITLE = { de: 'Meine Familie', sq: 'Familja ime', en: 'My family' };
+/* Sprachen des Kinderbuchs: eigene Wahl, sonst wie bei «Wörter und Karten» */
+function kbLangs() {
+  const v = LS.get('kbLangs'); if (v) { const a = v.split(',').filter(l => WL.includes(l)); if (a.length) return langsOrder(a); }
+  const old = LS.get('kbLang'), prim = isEn() ? 'en' : 'de';
+  return old === 'de' ? [prim] : old === 'sq' ? ['sq'] : old === 'both' ? langsOrder([prim, 'sq']) : wordLangs();
 }
 function kbKey(cid, pid) { return `book.${cid}.${pid}`; }
 function openKidBook(cid) {
   cid = cid && P(cid) ? cid : kbDefaultChild(); if (!cid) return;
   const L = mkLayer('layer kb-layer', 'kidbook');
-  let lang = LS.get('kbLang') || (uiLang() === 'sq' ? 'sq' : 'both');
+  let langs = kbLangs();
   let rec = null, recKey = '', chunks = [], stream = null, recStart = 0, tick = 0, page = 0, audio = null;
   const stopRec = () => { clearInterval(tick); try { if (rec && rec.state !== 'inactive') rec.stop(); } catch (e) {} };
   L.onClose = () => { stopRec(); if (stream) stream.getTracks().forEach(t => t.stop()); if (audio) audio.pause(); stopSpeak(); };
@@ -11450,7 +11475,7 @@ function openKidBook(cid) {
   const ppl = () => kbPeople(cid);
   const pageHtml = (pid, i) => {
     const p = P(pid), t = kbText(cid, pid), recs = wordRecs(kbKey(cid, pid)), rc = recs[0];
-    const lines = (lang !== 'sq' ? `<p class="kb-de">${esc(t.de)}</p>` : '') + (lang !== 'de' ? `<p class="kb-sq" lang="sq">${esc(t.sq)}</p>` : '');
+    const lines = langs.map(l => `<p class="kb-${l}" lang="${l}">${esc(t[l])}</p>`).join('');
     const recOn = rec && recKey === kbKey(cid, pid);
     return `<section class="kb-page" data-kbp="${i}">
       <div class="kb-pic">${avatar(p, 210)}${t.word ? `<span class="kb-word" translate="no">${esc(t.word)}</span>` : ''}</div>
@@ -11465,12 +11490,12 @@ function openKidBook(cid) {
   L.render = () => {
     const c = P(cid); if (!c) return closeLayer(L);
     const list = ppl(), end = kbEndText(cid);
-    const pages = [`<section class="kb-page kb-cover" data-kbp="-1"><div class="kb-pic">${avatar(c, 170)}</div><h2>${lang === 'sq' ? 'Familja ime' : lang === 'de' ? 'Meine Familie' : 'Meine Familie<br><span lang="sq">Familja ime</span>'}</h2><p class="kb-for" translate="no">${esc(fullName(c))}</p><p class="kb-hint">${esc(wkL('Wische zur Seite zum Blättern.', 'Rrëshqit anash për të shfletuar.', 'Swipe sideways to turn the pages.'))}</p></section>`]
+    const pages = [`<section class="kb-page kb-cover" data-kbp="-1"><div class="kb-pic">${avatar(c, 170)}</div><h2 translate="no">${langs.map((l, k) => k ? `<br><span lang="${l}">${esc(KB_TITLE[l])}</span>` : esc(KB_TITLE[l])).join('')}</h2><p class="kb-for" translate="no">${esc(fullName(c))}</p><p class="kb-hint">${esc(wkL('Wische zur Seite zum Blättern.', 'Rrëshqit anash për të shfletuar.', 'Swipe sideways to turn the pages.'))}</p></section>`]
       .concat(list.map(pageHtml))
-      .concat([`<section class="kb-page kb-end" data-kbp="${list.length}"><div class="kb-pic">${avatar(c, 190)}</div><div class="kb-txt" translate="no">${lang !== 'sq' ? `<p class="kb-de">${esc(end.de)}</p>` : ''}${lang !== 'de' ? `<p class="kb-sq" lang="sq">${esc(end.sq)}</p>` : ''}</div><div class="kb-hearts" aria-hidden="true">❤️ 🧡 💛 💚 💙</div></section>`]);
+      .concat([`<section class="kb-page kb-end" data-kbp="${list.length}"><div class="kb-pic">${avatar(c, 190)}</div><div class="kb-txt" translate="no">${langs.map(l => `<p class="kb-${l}" lang="${l}">${esc(end[l])}</p>`).join('')}</div><div class="kb-hearts" aria-hidden="true">❤️ 🧡 💛 💚 💙</div></section>`]);
     const sc = L.el.querySelector('.kb-pages'), keep = sc ? sc.scrollLeft : 0;
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Kinderbuch', 'Libri i fëmijëve', 'Picture book'))}</h2><button type="button" class="icon-btn" data-act="pdf" aria-label="PDF">${I.doc}</button></div>
-      <div class="kb-bar"><button type="button" class="chip kb-child" data-act="child">${avatar(c, 26)}<span translate="no">${esc(callName(c))}</span>${I.chevD}</button><div class="segctl seg3 kb-lang" role="group" translate="no"><button type="button" data-kbl="both" aria-pressed="${lang === 'both'}">DE + SQ</button><button type="button" data-kbl="de" aria-pressed="${lang === 'de'}">Deutsch</button><button type="button" data-kbl="sq" aria-pressed="${lang === 'sq'}">Shqip</button></div></div>
+      <div class="kb-bar"><button type="button" class="chip kb-child" data-act="child">${avatar(c, 26)}<span translate="no">${esc(callName(c))}</span>${I.chevD}</button><div class="kb-lang">${langChipsHtml(langs, 'data-kbl')}</div></div>
       <div class="kb-pages">${pages.join('')}</div>
       <div class="kb-dots" aria-hidden="true">${pages.map((_, i) => `<span class="${i === page ? 'on' : ''}"></span>`).join('')}</div>`;
     const ns = L.el.querySelector('.kb-pages'); ns.scrollLeft = keep;
@@ -11481,8 +11506,11 @@ function openKidBook(cid) {
     const rc = bestRec(kbKey(cid, pid));
     if (rc) { stopSpeak(); const u = await audioUrl(rc); audio = new Audio(u); await audio.play(); return; }
     const t = kbText(cid, pid);
-    if (lang === 'de') return speakText('kb:' + pid, t.de, 'de');
-    try { await speakText('kb:' + pid, t.sq, 'sq'); } catch (e) { if (lang === 'both') await speakText('kb:' + pid, t.de, 'de'); else throw e; }
+    /* Vorlesen: Kosovarisch, wenn gewählt, sonst die erste Sprache; fehlt die Stimme, die nächste */
+    const order = langs.includes('sq') ? ['sq', ...langs.filter(l => l !== 'sq')] : langs;
+    let err = null;
+    for (const l of order) { try { return await speakText('kb:' + pid, t[l], l); } catch (e) { err = e; } }
+    if (err) throw err;
   };
   const startRec = async pid => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || recMime() === null) throw { code: 'user', message: 'Aufnehmen geht auf diesem Gerät nicht.' };
@@ -11513,20 +11541,20 @@ function openKidBook(cid) {
   };
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act],[data-kbl],[data-kbsay],[data-kbrec],[data-kbstop]'); if (!b) return;
-    if (b.dataset.kbl) { lang = b.dataset.kbl; LS.set('kbLang', lang); return L.render(); }
+    if (b.dataset.kbl) { langs = langToggle(langs, b.dataset.kbl); LS.set('kbLangs', langs.join(',')); return L.render(); }
     if (b.dataset.kbsay) return act(() => say(b.dataset.kbsay));
     if (b.dataset.kbrec) return act(() => startRec(b.dataset.kbrec));
     if (b.dataset.kbstop) return stopRec();
     switch (b.dataset.act) {
       case 'close': return closeLayer(L);
       case 'child': return act(async () => { const id = await pickPerson({ title: wkL('Für welches Kind?', 'Për cilin fëmijë?', 'For which child?') }); if (id) { cid = id; page = 0; const sc = L.el.querySelector('.kb-pages'); if (sc) sc.scrollLeft = 0; L.render(); } });
-      case 'pdf': return act(async () => { const blob = await kidBookPdf(cid, lang); await saveFile(`kinderbuch-${slugify(callName(P(cid)))}.pdf`, blob); });
+      case 'pdf': return act(async () => { const blob = await kidBookPdf(cid, langs); await saveFile(`kinderbuch-${slugify(callName(P(cid)))}.pdf`, blob); });
     }
   });
   pushLayer(L); L.render();
 }
 /* PDF: eine Seite pro Person, grosses Bild, grosse Schrift (A5 hoch) */
-async function kidBookPdf(cid, lang) {
+async function kidBookPdf(cid, langs) {
   const W = 419.53, H = 595.28, M = 34, CW = W - 2 * M;
   const list = kbPeople(cid), c0 = P(cid);
   const all = [cid, ...list];
@@ -11552,8 +11580,7 @@ async function kidBookPdf(cid, lang) {
     newPage('#FFF6E5');
     pic(cid, 210, 92);
     let y = 340;
-    if (lang !== 'sq') { txt('Meine Familie', W / 2, y, 30, true, C.accent); y += 34; }
-    if (lang !== 'de') { txt('Familja ime', W / 2, y, lang === 'sq' ? 30 : 22, true, C.sq); y += 30; }
+    langs.forEach((l, k) => { txt(KB_TITLE[l], W / 2, y, k ? 22 : 30, true, l === 'sq' ? C.sq : C.accent); y += k ? 30 : 34; });
     txt(fullName(c0), W / 2, y + 16, 15, false, C.muted);
     list.forEach((pid, i) => {
       newPage(BGS[(i + 1) % BGS.length]);
@@ -11562,13 +11589,12 @@ async function kidBookPdf(cid, lang) {
       txt(callName(P(pid)), W / 2, 345, 26, true, C.ink);
       let yy = 368;
       if (t.word) { txt(t.word, W / 2, yy + 4, 14, true, C.sq); yy += 22; }
-      if (lang !== 'sq') yy = para(t.de, yy, 14, false, C.ink);
-      if (lang !== 'de') yy = para(t.sq, yy + 2, 14, false, C.sq);
+      langs.forEach((l, k) => { yy = para(t[l], yy + (k ? 2 : 0), langs.length > 2 ? 13 : 14, false, l === 'sq' ? C.sq : C.ink); });
       txt(String(i + 2), W / 2, H - 18, 9, false, C.muted);
     });
     const end = kbEndText(cid);
     newPage('#FFF6E5'); pic(cid, 220, 100);
-    let ye = 360; if (lang !== 'sq') ye = para(end.de, ye, 16, true, C.accent); if (lang !== 'de') para(end.sq, ye + 2, 16, true, C.sq);
+    let ye = 360; langs.forEach((l, k) => { ye = para(end[l], ye + (k ? 2 : 0), 16, true, l === 'sq' ? C.sq : C.accent); });
     pages.push({ w: W, h: H, content: c.join('\n') });
     return await pdfAssemble(pages, [...imgs.values()], 'Meine Familie');
   } finally { hideBusy(); }
@@ -11608,8 +11634,8 @@ function kumbarChip(p) {
 function kumbarSection(p) {
   const mine = kumbarsOf(p), of = kumbarFor(p.id);
   if (!mine.length && !of.length) return '';
-  const lang = langMode(), sq = uiLang() === 'sq';
-  const head = (q) => sq || lang === 'sq' ? kumbarWord(q, true) : lang === 'de' ? kumbarWord(q, false) : `${kumbarWord(q, false)} · ${kumbarWord(q, true)}`;
+  const kw = (q, l) => l === 'sq' ? kumbarWord(q, true) : l === 'en' ? trTo('en', q && q.gender === 'w' ? 'Patin' : 'Pate') : (q && q.gender === 'w' ? 'Patin' : 'Pate');
+  const head = (q) => wordLangs().map(l => kw(q, l)).join(' · ');
   const rowK = (k, i) => {
     const q = k.pid && P(k.pid);
     return `<button type="button" class="row km-row" data-km="${i}">${q ? avatar(q, 40) : `<span class="av" style="--size:40px">${esc(memberInitials(k.name))}</span>`}<span class="meta"><span class="t" translate="no">${esc(q ? fullName(q) : k.name)}</span><span class="s"><span translate="no">${esc(head(q || { gender: k.g }))}</span> · <span>${esc(kumbarLine(k))}</span></span></span>${I.chevR}</button>`;
@@ -11708,6 +11734,88 @@ async function kumbNetShow(id) {
   S.focusId = id; S.centerTarget = id; S.centeredFor = null;
   await closeLayers(layers.length);
   setView('baum');
+}
+
+/* ---------- Sprachen frei kombinieren (seit 05.12.2026) ----------
+ * Für Wörter und Karten: Deutsch, Kosovarisht und English einzeln oder in jeder Kombination.
+ * Gilt für Verwandtschaftswörter (überall), Glückwunsch-, Geburts- und Feiertagskarten, Kinderbuch, Erzählfragen.
+ * Menüs und Knöpfe bleiben in der Sprache der Oberfläche. Einstellung pro Gerät: LS «langs» = z. B. «de,sq,en».
+ * Reihenfolge der Anzeige: zuerst die Sprache der Oberfläche, dann Deutsch, Kosovarisht, English.
+ */
+const WL = ['de', 'sq', 'en'];
+const WL_NAME = { de: 'Deutsch', sq: 'Kosovarisht', en: 'English' };
+function langsOrder(arr) {
+  const ui = uiLang(), set = [...new Set((arr || []).filter(l => WL.includes(l)))];
+  return set.sort((a, b) => (a === ui ? -1 : b === ui ? 1 : WL.indexOf(a) - WL.indexOf(b)));
+}
+/* Bisherige Einstellung «Bezeichnungen: Beides / Deutsch / Kosovarisht» weiterführen */
+function wordLangsDefault() {
+  const old = LS.get('lang'), ui = uiLang(), prim = ui === 'en' ? 'en' : 'de';
+  if (old === 'de') return [prim];
+  if (old === 'sq') return ['sq'];
+  if (old === 'both') return [prim, 'sq'];
+  return ui === 'sq' ? ['sq'] : [prim, 'sq'];
+}
+function wordLangs() {
+  const v = LS.get('langs');
+  const arr = v ? v.split(',').filter(l => WL.includes(l)) : [];
+  return langsOrder(arr.length ? arr : wordLangsDefault());
+}
+function setWordLangs(arr) { const a = langsOrder(arr); if (a.length) LS.set('langs', a.join(',')); }
+/* Alte Form für Stellen, die nur «de» (Oberflächensprache), «sq» oder «beides» kennen */
+function langMode() {
+  const L = wordLangs(), nonSq = L.filter(l => l !== 'sq');
+  return !L.includes('sq') ? 'de' : nonSq.length ? 'both' : 'sq';
+}
+/* Ein Verwandtschaftswort in einer Sprache. side: mit «väterlicherseits» usw.; short: kurze albanische Form */
+function relIn(r, l, o = {}) {
+  if (!r) return '';
+  if (l === 'sq') return o.short ? (r.sqShort || r.sq) : r.sq;
+  const en = isEn();
+  const deW = en ? (r.deOrig || r.de) : r.de, deS = en ? (r.deSideOrig || '') : (r.deSide || '');
+  if (l === 'de') return o.side && deS ? `${deW} ${deS}` : deW;
+  const enW = en ? r.de : (r.en || trText(r.de, 'en')), enS = en ? (r.deSide || '') : (r.enSide || '');
+  return o.side && enS ? `${enW} ${enS.startsWith('(') ? enS : `(${enS})`}` : enW;
+}
+function relWordsIn(r, o = {}) { return wordLangs().map(l => relIn(r, l, o)).filter(Boolean); }
+function relLine(r) { return r ? [...new Set(relWordsIn(r))].join(' / ') : ''; }
+/* Ein deutscher Text in einer Sprache (Kosovarisch muss mitgegeben werden) */
+function txIn(l, de, sq) { return l === 'sq' ? (sq != null ? sq : de) : l === 'en' ? trTo('en', de) : de; }
+/* Chips zum Wählen: einzeln oder kombiniert, mindestens eine */
+function langChipsHtml(sel, attr = 'data-wl') {
+  return `<div class="segctl seg3 wl-chips" role="group" translate="no">${WL.map(l => `<button type="button" ${attr}="${l}" aria-pressed="${sel.includes(l)}">${flagHtml(l)}${WL_NAME[l]}</button>`).join('')}</div>`;
+}
+function langToggle(sel, l) {
+  const has = sel.includes(l);
+  if (has && sel.length === 1) { toast(wkL('Mindestens eine Sprache', 'Të paktën një gjuhë', 'At least one language'), false, false); return sel; }
+  return langsOrder(has ? sel.filter(x => x !== l) : [...sel, l]);
+}
+
+/* ---------- Karten: Sprachen und Wünsche pro Sprache ----------
+ * Alle Karten (Glückwunsch, Geburt, Feiertag) merken sich gemeinsam die zuletzt gewählten Sprachen.
+ */
+function cardLangs() { const v = LS.get('cardLangs'); const a = v ? v.split(',').filter(l => WL.includes(l)) : []; return langsOrder(a.length ? a : wordLangs()); }
+function setCardLangs(a) { if (a.length) LS.set('cardLangs', langsOrder(a).join(',')); }
+const WISH_LBL = { de: ['Wunsch auf Deutsch', 'Urimi në gjermanisht', 'Wish in German'], sq: ['Wunsch auf Kosovarisch', 'Urimi në shqip', 'Wish in Albanian'], en: ['Wunsch auf Englisch', 'Urimi në anglisht', 'Wish in English'] };
+function wishFieldsHtml(id, langs, wishOf, rows = 3) {
+  return langs.map(l => `<div class="field"><label for="${id}-${l}">${esc(wkL(...WISH_LBL[l]))}</label><textarea id="${id}-${l}" data-wish="${l}" rows="${rows}" autocapitalize="sentences" lang="${l}" translate="no">${esc(wishOf(l))}</textarea></div>`).join('');
+}
+/* Wunschzeilen auf der Karte: pro Sprache gleich viel Platz, die erste in der Hauptfarbe */
+function drawWishes(x, wishes, opt) {
+  const { W, y0, room, maxW, cols, sizes = [36, 33, 30, 27, 24], perOne = 4 } = opt;
+  const ws = wishes.filter(w => w && String(w).trim()); if (!ws.length) return y0;
+  const per = ws.length === 1 ? perOne : ws.length === 2 ? 3 : 2;
+  let wls = [], lh = 48;
+  for (const fs of sizes) {
+    x.font = `400 ${fs}px system-ui, -apple-system, "Segoe UI", Roboto, sans-serif`; lh = Math.round(fs * 1.33);
+    wls = ws.map(w => wrapCanvas(x, w, maxW).slice(0, per));
+    if (wls.reduce((s, a) => s + a.length, 0) * lh + (wls.length - 1) * 8 <= room) break;
+  }
+  const total = () => wls.reduce((s, a) => s + a.length, 0) * lh + (wls.length - 1) * 8;
+  while (total() > room) { const big = wls.reduce((b, a) => (a.length > b.length ? a : b)); if (big.length <= 1) break; big.pop(); }
+  let y = y0;
+  wls.forEach((wl, i) => { if (i) y += 8; x.fillStyle = i ? cols[1] : cols[0]; wl.forEach(l => { x.fillText(l, W / 2, y); y += lh; }); });
+  return y;
 }
 
 /* ---------- Familienlink: zwei Stammbäume verbinden ----------
@@ -13370,7 +13478,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache farbe schrift dunkel gjuha language theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => a[uiLang() === 'sq' ? 1 : uiLang() === 'en' ? 2 : 0];
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -15671,8 +15779,7 @@ function lbRelText(pid) {
   const ref = refId(); if (!ref) return '';
   if (pid === ref) return viewAsId() ? wkL('Ansicht', 'Pamja', 'View') : wkL('Du', 'Ti', 'You');
   const r = relation(ref, pid); if (!r) return '';
-  const sq = r.sqShort || r.sq, m = langMode();
-  return m === 'de' ? r.de : m === 'sq' ? sq : `${r.de} · ${sq}`;
+  return [...new Set(wordLangs().map(l => relIn(r, l, { short: true })))].join(' · ');
 }
 function lbTagLabel(pid, on) {
   const p = P(pid);
@@ -17157,7 +17264,7 @@ function rgCell(rowId, colId) {
   return relation(colId, rowId);
 }
 function rgHtml(sel) {
-  const m = langMode(), cols = sel.length;
+  const cols = sel.length;
   const head = sel.map(id => `<div class="rg-h rg-col"><span class="rg-av">${avatar(P(id), 34)}</span><small>${esc(wkL('für', 'për', 'to'))}</small><b translate="no">${esc(callName(P(id)))}</b></div>`).join('');
   const rows = sel.map((rid, ri) => `<div class="rg-h rg-row"><span class="rg-av">${avatar(P(rid), 30)}</span><span><b translate="no">${esc(callName(P(rid)))}</b><small>${esc(wkL('ist', 'është', 'is'))}</small></span></div>` + sel.map((cid, ci) => {
     if (rid === cid) return `<div class="rg-c rg-self" aria-hidden="true">–</div>`;
@@ -17166,7 +17273,10 @@ function rgHtml(sel) {
     const sq = r.sqShort || r.sq, de = r.de;
     const fit = (t, a, b2) => { const n = Math.max(...String(t).split(/\s+/).map(w => w.length)); return n >= b2 ? ' xs' : n >= a ? ' sm' : ''; };
     const lbl = wkL(`${callName(P(rid))} ist für ${callName(P(cid))}: ${r.de}, ${sq}`, `${callName(P(rid))} për ${callName(P(cid))} është: ${sq}`, `${callName(P(rid))} is ${callName(P(cid))}'s ${r.de}, ${sq}`);
-    return `<button type="button" class="rg-c" data-rg="${ri}:${ci}" aria-label="${esc(lbl)}"${r.deSide ? ` title="${esc(r.de + ' ' + r.deSide)}"` : ''}>${m !== 'de' ? `<b class="${fit(sq, 8, 10).trim()}" lang="sq" translate="no">${esc(sq)}</b>` : ''}${m !== 'sq' ? `<small class="${fit(de, 10, 12).trim()}" lang="${isEn() ? 'en' : 'de'}" translate="no">${esc(de)}</small>` : ''}</button>`;
+    /* Kosovarisch gross (wenn gewählt), die anderen gewählten Sprachen klein darunter */
+    const ws = wordLangs(), big = ws.includes('sq') ? 'sq' : ws[0];
+    const words = [big, ...ws.filter(l => l !== big)].map((l, k) => { const w = relIn(r, l, { short: true }); return k === 0 ? `<b class="${fit(w, 8, 10).trim()}" lang="${l}" translate="no">${esc(w)}</b>` : `<small class="${fit(w, 10, 12).trim()}" lang="${l}" translate="no">${esc(w)}</small>`; }).join('');
+    return `<button type="button" class="rg-c" data-rg="${ri}:${ci}" aria-label="${esc(lbl)}"${r.deSide ? ` title="${esc(r.de + ' ' + r.deSide)}"` : ''}>${words}</button>`;
   }).join('')).join('');
   return `<div class="rg-wrap"><div class="rg" style="--rgc:${cols}"><div class="rg-h rg-corner"><small>${esc(wkL('Zeile ist für Spalte', 'Rreshti për kolonën', 'Row is to column'))}</small></div>${head}${rows}</div></div>`;
 }
@@ -17393,7 +17503,7 @@ function openRoots() {
     const R = rootGroups(), me = refId();
     const pins = R.groups.map((g, i) => { const [x, y] = ksXY(g.lat, g.lon); const ppl = g.people; return `<button type="button" class="rt-pin${sel === i ? ' sel' : ''}" data-g="${i}" style="left:${(x / 140 * 100).toFixed(2)}%;top:${(y / 153 * 100).toFixed(2)}%" aria-label="${esc(g.name)}: ${ppl.length}"><span class="rt-faces">${ppl.slice(0, 3).map(p => avatar(p, 26)).join('')}</span>${ppl.length > 1 ? `<span class="rt-cnt">${ppl.length}</span>` : ''}</button>`; }).join('');
     const g = sel != null ? R.groups[sel] : null;
-    const relOf = p => { if (!me || me === p.id) return ''; const r = relation(me, p.id); return r ? (langMode() === 'sq' ? r.sq : r.de) : ''; };
+    const relOf = p => { if (!me || me === p.id) return ''; const r = relation(me, p.id); return r ? relIn(r, wordLangs()[0]) : ''; };
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Unsere Wurzeln</h2></div>
       <div class="layer-body narrow">
         <p class="gl-note">Woher die Familie stammt: die Herkunftsorte im Kosovo. Antippen zeigt, wer von dort kommt.</p>
@@ -19210,17 +19320,19 @@ function askChip(p) {
 function openAsk(pid) {
   const p = P(pid); if (!p) return;
   const L = mkLayer('layer', 'ask');
-  let lang = LS.get('askLang') || (uiLang() === 'sq' ? 'sq' : 'both');
+  const askDef = () => { const old = LS.get('askLang'), prim = isEn() ? 'en' : 'de'; return old === 'de' ? [prim] : old === 'sq' ? ['sq'] : old === 'both' ? langsOrder(['sq', prim]) : wordLangs(); };
+  let langs = (() => { const v = LS.get('askLangs'); const a = v ? v.split(',').filter(l => WL.includes(l)) : []; return a.length ? a : askDef(); })();
   const draw = () => {
     const done = askAnswered(pid), all = ASK_GROUPS.flatMap(g => g[2]), n = all.filter(done).length;
-    const ql = isEn() ? 'en' : 'de';
-    const qtxt = q => lang === 'de' ? `<b lang="${ql}" translate="no">${esc(DE(q[0]))}</b>` : lang === 'sq' ? `<b lang="sq">${esc(q[1])}</b>` : `<b lang="sq">${esc(q[1])}</b><small lang="${ql}" translate="no">${esc(DE(q[0]))}</small>`;
+    /* Erste gewählte Sprache fett, die anderen klein darunter (Kosovarisch zuerst, wenn gewählt: das wird vorgelesen) */
+    const ord = langs.includes('sq') ? ['sq', ...langs.filter(l => l !== 'sq')] : langs;
+    const qtxt = q => ord.map((l, k) => `<${k ? 'small' : 'b'} lang="${l}" translate="no">${esc(txIn(l, q[0], q[1]))}</${k ? 'small' : 'b'}>`).join('');
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2><span>Erzählen lassen</span> · <span translate="no">${esc(callName(p))}</span></h2></div>
       <div class="layer-body narrow">
         <p class="gl-note">Setz dich mit ${esc(callName(p))} zusammen, lies eine Frage vor und tippe sie an: die Aufnahme startet sofort. Jede Antwort wird als Erinnerung mit Sprachaufnahme gespeichert, verschlüsselt.</p>
-        <div class="segctl seg3 ask-lang" role="group"><button type="button" data-lang="sq" aria-pressed="${lang === 'sq'}">Kosovarisht</button><button type="button" data-lang="both" aria-pressed="${lang === 'both'}">Beides</button><button type="button" data-lang="de" aria-pressed="${lang === 'de'}">${isEn() ? 'English' : 'Deutsch'}</button></div>
+        <div class="ask-lang">${langChipsHtml(langs, 'data-lang')}</div>
         <p class="ask-prog"><span>${n} von ${all.length} Fragen beantwortet</span>${hbChip(p) ? `<button type="button" class="btn sm" data-act="hoer">${I.speak}<span>Als Hörbuch anhören</span></button>` : ''}</p>
-        ${ASK_GROUPS.map(([gde, gsq, qs]) => `<h3 class="section-h">${lang === 'sq' ? `<span lang="sq">${esc(gsq)}</span>` : esc(gde)}</h3><div class="card list">${qs.map(q => {
+        ${ASK_GROUPS.map(([gde, gsq, qs]) => `<h3 class="section-h" translate="no">${esc(ord.map(l => txIn(l, gde, gsq)).join(' · '))}</h3><div class="card list">${qs.map(q => {
           const i = all.indexOf(q);
           return `<button type="button" class="row ask-q${done(q) ? ' done' : ''}" data-q="${i}"><span class="ask-ic">${done(q) ? I.check : I.mic}</span><span class="meta">${qtxt(q)}</span></button>`;
         }).join('')}</div>`).join('')}
@@ -19230,12 +19342,12 @@ function openAsk(pid) {
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act],[data-q],[data-lang]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
-    if (b.dataset.lang) { lang = b.dataset.lang; LS.set('askLang', lang); return draw(); }
+    if (b.dataset.lang) { langs = langToggle(langs, b.dataset.lang); LS.set('askLangs', langs.join(',')); return draw(); }
     if (b.dataset.act === 'own') return act(async () => { await storyForm({ personIds: [pid] }); draw(); });
     if (b.dataset.act === 'hoer') return openHoerbuch(pid);
     if (b.dataset.q !== undefined) {
       const q = ASK_GROUPS.flatMap(g => g[2])[+b.dataset.q];
-      const title = lang === 'de' ? DE(q[0]) : q[1];
+      const title = langs.includes('sq') ? q[1] : DE(q[0]);   /* wie bisher, damit «beantwortet» erkannt wird */
       return act(async () => { await storyForm({ personIds: [pid], title, autoRec: true }); draw(); });
     }
   });
@@ -19443,8 +19555,8 @@ function paintPanel() {
     const path = S.pathInfo && S.pathInfo.path;
     if (to.id === me) { pn.innerHTML = `<div class="tp-card"><p class="tp-hint"><b>Das bist du.</b> Tippe auf eine andere Person.</p><button type="button" class="icon-btn sm tp-x" data-tp="x" aria-label="Schliessen">${I.close}</button></div>`; return; }
     if (!path) { pn.innerHTML = `<div class="tp-card"><div class="tp-row">${avatar(to, 40)}<p class="tp-hint"><b translate="no">${esc(fullName(to))}</b>: <span>Zwischen euch gibt es im Stammbaum keine Verbindung.</span></p></div><button type="button" class="icon-btn sm tp-x" data-tp="x" aria-label="Schliessen">${I.close}</button></div>`; return; }
-    const r = relation(me, to.id), n = path.length - 1, lm = langMode();
-    const rde = r ? `${r.de}${r.deSide ? ' ' + r.deSide : ''}` : '', rtxt = r ? (lm === 'de' ? rde : lm === 'sq' ? r.sq : `${rde} / ${r.sq}`) : '';
+    const r = relation(me, to.id), n = path.length - 1;
+    const rtxt = r ? [...new Set(wordLangs().map(l => relIn(r, l, { side: true })))].join(' / ') : '';
     pn.innerHTML = `<div class="tp-card"><div class="tp-row">${avatar(P(me), 36)}<span class="tp-dots"></span>${avatar(to, 44)}<div class="tp-t"><b translate="no">${esc(fullName(to))}</b>${rtxt ? `<span class="tp-rel" translate="no">${esc(rtxt)}</span>` : ''}<small><span>${n}</span> <span>${n === 1 ? 'Schritt' : 'Schritte'}</span></small></div><button type="button" class="icon-btn sm" data-tp="x" aria-label="Schliessen">${I.close}</button></div>
       ${S.pathInfo.missing ? `<p class="tp-miss"><span>Ein Teil des Wegs ist in dieser Ansicht nicht zu sehen.</span>${S.treeMode !== 'alle' ? ` <button type="button" class="link-btn" data-tp="alle">Alle Familien zeigen</button>` : ''}</p>` : ''}
       <div class="tp-btns"><button type="button" class="btn sm" data-tp="kin"><span>Weg ansehen</span></button><button type="button" class="btn sm primary" data-tp="open">${I.userc}<span>Profil</span></button></div></div>`;
@@ -20030,7 +20142,7 @@ function openWelcome(first) {
   L.render = () => {
     const card = id => {
       const p = P(id), r = relation(ref, id);
-      return `<div class="wl-card"><button type="button" class="wl-open" data-open="${esc(id)}">${avatar(p, 76)}<b translate="no">${esc(callName(p))}</b><span class="wl-de">${esc(r && langMode() !== 'sq' ? r.de : '')}</span></button>${r && (r.sqShort || r.sq) ? `<button type="button" class="wl-sq" data-say="${esc(id)}" aria-label="${esc(wkL('Anhören', 'Dëgjo', 'Listen'))}"><span translate="no" lang="sq">${esc(r.sqShort || r.sq)}</span>${ICN.speak}</button>` : ''}</div>`;
+      return `<div class="wl-card"><button type="button" class="wl-open" data-open="${esc(id)}">${avatar(p, 76)}<b translate="no">${esc(callName(p))}</b><span class="wl-de" translate="no">${esc(r ? wordLangs().filter(l => l !== 'sq').map(l => relIn(r, l)).join(' · ') : '')}</span></button>${r && (r.sqShort || r.sq) && wordLangs().includes('sq') ? `<button type="button" class="wl-sq" data-say="${esc(id)}" aria-label="${esc(wkL('Anhören', 'Dëgjo', 'Listen'))}"><span translate="no" lang="sq">${esc(r.sqShort || r.sq)}</span>${ICN.speak}</button>` : ''}</div>`;
     };
     const title = me ? wkL(`Willkommen in der Familie, ${callName(rp)}!`, `Mirë se vjen në familje, ${callName(rp)}!`, `Welcome to the family, ${callName(rp)}!`)
       : wkL(`Wer ist wer für ${callName(rp)}`, `Kush është kush për ${callName(rp)}`, `Who is who for ${callName(rp)}`);
@@ -20194,7 +20306,7 @@ function weltMapSvg(fam, extra = '') {
 }
 function weltRel(p) {
   const me = refId(); if (!me || me === p.id) return me === p.id ? wkL('Du', 'Ti', 'You') : '';
-  const r = relation(me, p.id); return r ? (langMode() === 'sq' ? r.sq : r.de) : '';
+  const r = relation(me, p.id); return r ? relIn(r, wordLangs()[0]) : '';
 }
 function weltKind(it) {
   if (it.k === 'birth') {
@@ -21293,7 +21405,7 @@ function relWords0(a, b, r) {
 function relation(a, b) {
   const r = relation0(a, b);
   if (!r || !isEn()) return r;
-  return { ...r, de: r.en || trText(r.de, 'en'), deSide: r.enSide || '', deOrig: r.de };
+  return { ...r, de: r.en || trText(r.de, 'en'), deSide: r.enSide || '', deOrig: r.de, deSideOrig: r.deSide || '' };
 }
 function relation0(a, b) {
   if (!a || !b || a === b || !S.people.has(a) || !S.people.has(b)) return null;
@@ -21360,13 +21472,7 @@ function relation0(a, b) {
   }
   return null;
 }
-function langMode() { const v = LS.get('lang'); return v === 'de' || v === 'sq' || v === 'both' ? v : uiLang() === 'sq' ? 'sq' : 'both'; }
-/* Kurzform für Listen: «Grossmutter / Gjyshja nga baba» */
-function relLine(r) {
-  if (!r) return '';
-  const m = langMode();
-  return m === 'de' ? r.de : m === 'sq' ? r.sq : `${r.de} / ${r.sq}`;
-}
+/* Kurzform für Listen: «Grossmutter / Gjyshja nga baba» – relLine und langMode stehen in f9_langs.js */
 /* Langform fürs Personenblatt: zwei Zeilen, Deutsch mit Seite und Bezugsperson */
 function enRelTag(r, refName) {
   const side = r.deSide ? ` (${r.deSide})` : '';
@@ -21379,11 +21485,12 @@ function relTagHtml(r, refName) {
 }
 function relTagHtml0(r, refName) {
   if (!r) return '';
-  const m = langMode();
-  const de = isEn() ? enRelTag(r, refName) : `${r.de}${r.deSide ? ' ' + r.deSide : ''}${refName && !r.noRef ? ` von ${refName}` : ''}`;
-  const lines = [];
-  if (m !== 'sq') lines.push(`<span>${esc(de)}</span>`);
-  if (m !== 'de') lines.push(`<span class="sq" lang="sq">${esc(r.sq)}</span>`);
+  const lines = wordLangs().map(l => {
+    if (l === 'sq') return `<span class="sq" lang="sq">${esc(r.sq)}</span>`;
+    if (l === 'en') return `<span lang="en">${esc(enRelTag({ de: relIn(r, 'en'), deSide: isEn() ? r.deSide : (r.enSide || ''), noRef: r.noRef }, refName))}</span>`;
+    const de = relIn(r, 'de', { side: true });
+    return `<span lang="de">${esc(`${de}${refName && !r.noRef ? ` von ${refName === 'dir' ? 'dir' : refName}` : ''}`)}</span>`;
+  });
   return `<span class="rel-tag rel2">${lines.join('')}</span>`;
 }
 const GLOSSARY = [
@@ -21401,8 +21508,12 @@ function openGlossary() {
   const L = mkLayer('layer', 'glossary');
   FONT_FAMS.forEach(f => loadFontFam(f[0]));
   const paint = () => {
-    const m = langMode();
-    L.el.querySelector('[data-langs]').innerHTML = [['both', 'Beides'], ['de', isEn() ? 'English' : 'Deutsch'], ['sq', 'Kosovarisht']].map(([v, t]) => `<button type="button" data-lang="${v}" aria-pressed="${m === v}">${langLbl(v, t)}</button>`).join('');
+    L.el.querySelector('[data-langs]').innerHTML = langChipsHtml(wordLangs());
+    L.el.querySelector('[data-wl-lbl]').textContent = wkL('Sprachen für Wörter und Karten', 'Gjuhët për fjalët dhe kartat', 'Languages for words and cards');
+    L.el.querySelector('[data-wl-note]').textContent = wkL('Einzeln oder kombiniert: Verwandtschaftswörter (z. B. Vater · Baba · Father), Glückwunsch-, Geburts- und Feiertagskarten, Kinderbuch und Fragen zum Erzählen. Menüs und Knöpfe bleiben in der Sprache der App.', 'Veç e veç ose bashkë: fjalët e farefisnisë (p.sh. Baba · Vater · Father), kartat e urimit, të lindjes dhe të festave, libri i fëmijëve dhe pyetjet për rrëfim. Menytë dhe butonat mbesin në gjuhën e aplikacionit.', 'Alone or combined: relationship words (e.g. Father · Baba · Vater), birthday, birth and holiday cards, the children’s book and storytelling questions. Menus and buttons stay in the app language.');
+    /* Übersicht der Begriffe: gewählte Sprachen, Kosovarisch immer dabei */
+    const gl = langsOrder([...wordLangs(), 'sq']);
+    L.el.querySelector('[data-gloss]').innerHTML = GLOSSARY.map(([h, rows]) => `<h3 class="section-h">${esc(h)}</h3><div class="card gl">${rows.map(([de, sq]) => `<div class="gl-row c${gl.length}">${gl.map(l => `<span class="gl-${l}" lang="${l}" translate="no">${esc(txIn(l, de, sq))}</span>`).join('')}</div>`).join('')}</div>`).join('');
     const ul = uiLang();
     L.el.querySelector('[data-uilang]').innerHTML = UI_LANGS.map(([v, t]) => `<button type="button" data-ui="${v}" aria-pressed="${ul === v}">${langLbl(v, t, true)}</button>`).join('');
     const fs = fontScale();
@@ -21426,15 +21537,16 @@ function openGlossary() {
       <div data-uiset></div>
       <div data-perfset></div>
       <div data-nsset></div>
-      <div class="field" style="margin-top:4px"><span class="lbl">Bezeichnungen anzeigen</span><div class="segctl seg3" role="group" aria-label="Sprache der Bezeichnungen" data-langs></div></div>
+      <div class="field" style="margin-top:4px"><span class="lbl" data-wl-lbl translate="no"></span><div data-langs></div><p class="gl-note" data-wl-note translate="no"></p></div>
       <p class="gl-note">Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel <span lang="sq">Axha</span> <span>statt</span> <span lang="sq">Xhaxhai</span>, <span lang="sq">Nana</span> <span>statt</span> <span lang="sq">Nëna</span> <span>und</span> <span lang="sq">Çika</span> <span>statt</span> <span lang="sq">Vajza</span>. <span>Je nach Region im Kosovo kann es abweichen.</span></p>
-      ${GLOSSARY.map(([h, rows]) => `<h3 class="section-h">${esc(h)}</h3><div class="card gl">${rows.map(([de, sq]) => `<div class="gl-row"><span class="gl-de" lang="${isEn() ? 'en' : 'de'}" translate="no">${esc(DE(de))}</span><span class="gl-sq" lang="sq">${esc(sq)}</span></div>`).join('')}</div>`).join('')}
+      <div data-gloss></div>
     </div>`;
   perfSetMount(L.el.querySelector('[data-perfset]'));
   nsSetMount(L.el.querySelector('[data-nsset]'));
   uiSetMount(L.el.querySelector('[data-uiset]'));
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-lang],[data-act],[data-font],[data-ui],[data-ff],[data-aicon]'); if (!b) return;
+    const b = e.target.closest('[data-wl],[data-lang],[data-act],[data-font],[data-ui],[data-ff],[data-aicon]'); if (!b) return;
+    if (b.dataset.wl) { setWordLangs(langToggle(wordLangs(), b.dataset.wl)); paint(); scheduleRender(); return; }
     if (b.dataset.act === 'close') return closeLayer(L);
     if (b.dataset.ff) { LS.set('fontFam', b.dataset.ff); applyFontFam(); paint(); return; }
     if (b.dataset.aicon) { setAppIcon(b.dataset.aicon); paint(); const h = L.el.querySelector('[data-aihint]'); h.hidden = false; h.textContent = T(appIconHint()); return; }
@@ -22453,10 +22565,8 @@ function openPerson(id) {
   if (bdayToday(P(id))) setTimeout(() => { const h = L.el.querySelector('.hero'); if (h && layers.includes(L)) fireworks(h); }, 380);
 }
 function mini(q, r, x) {
-  const m = langMode();
-  const de = r && m !== 'sq' ? `<span class="r">${esc(r.de)}</span>` : '';
-  const sq = r && m !== 'de' ? `<span class="r sq" lang="sq">${esc(r.sq)}</span>` : '';
-  return `<button type="button" class="mini" data-open="${q.id}">${avatar(q, 58)}<span class="n">${esc(callName(q))}</span>${de}${sq}${x ? `<span class="r rx">${esc(x)}</span>` : ''}</button>`;
+  const words = r ? wordLangs().map(l => `<span class="r${l === 'sq' ? ' sq' : ''}" lang="${l}" translate="no">${esc(relIn(r, l))}</span>`).join('') : '';
+  return `<button type="button" class="mini" data-open="${q.id}">${avatar(q, 58)}<span class="n">${esc(callName(q))}</span>${words}${x ? `<span class="r rx">${esc(x)}</span>` : ''}</button>`;
 }
 function renderPersonSheet(L) {
   const p = P(L.id);
