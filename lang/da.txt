@@ -1,0 +1,706 @@
+## u01
+Menu
+Tilføj person
+Områder
+Stamtræ
+Træ
+Personer
+Fotos
+Opslagstavle
+Goddag
+Forældre
+Søskende
+Børn
+Børnebørn
+Bedsteforældre
+Onkler og tanter
+Fætre og kusiner
+Nevøer og niecer
+Svigerfamilie
+Partner
+Begge sider
+Mor
+Søster
+Far
+Datter
+Bedstefar
+på fædrene side
+Ny
+Søg person
+Bekræftet
+Efterkommere
+Forfædre
+Familier
+Livets træ
+Sol
+Solvisning
+Søg i træet
+Forstør
+Formindsk
+Vis hele træet
+Træets visning
+## u02
+Min vej
+Tidsrejse
+Papirfoto
+Tilføj fotos
+Du
+Alt
+Opslag
+Handlinger
+Luk
+Rediger
+Tilføj foto
+Tidskapsel
+Det er dig
+I træet
+Familie
+Minder
+Oplysninger
+Kontakt
+Flere oplysninger
+Navnets betydning
+Flere navne
+Partner
+Barn
+Hvordan er vi i familie?
+Rækkefølge blandt søskende
+Kumbar / gudforælder
+Forfædre-vifte
+Livslinjer
+Tilføj
+Fortæl
+Dokumenter
+Dokument
+Slet person
+i din anetavle
+Søn
+Ane-nr.
+Forælder
+Gaveidéer
+Idé
+Optag morgenhilsen
+## u03
+Lad fortælle
+Interview: forfædre
+Livsfilm
+Opkaldspåmindelse
+Det er mig
+Gør til hovedperson
+Skole / uddannelse
+Hvor høj er jeg?
+Endnu intet lys
+Tænd et lys
+Se på stjernehimlen
+Opret mindeside
+Partner
+Bor i (sted)
+Annuller
+f.eks. Gjyshi Ali
+DD.MM.ÅÅÅÅ eller ÅÅÅÅ
+f.eks. Gjonaj, Has
+f.eks. Krasniqi
+Ny person
+Fornavn
+Efternavn
+Fødenavn, hvis anderledes
+Kælenavn
+Køn
+kvinde
+mand
+andet
+Fødselsdag
+eller kun året
+Fødested
+Fødeland
+Klokkeslæt
+Vægt (g)
+Længde (cm)
+Afdød
+Dødsdato
+Dødssted
+Grav
+Gravens placering
+## u04
+Her
+Kort
+Bopæl
+Land
+Oprindelse
+Oprindelsessted / landsby
+Fis / klan
+Erhverv
+Erhverv / beskæftigelse
+Telefon
+Adresse
+E-mail
+Vælg forælder
+Vælg partner
+Noter
+Gem
+Fødselsdagsfilm
+Besked om nyt
+Stamtræ
+Sprog
+Stamtræer
+Opret nyt stamtræ
+Omdøb
+Hovedperson
+Opdag
+Spørg stamtræet
+Hvem er hvem
+Nyt i stamtræet
+Familiekrønike
+Året der gik
+Familiekort
+Udfyld huller
+Dobbelte personer
+Dobbelte fotos
+Familiens historie
+Fornavne i familien
+Hvem bor i nærheden
+Slægtninge efter afstand
+Besøg på kirkegården
+Tur i hjemlandet
+## u05
+Navne og betydninger
+Dengang og nu
+Familier og Fis
+Anetavle
+Vores rejse
+Vores rødder
+Familiens verdenskort
+Tidsrejse i træet
+Familieliv
+Ny baby
+Familielink
+Fotovæg til festen
+Familiekalender
+Skole og uddannelse
+Familiesammenkomster
+Runde fester
+Stjernehimmel
+Højtidshilsner
+Pakkeleg
+Albansk for børnene
+Opkaldspåmindelser
+Familieopskrifter
+Familiespil
+Sundhed i familien
+Statistik
+Fødselsdagspåmindelser
+Alle fødselsdage
+Mig i stamtræet
+Medlemmer og adgang
+Backup på enheden
+Automatisk backup
+Tjek backup
+Gendan backup
+Papirkurv
+Udskriv og del
+Som plakat (PDF)
+Familiebog (PDF)
+Livsfilm (video)
+Voksende træ (video)
+Fødselsdagsliste (PDF)
+## u06
+Vægkalender (PDF)
+Kontakter på telefonen
+Eksportér GEDCOM-fil
+Kort introduktion
+Sprog og visning
+Genindlæs
+Slet stamtræ
+Byt
+Vælg person
+Søg navn
+Forrige måned
+Næste måned
+Fødselsdage
+Bryllupper
+Mindedage
+Helligdage
+Sammenkomster
+Planlæg sammenkomst
+Tilføj opskrift
+Inviter person
+Åbn på en anden enhed
+Kun du er admin
+Udpeg en anden admin
+Medlemmer
+Nødnøgle
+Betroede personer
+Sikkerhed
+Forny nøglen nu
+Gemt
+Automatisk
+Påmindelse
+Bedstemor
+Tipoldefar …
+Barnebarn
+Oldebarn
+Bror / søster
+Nevø / niece
+Grandnevø / grandniece
+Fars bror
+Fars søster
+## u07
+Mors bror
+Mors søster
+Onkels kone
+Tantes mand
+Grandonkel / grandtante
+Søn / datter af Axha
+… af Halla
+… af Daja
+… af Tezja
+Halvfætter
+Partner
+Svoger / svigerinde
+Stedfar
+Stedmor
+Stedsøn / steddatter
+Stedbedstefar / -mor
+Tekststørrelse
+Skrifttype
+App-ikon
+Farve
+Grøn
+Rosé
+Nat
+Lys eller mørk
+Som telefonen
+Lys
+Mørk
+Stor
+Meget stor
+Klassisk
+Letlæselig
+Stemning efter tid på dagen
+Højtidspynt
+Vis mindedage
+Forældre og forfædre
+Børn og efterkommere
+Partnere og indgiftede
+Stedfamilie
+Skjul
+Generationer
+## u08
+Opskrifter
+Fødselsdage pr. måned
+Fornavne (mænd)
+Fornavne (kvinder)
+Efternavne
+Lyt
+Færdig
+Vend rækkefølgen
+Papirkurven er tom.
+Hvad skal du mindes om?
+Nærmeste familie
+Alle
+Altid runde fødselsdage
+Gennem generationer
+Hyppigste
+Idéer til babyen
+Snart fødselsdag
+Overblik
+Tilføj sygdom
+Set fra
+Anden person
+Farveprikker
+Fars side
+Mors side
+Indgiftet
+Mine folk
+Efterkommere
+Forfædre
+Familier
+Livets træ
+Visning
+Lup
+Vis
+Nyheder
+Næste person
+Mit privatliv
+Forklar betegnelsen
+Forrige person
+Scan tekst
+f.eks. Kosovo
+## u09
+f.eks. Zürich
+f.eks. Schweiz
+Hvem er hvad for hvem?
+Nyt i appen
+Grunde
+Genkend ansigter
+Hvem ligner du?
+Hus og have
+Natbordstilstand
+Familieskatte
+Vis som fliser
+Søg funktion
+Ofte brugt
+Alle områder
+Nyt og opslagstavle
+Slægtskab
+Fotos og minder
+Aftaler, hus og have
+Kort og steder
+Slægtsforskning
+For børnene
+Udskriv og del
+Backup
+Skift
+Alle funktioner som liste
+Skoleferier
+Vælg ferier
+Privatliv
+Åben
+Ingen ser noget
+Indstil enkeltvis
+Telefon, e-mail, adresse
+Alle medlemmer
+Præcis fødselsdato
+Erhverv, skole, noter
+Fotos, jeg er på
+Fotos, jeg uploader
+Forhåndsvisning
+Sådan ser … dig
+Data og hastighed
+## u10
+Fotos på mobilnet
+Altid små
+Altid store
+Til
+Lager på denne enhed
+Frigør plads
+Indlæs ved åbning
+Ved indlæsning (vandret)
+Kun via menuen
+Se nu
+Betjening
+Sidefarver
+Forhåndsvisning i træet
+Lydløs
+Nyheder
+Fyrværkeri
+Lyde
+Stille om natten (22–7)
+Lyt:
+Stil
+Alle personer
+Skift valg
+er
+Rækken er for kolonnen
+Tilføj skat
+Tilføj den første skat
+Tilføj grund
+Registrer grund
+Match
+Sammenlign
+Indtast resultat
+Hvem bør testes?
+## k01
+Bedsteforælder
+Oldefar
+Oldemor
+Oldeforælder
+Tipoldefar
+Tipoldemor
+Barnebarn (pige)
+Barnebarn
+Oldebarn (dreng)
+Oldebarn (pige)
+Oldebarn
+Bror
+Halvbror
+Halvsøster
+Halvsøskende
+Nevø
+Niece
+Grandnevø
+Grandniece
+Onkel
+Tante
+Grandonkel
+Grandtante
+Fætter
+Kusine
+Fætter/kusine
+Eksmand
+Ekskone
+Ekspartner
+Ekspartner
+Svigerfar
+Svigermor
+Svigerforælder
+Svigersøn
+Svigerdatter
+Svigerbarn
+Svoger
+Svigerinde
+Indgiftet svoger
+Indgiftet svigerinde
+## k02
+Stedforælder
+Stedsøn
+Steddatter
+Stedbarn
+Stedbror
+Stedsøster
+Stedsøskende
+Stedbedstefar
+Stedbedstemor
+Medsvigerfar
+Medsvigermor
+på mødrene side
+afdød
+Gudmor
+Gudfar
+## p01
+{0} i {1}. grad
+{0} (indgiftet)
+## t01
+Skift stamtræ og indstillinger
+Her er menuen med alle funktioner
+Stamtræet indlæses og dekrypteres …
+Stamtræ: zoom med to fingre, flyt med én finger
+Til mig eller hovedpersonen
+Filter
+Ingen fotos endnu. Upload familiefotos og tilknyt dem derefter til en eller flere personer.
+Hvad er nyt i familien?
+Har selv registreret sig i appen som denne person
+Tilføj telefon og adresse
+Find slægtskabet til en anden person
+Ingen fotos tilknyttet endnu.
+Historier og minder, også som lydoptagelse, f.eks. når bedstemor fortæller om gamle dage.
+Gamle breve, attester, beviser eller papirer fra afdøde som foto eller PDF, krypteret.
+Sted og land er nok. Den præcise adresse står under «Kontakt».
+f.eks. Prizren kirkegård, felt 3
+Google Maps-link eller 42.21, 20.74
+f.eks. lærer, elektriker, studerende
+f.eks. Prizren hospital, selvstændig
+Minder, historier …
+Klokkeslæt, vægt og længde ved fødslen
+«Her» bruger din nuværende placering, f.eks. når du står ved graven
+Sæt på kortet (til familiekortet)
+For afdøde: det tidligere erhverv
+Arbejdsgiver eller arbejdssted
+Fra
+Stil spørgsmål, f.eks. «Hvem har fødselsdag i maj?»
+Slægtskab mellem to personer
+Med en andens øjne
+Alle betegnelser fra deres synsvinkel
+De nærmeste slægtninge med billede og betegnelse
+Hvad andre har tilføjet for nylig
+Fødsler, bryllupper, fotos og minder efter år
+Vores år: fødsler, bryllupper, de smukkeste fotos, også som PDF
+Oprindelse, bopæle, grave og fotosteder
+Find og sammenflet dubletter
+Find ens billeder og ryd op
+En families historie som tekst, tysk eller kosovarisk
+Navne gennem generationer, idéer til babyen
+Grave i nærheden, med rute og lys
+## t02
+Familiesteder undervejs, med besked i nærheden
+Hvad betyder Liri, Drita eller Agim? Også idéer til babyen
+Slægtninge på samme alder side om side
+Alle familier, Fis og hjemlandsbyer
+Alle forfædre i en halvcirkel, også til udskrift
+Forfædre nummereret efter Kekulé, som i slægtsforskning
+Hvordan familien vandrede gennem generationerne, som kort og video
+Kosovo-kort med familiens oprindelsessteder
+Hvor alle bor, og de afdødes grave
+Hvem levede i hvilket år, og hvor gammel var han?
+Hvem levede hvornår, og hvem nåede at opleve hvem
+Med klokkeslæt, vægt, længde og fødselskort
+Spørgsmål til bedsteforældrene, svar som lydoptagelse
+Forbind jeres stamtræ med en anden families
+QR-kode til gæsterne, diasshow på tv'et
+Morgenhilsen til bedsteforældrene
+En kort hilsen med din stemme, hver morgen hos dem
+Med bedsteforældrene tilbage generation for generation, direkte i stamtræet
+Korte nyheder med foto til hele familien
+Måned for måned: fødselsdage, bryllupper, mindedage
+Hvem går i hvilken klasse, læreplads, studium
+Planlæg sammenkomst, hvem kommer, hvem tager hvad med
+Runde fødselsdage og bryllupsdage
+De afdøde som stjerner, lys får dem til at stråle
+17 Shkurt, Krishtlindjet, Pashkët
+Træk lod om, hvem der giver til hvem, hver ser kun sit navn
+Ordkort med familiens stemmer, spil
+Børnebog «Min familie»
+Billedbog på tysk og shqip, med din egen stemme
+Ring jævnligt til bedsteforældrene og andre
+Flija, Pite og co. med foto
+«Hvem er det?» og lær de albanske betegnelser
+Arvelige sygdomme, kun synlige for udvalgte
+Generationer, navne, fødselsdage, hvor familien bor
+Indstillinger og administration
+Inviter, giv rettigheder, nødnøgle
+Hver uge hos Google, hent en tidligere tilstand tilbage
+Test nødnøgle og sikkerhedskopier
+Aktuel trævisning til udskrift
+En side pr. person med foto, familie og minder
+## t03
+En persons fotos efter år, med livsbegivenheder og stemme
+Livets træ vokser generation for generation
+Alle fødselsdage på en A4-side, med stor skrift
+12 måneder med familiefotos og alle fødselsdage
+Fødselsdage i kalenderen
+Kalenderfil til iPhone og andre kalendere
+Slægtningenes numre i telefonbogen
+Ukrypteret, f.eks. til Ahnenblatt eller MyHeritage
+Importér fra MyHeritage / Ancestry
+Det vigtigste i fire trin
+Sprog, farve, lys/mørk, tekststørrelse, rammer
+Hent ændringer fra andre enheder
+Google-lager tjekkes …
+Intet registreret denne dag.
+Ingen sammenkomst planlagt. F.eks. Bajram, en Dasma eller en grillfest.
+Ingen opskrifter endnu. Flija, Pite, Bakllava … med foto og hvem opskriften stammer fra.
+Medlemmer indlæses …
+Admin
+Opret ny nødnøgle
+Tilføj betroet person
+Mig
+Privat
+Normal
+Hjerte
+Fejl
+på fædrene side / på mødrene side
+Oldefar / oldemor
+Halvbror / halvsøster
+Stedbror / stedsøster
+Fætter / kusine generelt
+Onkel / tante i 2. grad (forældrenes fætter)
+Nevø / niece i 2. grad (fætterens barn)
+Svigerfar / svigermor
+Svigersøn / svigerdatter
+Mand til hustruens søster
+Kone til mandens bror
+Barnets svigerforældre
+Sand
+Tekststørrelse på denne enhed
+Moderne
+## t04
+Rund
+Rammer til piger og drenge
+Lyserød til piger og kvinder, blå til drenge og mænd
+Topbjælke varm om morgenen, aftenrød om aftenen, med stjerner om natten, med hilsen
+Stjerner den 17 Shkurt, sne til jul, æg til påske
+Velkomstbillede ved åbning
+Et familiefoto én gang om dagen
+Enkel tilstand for bedsteforældrene
+De albanske betegnelser er i kosovarisk hverdagsform, for eksempel
+i stedet for
+og
+Det kan variere efter region i Kosovo.
+Ændringer fra andre de sidste 30 dage.
+Ingen ændringer fra andre.
+Hvad der stadig mangler i stamtræet. Med «Spørg» sender du spørgsmålet via WhatsApp til en i familien.
+Spørg
+Særlige familiemedlemmer
+Forældre, søskende, partner, børn, børnebørn, bedsteforældre
+Med onkler, tanter og fætre
+Plus onkler, tanter, fætre, nevøer og niecer
+Hver fødselsdag i stamtræet
+18, 20, 25, 30, 40 … også for fjerne slægtninge
+Nærmeste familie: en uge før og på dagen. Alle andre: på dagen.
+Ingen fødselsdage endnu.
+Ingen påmindelse endnu. Vælg en person, du vil ringe til jævnligt.
+Hvem vil du lade fortælle?
+Endnu ingen fornavne, der går igen i flere generationer.
+Person
+Hos blodsslægtningene er der intet endnu (eller det er ikke delt med dig).
+Send et link til denne person
+Hvem ser telefon, fødselsdag, fotos …?
+Fotografér gravsten, attest eller liste
+Gitter med betegnelserne mellem flere personer
+Hvad der er blevet bedre for nylig
+Matrikler, andele, skøder – krypteret
+Hvem er med? Forslag til fotos uden navne, på enheden
+Sammenlign et ansigt med forældre og bedsteforældre, også ved samme alder
+Videohilsner fra familien, som film på dagen
+Affaldsafhentning og have med påmindelse, for dig eller med partner
+Ur, familiefotos og hvad der sker i morgen, når telefonen lader
+## t05
+Qilim, Plis, smykker, ur: historie og hvem der skal have det
+Haplogrupper, match, oprindelse, sammenlign rådata
+Scan: gravsten, attest, liste
+Overfør navne og datoer fra fotoet, genkendt på enheden
+Bestem selv, hvem der ser hvad af dig
+Hvad søger du? f.eks. plakat, backup
+Indstillinger og sikkerhed
+End-to-end-krypteret
+Til skoleferierne mangler bopælen (kanton, delstat eller land). Vælg selv ferierne.
+Alle medlemmer ser alt
+Kontakt og fotos med dig: nærmeste familie og din familie
+Alt kun for den nærmeste familie
+Anonym
+Sparetilstand til ældre telefoner
+Denne telefon er ret langsom: «Automatisk» betyder her Til.
+Sparetilstand slår animationer fra, viser fotos små først og tegner træerne roligere.
+Gem poster komprimeret
+Dæmp om natten (22–7)
+Kun et svagt rødt ur, ingen fotos
+Sprog for ord og kort
+Senere igen: Menu → Opdag → «Hvem er hvem».
+Hver række siger, hvad denne person er for personen øverst. Tryk udtaler det albanske ord.
+Ingen har fødselsdag de næste to uger.
+Videoerne gemmes krypteret. Google kan ikke se dem.
+Hver grund er krypteret og kun synlig for ejerne, medmindre du vælger andet.
+Intet DNA-resultat endnu. Indtast hvad udbyderen oplyser: haplogrupper, oprindelse, match.
+Den ældste generation: den bærer mest af forfædrenes DNA.
+En autosomal test finder slægtninge
+Fædrelinjer uden resultat (Y-DNA)
+Mødrelinjer uden resultat (mtDNA)
+## q01
+{0}Med den kommer du ind i stamtræet og sikkerhedskopierne som admin, også hvis alle enheder er væk.
+Slettede personer, fotos og minder bliver her i {0} dage og slettes derefter endeligt.
+Appen minder dig om, når det er tid til et opkald{0}. Kun du ser dine påmindelser.
+{0} ser ikke denne liste. Synlig for alle med guldramme.
+{0}: ingen kendte runde fødselsdage eller bryllupsdage.
+{0} · for alle, der endnu ikke har valgt sig selv
+Ingen idéer endnu. Hvad ville glæde {0}?
+det ældste levende medlem · {0} år
+{0} · krypteret, med alle fotos
+Stamtræet går fra {0} til {1}{2}.
+Dødsdage i personlisten{0}
+Google-lager: {0} af {1} brugt
+det yngste medlem · {0} år
+End-to-end-krypteret{0}
+det længste liv · {0} år
+Forbindelse mellem {0} og {1}
+blev ca. {0} år
+{0} er gået bort
+{0} (dig, denne enhed)
+{0} manglende oplysninger
+Familiekalender {0}
+{0} kommer til verden
+i stamtræet: {0}
+{0} · for {1} år siden
+## q02
+{0} {1} · {2} personer
+Uden person {0}
+Tilføjet af {0}{1}
+for {0} år siden
+Død: {0}
+Fjern {0}
+ca. {0} år
+For {1} er {0}
+{0} personer
+{0} personer{1}
+Født: {0}
+Alle · {0}
+{0} {1} og {2} {3}
+Født{0}{1}
+i dag {0}
+{0}{1} år{2}
+{0} og …
+Alle {0}
+Fotos{0}
+{0} og {1}
+{0} til {1}
+Kun {0}
+i {0}

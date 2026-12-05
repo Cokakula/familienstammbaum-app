@@ -1,0 +1,706 @@
+## u01
+Meniu
+Adaugă persoană
+Secțiuni
+Arbore genealogic
+Arbore
+Persoane
+Fotografii
+Panou
+Bună ziua
+Părinți
+Frați și surori
+Copii
+Nepoți
+Bunici
+Unchi și mătuși
+Veri și verișoare
+Nepoți de frate/soră
+Familia partenerului
+Parteneră
+Ambele părți
+Mamă
+Soră
+Tată
+Fiică
+Bunic
+din partea tatălui
+Nou
+Caută persoană
+Verificat
+Urmași
+Strămoși
+Familii
+Arborele vieții
+Soare
+Vedere soare
+Caută în arbore
+Mărește
+Micșorează
+Arată tot arborele
+Aspectul arborelui
+## u02
+Drumul meu
+Călătorie în timp
+Fotografie pe hârtie
+Adaugă fotografii
+Tu
+Tot
+Postări
+Acțiuni
+Închide
+Editează
+Adaugă fotografie
+Capsula timpului
+Acesta ești tu
+În arbore
+Familie
+Amintiri
+Date
+Contact
+Alte date
+Semnificația numelui
+Mai multe nume
+Partener/ă
+Copil
+Cum suntem rude?
+Ordinea fraților
+Kumbar / naș
+Evantaiul strămoșilor
+Liniile vieții
+Adaugă
+Povestește
+Documente
+Document
+Șterge persoana
+în tabelul tău de strămoși
+Fiu
+Nr. strămoș
+Părinte
+Idei de cadouri
+Idee
+Înregistrează un salut de dimineață
+## u03
+Lasă să povestească
+Interviu: strămoși
+Filmul vieții
+Memento de apel
+Acesta sunt eu
+Setează ca persoană principală
+Școală / formare
+Cât de înalt sunt?
+Încă nicio lumânare
+Aprinde o lumânare
+Vezi pe cerul înstelat
+Creează pagină comemorativă
+Partener
+Locuiește în (loc)
+Anulează
+ex. Gjyshi Ali
+ZZ.LL.AAAA sau AAAA
+ex. Gjonaj, Has
+ex. Krasniqi
+Persoană nouă
+Prenume
+Nume
+Nume la naștere, dacă e altul
+Poreclă
+Sex
+feminin
+masculin
+divers
+Zi de naștere
+sau doar anul
+Locul nașterii
+Țara nașterii
+Ora
+Greutate (g)
+Înălțime (cm)
+Decedat/ă
+Data decesului
+Locul decesului
+Mormânt
+Locația mormântului
+## u04
+Aici
+Hartă
+Domiciliu
+Țară
+Origine
+Locul de origine / sat
+Fis / clan
+Profesie
+Profesie / activitate
+Telefon
+Adresă
+E-mail
+Alege părintele
+Alege partenerul
+Notițe
+Salvează
+Film de ziua de naștere
+Notificări despre noutăți
+Arbore genealogic
+Limbă
+Arbori genealogici
+Creează arbore nou
+Redenumește
+Persoană principală
+Descoperă
+Întreabă arborele
+Cine e cine
+Nou în arbore
+Cronica familiei
+Retrospectiva anului
+Harta familiei
+Completează golurile
+Persoane duplicate
+Fotografii duplicate
+Istoria familiei
+Prenume în familie
+Cine locuiește aproape de mine
+Rude după distanță
+Vizită la cimitir
+Tur prin țara natală
+## u05
+Nume și semnificații
+Atunci și acum
+Familii și Fis
+Tabelul strămoșilor
+Călătoria noastră
+Rădăcinile noastre
+Harta lumii a familiei
+Călătorie în timp în arbore
+Viața de familie
+Bebeluș nou
+Legătură de familie
+Perete de fotografii la petrecere
+Calendarul familiei
+Școală și formare
+Reuniuni de familie
+Aniversări rotunde
+Cer înstelat
+Urări de sărbători
+Moș Crăciun secret
+Albaneză pentru copii
+Mementouri de apel
+Rețete de familie
+Joc de familie
+Sănătatea în familie
+Statistici
+Mementouri de ziua de naștere
+Toate zilele de naștere
+Eu în arbore
+Membri și acces
+Copie de rezervă pe dispozitiv
+Copie de rezervă automată
+Verifică copia de rezervă
+Restaurează copia de rezervă
+Coș de gunoi
+Tipărește și distribuie
+Ca poster (PDF)
+Cartea familiei (PDF)
+Filmul vieții (video)
+Arbore care crește (video)
+Lista zilelor de naștere (PDF)
+## u06
+Calendar de perete (PDF)
+Contacte în telefon
+Exportă fișier GEDCOM
+Scurtă introducere
+Limbă și aspect
+Reîncarcă
+Șterge arborele
+Schimbă
+Alege persoana
+Caută nume
+Luna anterioară
+Luna următoare
+Zile de naștere
+Nunți
+Zile de comemorare
+Sărbători
+Întâlniri
+Planifică întâlnire
+Adaugă rețetă
+Invită persoană
+Deschide pe alt dispozitiv
+Doar tu ești administrator
+Numește al doilea administrator
+Membri
+Cheie de urgență
+Persoane de încredere
+Securitate
+Reînnoiește cheia acum
+Salvat
+Automat
+Memento
+Bunică
+Stră-străbunic …
+Nepot / nepoată
+Strănepot / strănepoată
+Frate / soră
+Nepot / nepoată (de frate)
+Strănepot / strănepoată (de frate)
+Fratele tatălui
+Sora tatălui
+## u07
+Fratele mamei
+Sora mamei
+Soția unchiului
+Soțul mătușii
+Unchi / mătușă mare
+Fiul / fiica lui Axha
+… lui Halla
+… lui Daja
+… lui Tezja
+Văr de gradul 2
+Partener / parteneră
+Cumnat / cumnată
+Tată vitreg
+Mamă vitregă
+Fiu / fiică vitreg(ă)
+Bunic / bunică vitreg(ă)
+Mărimea textului
+Font
+Pictograma aplicației
+Culoare
+Verde
+Roz
+Noapte
+Luminos sau întunecat
+Ca telefonul
+Luminos
+Întunecat
+Mare
+Foarte mare
+Clasic
+Ușor de citit
+Atmosfera momentului zilei
+Decorațiuni de sărbătoare
+Arată zilele de comemorare
+Părinți și strămoși
+Copii și urmași
+Parteneri și afini
+Familie vitregă
+Ascunde
+Generații
+## u08
+Rețete
+Zile de naștere pe luni
+Prenume (bărbați)
+Prenume (femei)
+Nume de familie
+Ascultă
+Gata
+Inversează ordinea
+Coșul de gunoi este gol.
+Ce să-ți amintim?
+Familia apropiată
+Toți
+Mereu aniversările rotunde
+De-a lungul generațiilor
+Cele mai frecvente
+Idei pentru bebeluș
+Curând zi de naștere
+Prezentare generală
+Adaugă boală
+Din perspectiva lui
+Altă persoană
+Puncte colorate
+Partea tatălui
+Partea mamei
+Prin alianță
+Oamenii mei
+Urmași
+Strămoși
+Familii
+Arborele vieții
+Vedere
+Lupă
+Arată
+Noutăți
+Persoana următoare
+Confidențialitatea mea
+Explică denumirea
+Persoana anterioară
+Scanează text
+ex. Kosovo
+## u09
+ex. Zürich
+ex. Elveția
+Cine ce e pentru cine?
+Nou în aplicație
+Terenuri
+Recunoaște fețe
+Cu cine semeni?
+Casă și grădină
+Mod noptieră
+Comorile familiei
+Afișează ca plăci
+Caută funcție
+Folosit des
+Toate secțiunile
+Noutăți și panou
+Rudenie
+Fotografii și amintiri
+Programări, casă și grădină
+Hărți și locuri
+Genealogie
+Pentru copii
+Tipărește și distribuie
+Copie de rezervă
+Schimbă
+Toate funcțiile ca listă
+Vacanțe școlare
+Alege vacanțele
+Confidențialitate
+Deschis
+Nimeni nu vede nimic
+Setează individual
+Telefon, e-mail, adresă
+Toți membrii
+Data exactă a nașterii
+Profesie, școală, notițe
+Fotografii în care apar
+Fotografii pe care le încarc
+Previzualizare
+Așa te vede …
+Date și viteză
+## u10
+Fotografii pe rețeaua mobilă
+Mereu mici
+Mereu mari
+Pornit
+Spațiu pe acest dispozitiv
+Eliberează spațiu
+Încarcă la deschidere
+La încărcare (orizontal)
+Doar din meniu
+Vezi acum
+Utilizare
+Culorile părților
+Previzualizare în arbore
+Silențios
+Noutăți
+Artificii
+Sunete
+Liniște noaptea (22–7)
+Ascultă:
+Stil
+Toate persoanele
+Schimbă selecția
+este
+Rândul este pentru coloană
+Adaugă comoară
+Adaugă prima comoară
+Adaugă teren
+Înregistrează teren
+Potriviri
+Compară
+Introdu rezultatul
+Cine ar trebui să se testeze?
+## k01
+Bunic/bunică
+Străbunic
+Străbunică
+Străbunic/ă
+Stră-străbunic
+Stră-străbunică
+Nepoată
+Nepot/nepoată
+Strănepot
+Strănepoată
+Strănepot/strănepoată
+Frate
+Frate vitreg
+Soră vitregă
+Frați vitregi
+Nepot (de frate/soră)
+Nepoată (de frate/soră)
+Strănepot (de frate)
+Strănepoată (de frate)
+Unchi
+Mătușă
+Unchi mare
+Mătușă mare
+Văr
+Verișoară
+Văr/verișoară
+Fost soț
+Fostă soție
+Fost partener
+Fostă parteneră
+Socru
+Soacră
+Socru/soacră
+Ginere
+Noră
+Ginere / noră
+Cumnat
+Cumnată
+Cumnat (prin alianță)
+Cumnată (prin alianță)
+## k02
+Părinte vitreg
+Fiu vitreg
+Fiică vitregă
+Copil vitreg
+Frate vitreg (prin alianță)
+Soră vitregă (prin alianță)
+Frați vitregi
+Bunic vitreg
+Bunică vitregă
+Cuscru
+Cuscră
+din partea mamei
+decedat/ă
+Nașă
+Naș
+## p01
+{0} de gradul {1}
+{0} (prin alianță)
+## t01
+Schimbă arborele genealogic și setări
+Aici este meniul cu toate funcțiile
+Arborele genealogic se încarcă și se decriptează …
+Arbore genealogic: mărește cu două degete, mută cu unul
+La mine sau la persoana principală
+Filtru
+Încă nu există fotografii. Încarcă fotografii de familie și apoi atribuie-le uneia sau mai multor persoane.
+Ce mai e nou în familie?
+S-a înregistrat singur(ă) în aplicație ca această persoană
+Completează telefonul și adresa
+Află rudenia cu o altă persoană
+Încă nu sunt fotografii atribuite.
+Povești și amintiri, și ca înregistrare vocală, de ex. cum povestește bunica despre vremurile de demult.
+Scrisori vechi, acte, diplome sau documente ale celor decedați ca fotografie sau PDF, criptate.
+Localitatea și țara sunt suficiente. Adresa exactă este la «Contact».
+de ex. cimitirul din Prizren, parcela 3
+Link Google Maps sau 42.21, 20.74
+de ex. profesoară, electrician, studentă
+de ex. spitalul din Prizren, liber profesionist
+Amintiri, povești …
+Ora, greutatea și lungimea la naștere
+«Aici» folosește locația ta actuală, de ex. când stai lângă mormânt
+Pune pe hartă (pentru harta familiei)
+La cei decedați: fosta profesie
+Angajator sau loc de muncă
+Oprit
+Pune întrebări, de ex. «Cine își serbează ziua în mai?»
+Rudenia dintre două persoane
+Prin ochii altei persoane
+Toate denumirile din perspectiva sa
+Cele mai apropiate rude cu imagine și denumire
+Ce au adăugat alții recent
+Nașteri, nunți, fotografii și amintiri pe ani
+Anul nostru: nașteri, nunți, cele mai frumoase fotografii, și ca PDF
+Origine, locuri de trai, morminte și locuri ale fotografiilor
+Găsește și combină dublurile
+Găsește imagini identice și fă ordine
+Povestea unei familii ca text, în germană sau kosovară
+Nume de-a lungul generațiilor, idei pentru bebeluș
+Morminte în apropiere, cu traseu și lumânare
+## t02
+Locuri ale familiei pe drum, cu notificare în apropiere
+Ce înseamnă Liri, Drita sau Agim? Și idei pentru bebeluș
+Rude de aceeași vârstă una lângă alta
+Toate familiile, Fis și satele de origine
+Toți strămoșii într-un semicerc, și pentru tipărire
+Strămoși numerotați după Kekulé, ca în genealogie
+Cum a migrat familia de-a lungul generațiilor, ca hartă și video
+Harta Kosovo cu locurile de origine ale familiei
+Unde locuiește fiecare, și mormintele celor decedați
+Cine a trăit în ce an și câți ani avea atunci?
+Cine a trăit când și cine a mai apucat pe cine
+Cu oră, greutate, lungime și card de naștere
+Întrebări pentru bunici, răspunsuri ca înregistrare vocală
+Leagă arborele vostru de cel al altei familii
+Cod QR pentru invitați, prezentare pe televizor
+Salut de dimineață pentru bunici
+Un salut scurt cu vocea ta, în fiecare dimineață la ei
+Cu bunicii generație cu generație înapoi, direct în arbore
+Vești scurte cu fotografie pentru toată familia
+Lună de lună: zile de naștere, nunți, comemorări
+Cine e în ce clasă, ucenicie, studii
+Planifică o întâlnire, cine vine, cine ce aduce
+Zile de naștere rotunde și aniversări de nuntă
+Cei decedați ca stele, lumânările îi fac să strălucească
+17 Shkurt, Krishtlindjet, Pashkët
+Trage la sorți cine cui dăruiește, fiecare își vede doar numele său
+Cartonașe cu cuvinte cu vocile familiei, joc
+Carte pentru copii «Familia mea»
+Carte ilustrată în germană și albaneză, cu vocea ta
+Sună regulat bunicii și pe alții
+Flija, Pite și altele, cu fotografie
+«Cine e acesta?» și învățarea denumirilor albaneze
+Boli ereditare, vizibile doar pentru cei aleși
+Generații, nume, zile de naștere, unde locuiește familia
+Setări și administrare
+Invită, acordă drepturi, cheie de urgență
+Săptămânal la Google, restabilește o stare anterioară
+Testează cheia de urgență și copiile de siguranță
+Vizualizarea curentă a arborelui pentru tipărire
+O pagină pe persoană cu fotografie, familie și amintiri
+## t03
+Fotografiile unei persoane pe ani, cu etape ale vieții și voce
+Arborele vieții crește generație cu generație
+Toate zilele de naștere pe o pagină A4, cu scris mare
+12 luni cu fotografii de familie și toate zilele de naștere
+Zile de naștere în calendar
+Fișier calendar pentru iPhone și alte calendare
+Numerele rudelor în agendă
+Necriptat, de ex. pentru Ahnenblatt sau MyHeritage
+Importă din MyHeritage / Ancestry
+Cel mai important în patru pași
+Limbă, culoare, luminos/întunecat, mărimea textului, rame
+Preia modificările de pe alte dispozitive
+Se verifică spațiul Google …
+Nimic înregistrat în această zi.
+Nicio întâlnire planificată. De exemplu Bajram, o Dasma sau un grătar.
+Încă nu există rețete. Flija, Pite, Bakllava … cu fotografie și de la cine provine rețeta.
+Se încarcă membrii …
+Administrator
+Creează o cheie de urgență nouă
+Adaugă persoană de încredere
+Eu
+Privat
+Normal
+Inimă
+Eroare
+din partea tatălui / din partea mamei
+Străbunic / străbunică
+Frate vitreg / soră vitregă (un părinte comun)
+Frate vitreg / soră vitregă (fără părinte comun)
+Văr / verișoară în general
+Unchi / mătușă de gradul 2 (vărul părintelui)
+Nepot / nepoată de gradul 2 (copilul vărului)
+Socru / soacră
+Ginere / noră
+Soțul surorii soției (cumnat)
+Soția fratelui soțului (cumnată)
+Cuscru / cuscră
+Nisip
+Mărimea textului pe acest dispozitiv
+Modern
+## t04
+Rotund
+Rame pentru fete și băieți
+Roz pentru fete și femei, albastru pentru băieți și bărbați
+Antet dimineața cald, seara în apus, noaptea cu stele, cu salut
+Stele pe 17 Shkurt, zăpadă de Crăciun, ouă de Paște
+Imagine de bun venit la deschidere
+O fotografie de familie o dată pe zi
+Mod simplu pentru bunici
+Denumirile albaneze sunt în forma vorbită kosovară, de exemplu
+în loc de
+și
+Poate varia în funcție de regiunea din Kosovo.
+Modificările altora din ultimele 30 de zile.
+Nicio modificare de la alții.
+Ce lipsește încă din arbore. Cu «Întreabă» trimiți întrebarea prin WhatsApp cuiva din familie.
+Întreabă
+Membri deosebiți ai familiei
+Părinți, frați, partener, copii, nepoți, bunici
+Cu unchi, mătuși și veri
+În plus unchi, mătuși, veri și nepoți
+Fiecare zi de naștere din arbore
+18, 20, 25, 30, 40 … și la rudele îndepărtate
+Familia apropiată: cu o săptămână înainte și în ziua respectivă. Toți ceilalți: în ziua respectivă.
+Încă nu există zile de naștere.
+Încă nu există memento. Alege o persoană pe care vrei să o suni regulat.
+Pe cine vrei să lași să povestească?
+Încă nu există prenume care se repetă în mai multe generații.
+Persoană
+La rudele de sânge încă nu este nimic (sau nu este partajat cu tine).
+Trimite un link către această persoană
+Cine vede telefonul, ziua de naștere, fotografiile …?
+Fotografiază piatra funerară, actul sau lista
+Grilă cu denumirile între mai multe persoane
+Ce s-a îmbunătățit recent
+Parcele, cote, acte – criptate
+Cine e în poză? Sugestii pentru fotografii fără nume, pe dispozitiv
+Compară un chip cu părinții și bunicii, și la aceeași vârstă
+Felicitări video de la familie, în ziua respectivă ca film
+Colectarea gunoiului și grădina cu memento, pentru tine sau cu partenerul
+Ceas, fotografii de familie și ce e mâine, cât se încarcă telefonul
+## t05
+Qilim, Plis, bijuterii, ceas: povestea și cine îl primește
+Haplogrupuri, potriviri, origine, compararea datelor brute
+Scanează: piatră funerară, act, listă
+Preia nume și date din fotografie, recunoscute pe dispozitiv
+Decide singur cine ce vede despre tine
+Ce cauți? de ex. poster, copie de siguranță
+Setări și securitate
+Criptat end-to-end
+Pentru vacanțele școlare lipsește locul de reședință (canton, land sau țară). Alege singur vacanțele.
+Toți membrii văd tot
+Contact și fotografii cu tine: familia apropiată și familia ta
+Totul doar pentru familia apropiată
+Anonim
+Mod economic pentru telefoane mai vechi
+Acest telefon este destul de lent: «Automat» înseamnă aici Pornit.
+Modul economic oprește animațiile, arată fotografiile mai întâi mici și desenează arborii mai liniștit.
+Salvează intrările comprimat
+Întunecă noaptea (22–7)
+Doar un ceas roșu slab, fără fotografii
+Limbi pentru cuvinte și cartonașe
+Mai târziu din nou: Meniu → Descoperă → «Cine e cine».
+Fiecare rând spune ce este această persoană pentru persoana de sus. Atingerea pronunță cuvântul albanez.
+În următoarele două săptămâni nimeni nu își serbează ziua.
+Videoclipurile sunt salvate criptat. Google nu le vede.
+Fiecare teren este criptat și vizibil doar proprietarilor, dacă nu alegi altfel.
+Încă nu există un rezultat ADN. Introdu ce indică furnizorul: haplogrupuri, origine, potriviri.
+Cea mai veche generație: poartă cel mai mult ADN al strămoșilor.
+Un test autozomal găsește rude
+Linii paterne fără rezultat (Y-ADN)
+Linii materne fără rezultat (ADNmt)
+## q01
+{0}Cu ea, ca administrator, ajungi la arbore și la copiile de siguranță, chiar dacă toate dispozitivele au dispărut.
+Persoanele, fotografiile și amintirile șterse rămân aici {0} zile și apoi sunt șterse definitiv.
+Aplicația îți amintește când e timpul pentru un apel{0}. Doar tu îți vezi mementourile.
+{0} nu vede această listă. Vizibilă pentru toți cu ramă aurie.
+{0}: nu se cunosc zile de naștere rotunde sau aniversări de nuntă.
+{0} · pentru toți cei care nu s-au ales încă
+Încă nu există idei. Ce i-ar face plăcere lui/ei {0}?
+cel mai în vârstă membru în viață · {0} ani
+{0} · criptat, cu toate fotografiile
+Arborele se întinde de la {0} până la {1}{2}.
+Zile de comemorare în lista de persoane{0}
+Spațiu Google: {0} din {1} folosit
+cel mai tânăr membru · {0} ani
+Criptat end-to-end{0}
+cea mai lungă viață · {0} ani
+Legătura dintre {0} și {1}
+a trăit aproximativ {0} ani
+{0} ne-a părăsit
+{0} (tu, acest dispozitiv)
+Date lipsă: {0}
+Calendarul familiei {0}
+{0} vine pe lume
+în arbore: {0}
+{0} · acum {1} ani
+## q02
+{0} {1} · {2} persoane
+Fără persoana {0}
+Adăugat de {0}{1}
+acum {0} ani
+Decedat(ă): {0}
+Elimină {0}
+aprox. {0} ani
+Pentru {1}, {0} este
+{0} persoane
+{0} persoane{1}
+Născut(ă): {0}
+Toate · {0}
+{0} {1} și {2} {3}
+Născut(ă){0}{1}
+azi {0}
+{0}{1} ani{2}
+{0} și …
+Toate {0}
+Fotografii{0}
+{0} și {1}
+{0} lui {1}
+Doar {0}
+în {0}

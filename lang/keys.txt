@@ -1,0 +1,706 @@
+## u01
+Menü
+Person hinzufügen
+Bereiche
+Familienstammbaum
+Baum
+Personen
+Fotos
+Pinnwand
+Guten Tag
+Eltern
+Geschwister
+Kinder
+Enkel
+Grosseltern
+Onkel und Tanten
+Cousins und Cousinen
+Neffen und Nichten
+Schwiegerfamilie
+Partnerin
+Beide Seiten
+Mutter
+Schwester
+Vater
+Tochter
+Grossvater
+väterlicherseits
+Neu
+Person suchen
+Verifiziert
+Nachkommen
+Vorfahren
+Familien
+Lebensbaum
+Sonne
+Sonnen-Ansicht
+Im Baum suchen
+Vergrössern
+Verkleinern
+Ganzen Baum zeigen
+Darstellung des Baums
+## u02
+Mein Weg
+Zeitreise
+Papierfoto
+Fotos hinzufügen
+Du
+Alles
+Beiträge
+Aktionen
+Schliessen
+Bearbeiten
+Foto hinzufügen
+Zeitkapsel
+Das bist du
+Im Baum
+Familie
+Erinnerungen
+Angaben
+Kontakt
+Weitere Angaben
+Bedeutung des Namens
+Mehr Namen
+Partner/in
+Kind
+Wie sind wir verwandt?
+Geschwister-Reihe
+Kumbar / Pate
+Vorfahren-Fächer
+Lebenslinien
+Hinzufügen
+Erzählen
+Dokumente
+Dokument
+Person löschen
+in deiner Ahnentafel
+Sohn
+Ahnen-Nr.
+Elternteil
+Geschenkideen
+Idee
+Morgengruss aufnehmen
+## u03
+Erzählen lassen
+Interview: Vorfahren
+Lebensfilm
+Anruf-Erinnerung
+Das bin ich
+Als Hauptperson festlegen
+Schule / Ausbildung
+Wie gross bin ich?
+Noch keine Kerze
+Kerze anzünden
+Im Sternenhimmel ansehen
+Gedenkseite erstellen
+Partner
+Lebt in (Ort)
+Abbrechen
+z.B. Gjyshi Ali
+TT.MM.JJJJ oder JJJJ
+z.B. Gjonaj, Has
+z.B. Krasniqi
+Neue Person
+Vorname
+Nachname
+Geburtsname, falls anders
+Spitzname
+Geschlecht
+weiblich
+männlich
+divers
+Geburtstag
+oder nur das Jahr
+Geburtsort
+Geburtsland
+Uhrzeit
+Gewicht (g)
+Grösse (cm)
+Verstorben
+Todestag
+Todesort
+Grab
+Standort des Grabes
+## u04
+Hier
+Karte
+Wohnort
+Land
+Herkunft
+Herkunftsort / Dorf
+Fis / Vllazni
+Beruf
+Beruf / Tätigkeit
+Telefon
+Wohnadresse
+E-Mail
+Elternteil wählen
+Partner/in wählen
+Notizen
+Speichern
+Geburtstagsfilm
+Mitteilungen bei Neuem
+Stammbaum
+Sprache
+Stammbäume
+Neuen Stammbaum anlegen
+Umbenennen
+Hauptperson
+Entdecken
+Frag den Stammbaum
+Wer ist wer
+Neu im Stammbaum
+Familienchronik
+Jahresrückblick
+Familienkarte
+Lücken füllen
+Doppelte Personen
+Doppelte Fotos
+Familiengeschichte
+Vornamen in der Familie
+Wer wohnt in meiner Nähe
+Verwandte nach Entfernung
+Friedhofsbesuch
+Heimat-Tour
+## u05
+Namen und Bedeutungen
+Damals und heute
+Familien und Fis
+Ahnentafel
+Unsere Reise
+Unsere Wurzeln
+Weltkarte der Familie
+Zeitreise im Baum
+Familienleben
+Neues Baby
+Familienlink
+Fotowand am Fest
+Familienkalender
+Schule und Ausbildung
+Familientreffen
+Runde Feste
+Sternenhimmel
+Feiertagsgrüsse
+Wichteln
+Albanisch für die Kinder
+Anruf-Erinnerungen
+Familienrezepte
+Familienspiel
+Gesundheit in der Familie
+Statistik
+Geburtstags-Erinnerungen
+An alle Geburtstage
+Ich im Stammbaum
+Mitglieder & Zugriff
+Sicherung aufs Gerät
+Automatische Sicherung
+Sicherung prüfen
+Sicherung einspielen
+Papierkorb
+Ausdrucken und teilen
+Als Poster (PDF)
+Familienbuch (PDF)
+Lebensfilm (Video)
+Wachsender Baum (Video)
+Geburtstagsliste (PDF)
+## u06
+Wandkalender (PDF)
+Kontakte aufs Handy
+GEDCOM-Datei exportieren
+Kurze Einführung
+Sprache & Darstellung
+Neu laden
+Stammbaum löschen
+Tauschen
+Person wählen
+Name suchen
+Vorheriger Monat
+Nächster Monat
+Geburtstage
+Hochzeiten
+Gedenktage
+Feiertage
+Treffen
+Treffen planen
+Rezept hinzufügen
+Person einladen
+Auf weiterem Gerät öffnen
+Nur du bist Admin
+Zweiten Admin bestimmen
+Mitglieder
+Notfall-Schlüssel
+Vertrauenspersonen
+Sicherheit
+Schlüssel jetzt erneuern
+Gespeichert
+Automatisch
+Erinnerung
+Grossmutter
+Ururgrossvater …
+Enkel / Enkelin
+Urenkel / Urenkelin
+Bruder / Schwester
+Neffe / Nichte
+Grossneffe / Grossnichte
+Bruder des Vaters
+Schwester des Vaters
+## u07
+Bruder der Mutter
+Schwester der Mutter
+Frau des Onkels
+Mann der Tante
+Grossonkel / Grosstante
+Sohn / Tochter von Axha
+… von Halla
+… von Daja
+… von Tezja
+Cousin 2. Grades
+Partner / Partnerin
+Schwager / Schwägerin
+Stiefvater
+Stiefmutter
+Stiefsohn / Stieftochter
+Stiefgrossvater / -mutter
+Schriftgrösse
+Schriftart
+App-Symbol
+Farbe
+Grün
+Rosé
+Nacht
+Hell oder dunkel
+Wie das Handy
+Hell
+Dunkel
+Gross
+Sehr gross
+Klassisch
+Gut lesbar
+Tageszeit-Stimmung
+Feiertags-Deko
+Gedenktage anzeigen
+Eltern und Vorfahren
+Kinder und Nachkommen
+Partner und Angeheiratete
+Stiefverwandte
+Ausblenden
+Generationen
+## u08
+Rezepte
+Geburtstage pro Monat
+Vornamen (Männer)
+Vornamen (Frauen)
+Nachnamen
+Anhören
+Fertig
+Reihenfolge umkehren
+Der Papierkorb ist leer.
+Woran erinnern?
+Engste Familie
+Alle
+Runde Geburtstage immer
+Über Generationen
+Häufigste
+Ideen fürs Baby
+Bald Geburtstag
+Übersicht
+Erkrankung eintragen
+Aus Sicht von
+Andere Person
+Farbpunkte
+Vaterseite
+Mutterseite
+Angeheiratet
+Meine Leute
+Nach­kommen
+Vor­fahren
+Fami­lien
+Lebens­baum
+Ansicht
+Lupe
+Anzeigen
+Neuigkeiten
+Nächste Person
+Meine Privatsphäre
+Bezeichnung erklären
+Vorherige Person
+Text scannen
+z. B. Kosovo
+## u09
+z. B. Zürich
+z. B. Schweiz
+Wer ist was für wen?
+Neu in der App
+Grundstücke
+Gesichter erkennen
+Wem siehst du ähnlich?
+Haus und Garten
+Nachttisch-Modus
+Familienschätze
+Als Kacheln anzeigen
+Funktion suchen
+Oft benutzt
+Alle Bereiche
+Neu und Pinnwand
+Verwandtschaft
+Fotos und Erinnerungen
+Termine, Haus und Garten
+Karten und Orte
+Ahnenforschung
+Für die Kinder
+Drucken und teilen
+Sicherung
+Wechseln
+Alle Funktionen als Liste
+Schulferien
+Ferien wählen
+Privatsphäre
+Offen
+Niemand sieht etwas davon
+Einzeln einstellen
+Telefon, E-Mail, Adresse
+Alle Mitglieder
+Genaues Geburtsdatum
+Beruf, Schule, Notizen
+Fotos, auf denen ich bin
+Fotos, die ich hochlade
+Vorschau
+So sieht dich …
+Daten und Tempo
+## u10
+Fotos im Mobilnetz
+Immer klein
+Immer gross
+An
+Speicher auf diesem Gerät
+Platz freigeben
+Beim Öffnen laden
+Beim Laden (quer)
+Nur über das Menü
+Jetzt ansehen
+Bedienung
+Seitenfarben
+Vorschau im Baum
+Leise
+Neues
+Feuerwerk
+Töne
+Nachts still (22–7 Uhr)
+Anhören:
+Stil
+Alle Personen
+Auswahl ändern
+ist
+Zeile ist für Spalte
+Schatz eintragen
+Ersten Schatz eintragen
+Grundstück hinzufügen
+Grundstück eintragen
+Treffer
+Vergleichen
+Ergebnis eintragen
+Wer sollte testen?
+## k01
+Grosselternteil
+Urgrossvater
+Urgrossmutter
+Urgrosselternteil
+Ururgrossvater
+Ururgrossmutter
+Enkelin
+Enkelkind
+Urenkel
+Urenkelin
+Urenkelkind
+Bruder
+Halbbruder
+Halbschwester
+Halbgeschwister
+Neffe
+Nichte
+Grossneffe
+Grossnichte
+Onkel
+Tante
+Grossonkel
+Grosstante
+Cousin
+Cousine
+Cousin/Cousine
+Ex-Mann
+Ex-Frau
+Ex-Partner
+Ex-Partnerin
+Schwiegervater
+Schwiegermutter
+Schwiegerelternteil
+Schwiegersohn
+Schwiegertochter
+Schwiegerkind
+Schwager
+Schwägerin
+Schwippschwager
+Schwippschwägerin
+## k02
+Stiefelternteil
+Stiefsohn
+Stieftochter
+Stiefkind
+Stiefbruder
+Stiefschwester
+Stiefgeschwister
+Stiefgrossvater
+Stiefgrossmutter
+Gegenschwiegervater
+Gegenschwiegermutter
+mütterlicherseits
+verstorben
+Patin
+Pate
+## p01
+~^(.+) (\d+)\. Grades$
+~^(.+) \(angeheiratet\)$
+## t01
+Stammbaum wechseln und Einstellungen
+Hier ist das Menü mit allen Funktionen
+Stammbaum wird geladen und entschlüsselt …
+Stammbaum: mit zwei Fingern zoomen, mit einem Finger verschieben
+Zu mir bzw. zur Hauptperson
+Filter
+Noch keine Fotos. Lade Familienfotos hoch und ordne sie danach einer oder mehreren Personen zu.
+Was gibt es Neues in der Familie?
+Hat sich in der App selbst als diese Person eingetragen
+Telefonnummer und Wohnadresse ergänzen
+Verwandtschaft zu einer anderen Person herausfinden
+Noch keine Fotos zugeordnet.
+Geschichten und Erinnerungen, auch als Sprachaufnahme, z.B. wie die Grossmutter von früher erzählt.
+Alte Briefe, Urkunden, Zeugnisse oder Ausweise der Verstorbenen als Foto oder PDF, verschlüsselt.
+Ort und Land genügen. Die genaue Adresse steht unter «Kontakt».
+z.B. Friedhof Prizren, Feld 3
+Google-Maps-Link oder 42.21, 20.74
+z.B. Lehrerin, Elektriker, Studentin
+z.B. Spital Prizren, selbständig
+Erinnerungen, Geschichten …
+Uhrzeit, Gewicht und Grösse bei der Geburt
+«Hier» nimmt deinen aktuellen Standort, z.B. wenn du am Grab stehst
+Auf Karte setzen (für die Familienkarte)
+Bei Verstorbenen: der frühere Beruf
+Arbeitgeber oder Arbeitsort
+Aus
+Fragen stellen, z. B. «Wer hat im Mai Geburtstag?»
+Verwandtschaft zwischen zwei Personen
+Mit den Augen einer anderen Person
+Alle Bezeichnungen aus ihrer Sicht
+Die nächsten Verwandten mit Bild und Bezeichnung
+Was andere zuletzt ergänzt haben
+Geburten, Hochzeiten, Fotos und Erinnerungen nach Jahren
+Unser Jahr: Geburten, Hochzeiten, die schönsten Fotos, auch als PDF
+Herkunft, Wohnorte, Gräber und Fotoorte
+Ähnliche Einträge finden und zusammenführen
+Gleiche Bilder finden und aufräumen
+Die Geschichte einer Familie als Text, Deutsch oder Kosovarisch
+Namen über Generationen, Ideen fürs Baby
+Gräber in der Nähe, mit Weg und Kerze
+## t02
+Familienorte unterwegs, mit Hinweis in der Nähe
+Was bedeutet Liri, Drita oder Agim? Auch Ideen fürs Baby
+Verwandte im gleichen Alter nebeneinander
+Alle Familien, Fis und Herkunftsdörfer
+Alle Vorfahren im Halbkreis, auch zum Ausdrucken
+Vorfahren mit Nummern nach Kekulé, wie in der Ahnenforschung
+Wie die Familie über die Generationen gewandert ist, als Karte und Video
+Kosovo-Karte mit den Herkunftsorten der Familie
+Wo alle wohnen, und die Gräber der Verstorbenen
+Wer lebte in welchem Jahr, und wie alt war er damals?
+Wer wann gelebt hat und wer wen noch erlebt hat
+Mit Uhrzeit, Gewicht, Grösse und Geburtskarte
+Fragen an die Grosseltern, Antworten als Sprachaufnahme
+Euren Stammbaum mit dem einer anderen Familie verbinden
+QR-Code für die Gäste, Diashow auf dem Fernseher
+Morgengruss für die Grosseltern
+Kurzer Gruss mit deiner Stimme, jeden Morgen bei ihnen
+Mit den Grosseltern Generation für Generation zurück, direkt in den Stammbaum
+Kurze Neuigkeiten mit Foto für die ganze Familie
+Monat für Monat: Geburtstage, Hochzeiten, Gedenktage
+Wer in welcher Klasse ist, Lehre, Studium
+Treffen planen, wer kommt, wer was mitbringt
+Runde Geburtstage und Hochzeitsjubiläen
+Die Verstorbenen als Sterne, Kerzen lassen sie leuchten
+17 Shkurt, Krishtlindjet, Pashkët
+Auslosen, wer wen beschenkt, jeder sieht nur seinen Namen
+Wortkarten mit den Stimmen der Familie, Spiel
+Kinderbuch «Meine Familie»
+Bilderbuch auf Deutsch und Shqip, mit eigener Stimme
+Regelmässig die Grosseltern und andere anrufen
+Flija, Pite und Co. mit Foto
+«Wer ist das?» und albanische Bezeichnungen lernen
+Erbliche Erkrankungen, nur für Ausgewählte sichtbar
+Generationen, Namen, Geburtstage, wo die Familie lebt
+Einstellungen und Verwaltung
+Einladen, Rechte vergeben, Notfall-Schlüssel
+Wöchentlich bei Google, früheren Stand zurückholen
+Notfall-Schlüssel und Sicherungen testen
+Aktuelle Baumansicht zum Ausdrucken
+Eine Seite pro Person mit Foto, Familie und Erinnerungen
+## t03
+Die Fotos einer Person nach Jahren, mit Lebensstationen und Stimme
+Der Lebensbaum wächst Generation für Generation
+Alle Geburtstage auf einer A4-Seite, gross geschrieben
+12 Monate mit Familienfotos und allen Geburtstagen
+Geburtstage in den Kalender
+Kalenderdatei fürs iPhone und andere Kalender
+Telefonnummern der Verwandten ins Telefonbuch
+Unverschlüsselt, z.B. für Ahnenblatt oder MyHeritage
+Aus MyHeritage / Ancestry importieren
+Das Wichtigste in vier Schritten
+Deutsch/Kosovarisch, Farbe, hell/dunkel, Schriftgrösse, Rahmen
+Änderungen von anderen Geräten holen
+Google-Speicher wird geprüft …
+An diesem Tag ist nichts eingetragen.
+Noch kein Treffen geplant. Zum Beispiel Bajram, eine Dasma oder ein Grillfest.
+Noch keine Rezepte. Flija, Pite, Bakllava … mit Foto und von wem das Rezept stammt.
+Mitglieder werden geladen …
+Admin
+Neuen Notfall-Schlüssel erstellen
+Vertrauensperson hinzufügen
+Ich
+Privat
+Normal
+Herz
+Fehler
+väterlicherseits / mütterlicherseits
+Urgrossvater / Urgrossmutter
+Halbbruder / Halbschwester
+Stiefbruder / Stiefschwester
+Cousin / Cousine allgemein
+Onkel / Tante 2. Grades (Cousin der Eltern)
+Neffe / Nichte 2. Grades (Kind des Cousins)
+Schwiegervater / Schwiegermutter
+Schwiegersohn / Schwiegertochter
+Mann der Schwester der Ehefrau
+Frau des Bruders des Ehemanns
+Gegenschwiegervater / -mutter
+Sand
+Schriftgrösse auf diesem Gerät
+Modern
+## t04
+Rund
+Rahmen für Mädchen und Jungs
+Rosa für Mädchen und Frauen, blau für Jungs und Männer
+Kopfzeile morgens warm, abends im Abendrot, nachts mit Sternen, mit Gruss
+Sterne am 17 Shkurt, Schnee an Weihnachten, Eier an Ostern
+Begrüssungsbild beim Öffnen
+Einmal am Tag kurz ein Familienfoto
+Einfacher Modus für die Grosseltern
+Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel
+statt
+und
+Je nach Region im Kosovo kann es abweichen.
+Änderungen von anderen in den letzten 30 Tagen.
+Keine Änderungen von anderen.
+Was im Stammbaum noch fehlt. Mit «Fragen» schickst du die Frage per WhatsApp an jemanden aus der Familie.
+Fragen
+Besondere Familienmitglieder
+Eltern, Geschwister, Partner, Kinder, Enkel, Grosseltern
+Mit Onkel, Tanten und Cousins
+Dazu Onkel, Tanten, Cousins, Neffen und Nichten
+Jeder Geburtstag im Stammbaum
+18, 20, 25, 30, 40 … auch bei entfernten Verwandten
+Engste Familie: eine Woche vorher und am Tag. Alle anderen: am Tag.
+Noch keine Geburtstage eingetragen.
+Noch keine Erinnerung. Wähle eine Person, die du regelmässig anrufen möchtest.
+Wen möchtest du erzählen lassen?
+Noch keine Vornamen, die in mehreren Generationen vorkommen.
+Person
+Bei den Blutsverwandten ist noch nichts eingetragen (oder nicht für dich freigegeben).
+Link zu dieser Person schicken
+Wer sieht Telefon, Geburtstag, Fotos …?
+Grabstein, Urkunde oder Liste fotografieren
+Raster mit den Bezeichnungen zwischen mehreren Personen
+Was sich zuletzt verbessert hat
+Parzellen, Anteile, Urkunden – verschlüsselt
+Wer ist drauf? Vorschläge für Fotos ohne Namen, im Gerät
+Gesicht mit Eltern und Grosseltern vergleichen, auch im gleichen Alter
+Video-Grüsse der Familie, am Tag als Film
+Abfuhr-Termine und Gartenpflege mit Erinnerung, für dich oder mit Partner
+Uhr, Familienfotos und was morgen ist, wenn das Handy lädt
+## t05
+Qilim, Plis, Schmuck, Uhr: Geschichte und wer es bekommt
+Haplogruppen, Treffer, Herkunft, Rohdaten vergleichen
+Scannen: Grabstein, Urkunde, Liste
+Namen und Daten vom Foto übernehmen, im Gerät erkannt
+Selbst entscheiden, wer was von dir sieht
+Was suchst du? z. B. Poster, Sicherung
+Einstellungen und Sicherheit
+Ende-zu-Ende-verschlüsselt
+Für die Schulferien fehlt der Wohnort (Kanton, Bundesland oder Land). Wähle die Ferien selbst.
+Alle Mitglieder sehen alles
+Kontakt und Fotos mit dir: engste Familie und deine Familie
+Alles nur für die engste Familie
+Anonym
+Sparmodus für ältere Handys
+Dieses Handy ist eher langsam: «Automatisch» heisst hier An.
+Der Sparmodus schaltet Animationen ab, zeigt Fotos zuerst klein und zeichnet die Bäume ruhiger.
+Einträge komprimiert speichern
+Nachts abdunkeln (22–7 Uhr)
+Nur eine schwache rote Uhr, keine Fotos
+Sprachen für Wörter und Karten
+Später wieder: Menü → Entdecken → «Wer ist wer».
+Jede Zeile sagt, was diese Person für die Person oben ist. Antippen spricht das albanische Wort.
+In den nächsten zwei Wochen hat niemand Geburtstag.
+Die Videos werden verschlüsselt gespeichert. Google sieht sie nicht.
+Jedes Grundstück ist verschlüsselt und nur für die Eigentümer sichtbar, ausser du wählst anders.
+Noch kein DNA-Ergebnis. Trage ein, was der Anbieter nennt: Haplogruppen, Herkunftsanteile, Treffer.
+Die älteste Generation: Sie trägt am meisten DNA der Vorfahren.
+Autosomaler Test findet Verwandte
+Vaterlinien ohne Ergebnis (Y-DNA)
+Mutterlinien ohne Ergebnis (mtDNA)
+## q01
+~^(.*?)Damit\ kommst\ du\ als\ Admin\ an\ den\ Stammbaum\ und\ an\ Sicherungsdateien,\ auch\ wenn\ alle\ Geräte\ weg\ sind\.$
+~^Gelöschte\ Personen,\ Fotos\ und\ Erinnerungen\ bleiben\ (.*?)\ Tage\ hier\ und\ werden\ dann\ endgültig\ gelöscht\.$
+~^Die\ App\ erinnert\ dich,\ wenn\ es\ Zeit\ für\ einen\ Anruf\ ist(.*?)\.\ Nur\ du\ siehst\ deine\ Erinnerungen\.$
+~^(.*?)\ sieht\ diese\ Liste\ nicht\.\ Sichtbar\ für\ alle\ mit\ goldenem\ Rahmen\.$
+~^(.*?):\ keine\ runden\ Geburtstage\ oder\ Hochzeitsjubiläen\ bekannt\.$
+~^(.*?)\ ·\ für\ alle,\ die\ sich\ noch\ nicht\ gewählt\ haben$
+~^Noch\ keine\ Ideen\.\ Was\ würde\ (.*?)\ sich\ freuen\?$
+~^das\ älteste\ lebende\ Mitglied\ ·\ (.*?)\ Jahre$
+~^(.*?)\ ·\ verschlüsselt,\ mit\ allen\ Fotos$
+~^Der\ Stammbaum\ reicht\ von\ (.*?)\ bis\ (.*?)(.*?)\.$
+~^Todestage\ in\ der\ Personenliste(.*?)$
+~^Google\-Speicher:\ (.*?)\ von\ (.*?)\ belegt$
+~^das\ jüngste\ Mitglied\ ·\ (.*?)\ Jahre$
+~^Ende\-zu\-Ende\-verschlüsselt(.*?)$
+~^das\ längste\ Leben\ ·\ (.*?)\ Jahre$
+~^Verbindung\ zwischen\ (.*?)\ und\ (.*?)$
+~^ca\.\ (.*?)\ Jahre\ alt\ geworden$
+~^(.*?)\ ist\ von\ uns\ gegangen$
+~^(.*?)\ \(du,\ dieses\ Gerät\)$
+~^(.*?)\ fehlende\ Angaben$
+~^Familienkalender\ (.*?)$
+~^(.*?)\ kommt\ zur\ Welt$
+~^im\ Stammbaum:\ (.*?)$
+~^(.*?)\ ·\ vor\ (.*?)\ Jahren$
+## q02
+~^(.*?)\ (.*?)\ ·\ (.*?)\ Personen$
+~^Ohne\ Person\ (.*?)$
+~^Erfasst\ von\ (.*?)(.*?)$
+~^vor\ (.*?)\ Jahren$
+~^(.*?)\ gestorben$
+~^(.*?)\ entfernen$
+~^ca\.\ (.*?)\ Jahre$
+~^(.*?)\ ist\ für\ (.*?)$
+~^(.*?)\ Personen$
+~^(.*?)\ Personen(.*?)$
+~^(.*?)\ geboren$
+~^Alle\ ·\ (.*?)$
+~^(.*?)\ (.*?)\ und\ (.*?)\ (.*?)$
+~^Geboren(.*?)(.*?)$
+~^heute\ (.*?)$
+~^(.*?)(.*?)\ Jahre(.*?)$
+~^(.*?)\ und\ …$
+~^Alle\ (.*?)$
+~^Fotos(.*?)$
+~^(.*?)\ und\ (.*?)$
+~^(.*?)\ von\ (.*?)$
+~^Nur\ (.*?)$
+~^in\ (.*?)$

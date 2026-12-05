@@ -1,0 +1,706 @@
+## u01
+Ponuka
+Pridať osobu
+Oblasti
+Rodokmeň
+Strom
+Osoby
+Fotky
+Nástenka
+Dobrý deň
+Rodičia
+Súrodenci
+Deti
+Vnúčatá
+Starí rodičia
+Strýkovia a tety
+Bratranci a sesternice
+Synovci a netere
+Rodina partnera
+Partnerka
+Obe strany
+Matka
+Sestra
+Otec
+Dcéra
+Starý otec
+z otcovej strany
+Nové
+Hľadať osobu
+Overené
+Potomkovia
+Predkovia
+Rodiny
+Strom života
+Slnko
+Slnečný pohľad
+Hľadať v strome
+Zväčšiť
+Zmenšiť
+Zobraziť celý strom
+Vzhľad stromu
+## u02
+Moja cesta
+Cesta časom
+Papierová fotka
+Pridať fotky
+Ty
+Všetko
+Príspevky
+Akcie
+Zavrieť
+Upraviť
+Pridať fotku
+Časová schránka
+To si ty
+V strome
+Rodina
+Spomienky
+Údaje
+Kontakt
+Ďalšie údaje
+Význam mena
+Ďalšie mená
+Partner/ka
+Dieťa
+Ako sme príbuzní?
+Poradie súrodencov
+Kumbar / krstný rodič
+Vejár predkov
+Línie života
+Pridať
+Rozprávať
+Dokumenty
+Dokument
+Vymazať osobu
+v tvojom vývode predkov
+Syn
+Č. predka
+Rodič
+Nápady na darček
+Nápad
+Nahrať ranný pozdrav
+## u03
+Nechať rozprávať
+Rozhovor: predkovia
+Film života
+Pripomienka hovoru
+To som ja
+Nastaviť ako hlavnú osobu
+Škola / vzdelanie
+Aký som vysoký?
+Zatiaľ žiadna sviečka
+Zapáliť sviečku
+Zobraziť na hviezdnej oblohe
+Vytvoriť pamätnú stránku
+Partner
+Žije v (miesto)
+Zrušiť
+napr. Gjyshi Ali
+DD.MM.RRRR alebo RRRR
+napr. Gjonaj, Has
+napr. Krasniqi
+Nová osoba
+Meno
+Priezvisko
+Rodné priezvisko, ak iné
+Prezývka
+Pohlavie
+žena
+muž
+iné
+Narodeniny
+alebo len rok
+Miesto narodenia
+Krajina narodenia
+Čas
+Hmotnosť (g)
+Výška (cm)
+Zomrel/a
+Dátum úmrtia
+Miesto úmrtia
+Hrob
+Poloha hrobu
+## u04
+Tu
+Mapa
+Bydlisko
+Krajina
+Pôvod
+Miesto pôvodu / dedina
+Fis / klan
+Povolanie
+Povolanie / činnosť
+Telefón
+Adresa
+E-mail
+Vybrať rodiča
+Vybrať partnera
+Poznámky
+Uložiť
+Narodeninový film
+Upozornenia na novinky
+Rodokmeň
+Jazyk
+Rodokmene
+Vytvoriť nový rodokmeň
+Premenovať
+Hlavná osoba
+Objavovať
+Opýtaj sa rodokmeňa
+Kto je kto
+Nové v rodokmeni
+Rodinná kronika
+Ohliadnutie za rokom
+Rodinná mapa
+Doplniť medzery
+Duplicitné osoby
+Duplicitné fotky
+Rodinná história
+Mená v rodine
+Kto býva blízko mňa
+Príbuzní podľa vzdialenosti
+Návšteva cintorína
+Cesta po domovine
+## u05
+Mená a významy
+Kedysi a dnes
+Rodiny a Fis
+Vývod predkov
+Naša cesta
+Naše korene
+Mapa sveta rodiny
+Cesta časom v strome
+Rodinný život
+Nové bábätko
+Rodinný odkaz
+Fotostena na oslave
+Rodinný kalendár
+Škola a vzdelanie
+Rodinné stretnutia
+Okrúhle výročia
+Hviezdna obloha
+Sviatočné pozdravy
+Tajný Santa
+Albánčina pre deti
+Pripomienky hovorov
+Rodinné recepty
+Rodinná hra
+Zdravie v rodine
+Štatistika
+Pripomienky narodenín
+Všetky narodeniny
+Ja v rodokmeni
+Členovia a prístup
+Záloha do zariadenia
+Automatická záloha
+Skontrolovať zálohu
+Obnoviť zálohu
+Kôš
+Tlač a zdieľanie
+Ako plagát (PDF)
+Rodinná kniha (PDF)
+Film života (video)
+Rastúci strom (video)
+Zoznam narodenín (PDF)
+## u06
+Nástenný kalendár (PDF)
+Kontakty do telefónu
+Exportovať súbor GEDCOM
+Krátky úvod
+Jazyk a vzhľad
+Znova načítať
+Vymazať rodokmeň
+Vymeniť
+Vybrať osobu
+Hľadať meno
+Predchádzajúci mesiac
+Ďalší mesiac
+Narodeniny
+Svadby
+Pamätné dni
+Sviatky
+Stretnutia
+Naplánovať stretnutie
+Pridať recept
+Pozvať osobu
+Otvoriť na inom zariadení
+Iba ty si správca
+Určiť druhého správcu
+Členovia
+Núdzový kľúč
+Dôveryhodné osoby
+Zabezpečenie
+Obnoviť kľúč teraz
+Uložené
+Automaticky
+Pripomienka
+Stará mama
+Prapradedo …
+Vnuk / vnučka
+Pravnuk / pravnučka
+Brat / sestra
+Synovec / neter
+Prasynovec / praneter
+Otcov brat
+Otcova sestra
+## u07
+Matkin brat
+Matkina sestra
+Strýkova žena
+Tetin muž
+Prastrýko / prateta
+Syn / dcéra Axhu
+… Hally
+… Daje
+… Tezje
+Bratranec z druhého kolena
+Partner / partnerka
+Švagor / švagriná
+Nevlastný otec
+Nevlastná matka
+Nevlastný syn / dcéra
+Nevlastný starý otec / mama
+Veľkosť textu
+Písmo
+Ikona aplikácie
+Farba
+Zelená
+Ružová
+Noc
+Svetlé alebo tmavé
+Ako telefón
+Svetlé
+Tmavé
+Veľké
+Veľmi veľké
+Klasické
+Dobre čitateľné
+Nálada podľa dennej doby
+Sviatočná výzdoba
+Zobraziť pamätné dni
+Rodičia a predkovia
+Deti a potomkovia
+Partneri a príbuzní sobášom
+Nevlastní príbuzní
+Skryť
+Generácie
+## u08
+Recepty
+Narodeniny podľa mesiacov
+Mená (muži)
+Mená (ženy)
+Priezviská
+Vypočuť
+Hotovo
+Obrátiť poradie
+Kôš je prázdny.
+Na čo upozorniť?
+Najbližšia rodina
+Všetci
+Vždy okrúhle narodeniny
+Naprieč generáciami
+Najčastejšie
+Nápady pre bábätko
+Čoskoro narodeniny
+Prehľad
+Zadať chorobu
+Z pohľadu
+Iná osoba
+Farebné bodky
+Otcova strana
+Matkina strana
+Sobášom
+Moji ľudia
+Potomkovia
+Predkovia
+Rodiny
+Strom života
+Pohľad
+Lupa
+Zobraziť
+Novinky
+Ďalšia osoba
+Moje súkromie
+Vysvetliť označenie
+Predchádzajúca osoba
+Naskenovať text
+napr. Kosovo
+## u09
+napr. Zürich
+napr. Švajčiarsko
+Kto je kým pre koho?
+Novinky v aplikácii
+Pozemky
+Rozpoznať tváre
+Na koho sa podobáš?
+Dom a záhrada
+Režim nočný stolík
+Rodinné poklady
+Zobraziť ako dlaždice
+Hľadať funkciu
+Často používané
+Všetky oblasti
+Novinky a nástenka
+Príbuzenstvo
+Fotky a spomienky
+Termíny, dom a záhrada
+Mapy a miesta
+Genealógia
+Pre deti
+Tlač a zdieľanie
+Záloha
+Zmeniť
+Všetky funkcie ako zoznam
+Školské prázdniny
+Vybrať prázdniny
+Súkromie
+Otvorené
+Nikto nič nevidí
+Nastaviť jednotlivo
+Telefón, e-mail, adresa
+Všetci členovia
+Presný dátum narodenia
+Povolanie, škola, poznámky
+Fotky, na ktorých som
+Fotky, ktoré nahrávam
+Náhľad
+Takto ťa vidí …
+Dáta a rýchlosť
+## u10
+Fotky v mobilnej sieti
+Vždy malé
+Vždy veľké
+Zap.
+Úložisko v tomto zariadení
+Uvoľniť miesto
+Načítať pri otvorení
+Pri načítaní (na šírku)
+Iba cez ponuku
+Zobraziť teraz
+Ovládanie
+Farby strán
+Náhľad v strome
+Ticho
+Novinky
+Ohňostroj
+Zvuky
+V noci ticho (22–7)
+Vypočuť:
+Štýl
+Všetky osoby
+Zmeniť výber
+je
+Riadok je pre stĺpec
+Pridať poklad
+Pridať prvý poklad
+Pridať pozemok
+Zapísať pozemok
+Zhody
+Porovnať
+Zadať výsledok
+Kto by sa mal otestovať?
+## k01
+Starý rodič
+Prastarý otec
+Prastará mama
+Prastarý rodič
+Prapradedo
+Prababka
+Vnučka
+Vnúča
+Pravnuk
+Pravnučka
+Pravnúča
+Brat
+Nevlastný brat
+Nevlastná sestra
+Nevlastní súrodenci
+Synovec
+Neter
+Prasynovec
+Praneter
+Strýko
+Teta
+Prastrýko
+Prateta
+Bratranec
+Sesternica
+Bratranec / sesternica
+Bývalý manžel
+Bývalá manželka
+Bývalý partner
+Bývalá partnerka
+Svokor
+Svokra
+Svokor / svokra
+Zať
+Nevesta
+Zať / nevesta
+Švagor
+Švagriná
+Švagor (sobášom)
+Švagriná (sobášom)
+## k02
+Nevlastný rodič
+Nevlastný syn
+Nevlastná dcéra
+Nevlastné dieťa
+Nevlastný brat
+Nevlastná sestra
+Nevlastní súrodenci
+Nevlastný starý otec
+Nevlastná stará mama
+Svat
+Svatka
+z matkinej strany
+zomrel/a
+Krstná mama
+Krstný otec
+## p01
+{0} {1}. stupňa
+{0} (sobášom)
+## t01
+Prepnúť rodokmeň a nastavenia
+Tu je ponuka so všetkými funkciami
+Rodokmeň sa načítava a dešifruje …
+Rodokmeň: približujte dvoma prstami, posúvajte jedným
+Ku mne alebo k hlavnej osobe
+Filter
+Zatiaľ žiadne fotky. Nahrajte rodinné fotky a potom ich priraďte jednej alebo viacerým osobám.
+Čo je nové v rodine?
+Sám/sama sa v aplikácii zaregistroval(a) ako táto osoba
+Doplniť telefón a adresu
+Zistiť príbuzenstvo s inou osobou
+Zatiaľ nie sú priradené žiadne fotky.
+Príbehy a spomienky, aj ako hlasový záznam, napr. keď babka rozpráva o starých časoch.
+Staré listy, listiny, vysvedčenia alebo doklady zosnulých ako fotka alebo PDF, šifrované.
+Stačí miesto a krajina. Presná adresa je v časti «Kontakt».
+napr. cintorín Prizren, oddiel 3
+Odkaz na Google Maps alebo 42.21, 20.74
+napr. učiteľka, elektrikár, študentka
+napr. nemocnica Prizren, živnostník
+Spomienky, príbehy …
+Čas, váha a dĺžka pri narodení
+«Tu» použije vašu aktuálnu polohu, napr. keď stojíte pri hrobe
+Umiestniť na mapu (pre rodinnú mapu)
+Pri zosnulých: niekdajšie povolanie
+Zamestnávateľ alebo miesto práce
+Vyp.
+Pýtajte sa, napr. «Kto má narodeniny v máji?»
+Príbuzenstvo medzi dvoma osobami
+Očami inej osoby
+Všetky označenia z jej pohľadu
+Najbližší príbuzní s obrázkom a označením
+Čo ostatní nedávno doplnili
+Narodenia, svadby, fotky a spomienky podľa rokov
+Náš rok: narodenia, svadby, najkrajšie fotky, aj ako PDF
+Pôvod, bydliská, hroby a miesta fotiek
+Nájsť a zlúčiť duplicity
+Nájsť rovnaké obrázky a upratať
+Príbeh rodiny ako text, po nemecky alebo po kosovsky
+Mená naprieč generáciami, nápady pre bábätko
+Hroby v okolí, s cestou a sviečkou
+## t02
+Rodinné miesta na cestách, s upozornením nablízku
+Čo znamená Liri, Drita alebo Agim? Aj nápady pre bábätko
+Príbuzní rovnakého veku vedľa seba
+Všetky rodiny, Fis a rodné dediny
+Všetci predkovia v polkruhu, aj na tlač
+Predkovia číslovaní podľa Kekulého, ako v genealógii
+Ako rodina putovala generáciami, ako mapa a video
+Mapa Kosova s miestami pôvodu rodiny
+Kde všetci bývajú, a hroby zosnulých
+Kto žil v ktorom roku a koľko mal vtedy rokov?
+Kto kedy žil a kto ešte zažil koho
+S časom, váhou, dĺžkou a kartou narodenia
+Otázky pre starých rodičov, odpovede ako hlasový záznam
+Prepojiť váš rodokmeň s rodokmeňom inej rodiny
+QR kód pre hostí, prezentácia na televízore
+Ranný pozdrav pre starých rodičov
+Krátky pozdrav vaším hlasom, každé ráno u nich
+So starými rodičmi generáciu po generácii späť, priamo do rodokmeňa
+Krátke novinky s fotkou pre celú rodinu
+Mesiac po mesiaci: narodeniny, svadby, výročia úmrtí
+Kto je v ktorej triede, učňovka, štúdium
+Naplánovať stretnutie, kto príde, kto čo prinesie
+Okrúhle narodeniny a výročia svadby
+Zosnulí ako hviezdy, sviečky ich rozžiaria
+17 Shkurt, Krishtlindjet, Pashkët
+Losovať, kto komu dáva darček, každý vidí len svoje meno
+Kartičky so slovami hlasmi rodiny, hra
+Detská knižka «Moja rodina»
+Obrázková knižka po nemecky a albánsky, vlastným hlasom
+Pravidelne volať starým rodičom a ďalším
+Flija, Pite a ďalšie, s fotkou
+«Kto je to?» a učiť sa albánske označenia
+Dedičné ochorenia, viditeľné len pre vybraných
+Generácie, mená, narodeniny, kde rodina žije
+Nastavenia a správa
+Pozvať, prideliť práva, núdzový kľúč
+Každý týždeň v Google, obnoviť skorší stav
+Otestovať núdzový kľúč a zálohy
+Aktuálne zobrazenie stromu na tlač
+Jedna strana na osobu s fotkou, rodinou a spomienkami
+## t03
+Fotky osoby podľa rokov, so životnými etapami a hlasom
+Strom života rastie generáciu po generácii
+Všetky narodeniny na strane A4, veľkým písmom
+12 mesiacov s rodinnými fotkami a všetkými narodeninami
+Narodeniny do kalendára
+Súbor kalendára pre iPhone a iné kalendáre
+Čísla príbuzných do telefónneho zoznamu
+Nešifrované, napr. pre Ahnenblatt alebo MyHeritage
+Importovať z MyHeritage / Ancestry
+To najdôležitejšie v štyroch krokoch
+Jazyk, farba, svetlý/tmavý, veľkosť písma, rámčeky
+Načítať zmeny z iných zariadení
+Kontroluje sa úložisko Google …
+Na tento deň nie je nič zapísané.
+Žiadne stretnutie nie je naplánované. Napríklad Bajram, Dasma alebo grilovačka.
+Zatiaľ žiadne recepty. Flija, Pite, Bakllava … s fotkou a od koho recept pochádza.
+Načítavajú sa členovia …
+Správca
+Vytvoriť nový núdzový kľúč
+Pridať dôveryhodnú osobu
+Ja
+Súkromné
+Normálny
+Srdce
+Chyba
+z otcovej strany / z matkinej strany
+Prastarý otec / prastará mama
+Nevlastný brat / sestra (jeden spoločný rodič)
+Nevlastný brat / sestra (bez spoločného rodiča)
+Bratranec / sesternica všeobecne
+Strýko / teta 2. stupňa (bratranec rodiča)
+Synovec / neter 2. stupňa (dieťa bratranca)
+Svokor / svokra
+Zať / nevesta
+Manžel sestry manželky
+Manželka brata manžela
+Rodičia partnera vášho dieťaťa
+Piesok
+Veľkosť písma na tomto zariadení
+Moderný
+## t04
+Okrúhly
+Rámčeky pre dievčatá a chlapcov
+Ružová pre dievčatá a ženy, modrá pre chlapcov a mužov
+Hlavička ráno teplá, večer v zore, v noci s hviezdami, s pozdravom
+Hviezdy 17 Shkurt, sneh na Vianoce, vajíčka na Veľkú noc
+Uvítací obrázok pri otvorení
+Raz denne rodinná fotka
+Jednoduchý režim pre starých rodičov
+Albánske označenia sú v kosovskej hovorovej podobe, napríklad
+namiesto
+a
+Podľa regiónu v Kosove sa môže líšiť.
+Zmeny od ostatných za posledných 30 dní.
+Žiadne zmeny od ostatných.
+Čo v rodokmeni ešte chýba. Tlačidlom «Opýtať sa» pošlete otázku cez WhatsApp niekomu z rodiny.
+Opýtať sa
+Výnimoční členovia rodiny
+Rodičia, súrodenci, partner, deti, vnúčatá, starí rodičia
+So strýkami, tetami a bratrancami
+Navyše strýkovia, tety, bratranci, synovci a netere
+Každé narodeniny v rodokmeni
+18, 20, 25, 30, 40 … aj pri vzdialených príbuzných
+Najbližšia rodina: týždeň vopred a v deň. Všetci ostatní: v deň.
+Zatiaľ žiadne narodeniny.
+Zatiaľ žiadna pripomienka. Vyberte osobu, ktorej chcete pravidelne volať.
+Koho chcete nechať rozprávať?
+Zatiaľ žiadne mená, ktoré sa opakujú vo viacerých generáciách.
+Osoba
+Pri pokrvných príbuzných zatiaľ nič nie je (alebo to s vami nie je zdieľané).
+Poslať odkaz na túto osobu
+Kto vidí telefón, narodeniny, fotky …?
+Odfotiť náhrobok, listinu alebo zoznam
+Mriežka s označeniami medzi viacerými osobami
+Čo sa nedávno zlepšilo
+Pozemky, podiely, listiny – šifrované
+Kto je na fotke? Návrhy pre fotky bez mien, v zariadení
+Porovnať tvár s rodičmi a starými rodičmi, aj v rovnakom veku
+Video pozdravy od rodiny, v deň ako film
+Odvoz odpadu a záhrada s pripomienkou, pre vás alebo s partnerom
+Hodiny, rodinné fotky a čo je zajtra, keď sa telefón nabíja
+## t05
+Qilim, Plis, šperky, hodinky: príbeh a kto ich dostane
+Haploskupiny, zhody, pôvod, porovnanie surových dát
+Skenovať: náhrobok, listina, zoznam
+Prevziať mená a dátumy z fotky, rozpoznané v zariadení
+Sami rozhodnite, kto čo o vás vidí
+Čo hľadáte? napr. plagát, záloha
+Nastavenia a bezpečnosť
+Šifrované end-to-end
+Pre školské prázdniny chýba bydlisko (kantón, spolková krajina alebo štát). Vyberte prázdniny sami.
+Všetci členovia vidia všetko
+Kontakt a fotky s vami: najbližšia rodina a vaša rodina
+Všetko len pre najbližšiu rodinu
+Anonymne
+Úsporný režim pre staršie telefóny
+Tento telefón je skôr pomalý: «Automaticky» tu znamená Zap.
+Úsporný režim vypne animácie, najprv ukáže malé fotky a kreslí stromy pokojnejšie.
+Ukladať záznamy komprimované
+V noci stlmiť (22–7)
+Len slabé červené hodiny, žiadne fotky
+Jazyky pre slová a kartičky
+Neskôr znova: Ponuka → Objavovať → «Kto je kto».
+Každý riadok hovorí, kým je táto osoba pre osobu hore. Ťuknutie vysloví albánske slovo.
+V nasledujúcich dvoch týždňoch nikto nemá narodeniny.
+Videá sa ukladajú šifrovane. Google ich nevidí.
+Každý pozemok je šifrovaný a viditeľný len pre vlastníkov, ak nezvolíte inak.
+Zatiaľ žiadny výsledok DNA. Zadajte, čo uvádza poskytovateľ: haploskupiny, pôvod, zhody.
+Najstaršia generácia: nesie najviac DNA predkov.
+Autozomálny test nájde príbuzných
+Otcovské línie bez výsledku (Y-DNA)
+Materské línie bez výsledku (mtDNA)
+## q01
+{0}Vďaka nemu sa ako správca dostanete k rodokmeňu a zálohám, aj keď sú všetky zariadenia preč.
+Odstránené osoby, fotky a spomienky tu zostanú {0} dní a potom sa natrvalo odstránia.
+Aplikácia vám pripomenie, keď je čas zavolať{0}. Svoje pripomienky vidíte len vy.
+{0} tento zoznam nevidí. Viditeľný pre všetkých so zlatým rámčekom.
+{0}: nie sú známe okrúhle narodeniny ani výročia svadby.
+{0} · pre všetkých, ktorí sa ešte nevybrali
+Zatiaľ žiadne nápady. Čo by potešilo: {0}?
+najstarší žijúci člen · {0} rokov
+{0} · šifrované, so všetkými fotkami
+Rodokmeň siaha od {0} po {1}{2}.
+Výročia úmrtia v zozname osôb{0}
+Úložisko Google: využité {0} z {1}
+najmladší člen · {0} rokov
+Šifrované end-to-end{0}
+najdlhší život · {0} rokov
+Spojenie medzi {0} a {1}
+dožil(a) sa asi {0} rokov
+{0} nás opustil(a)
+{0} (vy, toto zariadenie)
+Chýbajúce údaje: {0}
+Rodinný kalendár {0}
+{0} prichádza na svet
+v rodokmeni: {0}
+{0} · pred {1} rokmi
+## q02
+{0} {1} · osoby: {2}
+Bez osoby {0}
+Pridal(a): {0}{1}
+pred {0} rokmi
+Zomrel(a): {0}
+Odstrániť {0}
+asi {0} rokov
+Pre {1}: {0} je
+Osoby: {0}
+Osoby: {0}{1}
+Narodený(á): {0}
+Všetko · {0}
+{0} {1} a {2} {3}
+Narodený(á){0}{1}
+dnes {0}
+{0}{1} rokov{2}
+{0} a …
+Všetky {0}
+Fotky{0}
+{0} a {1}
+{0} ({1})
+Len {0}
+{0}

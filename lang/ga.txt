@@ -1,0 +1,706 @@
+## u01
+Roghchlár
+Cuir duine leis
+Rannóga
+Crann ginealaigh
+Crann
+Daoine
+Grianghraif
+Clár fógraí
+Dia duit
+Tuismitheoirí
+Deartháireacha agus deirfiúracha
+Páistí
+Garpháistí
+Seantuismitheoirí
+Uncailí agus aintíní
+Col ceathracha
+Nianna agus neachtanna
+Muintir an chéile
+Páirtí
+An dá thaobh
+Máthair
+Deirfiúr
+Athair
+Iníon
+Seanathair
+ar thaobh an athar
+Nua
+Cuardaigh duine
+Fíoraithe
+Sliocht
+Sinsir
+Teaghlaigh
+Crann na beatha
+Grian
+Radharc gréine
+Cuardaigh sa chrann
+Méadaigh
+Laghdaigh
+Taispeáin an crann ar fad
+Cuma an chrainn
+## u02
+Mo bhealach
+Aistear ama
+Grianghraf páipéir
+Cuir grianghraif leis
+Tusa
+Gach rud
+Postálacha
+Gníomhartha
+Dún
+Cuir in eagar
+Cuir grianghraf leis
+Capsúl ama
+Is tusa é seo
+Sa chrann
+Teaghlach
+Cuimhní
+Sonraí
+Teagmháil
+Tuilleadh sonraí
+Brí an ainm
+Tuilleadh ainmneacha
+Páirtí
+Páiste
+Cén gaol atá eadrainn?
+Ord na ndeartháireacha is deirfiúracha
+Kumbar / cara Críost
+Fean na sinsear
+Línte saoil
+Cuir leis
+Inis
+Doiciméid
+Doiciméad
+Scrios an duine
+i do chlár sinsear
+Mac
+Uimh. sinsir
+Tuismitheoir
+Smaointe bronntanais
+Smaoineamh
+Taifead beannacht maidine
+## u03
+Iarr scéal
+Agallamh: sinsir
+Scannán saoil
+Meabhrúchán glao
+Is mise é seo
+Socraigh mar phríomhdhuine
+Scoil / oiliúint
+Cé chomh hard is atá mé?
+Gan coinneal fós
+Las coinneal
+Féach sa spéir réaltach
+Cruthaigh leathanach cuimhneacháin
+Páirtí
+Ina chónaí i (áit)
+Cealaigh
+m.sh. Gjyshi Ali
+LL.MM.BBBB nó BBBB
+m.sh. Gjonaj, Has
+m.sh. Krasniqi
+Duine nua
+Céadainm
+Sloinne
+Sloinne breithe, más difriúil
+Leasainm
+Inscne
+baineann
+fireann
+eile
+Lá breithe
+nó an bhliain amháin
+Áit bhreithe
+Tír bhreithe
+Am
+Meáchan (g)
+Airde (cm)
+Básaithe
+Dáta báis
+Áit bháis
+Uaigh
+Suíomh na huaighe
+## u04
+Anseo
+Léarscáil
+Áit chónaithe
+Tír
+Bunús
+Áit dhúchais / sráidbhaile
+Fis / clann
+Gairm
+Gairm / gníomhaíocht
+Fón
+Seoladh
+Ríomhphost
+Roghnaigh tuismitheoir
+Roghnaigh páirtí
+Nótaí
+Sábháil
+Scannán lá breithe
+Fógraí faoi nuacht
+Crann ginealaigh
+Teanga
+Crainn ghinealaigh
+Cruthaigh crann nua
+Athainmnigh
+Príomhdhuine
+Faigh amach
+Fiafraigh den chrann
+Cé hé cé
+Nua sa chrann
+Croinic an teaghlaigh
+Athbhreithniú na bliana
+Léarscáil an teaghlaigh
+Líon na bearnaí
+Daoine dúbailte
+Grianghraif dhúbailte
+Stair an teaghlaigh
+Ainmneacha sa teaghlach
+Cé a chónaíonn in aice liom
+Gaolta de réir faid
+Cuairt ar an reilig
+Turas na tíre dúchais
+## u05
+Ainmneacha agus bríonna
+Ansin agus anois
+Teaghlaigh agus Fis
+Clár sinsear
+Ár n-aistear
+Ár bhfréamhacha
+Léarscáil dhomhanda an teaghlaigh
+Aistear ama sa chrann
+Saol an teaghlaigh
+Leanbh nua
+Nasc teaghlaigh
+Balla grianghraf ag an gcóisir
+Féilire an teaghlaigh
+Scoil agus oiliúint
+Cruinnithe teaghlaigh
+Ócáidí cothroma
+Spéir réaltach
+Beannachtaí na féile
+Daidí na Nollag rúnda
+Albáinis do na páistí
+Meabhrúcháin ghlao
+Oidis an teaghlaigh
+Cluiche teaghlaigh
+Sláinte sa teaghlach
+Staitisticí
+Meabhrúcháin lá breithe
+Gach lá breithe
+Mise sa chrann
+Baill agus rochtain
+Cúltaca ar an ngléas
+Cúltaca uathoibríoch
+Seiceáil an cúltaca
+Athchóirigh cúltaca
+Bosca bruscair
+Priontáil agus roinn
+Mar phóstaer (PDF)
+Leabhar teaghlaigh (PDF)
+Scannán saoil (físeán)
+Crann ag fás (físeán)
+Liosta laethanta breithe (PDF)
+## u06
+Féilire balla (PDF)
+Teagmhálaithe ar an bhfón
+Easpórtáil comhad GEDCOM
+Réamhrá gearr
+Teanga agus cuma
+Athlódáil
+Scrios an crann
+Babhtáil
+Roghnaigh duine
+Cuardaigh ainm
+An mhí roimhe
+An chéad mhí eile
+Laethanta breithe
+Póstaí
+Laethanta cuimhneacháin
+Laethanta saoire
+Cruinnithe
+Pleanáil cruinniú
+Cuir oideas leis
+Tabhair cuireadh do dhuine
+Oscail ar ghléas eile
+Is tusa an t-aon riarthóir
+Ainmnigh dara riarthóir
+Baill
+Eochair éigeandála
+Daoine iontaofa
+Slándáil
+Athnuaigh an eochair anois
+Sábháilte
+Uathoibríoch
+Meabhrúchán
+Seanmháthair
+Sin-sin-seanathair …
+Garmhac / gariníon
+Iarmhó / iarmhó
+Deartháir / deirfiúr
+Nia / neacht
+Garnia / garneacht
+Deartháir an athar
+Deirfiúr an athar
+## u07
+Deartháir na máthar
+Deirfiúr na máthar
+Bean an uncail
+Fear na haintín
+Seanuncail / seanaintín
+Mac / iníon Axha
+… Halla
+… Daja
+… Tezja
+Col seisir
+Páirtí
+Deartháir céile / deirfiúr céile
+Leasathair
+Leasmháthair
+Leasmhac / leasiníon
+Leasseantuismitheoir
+Méid an téacs
+Cló
+Deilbhín na haipe
+Dath
+Glas
+Bándearg
+Oíche
+Geal nó dorcha
+Mar an fón
+Geal
+Dorcha
+Mór
+An-mhór
+Clasaiceach
+Soléite
+Atmaisféar de réir an lae
+Maisiúchán féile
+Taispeáin laethanta cuimhneacháin
+Tuismitheoirí agus sinsir
+Páistí agus sliocht
+Páirtithe agus gaolta cleamhnais
+Leasteaghlach
+Folaigh
+Glúnta
+## u08
+Oidis
+Laethanta breithe de réir míosa
+Céadainmneacha (fir)
+Céadainmneacha (mná)
+Sloinnte
+Éist
+Déanta
+Aisiompaigh an t-ord
+Tá an bosca bruscair folamh.
+Cad ba cheart a mheabhrú?
+Gar-ghaolta
+Gach duine
+Laethanta breithe cothroma i gcónaí
+Thar na glúnta
+Is coitianta
+Smaointe don leanbh
+Lá breithe go luath
+Forbhreathnú
+Cuir galar leis
+Ó thaobh
+Duine eile
+Poncanna daite
+Taobh an athar
+Taobh na máthar
+Trí phósadh
+Mo mhuintir
+Sliocht
+Sinsir
+Teaghlaigh
+Crann na beatha
+Radharc
+Gloine formhéadaithe
+Taispeáin
+Nuacht
+An chéad duine eile
+Mo phríobháideachas
+Mínigh an téarma
+An duine roimhe
+Scan téacs
+m.sh. an Chosaiv
+## u09
+m.sh. Zürich
+m.sh. an Eilvéis
+Cé hé cad do cé?
+Nua san aip
+Tailte
+Aithin aghaidheanna
+Cé leis a bhfuil tú cosúil?
+Teach agus gairdín
+Mód taobh leapa
+Seoda an teaghlaigh
+Taispeáin mar thíleanna
+Cuardaigh feidhm
+Úsáidte go minic
+Gach rannóg
+Nuacht agus clár fógraí
+Gaol
+Grianghraif agus cuimhní
+Coinní, teach agus gairdín
+Léarscáileanna agus áiteanna
+Ginealas
+Do na páistí
+Priontáil agus roinn
+Cúltaca
+Athraigh
+Gach feidhm mar liosta
+Laethanta saoire scoile
+Roghnaigh laethanta saoire
+Príobháideachas
+Oscailte
+Ní fheiceann aon duine aon rud
+Socraigh ceann ar cheann
+Fón, ríomhphost, seoladh
+Gach ball
+Dáta breithe cruinn
+Gairm, scoil, nótaí
+Grianghraif ina bhfuil mé
+Grianghraif a uaslódálaim
+Réamhamharc
+Seo mar a fheiceann … thú
+Sonraí agus luas
+## u10
+Grianghraif ar líonra soghluaiste
+Beag i gcónaí
+Mór i gcónaí
+Air
+Stóráil ar an ngléas seo
+Saor spás
+Lódáil ar oscailt
+Ag lódáil (tírdhreach)
+Tríd an roghchlár amháin
+Féach anois
+Úsáid
+Dathanna na dtaobhanna
+Réamhamharc sa chrann
+Ciúin
+Nuacht
+Tinte ealaíne
+Fuaimeanna
+Ciúin san oíche (22–7)
+Éist:
+Stíl
+Gach duine
+Athraigh an rogha
+is
+Tá an ró don cholún
+Cuir seoid leis
+Cuir an chéad seoid leis
+Cuir talamh leis
+Cláraigh talamh
+Meaitseálacha
+Cuir i gcomparáid
+Cuir isteach toradh
+Cé ba cheart tástáil a dhéanamh?
+## k01
+Seantuismitheoir
+Sin-seanathair
+Sin-seanmháthair
+Sin-seantuismitheoir
+Sin-sin-seanathair
+Sin-sin-seanmháthair
+Gariníon
+Garpháiste
+Iarmhac
+Iariníon
+Iarmhó
+Deartháir
+Leasdeartháir
+Leasdeirfiúr
+Leasdeartháireacha agus deirfiúracha
+Nia
+Neacht
+Garnia
+Garneacht
+Uncail
+Aintín
+Seanuncail
+Seanaintín
+Col ceathrar
+Col ceathrar
+Col ceathrar
+Iarfhear céile
+Iarbhean chéile
+Iarpháirtí
+Iarpháirtí
+Athair céile
+Máthair chéile
+Tuismitheoir céile
+Mac céile
+Iníon chéile
+Mac céile / iníon chéile
+Deartháir céile
+Deirfiúr céile
+Deartháir céile (trí phósadh)
+Deirfiúr céile (trí phósadh)
+## k02
+Leasthuismitheoir
+Leasmhac
+Leasiníon
+Leasleanbh
+Leasdeartháir (trí phósadh)
+Leasdeirfiúr (trí phósadh)
+Leasdeartháireacha agus deirfiúracha
+Leasseanathair
+Leasseanmháthair
+Athair chéile an pháiste
+Máthair chéile an pháiste
+ar thaobh na máthar
+básaithe
+Máthair bhaistí
+Athair baistí
+## p01
+{0} (céim {1})
+{0} (trí phósadh)
+## t01
+Athraigh crann teaghlaigh agus socruithe
+Seo an roghchlár leis na feidhmeanna go léir
+Tá an crann teaghlaigh á lódáil agus á dhíchriptiú …
+Crann teaghlaigh: zúmáil le dhá mhéar, bog le méar amháin
+Chugam féin nó chuig an bpríomhdhuine
+Scagaire
+Níl grianghraif ann fós. Uaslódáil grianghraif teaghlaigh agus sann iad ansin do dhuine amháin nó níos mó.
+Cad atá nua sa teaghlach?
+Chláraigh sé/sí féin san aip mar an duine seo
+Cuir uimhir theileafóin agus seoladh leis
+Faigh amach an gaol le duine eile
+Níl grianghraif sannta fós.
+Scéalta agus cuimhní, mar thaifeadadh gutha freisin, m.sh. an tseanmháthair ag insint faoi na seanlaethanta.
+Seanlitreacha, deimhnithe, teastais nó cáipéisí na marbh mar ghrianghraf nó PDF, criptithe.
+Is leor an áit agus an tír. Tá an seoladh beacht faoi «Teagmháil».
+m.sh. reilig Prizren, ceapach 3
+Nasc Google Maps nó 42.21, 20.74
+m.sh. múinteoir, leictreoir, mac léinn
+m.sh. ospidéal Prizren, féinfhostaithe
+Cuimhní, scéalta …
+Am, meáchan agus fad ag an mbreith
+Úsáideann «Anseo» do shuíomh reatha, m.sh. nuair a sheasann tú ag an uaigh
+Cuir ar an léarscáil (do léarscáil an teaghlaigh)
+Do dhaoine marbha: an tslí bheatha a bhí acu
+Fostóir nó áit oibre
+As
+Cuir ceisteanna, m.sh. «Cé a bhfuil a lá breithe i mBealtaine?»
+Gaol idir beirt
+Trí shúile duine eile
+Na téarmaí go léir óna dhearcadh/dearcadh
+Na gaolta is gaire le pictiúr agus téarma
+Cad a chuir daoine eile leis le déanaí
+Breitheanna, póstaí, grianghraif agus cuimhní de réir bliana
+Ár mbliain: breitheanna, póstaí, na grianghraif is áille, mar PDF freisin
+Bunús, áiteanna cónaithe, uaigheanna agus áiteanna grianghraf
+Aimsigh agus cumaisc dúblaigh
+Aimsigh íomhánna comhionanna agus glan suas
+Scéal teaghlaigh mar théacs, i nGearmáinis nó i gCosaivis
+Ainmneacha thar ghlúnta, smaointe don leanbh
+Uaigheanna in aice láimhe, le bealach agus coinneal
+## t02
+Áiteanna teaghlaigh ar an mbealach, le fógra in aice láimhe
+Cad is brí le Liri, Drita nó Agim? Smaointe don leanbh freisin
+Gaolta den aois chéanna taobh le taobh
+Na teaghlaigh go léir, Fis agus sráidbhailte dúchais
+Na sinsir go léir i leathchiorcal, le priontáil freisin
+Sinsir uimhrithe de réir Kekulé, mar a dhéantar sa ghinealas
+Conas a d'aistrigh an teaghlach thar na glúnta, mar léarscáil agus físeán
+Léarscáil na Cosaive le háiteanna dúchais an teaghlaigh
+Cá bhfuil cónaí ar gach duine, agus uaigheanna na marbh
+Cé a bhí beo i ngach bliain, agus cén aois a bhí siad?
+Cé a mhair cathain agus cé a chonaic cé
+Le ham, meáchan, fad agus cárta breithe
+Ceisteanna do na seantuismitheoirí, freagraí mar thaifeadadh gutha
+Nasc bhur gcrann le crann teaghlaigh eile
+Cód QR do na haíonna, taispeántas sleamhnán ar an teilifís
+Beannacht maidine do na seantuismitheoirí
+Beannacht ghearr le do ghuth, gach maidin acu
+Leis na seantuismitheoirí glúin ar ghlúin siar, díreach isteach sa chrann
+Nuacht ghearr le grianghraf don teaghlach ar fad
+Mí ar mhí: laethanta breithe, póstaí, cuimhneacháin
+Cé atá i gcén rang, printíseacht, staidéar
+Pleanáil cruinniú, cé atá ag teacht, cé a thabharfaidh cad
+Laethanta breithe cothroma agus comóradh pósta
+Na mairbh mar réaltaí, lasann coinnle iad
+17 Shkurt, Krishtlindjet, Pashkët
+Tarraing cé a thugann bronntanas do cé, ní fheiceann gach duine ach a ainm féin
+Cártaí focal le guthanna an teaghlaigh, cluiche
+Leabhar páistí «Mo Theaghlach»
+Leabhar pictiúr i nGearmáinis agus in Albáinis, le do ghuth féin
+Glaoigh go rialta ar na seantuismitheoirí agus ar dhaoine eile
+Flija, Pite agus eile, le grianghraf
+«Cé hé seo?» agus foghlaim na téarmaí Albáinise
+Galair oidhreachtúla, le feiceáil ag daoine roghnaithe amháin
+Glúnta, ainmneacha, laethanta breithe, cá bhfuil cónaí ar an teaghlach
+Socruithe agus bainistíocht
+Tabhair cuireadh, tabhair cearta, eochair éigeandála
+Gach seachtain ag Google, athchóirigh staid níos luaithe
+Tástáil an eochair éigeandála agus na cúltacaí
+Amharc reatha an chrainn le priontáil
+Leathanach amháin in aghaidh an duine le grianghraf, teaghlach agus cuimhní
+## t03
+Grianghraif duine de réir bliana, le céimeanna saoil agus guth
+Fásann crann na beatha glúin ar ghlúin
+Gach lá breithe ar leathanach A4, i gcló mór
+12 mhí le grianghraif teaghlaigh agus gach lá breithe
+Laethanta breithe go dtí an féilire
+Comhad féilire don iPhone agus féilirí eile
+Uimhreacha na ngaolta isteach sa leabhar teileafóin
+Gan chriptiú, m.sh. do Ahnenblatt nó MyHeritage
+Iompórtáil ó MyHeritage / Ancestry
+An rud is tábhachtaí i gceithre chéim
+Teanga, dath, geal/dorcha, méid an téacs, frámaí
+Faigh athruithe ó ghléasanna eile
+Stóras Google á sheiceáil …
+Níl aon rud cláraithe don lá seo.
+Níl aon chruinniú pleanáilte. Mar shampla Bajram, Dasma nó beárbaiciú.
+Níl oidis ann fós. Flija, Pite, Bakllava … le grianghraf agus cé uaidh an t-oideas.
+Baill á lódáil …
+Riarthóir
+Cruthaigh eochair éigeandála nua
+Cuir duine iontaofa leis
+Mise
+Príobháideach
+Gnáth
+Croí
+Earráid
+ar thaobh an athar / ar thaobh na máthar
+Sin-seanathair / sin-seanmháthair
+Leathdheartháir / leathdheirfiúr
+Leasdeartháir / leasdeirfiúr
+Col ceathrar go ginearálta
+Uncail / aintín den dara glúin (col ceathrar tuismitheora)
+Nia / neacht den dara glúin (leanbh col ceathrar)
+Athair céile / máthair chéile
+Mac céile / iníon chéile
+Fear chéile dheirfiúr na mná céile
+Bean chéile dheartháir an fhir chéile
+Tuismitheoirí céile do linbh
+Gaineamh
+Méid an téacs ar an ngléas seo
+Nua-aimseartha
+## t04
+Cruinn
+Frámaí do chailíní agus buachaillí
+Bándearg do chailíní agus mná, gorm do bhuachaillí agus fir
+Ceanntásc te ar maidin, luí gréine tráthnóna, le réaltaí san oíche, le beannacht
+Réaltaí ar 17 Shkurt, sneachta um Nollaig, uibheacha um Cháisc
+Pictiúr fáilte ag oscailt
+Grianghraf teaghlaigh uair sa lá
+Mód simplí do na seantuismitheoirí
+Tá na téarmaí Albáinise i bhfoirm laethúil na Cosaive, mar shampla
+in ionad
+agus
+Is féidir go mbeidh difríocht de réir réigiúin sa Chosaiv.
+Athruithe ó dhaoine eile sna 30 lá deiridh.
+Níl athruithe ó dhaoine eile.
+Cad atá fós ar iarraidh sa chrann. Le «Fiafraigh» seolann tú an cheist trí WhatsApp chuig duine den teaghlach.
+Fiafraigh
+Baill speisialta den teaghlach
+Tuismitheoirí, deartháireacha agus deirfiúracha, páirtí, páistí, garpháistí, seantuismitheoirí
+Le huncailí, aintíní agus col ceathracha
+Chomh maith le huncailí, aintíní, col ceathracha, nianna agus neachtanna
+Gach lá breithe sa chrann
+18, 20, 25, 30, 40 … do ghaolta i bhfad amach freisin
+An teaghlach is gaire: seachtain roimhe agus ar an lá. Gach duine eile: ar an lá.
+Níl laethanta breithe ann fós.
+Níl meabhrúchán ann fós. Roghnaigh duine ar mhaith leat glaoch air go rialta.
+Cé ar mhaith leat a scéal a insint?
+Níl ainmneacha ann fós a thagann arís i nglúnta éagsúla.
+Duine
+Níl aon rud fós ag na gaolta fola (nó níl sé roinnte leat).
+Seol nasc chuig an duine seo
+Cé a fheiceann an fón, an lá breithe, na grianghraif …?
+Tóg grianghraf de leac uaighe, deimhniú nó liosta
+Greille leis na téarmaí idir roinnt daoine
+Cad a feabhsaíodh le déanaí
+Ceapacha, scaireanna, gníomhais – criptithe
+Cé atá ann? Moltaí do ghrianghraif gan ainmneacha, ar an ngléas
+Cuir aghaidh i gcomparáid le tuismitheoirí agus seantuismitheoirí, ag an aois chéanna freisin
+Beannachtaí físe ón teaghlach, ar an lá mar scannán
+Bailiú bruscair agus gairdín le meabhrúchán, duit féin nó le do pháirtí
+Clog, grianghraif teaghlaigh agus cad atá ann amárach, fad a bhíonn an fón á luchtú
+## t05
+Qilim, Plis, seodra, uaireadóir: an scéal agus cé a gheobhaidh é
+Haplghrúpaí, meaitseálacha, bunús, comparáid sonraí amha
+Scan: leac uaighe, deimhniú, liosta
+Tóg ainmneacha agus dátaí ón ngrianghraf, aitheanta ar an ngléas
+Socraigh féin cé a fheiceann cad fút
+Cad atá á lorg agat? m.sh. póstaer, cúltaca
+Socruithe agus slándáil
+Criptithe ó cheann ceann
+Do laethanta saoire scoile tá áit chónaithe ar iarraidh (canton, stát cónaidhme nó tír). Roghnaigh na laethanta saoire tú féin.
+Feiceann gach ball gach rud
+Teagmháil agus grianghraif leat: an teaghlach is gaire agus do theaghlach
+Gach rud don teaghlach is gaire amháin
+Gan ainm
+Mód coigilte do sheanfhóin
+Tá an fón seo sách mall: ciallaíonn «Uathoibríoch» Air anseo.
+Múchann an mód coigilte beochan, taispeánann sé grianghraif beag ar dtús agus tarraingíonn sé na crainn níos ciúine.
+Sábháil iontrálacha comhbhrúite
+Maolaigh san oíche (22–7)
+Clog dearg lag amháin, gan grianghraif
+Teangacha d'fhocail agus do chártaí
+Níos déanaí arís: Roghchlár → Faigh amach → «Cé hé cé».
+Insíonn gach líne cad é an duine seo don duine ag an mbarr. Fuaimníonn tapáil an focal Albáinise.
+Níl lá breithe ag aon duine sa dá sheachtain atá romhainn.
+Sábháiltear na físeáin criptithe. Ní fheiceann Google iad.
+Tá gach píosa talún criptithe agus le feiceáil ag na húinéirí amháin, mura roghnaíonn tú a mhalairt.
+Níl toradh DNA ann fós. Cuir isteach a ndeir an soláthraí: haplghrúpaí, bunús, meaitseálacha.
+An ghlúin is sine: tá an chuid is mó de DNA na sinsear acu.
+Aimsíonn tástáil autosómach gaolta
+Línte athar gan toradh (Y-DNA)
+Línte máthar gan toradh (mtDNA)
+## q01
+{0}Leis seo, mar riarthóir, gheobhaidh tú rochtain ar an gcrann agus ar na cúltacaí, fiú má tá na gléasanna go léir imithe.
+Fanann daoine, grianghraif agus cuimhní scriosta anseo ar feadh {0} lá agus scriostar go buan iad ansin.
+Meabhróidh an aip duit nuair is mithid glaoch{0}. Is tusa amháin a fheiceann do mheabhrúcháin.
+Ní fheiceann {0} an liosta seo. Le feiceáil ag gach duine le fráma óir.
+{0}: níl aon lá breithe cothrom ná comóradh pósta ar eolas.
+{0} · do gach duine nár roghnaigh iad féin fós
+Níl smaointe ann fós. Cad a chuirfeadh áthas ar {0}?
+an ball beo is sine · {0} bliain
+{0} · criptithe, leis na grianghraif go léir
+Síneann an crann ó {0} go {1}{2}.
+Cothrom lae báis i liosta na ndaoine{0}
+Stóras Google: {0} as {1} in úsáid
+an ball is óige · {0} bliain
+Criptithe ó cheann ceann{0}
+an saol is faide · {0} bliain
+Nasc idir {0} agus {1}
+mhair thart ar {0} bliain
+D'imigh {0} uainn
+{0} (tusa, an gléas seo)
+Sonraí ar iarraidh: {0}
+Féilire teaghlaigh {0}
+Tagann {0} ar an saol
+sa chrann: {0}
+{0} · {1} bliain ó shin
+## q02
+{0} {1} · {2} duine
+Gan duine {0}
+Curtha leis ag {0}{1}
+{0} bliain ó shin
+Bás: {0}
+Bain {0}
+thart ar {0} bliain
+Do {1}, is é {0}
+{0} duine
+{0} duine{1}
+Rugadh: {0}
+Gach · {0}
+{0} {1} agus {2} {3}
+Rugadh{0}{1}
+inniu {0}
+{0}{1} bliain{2}
+{0} agus …
+Gach {0}
+Grianghraif{0}
+{0} agus {1}
+{0} ({1})
+{0} amháin
+i {0}

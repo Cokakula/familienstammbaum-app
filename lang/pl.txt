@@ -1,0 +1,706 @@
+## u01
+Menu
+Dodaj osobę
+Działy
+Drzewo genealogiczne
+Drzewo
+Osoby
+Zdjęcia
+Tablica
+Dzień dobry
+Rodzice
+Rodzeństwo
+Dzieci
+Wnuki
+Dziadkowie
+Wujkowie i ciocie
+Kuzyni i kuzynki
+Bratankowie i siostrzeńcy
+Rodzina współmałżonka
+Partnerka
+Obie strony
+Matka
+Siostra
+Ojciec
+Córka
+Dziadek
+ze strony ojca
+Nowe
+Szukaj osoby
+Zweryfikowano
+Potomkowie
+Przodkowie
+Rodziny
+Drzewo życia
+Słońce
+Widok słońca
+Szukaj w drzewie
+Powiększ
+Pomniejsz
+Pokaż całe drzewo
+Wygląd drzewa
+## u02
+Moja ścieżka
+Podróż w czasie
+Zdjęcie papierowe
+Dodaj zdjęcia
+Ty
+Wszystko
+Wpisy
+Akcje
+Zamknij
+Edytuj
+Dodaj zdjęcie
+Kapsuła czasu
+To ty
+W drzewie
+Rodzina
+Wspomnienia
+Dane
+Kontakt
+Więcej danych
+Znaczenie imienia
+Więcej imion
+Partner/ka
+Dziecko
+Jak jesteśmy spokrewnieni?
+Kolejność rodzeństwa
+Kumbar / chrzestny
+Wachlarz przodków
+Linie życia
+Dodaj
+Opowiedz
+Dokumenty
+Dokument
+Usuń osobę
+w twojej tablicy przodków
+Syn
+Nr przodka
+Rodzic
+Pomysły na prezent
+Pomysł
+Nagraj poranne pozdrowienie
+## u03
+Poproś o opowieść
+Wywiad: przodkowie
+Film życia
+Przypomnienie o telefonie
+To ja
+Ustaw jako osobę główną
+Szkoła / wykształcenie
+Ile mam wzrostu?
+Jeszcze brak świecy
+Zapal świecę
+Zobacz na gwiaździstym niebie
+Utwórz stronę pamięci
+Partner
+Mieszka w (miejsce)
+Anuluj
+np. Gjyshi Ali
+DD.MM.RRRR lub RRRR
+np. Gjonaj, Has
+np. Krasniqi
+Nowa osoba
+Imię
+Nazwisko
+Nazwisko rodowe, jeśli inne
+Przydomek
+Płeć
+kobieta
+mężczyzna
+inna
+Urodziny
+lub tylko rok
+Miejsce urodzenia
+Kraj urodzenia
+Godzina
+Waga (g)
+Wzrost (cm)
+Zmarły/a
+Data śmierci
+Miejsce śmierci
+Grób
+Lokalizacja grobu
+## u04
+Tutaj
+Mapa
+Miejsce zamieszkania
+Kraj
+Pochodzenie
+Miejsce pochodzenia / wieś
+Fis / klan
+Zawód
+Zawód / zajęcie
+Telefon
+Adres
+E-mail
+Wybierz rodzica
+Wybierz partnera
+Notatki
+Zapisz
+Film urodzinowy
+Powiadomienia o nowościach
+Drzewo genealogiczne
+Język
+Drzewa genealogiczne
+Utwórz nowe drzewo
+Zmień nazwę
+Osoba główna
+Odkrywaj
+Zapytaj drzewo
+Kto jest kim
+Nowe w drzewie
+Kronika rodzinna
+Podsumowanie roku
+Mapa rodziny
+Uzupełnij luki
+Zduplikowane osoby
+Zduplikowane zdjęcia
+Historia rodziny
+Imiona w rodzinie
+Kto mieszka blisko mnie
+Krewni według odległości
+Wizyta na cmentarzu
+Wycieczka po ojczyźnie
+## u05
+Imiona i znaczenia
+Dawniej i dziś
+Rodziny i Fis
+Tablica przodków
+Nasza podróż
+Nasze korzenie
+Mapa świata rodziny
+Podróż w czasie w drzewie
+Życie rodzinne
+Nowe dziecko
+Łącze rodzinne
+Ściana zdjęć na przyjęciu
+Kalendarz rodzinny
+Szkoła i wykształcenie
+Spotkania rodzinne
+Okrągłe rocznice
+Gwiaździste niebo
+Życzenia świąteczne
+Tajemniczy Mikołaj
+Albański dla dzieci
+Przypomnienia o telefonach
+Przepisy rodzinne
+Gra rodzinna
+Zdrowie w rodzinie
+Statystyki
+Przypomnienia o urodzinach
+Wszystkie urodziny
+Ja w drzewie
+Członkowie i dostęp
+Kopia na urządzeniu
+Automatyczna kopia
+Sprawdź kopię
+Przywróć kopię
+Kosz
+Drukuj i udostępniaj
+Jako plakat (PDF)
+Księga rodzinna (PDF)
+Film życia (wideo)
+Rosnące drzewo (wideo)
+Lista urodzin (PDF)
+## u06
+Kalendarz ścienny (PDF)
+Kontakty do telefonu
+Eksportuj plik GEDCOM
+Krótkie wprowadzenie
+Język i wygląd
+Odśwież
+Usuń drzewo
+Zamień
+Wybierz osobę
+Szukaj imienia
+Poprzedni miesiąc
+Następny miesiąc
+Urodziny
+Śluby
+Dni pamięci
+Święta
+Spotkania
+Zaplanuj spotkanie
+Dodaj przepis
+Zaproś osobę
+Otwórz na innym urządzeniu
+Tylko ty jesteś adminem
+Wyznacz drugiego admina
+Członkowie
+Klucz awaryjny
+Osoby zaufane
+Bezpieczeństwo
+Odnów klucz teraz
+Zapisano
+Automatycznie
+Przypomnienie
+Babcia
+Prapradziadek …
+Wnuk / wnuczka
+Prawnuk / prawnuczka
+Brat / siostra
+Bratanek / siostrzenica
+Wnuk rodzeństwa
+Brat ojca
+Siostra ojca
+## u07
+Brat matki
+Siostra matki
+Żona wujka
+Mąż cioci
+Wujek / ciocia dziadka
+Syn / córka Axhy
+… Halli
+… Daji
+… Tezji
+Kuzyn drugiego stopnia
+Partner / partnerka
+Szwagier / szwagierka
+Ojczym
+Macocha
+Pasierb / pasierbica
+Przybrany dziadek / babcia
+Rozmiar tekstu
+Czcionka
+Ikona aplikacji
+Kolor
+Zielony
+Różowy
+Noc
+Jasny czy ciemny
+Jak telefon
+Jasny
+Ciemny
+Duży
+Bardzo duży
+Klasyczny
+Czytelny
+Nastrój pory dnia
+Dekoracje świąteczne
+Pokaż dni pamięci
+Rodzice i przodkowie
+Dzieci i potomkowie
+Partnerzy i powinowaci
+Rodzina przybrana
+Ukryj
+Pokolenia
+## u08
+Przepisy
+Urodziny według miesięcy
+Imiona (mężczyźni)
+Imiona (kobiety)
+Nazwiska
+Posłuchaj
+Gotowe
+Odwróć kolejność
+Kosz jest pusty.
+O czym przypomnieć?
+Najbliższa rodzina
+Wszyscy
+Zawsze okrągłe urodziny
+Przez pokolenia
+Najczęstsze
+Pomysły dla dziecka
+Wkrótce urodziny
+Przegląd
+Dodaj chorobę
+Z perspektywy
+Inna osoba
+Kolorowe kropki
+Strona ojca
+Strona matki
+Powinowaci
+Moi bliscy
+Potomkowie
+Przodkowie
+Rodziny
+Drzewo życia
+Widok
+Lupa
+Pokaż
+Wiadomości
+Następna osoba
+Moja prywatność
+Wyjaśnij określenie
+Poprzednia osoba
+Skanuj tekst
+np. Kosowo
+## u09
+np. Zurych
+np. Szwajcaria
+Kto jest kim dla kogo?
+Nowości w aplikacji
+Działki
+Rozpoznawaj twarze
+Do kogo jesteś podobny?
+Dom i ogród
+Tryb szafki nocnej
+Rodzinne skarby
+Pokaż jako kafelki
+Szukaj funkcji
+Często używane
+Wszystkie działy
+Nowości i tablica
+Pokrewieństwo
+Zdjęcia i wspomnienia
+Terminy, dom i ogród
+Mapy i miejsca
+Genealogia
+Dla dzieci
+Drukuj i udostępniaj
+Kopia zapasowa
+Zmień
+Wszystkie funkcje jako lista
+Ferie szkolne
+Wybierz ferie
+Prywatność
+Otwarte
+Nikt nic nie widzi
+Ustaw osobno
+Telefon, e-mail, adres
+Wszyscy członkowie
+Dokładna data urodzenia
+Zawód, szkoła, notatki
+Zdjęcia, na których jestem
+Zdjęcia, które przesyłam
+Podgląd
+Tak widzi cię …
+Dane i szybkość
+## u10
+Zdjęcia w sieci komórkowej
+Zawsze małe
+Zawsze duże
+Wł.
+Pamięć na tym urządzeniu
+Zwolnij miejsce
+Ładuj przy otwarciu
+Przy ładowaniu (poziomo)
+Tylko z menu
+Zobacz teraz
+Obsługa
+Kolory stron
+Podgląd w drzewie
+Cicho
+Nowości
+Fajerwerki
+Dźwięki
+Cisza w nocy (22–7)
+Posłuchaj:
+Styl
+Wszystkie osoby
+Zmień wybór
+jest
+Wiersz jest dla kolumny
+Dodaj skarb
+Dodaj pierwszy skarb
+Dodaj działkę
+Zapisz działkę
+Dopasowania
+Porównaj
+Wpisz wynik
+Kto powinien się przebadać?
+## k01
+Dziadek / babcia
+Pradziadek
+Prababcia
+Pradziadek / prababcia
+Prapradziadek
+Praprababcia
+Wnuczka
+Wnuk / wnuczka
+Prawnuk
+Prawnuczka
+Prawnuk / prawnuczka
+Brat
+Brat przyrodni
+Siostra przyrodnia
+Rodzeństwo przyrodnie
+Bratanek / siostrzeniec
+Bratanica / siostrzenica
+Wnuk rodzeństwa
+Wnuczka rodzeństwa
+Wujek
+Ciocia
+Brat dziadka
+Siostra dziadka
+Kuzyn
+Kuzynka
+Kuzyn / kuzynka
+Były mąż
+Była żona
+Były partner
+Była partnerka
+Teść
+Teściowa
+Teść / teściowa
+Zięć
+Synowa
+Zięć / synowa
+Szwagier
+Szwagierka
+Szwagier (przez małżeństwo)
+Szwagierka (przez małżeństwo)
+## k02
+Ojczym / macocha
+Pasierb
+Pasierbica
+Pasierb / pasierbica
+Brat przybrany
+Siostra przybrana
+Rodzeństwo przybrane
+Przybrany dziadek
+Przybrana babcia
+Swat
+Swatowa
+ze strony matki
+zmarły/a
+Matka chrzestna
+Ojciec chrzestny
+## p01
+{0} {1}. stopnia
+{0} (przez małżeństwo)
+## t01
+Zmień drzewo genealogiczne i ustawienia
+Tutaj jest menu ze wszystkimi funkcjami
+Drzewo genealogiczne jest wczytywane i odszyfrowywane …
+Drzewo genealogiczne: powiększaj dwoma palcami, przesuwaj jednym
+Do mnie lub osoby głównej
+Filtr
+Brak zdjęć. Prześlij zdjęcia rodzinne, a potem przypisz je jednej lub kilku osobom.
+Co nowego w rodzinie?
+Sam(a) zarejestrował(a) się w aplikacji jako ta osoba
+Uzupełnij telefon i adres
+Sprawdź pokrewieństwo z inną osobą
+Brak przypisanych zdjęć.
+Historie i wspomnienia, także jako nagranie głosowe, np. gdy babcia opowiada o dawnych czasach.
+Stare listy, akty, świadectwa lub dokumenty zmarłych jako zdjęcie lub PDF, zaszyfrowane.
+Miejscowość i kraj wystarczą. Dokładny adres jest w zakładce «Kontakt».
+np. cmentarz w Prizrenie, kwatera 3
+Link do Google Maps lub 42.21, 20.74
+np. nauczycielka, elektryk, studentka
+np. szpital w Prizrenie, własna działalność
+Wspomnienia, historie …
+Godzina, waga i wzrost przy urodzeniu
+«Tutaj» pobiera twoją bieżącą lokalizację, np. gdy stoisz przy grobie
+Zaznacz na mapie (dla mapy rodziny)
+U zmarłych: dawny zawód
+Pracodawca lub miejsce pracy
+Wył.
+Zadawaj pytania, np. «Kto ma urodziny w maju?»
+Pokrewieństwo między dwiema osobami
+Oczami innej osoby
+Wszystkie określenia z jej perspektywy
+Najbliżsi krewni ze zdjęciem i określeniem
+Co inni ostatnio dodali
+Narodziny, śluby, zdjęcia i wspomnienia według lat
+Nasz rok: narodziny, śluby, najpiękniejsze zdjęcia, także jako PDF
+Pochodzenie, miejsca zamieszkania, groby i miejsca zdjęć
+Znajdź i scal duplikaty
+Znajdź takie same zdjęcia i uporządkuj
+Historia rodziny jako tekst, po niemiecku lub po kosowsku
+Imiona przez pokolenia, pomysły dla dziecka
+Groby w pobliżu, z trasą i zniczem
+## t02
+Miejsca rodzinne w drodze, z powiadomieniem w pobliżu
+Co znaczy Liri, Drita albo Agim? Także pomysły dla dziecka
+Krewni w tym samym wieku obok siebie
+Wszystkie rodziny, Fis i wsie pochodzenia
+Wszyscy przodkowie w półkolu, także do druku
+Przodkowie numerowani według Kekulégo, jak w genealogii
+Jak rodzina wędrowała przez pokolenia, jako mapa i wideo
+Mapa Kosowa z miejscami pochodzenia rodziny
+Gdzie wszyscy mieszkają i groby zmarłych
+Kto żył w którym roku i ile miał wtedy lat?
+Kto kiedy żył i kto zdążył jeszcze poznać kogo
+Z godziną, wagą, wzrostem i kartą urodzin
+Pytania do dziadków, odpowiedzi jako nagranie głosowe
+Połącz wasze drzewo z drzewem innej rodziny
+Kod QR dla gości, pokaz slajdów w telewizorze
+Poranne pozdrowienie dla dziadków
+Krótkie pozdrowienie twoim głosem, co rano u nich
+Z dziadkami pokolenie po pokoleniu wstecz, prosto do drzewa
+Krótkie wiadomości ze zdjęciem dla całej rodziny
+Miesiąc po miesiącu: urodziny, śluby, rocznice śmierci
+Kto jest w której klasie, praktyka zawodowa, studia
+Zaplanuj spotkanie, kto przyjdzie, kto co przyniesie
+Okrągłe urodziny i rocznice ślubu
+Zmarli jako gwiazdy, znicze sprawiają, że świecą
+17 Shkurt, Krishtlindjet, Pashkët
+Losuj, kto komu daje prezent, każdy widzi tylko swoje imię
+Karty ze słowami głosami rodziny, gra
+Książka dla dzieci «Moja rodzina»
+Książka obrazkowa po niemiecku i albańsku, twoim głosem
+Regularnie dzwoń do dziadków i innych
+Flija, Pite i inne, ze zdjęciem
+«Kto to jest?» i nauka albańskich określeń
+Choroby dziedziczne, widoczne tylko dla wybranych
+Pokolenia, imiona, urodziny, gdzie mieszka rodzina
+Ustawienia i zarządzanie
+Zaproś, nadaj uprawnienia, klucz awaryjny
+Co tydzień w Google, przywróć wcześniejszy stan
+Przetestuj klucz awaryjny i kopie zapasowe
+Bieżący widok drzewa do druku
+Jedna strona na osobę ze zdjęciem, rodziną i wspomnieniami
+## t03
+Zdjęcia osoby według lat, z etapami życia i głosem
+Drzewo życia rośnie pokolenie po pokoleniu
+Wszystkie urodziny na stronie A4, dużą czcionką
+12 miesięcy ze zdjęciami rodziny i wszystkimi urodzinami
+Urodziny do kalendarza
+Plik kalendarza dla iPhone'a i innych kalendarzy
+Numery krewnych do książki telefonicznej
+Bez szyfrowania, np. dla Ahnenblatt lub MyHeritage
+Importuj z MyHeritage / Ancestry
+Najważniejsze w czterech krokach
+Język, kolor, jasny/ciemny, rozmiar tekstu, ramki
+Pobierz zmiany z innych urządzeń
+Sprawdzanie pamięci Google …
+Na ten dzień nic nie wpisano.
+Brak zaplanowanego spotkania. Na przykład Bajram, Dasma albo grill.
+Brak przepisów. Flija, Pite, Bakllava … ze zdjęciem i od kogo pochodzi przepis.
+Wczytywanie członków …
+Administrator
+Utwórz nowy klucz awaryjny
+Dodaj zaufaną osobę
+Ja
+Prywatne
+Normalny
+Serce
+Błąd
+ze strony ojca / ze strony matki
+Pradziadek / prababcia
+Brat przyrodni / siostra przyrodnia
+Brat przyrodni / siostra przyrodnia (bez wspólnych rodziców)
+Kuzyn / kuzynka ogólnie
+Wujek / ciocia w drugim stopniu (kuzyn rodzica)
+Bratanek / bratanica w drugim stopniu (dziecko kuzyna)
+Teść / teściowa
+Zięć / synowa
+Mąż siostry żony (szwagier)
+Żona brata męża (bratowa)
+Teściowie dziecka (swat / swatowa)
+Piasek
+Rozmiar tekstu na tym urządzeniu
+Nowoczesny
+## t04
+Okrągły
+Ramki dla dziewczynek i chłopców
+Różowy dla dziewczynek i kobiet, niebieski dla chłopców i mężczyzn
+Nagłówek rano ciepły, wieczorem zachód słońca, nocą z gwiazdami, z pozdrowieniem
+Gwiazdy 17 Shkurt, śnieg w Boże Narodzenie, jajka na Wielkanoc
+Obraz powitalny przy otwieraniu
+Raz dziennie zdjęcie rodzinne
+Prosty tryb dla dziadków
+Albańskie określenia są w kosowskiej formie potocznej, na przykład
+zamiast
+i
+W zależności od regionu Kosowa może się różnić.
+Zmiany innych z ostatnich 30 dni.
+Brak zmian innych.
+Czego jeszcze brakuje w drzewie. Przyciskiem «Zapytaj» wyślesz pytanie przez WhatsApp komuś z rodziny.
+Zapytaj
+Wyjątkowi członkowie rodziny
+Rodzice, rodzeństwo, partner, dzieci, wnuki, dziadkowie
+Z wujkami, ciociami i kuzynami
+Do tego wujkowie, ciocie, kuzyni, bratankowie i siostrzenice
+Każde urodziny w drzewie
+18, 20, 25, 30, 40 … także u dalszych krewnych
+Najbliższa rodzina: tydzień wcześniej i w dniu. Wszyscy inni: w dniu.
+Brak urodzin.
+Brak przypomnienia. Wybierz osobę, do której chcesz regularnie dzwonić.
+Kogo chcesz poprosić o opowieść?
+Brak imion powtarzających się w kilku pokoleniach.
+Osoba
+U krewnych krwi nic jeszcze nie wpisano (lub nie udostępniono tobie).
+Wyślij link do tej osoby
+Kto widzi telefon, urodziny, zdjęcia …?
+Sfotografuj nagrobek, akt lub listę
+Siatka określeń między kilkoma osobami
+Co ostatnio się poprawiło
+Działki, udziały, dokumenty – zaszyfrowane
+Kto jest na zdjęciu? Propozycje dla zdjęć bez imion, na urządzeniu
+Porównaj twarz z rodzicami i dziadkami, także w tym samym wieku
+Wideo-życzenia od rodziny, w dniu jako film
+Wywóz śmieci i ogród z przypomnieniem, dla ciebie lub z partnerem
+Zegar, zdjęcia rodzinne i co jutro, gdy telefon się ładuje
+## t05
+Qilim, Plis, biżuteria, zegarek: historia i kto go dostanie
+Haplogrupy, dopasowania, pochodzenie, porównanie surowych danych
+Skanuj: nagrobek, akt, lista
+Przejmij imiona i daty ze zdjęcia, rozpoznane na urządzeniu
+Sam decyduj, kto co o tobie widzi
+Czego szukasz? np. plakat, kopia zapasowa
+Ustawienia i bezpieczeństwo
+Szyfrowanie end-to-end
+Do ferii szkolnych brakuje miejsca zamieszkania (kanton, kraj związkowy lub państwo). Wybierz ferie sam.
+Wszyscy członkowie widzą wszystko
+Kontakt i zdjęcia z tobą: najbliższa rodzina i twoja rodzina
+Wszystko tylko dla najbliższej rodziny
+Anonimowo
+Tryb oszczędny dla starszych telefonów
+Ten telefon jest raczej wolny: «Automatycznie» oznacza tu Wł.
+Tryb oszczędny wyłącza animacje, najpierw pokazuje małe zdjęcia i spokojniej rysuje drzewa.
+Zapisuj wpisy skompresowane
+Przyciemniaj nocą (22–7)
+Tylko słaby czerwony zegar, bez zdjęć
+Języki słów i kart
+Później ponownie: Menu → Odkrywaj → «Kto jest kim».
+Każdy wiersz mówi, kim ta osoba jest dla osoby na górze. Dotknięcie wymawia albańskie słowo.
+W ciągu najbliższych dwóch tygodni nikt nie ma urodzin.
+Filmy są zapisywane zaszyfrowane. Google ich nie widzi.
+Każda działka jest zaszyfrowana i widoczna tylko dla właścicieli, chyba że wybierzesz inaczej.
+Brak wyniku DNA. Wpisz, co podaje dostawca: haplogrupy, pochodzenie, dopasowania.
+Najstarsze pokolenie: nosi najwięcej DNA przodków.
+Test autosomalny znajduje krewnych
+Linie ojcowskie bez wyniku (Y-DNA)
+Linie matczyne bez wyniku (mtDNA)
+## q01
+{0}Dzięki niemu jako administrator dostaniesz się do drzewa i kopii zapasowych, nawet gdy wszystkie urządzenia przepadną.
+Usunięte osoby, zdjęcia i wspomnienia zostają tu przez {0} dni, a potem są usuwane na zawsze.
+Aplikacja przypomni ci, kiedy czas zadzwonić{0}. Tylko ty widzisz swoje przypomnienia.
+{0} nie widzi tej listy. Widoczna dla wszystkich ze złotą ramką.
+{0}: brak znanych okrągłych urodzin lub rocznic ślubu.
+{0} · dla wszystkich, którzy jeszcze nie wybrali siebie
+Brak pomysłów. Co ucieszyłoby: {0}?
+najstarszy żyjący członek · {0} lat
+{0} · zaszyfrowane, ze wszystkimi zdjęciami
+Drzewo obejmuje lata od {0} do {1}{2}.
+Rocznice śmierci na liście osób{0}
+Pamięć Google: zajęte {0} z {1}
+najmłodszy członek · {0} lat
+Szyfrowanie end-to-end{0}
+najdłuższe życie · {0} lat
+Połączenie między {0} a {1}
+dożył(a) ok. {0} lat
+{0} odszedł/odeszła od nas
+{0} (ty, to urządzenie)
+Brakujące dane: {0}
+Kalendarz rodzinny {0}
+{0} przychodzi na świat
+w drzewie: {0}
+{0} · {1} lat temu
+## q02
+{0} {1} · osoby: {2}
+Bez osoby {0}
+Dodane przez: {0}{1}
+{0} lat temu
+Zmarł(a): {0}
+Usuń {0}
+ok. {0} lat
+Dla {1}: {0} to
+Osoby: {0}
+Osoby: {0}{1}
+Urodzony(a): {0}
+Wszystkie · {0}
+{0} {1} i {2} {3}
+Urodzony(a){0}{1}
+dziś {0}
+{0}{1} lat{2}
+{0} i …
+Wszystkie {0}
+Zdjęcia{0}
+{0} i {1}
+{0} ({1})
+Tylko {0}
+{0}

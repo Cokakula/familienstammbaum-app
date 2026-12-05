@@ -1,0 +1,706 @@
+## u01
+Menu
+Aggiungi persona
+Sezioni
+Albero genealogico
+Albero
+Persone
+Foto
+Bacheca
+Buongiorno
+Genitori
+Fratelli e sorelle
+Figli
+Nipoti
+Nonni
+Zii e zie
+Cugini e cugine
+Nipoti (di zii)
+Famiglia acquisita
+Partner
+Entrambi i lati
+Madre
+Sorella
+Padre
+Figlia
+Nonno
+da parte di padre
+Nuovo
+Cerca persona
+Verificato
+Discendenti
+Antenati
+Famiglie
+Albero della vita
+Sole
+Vista a sole
+Cerca nell'albero
+Ingrandisci
+Riduci
+Mostra tutto l'albero
+Aspetto dell'albero
+## u02
+Il mio percorso
+Viaggio nel tempo
+Foto cartacea
+Aggiungi foto
+Tu
+Tutto
+Post
+Azioni
+Chiudi
+Modifica
+Aggiungi foto
+Capsula del tempo
+Sei tu
+Nell'albero
+Famiglia
+Ricordi
+Dati
+Contatto
+Altri dati
+Significato del nome
+Altri nomi
+Partner
+Figlio/a
+Come siamo imparentati?
+Ordine tra fratelli
+Kumbar / padrino
+Ventaglio degli antenati
+Linee della vita
+Aggiungi
+Racconta
+Documenti
+Documento
+Elimina persona
+nel tuo albero degli antenati
+Figlio
+N. antenato
+Genitore
+Idee regalo
+Idea
+Registra un saluto mattutino
+## u03
+Fatti raccontare
+Intervista: antenati
+Film della vita
+Promemoria chiamata
+Sono io
+Imposta come persona principale
+Scuola / formazione
+Quanto sono alto?
+Ancora nessuna candela
+Accendi una candela
+Vedi nel cielo stellato
+Crea pagina commemorativa
+Partner
+Vive a (luogo)
+Annulla
+es. Gjyshi Ali
+GG.MM.AAAA o AAAA
+es. Gjonaj, Has
+es. Krasniqi
+Nuova persona
+Nome
+Cognome
+Cognome di nascita, se diverso
+Soprannome
+Sesso
+femminile
+maschile
+altro
+Compleanno
+o solo l'anno
+Luogo di nascita
+Paese di nascita
+Ora
+Peso (g)
+Altezza (cm)
+Deceduto/a
+Data di morte
+Luogo di morte
+Tomba
+Posizione della tomba
+## u04
+Qui
+Mappa
+Residenza
+Paese
+Origine
+Luogo d'origine / villaggio
+Fis / clan
+Professione
+Professione / attività
+Telefono
+Indirizzo
+E-mail
+Scegli genitore
+Scegli partner
+Note
+Salva
+Film di compleanno
+Notifiche delle novità
+Albero genealogico
+Lingua
+Alberi genealogici
+Crea nuovo albero
+Rinomina
+Persona principale
+Scopri
+Chiedi all'albero
+Chi è chi
+Novità nell'albero
+Cronaca di famiglia
+Anno in rassegna
+Mappa della famiglia
+Colma le lacune
+Persone doppie
+Foto doppie
+Storia della famiglia
+Nomi in famiglia
+Chi abita vicino a me
+Parenti per distanza
+Visita al cimitero
+Tour della terra d'origine
+## u05
+Nomi e significati
+Allora e oggi
+Famiglie e Fis
+Tavola degli antenati
+Il nostro viaggio
+Le nostre radici
+Mappa del mondo della famiglia
+Viaggio nel tempo nell'albero
+Vita di famiglia
+Nuovo bebè
+Collegamento familiare
+Parete di foto alla festa
+Calendario di famiglia
+Scuola e formazione
+Riunioni di famiglia
+Feste tonde
+Cielo stellato
+Auguri per le feste
+Babbo Natale segreto
+Albanese per i bambini
+Promemoria chiamate
+Ricette di famiglia
+Gioco di famiglia
+Salute in famiglia
+Statistiche
+Promemoria compleanni
+Tutti i compleanni
+Io nell'albero
+Membri e accesso
+Backup sul dispositivo
+Backup automatico
+Verifica backup
+Ripristina backup
+Cestino
+Stampa e condividi
+Come poster (PDF)
+Libro di famiglia (PDF)
+Film della vita (video)
+Albero che cresce (video)
+Lista compleanni (PDF)
+## u06
+Calendario da parete (PDF)
+Contatti sul telefono
+Esporta file GEDCOM
+Breve introduzione
+Lingua e aspetto
+Ricarica
+Elimina albero
+Scambia
+Scegli persona
+Cerca nome
+Mese precedente
+Mese successivo
+Compleanni
+Matrimoni
+Giorni del ricordo
+Festività
+Incontri
+Pianifica incontro
+Aggiungi ricetta
+Invita persona
+Apri su un altro dispositivo
+Sei l'unico admin
+Nomina un secondo admin
+Membri
+Chiave di emergenza
+Persone di fiducia
+Sicurezza
+Rinnova la chiave ora
+Salvato
+Automatico
+Promemoria
+Nonna
+Trisnonno …
+Nipote (figlio/a dei figli)
+Pronipote
+Fratello / sorella
+Nipote (di zii)
+Pronipote (di zii)
+Fratello del padre
+Sorella del padre
+## u07
+Fratello della madre
+Sorella della madre
+Moglie dello zio
+Marito della zia
+Prozio / prozia
+Figlio / figlia di Axha
+… di Halla
+… di Daja
+… di Tezja
+Cugino di 2° grado
+Partner
+Cognato / cognata
+Patrigno
+Matrigna
+Figliastro / figliastra
+Nonno / nonna acquisiti
+Dimensione del testo
+Carattere
+Icona dell'app
+Colore
+Verde
+Rosé
+Notte
+Chiaro o scuro
+Come il telefono
+Chiaro
+Scuro
+Grande
+Molto grande
+Classico
+Ben leggibile
+Atmosfera del giorno
+Decorazioni festive
+Mostra giorni del ricordo
+Genitori e antenati
+Figli e discendenti
+Partner e parenti acquisiti
+Famiglia ricomposta
+Nascondi
+Generazioni
+## u08
+Ricette
+Compleanni per mese
+Nomi (uomini)
+Nomi (donne)
+Cognomi
+Ascolta
+Fatto
+Inverti l'ordine
+Il cestino è vuoto.
+Ricordare cosa?
+Famiglia stretta
+Tutti
+Sempre i compleanni tondi
+Attraverso le generazioni
+Più frequenti
+Idee per il bebè
+Compleanno a breve
+Panoramica
+Aggiungi malattia
+Dal punto di vista di
+Altra persona
+Punti colorati
+Lato paterno
+Lato materno
+Acquisiti
+Le mie persone
+Discendenti
+Antenati
+Famiglie
+Albero della vita
+Vista
+Lente
+Mostra
+Notizie
+Persona successiva
+La mia privacy
+Spiega il termine
+Persona precedente
+Scansiona testo
+es. Kosovo
+## u09
+es. Zurigo
+es. Svizzera
+Chi è cosa per chi?
+Novità nell'app
+Terreni
+Riconosci i volti
+A chi assomigli?
+Casa e giardino
+Modalità comodino
+Tesori di famiglia
+Mostra come riquadri
+Cerca funzione
+Usati spesso
+Tutte le sezioni
+Novità e bacheca
+Parentela
+Foto e ricordi
+Appuntamenti, casa e giardino
+Mappe e luoghi
+Genealogia
+Per i bambini
+Stampa e condividi
+Backup
+Cambia
+Tutte le funzioni in elenco
+Vacanze scolastiche
+Scegli vacanze
+Privacy
+Aperto
+Nessuno vede nulla
+Imposta singolarmente
+Telefono, e-mail, indirizzo
+Tutti i membri
+Data di nascita esatta
+Professione, scuola, note
+Foto in cui ci sono
+Foto che carico
+Anteprima
+Così ti vede …
+Dati e velocità
+## u10
+Foto su rete mobile
+Sempre piccole
+Sempre grandi
+Attivo
+Memoria su questo dispositivo
+Libera spazio
+Carica all'apertura
+Al caricamento (orizzontale)
+Solo dal menu
+Guarda ora
+Uso
+Colori dei lati
+Anteprima nell'albero
+Silenzioso
+Novità
+Fuochi d'artificio
+Suoni
+Silenzio di notte (22–7)
+Ascolta:
+Stile
+Tutte le persone
+Cambia selezione
+è
+La riga è per la colonna
+Aggiungi tesoro
+Aggiungi il primo tesoro
+Aggiungi terreno
+Registra terreno
+Corrispondenze
+Confronta
+Inserisci risultato
+Chi dovrebbe fare il test?
+## k01
+Nonno/a
+Bisnonno
+Bisnonna
+Bisnonno/a
+Trisnonno
+Trisnonna
+Nipote (femmina)
+Nipote
+Pronipote (maschio)
+Pronipote (femmina)
+Pronipote
+Fratello
+Fratellastro
+Sorellastra
+Fratellastri
+Nipote (figlio di fratelli)
+Nipote (figlia di fratelli)
+Pronipote (maschio)
+Pronipote (femmina)
+Zio
+Zia
+Prozio
+Prozia
+Cugino
+Cugina
+Cugino/a
+Ex marito
+Ex moglie
+Ex partner
+Ex partner
+Suocero
+Suocera
+Suocero/a
+Genero
+Nuora
+Genero / nuora
+Cognato
+Cognata
+Cognato acquisito
+Cognata acquisita
+## k02
+Genitore acquisito
+Figliastro
+Figliastra
+Figliastro/a
+Fratellastro acquisito
+Sorellastra acquisita
+Fratellastri acquisiti
+Nonno acquisito
+Nonna acquisita
+Consuocero
+Consuocera
+da parte di madre
+deceduto/a
+Madrina
+Padrino
+## p01
+{0} di {1}° grado
+{0} (acquisito)
+## t01
+Cambia albero e impostazioni
+Ecco il menu con tutte le funzioni
+L'albero si carica e si decifra …
+Albero: zoom con due dita, sposta con un dito
+Verso di me o la persona principale
+Filtro
+Ancora nessuna foto. Carica foto di famiglia e poi assegnale a una o più persone.
+Che novità ci sono in famiglia?
+Si è registrato/a nell'app come questa persona
+Aggiungere telefono e indirizzo
+Scoprire la parentela con un'altra persona
+Nessuna foto assegnata.
+Storie e ricordi, anche come registrazione vocale, ad es. la nonna che racconta di una volta.
+Vecchie lettere, atti, certificati o documenti dei defunti come foto o PDF, cifrati.
+Bastano luogo e paese. L'indirizzo esatto è sotto «Contatto».
+es. cimitero di Prizren, campo 3
+Link di Google Maps o 42.21, 20.74
+es. insegnante, elettricista, studentessa
+es. ospedale di Prizren, autonomo
+Ricordi, storie …
+Ora, peso e altezza alla nascita
+«Qui» usa la tua posizione attuale, ad es. quando sei davanti alla tomba
+Metti sulla mappa (per la mappa della famiglia)
+Per i defunti: la professione di allora
+Datore di lavoro o luogo di lavoro
+No
+Fare domande, ad es. «Chi compie gli anni a maggio?»
+Parentela tra due persone
+Con gli occhi di un'altra persona
+Tutti i termini dal suo punto di vista
+I parenti più vicini con foto e termine
+Cosa hanno aggiunto gli altri di recente
+Nascite, matrimoni, foto e ricordi per anno
+Il nostro anno: nascite, matrimoni, le foto più belle, anche in PDF
+Origine, residenze, tombe e luoghi delle foto
+Trovare e unire i doppioni
+Trovare immagini uguali e fare ordine
+La storia di una famiglia come testo, in tedesco o kosovaro
+Nomi attraverso le generazioni, idee per il bebè
+Tombe vicine, con percorso e candela
+## t02
+Luoghi di famiglia in viaggio, con avviso nelle vicinanze
+Cosa significano Liri, Drita o Agim? Anche idee per il bebè
+Parenti alla stessa età fianco a fianco
+Tutte le famiglie, Fis e villaggi d'origine
+Tutti gli antenati a semicerchio, anche da stampare
+Antenati numerati secondo Kekulé, come in genealogia
+Come la famiglia si è spostata nelle generazioni, come mappa e video
+Mappa del Kosovo con i luoghi d'origine della famiglia
+Dove abitano tutti, e le tombe dei defunti
+Chi viveva in quale anno, e quanti anni aveva?
+Chi è vissuto quando e chi ha conosciuto chi
+Con ora, peso, altezza e biglietto di nascita
+Domande ai nonni, risposte come registrazione vocale
+Collegare il vostro albero con quello di un'altra famiglia
+QR code per gli ospiti, presentazione sulla TV
+Saluto mattutino per i nonni
+Un breve saluto con la tua voce, ogni mattina da loro
+Con i nonni indietro generazione per generazione, direttamente nell'albero
+Brevi notizie con foto per tutta la famiglia
+Mese per mese: compleanni, matrimoni, giorni del ricordo
+Chi è in quale classe, apprendistato, studi
+Pianificare un incontro, chi viene, chi porta cosa
+Compleanni tondi e anniversari di matrimonio
+I defunti come stelle, le candele li fanno brillare
+17 Shkurt, Krishtlindjet, Pashkët
+Sorteggiare chi regala a chi, ognuno vede solo il suo nome
+Carte di parole con le voci della famiglia, gioco
+Libro per bambini «La mia famiglia»
+Libro illustrato in tedesco e shqip, con la tua voce
+Chiamare regolarmente i nonni e gli altri
+Flija, Pite e simili, con foto
+«Chi è?» e imparare i termini albanesi
+Malattie ereditarie, visibili solo a chi scegli
+Generazioni, nomi, compleanni, dove vive la famiglia
+Impostazioni e gestione
+Invitare, assegnare diritti, chiave di emergenza
+Ogni settimana su Google, ripristinare uno stato precedente
+Testare chiave di emergenza e backup
+Vista attuale dell'albero da stampare
+Una pagina per persona con foto, famiglia e ricordi
+## t03
+Le foto di una persona per anno, con tappe della vita e voce
+L'albero della vita cresce generazione per generazione
+Tutti i compleanni su una pagina A4, in grande
+12 mesi con foto di famiglia e tutti i compleanni
+Compleanni nel calendario
+File calendario per iPhone e altri calendari
+Numeri dei parenti nella rubrica
+Non cifrato, ad es. per Ahnenblatt o MyHeritage
+Importare da MyHeritage / Ancestry
+L'essenziale in quattro passi
+Lingua, colore, chiaro/scuro, dimensione testo, cornici
+Prendere le modifiche da altri dispositivi
+Verifica dello spazio Google …
+Niente registrato in questo giorno.
+Nessun incontro pianificato. Per esempio Bajram, una Dasma o una grigliata.
+Ancora nessuna ricetta. Flija, Pite, Bakllava … con foto e da chi viene la ricetta.
+Caricamento dei membri …
+Admin
+Crea una nuova chiave di emergenza
+Aggiungi persona di fiducia
+Io
+Privato
+Normale
+Cuore
+Errore
+da parte di padre / da parte di madre
+Bisnonno / bisnonna
+Fratellastro / sorellastra
+Fratellastro / sorellastra acquisiti
+Cugino / cugina in generale
+Zio / zia di 2° grado (cugino dei genitori)
+Nipote di 2° grado (figlio del cugino)
+Suocero / suocera
+Genero / nuora
+Marito della sorella della moglie
+Moglie del fratello del marito
+Consuocero / consuocera
+Sabbia
+Dimensione del testo su questo dispositivo
+Moderno
+## t04
+Arrotondato
+Cornici per bambine e bambini
+Rosa per bambine e donne, blu per bambini e uomini
+Intestazione calda al mattino, rossa la sera, stellata la notte, con saluto
+Stelle il 17 Shkurt, neve a Natale, uova a Pasqua
+Immagine di benvenuto all'apertura
+Una foto di famiglia una volta al giorno
+Modalità semplice per i nonni
+I termini albanesi sono nella forma kosovara quotidiana, per esempio
+invece di
+e
+Può variare secondo la regione del Kosovo.
+Modifiche degli altri negli ultimi 30 giorni.
+Nessuna modifica degli altri.
+Cosa manca ancora nell'albero. Con «Chiedi» mandi la domanda via WhatsApp a qualcuno della famiglia.
+Chiedi
+Membri speciali della famiglia
+Genitori, fratelli, partner, figli, nipoti, nonni
+Con zii, zie e cugini
+In più zii, zie, cugini e nipoti
+Ogni compleanno nell'albero
+18, 20, 25, 30, 40 … anche per parenti lontani
+Famiglia stretta: una settimana prima e il giorno stesso. Tutti gli altri: il giorno stesso.
+Ancora nessun compleanno.
+Ancora nessun promemoria. Scegli una persona che vuoi chiamare regolarmente.
+Chi vuoi far raccontare?
+Ancora nessun nome presente in più generazioni.
+Persona
+Nei parenti di sangue non c'è ancora niente (o non è condiviso con te).
+Invia un link a questa persona
+Chi vede telefono, compleanno, foto …?
+Fotografare lapide, atto o elenco
+Griglia dei termini tra più persone
+Cosa è migliorato di recente
+Particelle, quote, atti – cifrati
+Chi c'è? Suggerimenti per foto senza nomi, sul dispositivo
+Confrontare un volto con genitori e nonni, anche alla stessa età
+Auguri video della famiglia, come film il giorno stesso
+Raccolta rifiuti e giardino con promemoria, per te o con il partner
+Orologio, foto di famiglia e cosa c'è domani, quando il telefono si carica
+## t05
+Qilim, Plis, gioielli, orologio: storia e chi lo riceverà
+Aplogruppi, corrispondenze, origini, confrontare dati grezzi
+Scansiona: lapide, atto, elenco
+Prendere nomi e date dalla foto, riconosciuti sul dispositivo
+Decidere tu chi vede cosa di te
+Cosa cerchi? ad es. poster, backup
+Impostazioni e sicurezza
+Cifrato end-to-end
+Per le vacanze scolastiche manca la residenza (cantone, Land o paese). Scegli le vacanze tu.
+Tutti i membri vedono tutto
+Contatto e foto con te: famiglia stretta e la tua famiglia
+Tutto solo per la famiglia stretta
+Anonimo
+Risparmio per telefoni vecchi
+Questo telefono è piuttosto lento: «Automatico» qui significa Attivo.
+Il risparmio spegne le animazioni, mostra prima le foto piccole e disegna gli alberi in modo più semplice.
+Salvare le voci compresse
+Scurire di notte (22–7)
+Solo un debole orologio rosso, niente foto
+Lingue per parole e biglietti
+Più tardi: Menu → Scopri → «Chi è chi».
+Ogni riga dice cosa questa persona è per la persona in alto. Toccando si sente la parola albanese.
+Nessuno compie gli anni nelle prossime due settimane.
+I video sono salvati cifrati. Google non li vede.
+Ogni terreno è cifrato e visibile solo ai proprietari, a meno che tu scelga diversamente.
+Ancora nessun risultato DNA. Inserisci ciò che indica il fornitore: aplogruppi, origini, corrispondenze.
+La generazione più anziana: porta più DNA degli antenati.
+Un test autosomico trova parenti
+Linee paterne senza risultato (Y-DNA)
+Linee materne senza risultato (mtDNA)
+## q01
+{0}Con essa accedi come admin all'albero e ai backup, anche se tutti i dispositivi sono persi.
+Persone, foto e ricordi eliminati restano qui {0} giorni e poi vengono eliminati definitivamente.
+L'app ti ricorda quando è ora di chiamare{0}. Solo tu vedi i tuoi promemoria.
+{0} non vede questa lista. Visibile a tutti quelli con cornice dorata.
+{0}: nessun compleanno tondo o anniversario di matrimonio noto.
+{0} · per chi non ha ancora scelto se stesso
+Ancora nessuna idea. Cosa farebbe piacere a {0}?
+il membro vivente più anziano · {0} anni
+{0} · cifrato, con tutte le foto
+L'albero va da {0} a {1}{2}.
+Anniversari di morte nell'elenco{0}
+Spazio Google: {0} di {1} usati
+il membro più giovane · {0} anni
+Cifrato end-to-end{0}
+la vita più lunga · {0} anni
+Collegamento tra {0} e {1}
+ha vissuto circa {0} anni
+{0} ci ha lasciati
+{0} (tu, questo dispositivo)
+{0} dati mancanti
+Calendario di famiglia {0}
+{0} viene al mondo
+nell'albero: {0}
+{0} · {1} anni fa
+## q02
+{0} {1} · {2} persone
+Senza persona {0}
+Aggiunto da {0}{1}
+{0} anni fa
+Morte: {0}
+Rimuovi {0}
+circa {0} anni
+Per {1}, {0} è
+{0} persone
+{0} persone{1}
+Nascita: {0}
+Tutti · {0}
+{0} {1} e {2} {3}
+Nato/a{0}{1}
+oggi {0}
+{0}{1} anni{2}
+{0} e …
+Tutti {0}
+Foto{0}
+{0} e {1}
+{0} di {1}
+Solo {0}
+a {0}

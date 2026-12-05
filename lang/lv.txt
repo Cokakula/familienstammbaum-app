@@ -1,0 +1,706 @@
+## u01
+Izvēlne
+Pievienot personu
+Sadaļas
+Dzimtas koks
+Koks
+Personas
+Foto
+Ziņojumu dēlis
+Labdien
+Vecāki
+Brāļi un māsas
+Bērni
+Mazbērni
+Vecvecāki
+Tēvoči un tantes
+Brālēni un māsīcas
+Brāļa un māsas bērni
+Laulātā radi
+Partnere
+Abas puses
+Māte
+Māsa
+Tēvs
+Meita
+Vectēvs
+no tēva puses
+Jauns
+Meklēt personu
+Apstiprināts
+Pēcteči
+Senči
+Ģimenes
+Dzīvības koks
+Saule
+Saules skats
+Meklēt kokā
+Palielināt
+Samazināt
+Rādīt visu koku
+Koka izskats
+## u02
+Mans ceļš
+Ceļojums laikā
+Papīra foto
+Pievienot fotoattēlus
+Tu
+Viss
+Ieraksti
+Darbības
+Aizvērt
+Rediģēt
+Pievienot foto
+Laika kapsula
+Tas esi tu
+Kokā
+Ģimene
+Atmiņas
+Dati
+Kontakts
+Papildu dati
+Vārda nozīme
+Vairāk vārdu
+Partneris/-e
+Bērns
+Kā mēs esam radi?
+Brāļu un māsu secība
+Kumbar / krustvecāks
+Senču vēdeklis
+Dzīves līnijas
+Pievienot
+Stāstīt
+Dokumenti
+Dokuments
+Dzēst personu
+tavā senču tabulā
+Dēls
+Senča nr.
+Vecāks
+Dāvanu idejas
+Ideja
+Ierakstīt rīta sveicienu
+## u03
+Lūgt pastāstīt
+Intervija: senči
+Dzīves filma
+Zvana atgādinājums
+Tas esmu es
+Iestatīt kā galveno personu
+Skola / izglītība
+Cik es esmu garš?
+Vēl nav sveces
+Iedegt sveci
+Skatīt zvaigžņotajās debesīs
+Izveidot piemiņas lapu
+Partneris
+Dzīvo (vieta)
+Atcelt
+piem. Gjyshi Ali
+DD.MM.GGGG vai GGGG
+piem. Gjonaj, Has
+piem. Krasniqi
+Jauna persona
+Vārds
+Uzvārds
+Dzimšanas uzvārds, ja cits
+Iesauka
+Dzimums
+sieviete
+vīrietis
+cits
+Dzimšanas diena
+vai tikai gads
+Dzimšanas vieta
+Dzimšanas valsts
+Laiks
+Svars (g)
+Garums (cm)
+Miris/-usi
+Miršanas datums
+Miršanas vieta
+Kaps
+Kapa atrašanās vieta
+## u04
+Šeit
+Karte
+Dzīvesvieta
+Valsts
+Izcelsme
+Izcelsmes vieta / ciems
+Fis / klans
+Profesija
+Profesija / nodarbošanās
+Tālrunis
+Adrese
+E-pasts
+Izvēlēties vecāku
+Izvēlēties partneri
+Piezīmes
+Saglabāt
+Dzimšanas dienas filma
+Paziņojumi par jaunumiem
+Dzimtas koks
+Valoda
+Dzimtas koki
+Izveidot jaunu dzimtas koku
+Pārdēvēt
+Galvenā persona
+Atklāt
+Jautā dzimtas kokam
+Kas ir kas
+Jaunumi dzimtas kokā
+Ģimenes hronika
+Gada apskats
+Ģimenes karte
+Aizpildīt robus
+Dubultas personas
+Dubulti foto
+Ģimenes vēsture
+Vārdi ģimenē
+Kas dzīvo man tuvumā
+Radinieki pēc attāluma
+Kapsētas apmeklējums
+Dzimtenes ceļojums
+## u05
+Vārdi un nozīmes
+Toreiz un tagad
+Ģimenes un Fis
+Senču tabula
+Mūsu ceļojums
+Mūsu saknes
+Ģimenes pasaules karte
+Ceļojums laikā kokā
+Ģimenes dzīve
+Jauns mazulis
+Ģimenes saite
+Foto siena svētkos
+Ģimenes kalendārs
+Skola un izglītība
+Ģimenes saietī
+Apaļas jubilejas
+Zvaigžņotās debesis
+Svētku apsveikumi
+Slepenais Ziemassvētku vecītis
+Albāņu valoda bērniem
+Zvana atgādinājumi
+Ģimenes receptes
+Ģimenes spēle
+Veselība ģimenē
+Statistika
+Dzimšanas dienu atgādinājumi
+Visas dzimšanas dienas
+Es dzimtas kokā
+Dalībnieki un piekļuve
+Rezerves kopija ierīcē
+Automātiska rezerves kopija
+Pārbaudīt rezerves kopiju
+Atjaunot rezerves kopiju
+Atkritne
+Drukāt un kopīgot
+Kā plakāts (PDF)
+Ģimenes grāmata (PDF)
+Dzīves filma (video)
+Augošs koks (video)
+Dzimšanas dienu saraksts (PDF)
+## u06
+Sienas kalendārs (PDF)
+Kontakti telefonā
+Eksportēt GEDCOM failu
+Īss ievads
+Valoda un izskats
+Pārlādēt
+Dzēst dzimtas koku
+Apmainīt
+Izvēlēties personu
+Meklēt vārdu
+Iepriekšējais mēnesis
+Nākamais mēnesis
+Dzimšanas dienas
+Kāzas
+Piemiņas dienas
+Svētku dienas
+Tikšanās
+Plānot tikšanos
+Pievienot recepti
+Uzaicināt personu
+Atvērt citā ierīcē
+Tikai tu esi administrators
+Iecelt otru administratoru
+Dalībnieki
+Ārkārtas atslēga
+Uzticamas personas
+Drošība
+Atjaunot atslēgu tagad
+Saglabāts
+Automātiski
+Atgādinājums
+Vecmāmiņa
+Vecvecvectēvs …
+Mazdēls / mazmeita
+Mazmazbērns
+Brālis / māsa
+Brāļadēls / māsasmeita
+Brāļa vai māsas mazbērns
+Tēva brālis
+Tēva māsa
+## u07
+Mātes brālis
+Mātes māsa
+Tēvoča sieva
+Tantes vīrs
+Vectēvocis / vectante
+Axhas dēls / meita
+… Hallas
+… Dajas
+… Tezjas
+Otrās pakāpes brālēns
+Partneris / partnere
+Svainis / svaine
+Patēvs
+Pamāte
+Padēls / pameita
+Patēvs / pamāte (vecvecāks)
+Teksta lielums
+Fonts
+Lietotnes ikona
+Krāsa
+Zaļš
+Rozā
+Nakts
+Gaišs vai tumšs
+Kā tālrunis
+Gaišs
+Tumšs
+Liels
+Ļoti liels
+Klasisks
+Labi lasāms
+Diennakts laika noskaņa
+Svētku rotājumi
+Rādīt piemiņas dienas
+Vecāki un senči
+Bērni un pēcteči
+Partneri un laulātā radi
+Patēva ģimene
+Paslēpt
+Paaudzes
+## u08
+Receptes
+Dzimšanas dienas pa mēnešiem
+Vārdi (vīrieši)
+Vārdi (sievietes)
+Uzvārdi
+Klausīties
+Gatavs
+Apgriezt secību
+Atkritne ir tukša.
+Par ko atgādināt?
+Tuvākā ģimene
+Visi
+Vienmēr apaļas jubilejas
+Cauri paaudzēm
+Biežākie
+Idejas mazulim
+Drīz dzimšanas diena
+Pārskats
+Pievienot slimību
+No skatpunkta
+Cita persona
+Krāsu punkti
+Tēva puse
+Mātes puse
+Laulībā iegūts
+Mani cilvēki
+Pēcteči
+Senči
+Ģimenes
+Dzīvības koks
+Skats
+Lupa
+Rādīt
+Jaunumi
+Nākamā persona
+Mana privātums
+Paskaidrot nosaukumu
+Iepriekšējā persona
+Skenēt tekstu
+piem. Kosova
+## u09
+piem. Cīrihe
+piem. Šveice
+Kas ir kas kam?
+Jaunumi lietotnē
+Zemesgabali
+Atpazīt sejas
+Uz ko tu esi līdzīgs?
+Māja un dārzs
+Naktsgaldiņa režīms
+Ģimenes dārgumi
+Rādīt kā flīzes
+Meklēt funkciju
+Bieži lietots
+Visas sadaļas
+Jaunumi un ziņojumu dēlis
+Radniecība
+Foto un atmiņas
+Tikšanās, māja un dārzs
+Kartes un vietas
+Ģenealoģija
+Bērniem
+Drukāt un kopīgot
+Rezerves kopija
+Mainīt
+Visas funkcijas sarakstā
+Skolas brīvdienas
+Izvēlēties brīvdienas
+Privātums
+Atvērts
+Neviens neko neredz
+Iestatīt atsevišķi
+Tālrunis, e-pasts, adrese
+Visi dalībnieki
+Precīzs dzimšanas datums
+Profesija, skola, piezīmes
+Foto, kuros esmu es
+Foto, ko augšupielādēju
+Priekšskatījums
+Tā tevi redz …
+Dati un ātrums
+## u10
+Foto mobilajā tīklā
+Vienmēr mazi
+Vienmēr lieli
+Ieslēgts
+Krātuve šajā ierīcē
+Atbrīvot vietu
+Ielādēt atverot
+Ielādējot (horizontāli)
+Tikai izvēlnē
+Skatīt tagad
+Lietošana
+Pušu krāsas
+Priekšskatījums kokā
+Kluss
+Jaunumi
+Uguņošana
+Skaņas
+Naktī kluss (22–7)
+Klausīties:
+Stils
+Visas personas
+Mainīt izvēli
+ir
+Rinda ir kolonnai
+Pievienot dārgumu
+Pievienot pirmo dārgumu
+Pievienot zemesgabalu
+Reģistrēt zemesgabalu
+Atbilstības
+Salīdzināt
+Ievadīt rezultātu
+Kam vajadzētu testēties?
+## k01
+Vecvecāks
+Vecvectēvs
+Vecvecmāmiņa
+Vecvecvecāks
+Vecvecvectēvs
+Vecvecvecmāmiņa
+Mazmeita
+Mazbērns
+Mazmazdēls
+Mazmazmeita
+Mazmazbērns
+Brālis
+Pusbrālis
+Pusmāsa
+Pusbrāļi un pusmāsas
+Brāļadēls / māsasdēls
+Brāļameita / māsasmeita
+Brāļa vai māsas mazdēls
+Brāļa vai māsas mazmeita
+Tēvocis
+Tante
+Vectēvocis
+Vectante
+Brālēns
+Māsīca
+Brālēns/māsīca
+Bijušais vīrs
+Bijusī sieva
+Bijušais partneris
+Bijusī partnere
+Sievastēvs / vīratēvs
+Sievasmāte / vīramāte
+Laulātā vecāks
+Znots
+Vedekla
+Znots / vedekla
+Svainis
+Svaine
+Svainis (caur laulību)
+Svaine (caur laulību)
+## k02
+Patēvs / pamāte
+Padēls
+Pameita
+Pabērns
+Pusbrālis (caur laulību)
+Pusmāsa (caur laulību)
+Pusbrāļi un pusmāsas
+Patēvs (vectēvs)
+Pamāte (vecmāmiņa)
+Bērna sievastēvs / vīratēvs
+Bērna sievasmāte / vīramāte
+no mātes puses
+miris/-usi
+Krustmāte
+Krusttēvs
+## p01
+{0} ({1}. pakāpe)
+{0} (caur laulību)
+## t01
+Mainīt dzimtas koku un iestatījumi
+Šeit ir izvēlne ar visām funkcijām
+Dzimtas koks tiek ielādēts un atšifrēts …
+Dzimtas koks: tuvini ar diviem pirkstiem, pārvieto ar vienu
+Pie manis vai galvenās personas
+Filtrs
+Vēl nav fotoattēlu. Augšupielādē ģimenes fotoattēlus un pēc tam piesaisti tos vienai vai vairākām personām.
+Kas jauns ģimenē?
+Pati reģistrējusies lietotnē kā šī persona
+Papildināt tālruni un adresi
+Noskaidrot radniecību ar citu personu
+Vēl nav piesaistītu fotoattēlu.
+Stāsti un atmiņas, arī kā balss ieraksts, piem., kā vecmāmiņa stāsta par senajiem laikiem.
+Vecas vēstules, apliecības, liecības vai mirušo dokumenti kā foto vai PDF, šifrēti.
+Pietiek ar vietu un valsti. Precīzā adrese ir sadaļā «Kontakts».
+piem., Prizrenas kapsēta, 3. lauks
+Google Maps saite vai 42.21, 20.74
+piem., skolotāja, elektriķis, studente
+piem., Prizrenas slimnīca, pašnodarbināts
+Atmiņas, stāsti …
+Laiks, svars un garums dzimšanas brīdī
+«Šeit» ņem tavu pašreizējo atrašanās vietu, piem., kad stāvi pie kapa
+Likt kartē (ģimenes kartei)
+Mirušajiem: agrākā profesija
+Darba devējs vai darba vieta
+Izslēgts
+Uzdod jautājumus, piem., «Kam maijā ir dzimšanas diena?»
+Radniecība starp divām personām
+Ar citas personas acīm
+Visi apzīmējumi no viņa skatpunkta
+Tuvākie radinieki ar attēlu un apzīmējumu
+Ko citi nesen papildinājuši
+Dzimšanas, kāzas, foto un atmiņas pa gadiem
+Mūsu gads: dzimšanas, kāzas, skaistākie foto, arī kā PDF
+Izcelsme, dzīvesvietas, kapi un fotografēšanas vietas
+Atrast un apvienot dublikātus
+Atrast vienādus attēlus un sakārtot
+Ģimenes stāsts kā teksts, vāciski vai kosovāriski
+Vārdi paaudžu garumā, idejas mazulim
+Kapi tuvumā, ar ceļu un sveci
+## t02
+Ģimenes vietas ceļā, ar paziņojumu tuvumā
+Ko nozīmē Liri, Drita vai Agim? Arī idejas mazulim
+Vienaudži radinieki blakus
+Visas ģimenes, Fis un dzimtie ciemi
+Visi senči pusaplī, arī drukāšanai
+Senči numurēti pēc Kekulē, kā ģenealoģijā
+Kā ģimene paaudzēs pārvietojusies, kā karte un video
+Kosovas karte ar ģimenes izcelsmes vietām
+Kur visi dzīvo, un mirušo kapi
+Kurš dzīvoja kurā gadā, un cik vecs viņš tad bija?
+Kurš kad dzīvoja un kurš vēl piedzīvoja kuru
+Ar laiku, svaru, garumu un dzimšanas karti
+Jautājumi vecvecākiem, atbildes kā balss ieraksts
+Savienot jūsu dzimtas koku ar citas ģimenes koku
+QR kods viesiem, slaidrāde televizorā
+Rīta sveiciens vecvecākiem
+Īss sveiciens ar tavu balsi, katru rītu pie viņiem
+Ar vecvecākiem paaudzi pa paaudzei atpakaļ, tieši dzimtas kokā
+Īsas ziņas ar foto visai ģimenei
+Mēnesi pa mēnesim: dzimšanas dienas, kāzas, piemiņas dienas
+Kurš kurā klasē, māceklība, studijas
+Plānot tikšanos, kurš nāk, kurš ko atnes
+Jubilejas un kāzu gadadienas
+Mirušie kā zvaigznes, sveces liek tām mirdzēt
+17 Shkurt, Krishtlindjet, Pashkët
+Izlozēt, kurš kuram dāvina, katrs redz tikai savu vārdu
+Vārdu kartītes ar ģimenes balsīm, spēle
+Bērnu grāmata «Mana ģimene»
+Bilžu grāmata vāciski un albāniski, ar tavu balsi
+Regulāri zvanīt vecvecākiem un citiem
+Flija, Pite un citi, ar foto
+«Kas tas ir?» un albāņu apzīmējumu apgūšana
+Iedzimtas slimības, redzamas tikai izvēlētajiem
+Paaudzes, vārdi, dzimšanas dienas, kur ģimene dzīvo
+Iestatījumi un pārvaldība
+Uzaicināt, piešķirt tiesības, avārijas atslēga
+Katru nedēļu Google, atjaunot agrāku stāvokli
+Pārbaudīt avārijas atslēgu un dublējumus
+Pašreizējais koka skats drukāšanai
+Viena lapa katrai personai ar foto, ģimeni un atmiņām
+## t03
+Personas foto pa gadiem, ar dzīves posmiem un balsi
+Dzīvības koks aug paaudzi pa paaudzei
+Visas dzimšanas dienas uz A4 lapas, lieliem burtiem
+12 mēneši ar ģimenes foto un visām dzimšanas dienām
+Dzimšanas dienas kalendārā
+Kalendāra fails iPhone un citiem kalendāriem
+Radinieku numuri tālruņu grāmatā
+Nešifrēts, piem., Ahnenblatt vai MyHeritage
+Importēt no MyHeritage / Ancestry
+Svarīgākais četros soļos
+Valoda, krāsa, gaišs/tumšs, teksta izmērs, rāmji
+Ielādēt izmaiņas no citām ierīcēm
+Pārbauda Google krātuvi …
+Šajā dienā nekas nav ierakstīts.
+Nav plānotas tikšanās. Piemēram, Bajram, Dasma vai grila ballīte.
+Vēl nav receptes. Flija, Pite, Bakllava … ar foto un no kā recepte nāk.
+Ielādē dalībniekus …
+Administrators
+Izveidot jaunu avārijas atslēgu
+Pievienot uzticamu personu
+Es
+Privāts
+Parasts
+Sirds
+Kļūda
+no tēva puses / no mātes puses
+Vecvectēvs / vecvecmāmiņa
+Pusbrālis / pusmāsa
+Pusbrālis / pusmāsa (patēvs, pamāte)
+Brālēns / māsīca vispārīgi
+Vecāka brālēns / māsīca
+Brālēna bērns
+Sievastēvs / sievasmāte
+Znots / vedekla
+Sievas māsas vīrs
+Vīra brāļa sieva
+Bērna sievastēvs / sievasmāte
+Smilts
+Teksta izmērs šajā ierīcē
+Moderns
+## t04
+Apaļš
+Rāmji meitenēm un zēniem
+Rozā meitenēm un sievietēm, zils zēniem un vīriešiem
+Galvene no rīta silta, vakarā rietā, naktī ar zvaigznēm, ar sveicienu
+Zvaigznes 17 Shkurt, sniegs Ziemassvētkos, olas Lieldienās
+Sveiciena attēls atverot
+Reizi dienā ģimenes foto
+Vienkāršais režīms vecvecākiem
+Albāņu apzīmējumi ir kosovāru sarunvalodas formā, piemēram
+nevis
+un
+Atkarībā no Kosovas reģiona var atšķirties.
+Citu izmaiņas pēdējās 30 dienās.
+Citu izmaiņu nav.
+Kas dzimtas kokā vēl trūkst. Ar «Jautāt» nosūti jautājumu caur WhatsApp kādam no ģimenes.
+Jautāt
+Īpaši ģimenes locekļi
+Vecāki, brāļi un māsas, partneris, bērni, mazbērni, vecvecāki
+Ar tēvočiem, tantēm un brālēniem
+Plus tēvoči, tantes, brālēni, brāļadēli un māsasmeitas
+Katra dzimšanas diena dzimtas kokā
+18, 20, 25, 30, 40 … arī tāliem radiniekiem
+Tuvākā ģimene: nedēļu iepriekš un dienā. Visi pārējie: dienā.
+Vēl nav dzimšanas dienu.
+Vēl nav atgādinājuma. Izvēlies personu, kurai vēlies regulāri zvanīt.
+Kam tu vēlies likt stāstīt?
+Vēl nav vārdu, kas atkārtojas vairākās paaudzēs.
+Persona
+Pie asinsradiniekiem vēl nekas nav ierakstīts (vai nav kopīgots ar tevi).
+Nosūtīt saiti uz šo personu
+Kas redz tālruni, dzimšanas dienu, foto …?
+Nofotografēt kapakmeni, apliecību vai sarakstu
+Režģis ar apzīmējumiem starp vairākām personām
+Kas nesen uzlabots
+Zemes gabali, daļas, dokumenti – šifrēti
+Kas ir bildē? Ieteikumi foto bez vārdiem, ierīcē
+Salīdzināt seju ar vecākiem un vecvecākiem, arī tajā pašā vecumā
+Ģimenes video sveicieni, dienā kā filma
+Atkritumu izvešana un dārzs ar atgādinājumu, tev vai ar partneri
+Pulkstenis, ģimenes foto un kas ir rīt, kad telefons lādējas
+## t05
+Qilim, Plis, rotaslietas, pulkstenis: vēsture un kurš to saņems
+Haplogrupas, sakritības, izcelsme, neapstrādāto datu salīdzināšana
+Skenēt: kapakmens, apliecība, saraksts
+Pārņemt vārdus un datumus no foto, atpazīti ierīcē
+Pats izlem, kurš ko par tevi redz
+Ko meklē? piem., plakāts, dublējums
+Iestatījumi un drošība
+Pilnībā šifrēts
+Skolas brīvdienām trūkst dzīvesvietas (kantons, federālā zeme vai valsts). Izvēlies brīvdienas pats.
+Visi dalībnieki redz visu
+Kontakts un foto ar tevi: tuvākā ģimene un tava ģimene
+Viss tikai tuvākajai ģimenei
+Anonīms
+Taupības režīms vecākiem telefoniem
+Šis telefons ir diezgan lēns: «Automātiski» šeit nozīmē Ieslēgts.
+Taupības režīms izslēdz animācijas, vispirms rāda mazus foto un zīmē kokus mierīgāk.
+Saglabāt ierakstus saspiestus
+Naktī aptumšot (22–7)
+Tikai vājš sarkans pulkstenis, bez foto
+Valodas vārdiem un kartītēm
+Vēlāk atkal: Izvēlne → Atklāt → «Kas ir kas».
+Katra rinda saka, kas šī persona ir augšējai personai. Pieskāriens izrunā albāņu vārdu.
+Nākamajās divās nedēļās nevienam nav dzimšanas dienas.
+Video tiek saglabāti šifrēti. Google tos neredz.
+Katrs zemes gabals ir šifrēts un redzams tikai īpašniekiem, ja vien neizvēlies citādi.
+Vēl nav DNS rezultāta. Ievadi to, ko norāda pakalpojuma sniedzējs: haplogrupas, izcelsme, sakritības.
+Vecākā paaudze: tai ir visvairāk senču DNS.
+Autosomāls tests atrod radiniekus
+Tēva līnijas bez rezultāta (Y-DNS)
+Mātes līnijas bez rezultāta (mtDNS)
+## q01
+{0}Ar to kā administrators tiec pie dzimtas koka un dublējumiem, arī ja visas ierīces ir zudušas.
+Dzēstās personas, foto un atmiņas paliek šeit {0} dienas un tad tiek dzēstas neatgriezeniski.
+Lietotne atgādina, kad ir laiks zvanīt{0}. Tikai tu redzi savus atgādinājumus.
+{0} neredz šo sarakstu. Redzams visiem ar zelta rāmi.
+{0}: nav zināmu jubileju vai kāzu gadadienu.
+{0} · visiem, kas vēl nav izvēlējušies sevi
+Vēl nav ideju. Kas iepriecinātu: {0}?
+vecākais dzīvais dalībnieks · {0} gadi
+{0} · šifrēts, ar visiem foto
+Dzimtas koks aptver laiku no {0} līdz {1}{2}.
+Nāves dienas personu sarakstā{0}
+Google krātuve: izmantoti {0} no {1}
+jaunākais dalībnieks · {0} gadi
+Pilnībā šifrēts{0}
+garākā dzīve · {0} gadi
+Saikne starp {0} un {1}
+nodzīvoja ap {0} gadiem
+{0} ir aizgājis mūžībā
+{0} (tu, šī ierīce)
+{0} trūkstoši dati
+Ģimenes kalendārs {0}
+{0} nāk pasaulē
+dzimtas kokā: {0}
+{0} · pirms {1} gadiem
+## q02
+{0} {1} · {2} personas
+Bez personas {0}
+Pievienoja {0}{1}
+pirms {0} gadiem
+Miris: {0}
+Noņemt {0}
+ap {0} gadi
+Personai {1}: {0} ir
+{0} personas
+{0} personas{1}
+Dzimis: {0}
+Visi · {0}
+{0} {1} un {2} {3}
+Dzimis{0}{1}
+šodien {0}
+{0}{1} gadi{2}
+{0} un …
+Visi {0}
+Foto{0}
+{0} un {1}
+{0} ({1})
+Tikai {0}
+{0}

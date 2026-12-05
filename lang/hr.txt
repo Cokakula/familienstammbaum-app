@@ -1,0 +1,706 @@
+## u01
+Izbornik
+Dodaj osobu
+Područja
+Obiteljsko stablo
+Stablo
+Osobe
+Fotografije
+Oglasna ploča
+Dobar dan
+Roditelji
+Braća i sestre
+Djeca
+Unuci
+Djed i baka
+Stričevi, ujaci i tete
+Bratići i sestrične
+Nećaci i nećakinje
+Obitelj partnera
+Partnerica
+Obje strane
+Majka
+Sestra
+Otac
+Kći
+Djed
+s očeve strane
+Novo
+Traži osobu
+Potvrđeno
+Potomci
+Preci
+Obitelji
+Stablo života
+Sunce
+Sunčani prikaz
+Traži u stablu
+Povećaj
+Smanji
+Prikaži cijelo stablo
+Izgled stabla
+## u02
+Moj put
+Putovanje kroz vrijeme
+Papirnata fotografija
+Dodaj fotografije
+Ti
+Sve
+Objave
+Radnje
+Zatvori
+Uredi
+Dodaj fotografiju
+Vremenska kapsula
+To si ti
+U stablu
+Obitelj
+Uspomene
+Podaci
+Kontakt
+Više podataka
+Značenje imena
+Više imena
+Partner/ica
+Dijete
+Kako smo u rodu?
+Redoslijed braće i sestara
+Kumbar / kum
+Lepeza predaka
+Linije života
+Dodaj
+Pričaj
+Dokumenti
+Dokument
+Izbriši osobu
+u tvojoj tablici predaka
+Sin
+Br. pretka
+Roditelj
+Ideje za poklon
+Ideja
+Snimi jutarnji pozdrav
+## u03
+Neka priča
+Intervju: preci
+Film života
+Podsjetnik za poziv
+To sam ja
+Postavi kao glavnu osobu
+Škola / obrazovanje
+Koliko sam visok?
+Još nema svijeće
+Upali svijeću
+Pogledaj na zvjezdanom nebu
+Izradi spomen-stranicu
+Partner
+Živi u (mjesto)
+Odustani
+npr. Gjyshi Ali
+DD.MM.GGGG ili GGGG
+npr. Gjonaj, Has
+npr. Krasniqi
+Nova osoba
+Ime
+Prezime
+Rođeno prezime, ako je drugo
+Nadimak
+Spol
+žensko
+muško
+drugo
+Rođendan
+ili samo godina
+Mjesto rođenja
+Zemlja rođenja
+Vrijeme
+Težina (g)
+Visina (cm)
+Preminuo/la
+Datum smrti
+Mjesto smrti
+Grob
+Lokacija groba
+## u04
+Ovdje
+Karta
+Prebivalište
+Zemlja
+Podrijetlo
+Mjesto podrijetla / selo
+Fis / klan
+Zanimanje
+Zanimanje / djelatnost
+Telefon
+Adresa
+E-pošta
+Odaberi roditelja
+Odaberi partnera
+Bilješke
+Spremi
+Rođendanski film
+Obavijesti o novostima
+Obiteljsko stablo
+Jezik
+Obiteljska stabla
+Stvori novo stablo
+Preimenuj
+Glavna osoba
+Otkrij
+Pitaj stablo
+Tko je tko
+Novo u stablu
+Obiteljska kronika
+Pregled godine
+Obiteljska karta
+Popuni praznine
+Duple osobe
+Duple fotografije
+Povijest obitelji
+Imena u obitelji
+Tko živi blizu mene
+Rođaci po udaljenosti
+Posjet groblju
+Obilazak domovine
+## u05
+Imena i značenja
+Nekad i danas
+Obitelji i Fis
+Tablica predaka
+Naše putovanje
+Naši korijeni
+Karta svijeta obitelji
+Putovanje kroz vrijeme u stablu
+Obiteljski život
+Nova beba
+Obiteljska poveznica
+Zid fotografija na proslavi
+Obiteljski kalendar
+Škola i obrazovanje
+Obiteljska okupljanja
+Okrugle obljetnice
+Zvjezdano nebo
+Blagdanske čestitke
+Tajni Djed Božićnjak
+Albanski za djecu
+Podsjetnici za pozive
+Obiteljski recepti
+Obiteljska igra
+Zdravlje u obitelji
+Statistika
+Podsjetnici za rođendane
+Svi rođendani
+Ja u stablu
+Članovi i pristup
+Sigurnosna kopija na uređaj
+Automatska sigurnosna kopija
+Provjeri sigurnosnu kopiju
+Vrati sigurnosnu kopiju
+Koš za smeće
+Ispiši i podijeli
+Kao poster (PDF)
+Obiteljska knjiga (PDF)
+Film života (video)
+Stablo koje raste (video)
+Popis rođendana (PDF)
+## u06
+Zidni kalendar (PDF)
+Kontakti u telefon
+Izvezi GEDCOM datoteku
+Kratki uvod
+Jezik i izgled
+Ponovno učitaj
+Izbriši stablo
+Zamijeni
+Odaberi osobu
+Traži ime
+Prethodni mjesec
+Sljedeći mjesec
+Rođendani
+Vjenčanja
+Dani sjećanja
+Blagdani
+Okupljanja
+Planiraj okupljanje
+Dodaj recept
+Pozovi osobu
+Otvori na drugom uređaju
+Samo si ti administrator
+Odredi drugog administratora
+Članovi
+Ključ za hitne slučajeve
+Osobe od povjerenja
+Sigurnost
+Obnovi ključ sada
+Spremljeno
+Automatski
+Podsjetnik
+Baka
+Šukundjed …
+Unuk / unuka
+Praunuk / praunuka
+Brat / sestra
+Nećak / nećakinja
+Pranećak / pranećakinja
+Očev brat
+Očeva sestra
+## u07
+Majčin brat
+Majčina sestra
+Stričeva / ujakova žena
+Tetin muž
+Djedov brat / sestra
+Sin / kći od Axhe
+… od Halle
+… od Daje
+… od Tezje
+Bratić u drugom koljenu
+Partner / partnerica
+Šogor / šogorica
+Očuh
+Maćeha
+Pastorak / pastorka
+Očuhovi roditelji
+Veličina teksta
+Font
+Ikona aplikacije
+Boja
+Zelena
+Ružičasta
+Noć
+Svijetlo ili tamno
+Kao telefon
+Svijetlo
+Tamno
+Veliko
+Vrlo veliko
+Klasično
+Dobro čitljivo
+Ugođaj prema dobu dana
+Blagdanski ukrasi
+Prikaži dane sjećanja
+Roditelji i preci
+Djeca i potomci
+Partneri i tazbina
+Očuhova obitelj
+Sakrij
+Generacije
+## u08
+Recepti
+Rođendani po mjesecima
+Imena (muškarci)
+Imena (žene)
+Prezimena
+Poslušaj
+Gotovo
+Obrni redoslijed
+Koš za smeće je prazan.
+Na što podsjetiti?
+Uža obitelj
+Svi
+Uvijek okrugli rođendani
+Kroz generacije
+Najčešća
+Ideje za bebu
+Uskoro rođendan
+Pregled
+Unesi bolest
+Iz perspektive
+Druga osoba
+Obojene točke
+Očeva strana
+Majčina strana
+Po braku
+Moji ljudi
+Potomci
+Preci
+Obitelji
+Stablo života
+Prikaz
+Povećalo
+Prikaži
+Novosti
+Sljedeća osoba
+Moja privatnost
+Objasni naziv
+Prethodna osoba
+Skeniraj tekst
+npr. Kosovo
+## u09
+npr. Zürich
+npr. Švicarska
+Tko je što kome?
+Novo u aplikaciji
+Zemljišta
+Prepoznaj lica
+Na koga sličiš?
+Kuća i vrt
+Način noćnog ormarića
+Obiteljsko blago
+Prikaži kao pločice
+Traži funkciju
+Često korišteno
+Sva područja
+Novosti i oglasna ploča
+Srodstvo
+Fotografije i uspomene
+Termini, kuća i vrt
+Karte i mjesta
+Genealogija
+Za djecu
+Ispiši i podijeli
+Sigurnosna kopija
+Promijeni
+Sve funkcije kao popis
+Školski praznici
+Odaberi praznike
+Privatnost
+Otvoreno
+Nitko ništa ne vidi
+Postavi pojedinačno
+Telefon, e-pošta, adresa
+Svi članovi
+Točan datum rođenja
+Zanimanje, škola, bilješke
+Fotografije na kojima sam
+Fotografije koje učitavam
+Pregled
+Ovako te vidi …
+Podaci i brzina
+## u10
+Fotografije na mobilnoj mreži
+Uvijek male
+Uvijek velike
+Uključeno
+Pohrana na ovom uređaju
+Oslobodi prostor
+Učitaj pri otvaranju
+Pri učitavanju (vodoravno)
+Samo kroz izbornik
+Pogledaj sada
+Upravljanje
+Boje strana
+Pregled u stablu
+Tiho
+Novosti
+Vatromet
+Zvukovi
+Noću tiho (22–7)
+Poslušaj:
+Stil
+Sve osobe
+Promijeni odabir
+je
+Redak je za stupac
+Dodaj blago
+Dodaj prvo blago
+Dodaj zemljište
+Upiši zemljište
+Podudaranja
+Usporedi
+Unesi rezultat
+Tko bi se trebao testirati?
+## k01
+Djed / baka
+Pradjed
+Prabaka
+Pradjed / prabaka
+Šukundjed
+Šukunbaka
+Unuka
+Unuče
+Praunuk
+Praunuka
+Praunuče
+Brat
+Polubrat
+Polusestra
+Polubraća i polusestre
+Nećak
+Nećakinja
+Pranećak
+Pranećakinja
+Stric / ujak
+Teta
+Djedov brat
+Djedova sestra
+Bratić
+Sestrična
+Bratić / sestrična
+Bivši muž
+Bivša žena
+Bivši partner
+Bivša partnerica
+Svekar / punac
+Svekrva / punica
+Svekar / svekrva
+Zet
+Snaha
+Zet / snaha
+Šogor
+Šogorica
+Šogor (po braku)
+Šogorica (po braku)
+## k02
+Očuh / maćeha
+Pastorak
+Pastorka
+Pastorče
+Polubrat (po braku)
+Polusestra (po braku)
+Polubraća i polusestre
+Očuhov otac
+Očuhova majka
+Prijatelj (svat)
+Prija (svatica)
+s majčine strane
+preminuo/la
+Kuma
+Kum
+## p01
+{0} u {1}. koljenu
+{0} (po braku)
+## t01
+Promijeni obiteljsko stablo i postavke
+Ovdje je izbornik sa svim funkcijama
+Obiteljsko stablo se učitava i dešifrira …
+Obiteljsko stablo: zumiraj s dva prsta, pomiči jednim
+Do mene ili glavne osobe
+Filtar
+Još nema fotografija. Učitaj obiteljske fotografije i zatim ih dodijeli jednoj ili više osoba.
+Što je novo u obitelji?
+Sam(a) se registrirao/la u aplikaciji kao ova osoba
+Dopuni telefon i adresu
+Saznaj srodstvo s drugom osobom
+Još nema dodijeljenih fotografija.
+Priče i uspomene, i kao glasovna snimka, npr. kad baka priča o starim vremenima.
+Stara pisma, isprave, svjedodžbe ili dokumenti preminulih kao fotografija ili PDF, šifrirano.
+Mjesto i država su dovoljni. Točna adresa je pod «Kontakt».
+npr. groblje Prizren, polje 3
+Poveznica na Google Maps ili 42.21, 20.74
+npr. učiteljica, električar, studentica
+npr. bolnica Prizren, samozaposlen
+Uspomene, priče …
+Vrijeme, težina i duljina pri rođenju
+«Ovdje» uzima tvoju trenutnu lokaciju, npr. kad stojiš uz grob
+Postavi na kartu (za obiteljsku kartu)
+Kod preminulih: nekadašnje zanimanje
+Poslodavac ili mjesto rada
+Isključeno
+Postavljaj pitanja, npr. «Tko ima rođendan u svibnju?»
+Srodstvo između dviju osoba
+Očima druge osobe
+Svi nazivi iz njezine perspektive
+Najbliži rođaci sa slikom i nazivom
+Što su drugi nedavno dodali
+Rođenja, vjenčanja, fotografije i uspomene po godinama
+Naša godina: rođenja, vjenčanja, najljepše fotografije, i kao PDF
+Podrijetlo, prebivališta, grobovi i mjesta fotografija
+Pronađi i spoji duplikate
+Pronađi iste slike i pospremi
+Priča obitelji kao tekst, njemački ili kosovski
+Imena kroz generacije, ideje za bebu
+Grobovi u blizini, s putem i svijećom
+## t02
+Obiteljska mjesta na putu, s obavijesti u blizini
+Što znači Liri, Drita ili Agim? I ideje za bebu
+Rođaci iste dobi jedni uz druge
+Sve obitelji, Fis i sela podrijetla
+Svi preci u polukrugu, i za ispis
+Preci numerirani po Kekuléu, kao u genealogiji
+Kako je obitelj putovala kroz generacije, kao karta i video
+Karta Kosova s mjestima podrijetla obitelji
+Gdje svi žive, i grobovi preminulih
+Tko je živio koje godine i koliko je tada imao godina?
+Tko je kada živio i tko je još doživio koga
+S vremenom, težinom, duljinom i rođendanskom karticom
+Pitanja za djedove i bake, odgovori kao glasovna snimka
+Poveži svoje stablo sa stablom druge obitelji
+QR kod za goste, dijaprojekcija na televizoru
+Jutarnji pozdrav za djedove i bake
+Kratki pozdrav tvojim glasom, svako jutro kod njih
+S djedovima i bakama generaciju po generaciju unatrag, ravno u stablo
+Kratke vijesti s fotografijom za cijelu obitelj
+Mjesec po mjesec: rođendani, vjenčanja, obljetnice smrti
+Tko je u kojem razredu, naukovanje, studij
+Planiraj okupljanje, tko dolazi, tko što donosi
+Okrugli rođendani i godišnjice braka
+Preminuli kao zvijezde, svijeće ih obasjavaju
+17 Shkurt, Krishtlindjet, Pashkët
+Izvuci tko kome daruje, svatko vidi samo svoje ime
+Kartice s riječima glasovima obitelji, igra
+Dječja knjiga «Moja obitelj»
+Slikovnica na njemačkom i albanskom, vlastitim glasom
+Redovito zovi djedove i bake i druge
+Flija, Pite i ostalo, s fotografijom
+«Tko je to?» i učenje albanskih naziva
+Nasljedne bolesti, vidljive samo odabranima
+Generacije, imena, rođendani, gdje obitelj živi
+Postavke i upravljanje
+Pozovi, dodijeli prava, ključ za hitne slučajeve
+Svaki tjedan kod Googlea, vrati ranije stanje
+Testiraj ključ za hitne slučajeve i sigurnosne kopije
+Trenutni prikaz stabla za ispis
+Jedna stranica po osobi s fotografijom, obitelji i uspomenama
+## t03
+Fotografije osobe po godinama, sa životnim postajama i glasom
+Stablo života raste generaciju po generaciju
+Svi rođendani na stranici A4, velikim slovima
+12 mjeseci s obiteljskim fotografijama i svim rođendanima
+Rođendani u kalendar
+Kalendarska datoteka za iPhone i druge kalendare
+Brojevi rođaka u imenik
+Nešifrirano, npr. za Ahnenblatt ili MyHeritage
+Uvezi iz MyHeritage / Ancestry
+Najvažnije u četiri koraka
+Jezik, boja, svijetlo/tamno, veličina teksta, okviri
+Dohvati promjene s drugih uređaja
+Provjerava se Google pohrana …
+Za ovaj dan ništa nije upisano.
+Nema planiranog okupljanja. Na primjer Bajram, Dasma ili roštilj.
+Još nema recepata. Flija, Pite, Bakllava … s fotografijom i od koga je recept.
+Učitavanje članova …
+Administrator
+Izradi novi ključ za hitne slučajeve
+Dodaj osobu od povjerenja
+Ja
+Privatno
+Normalno
+Srce
+Greška
+s očeve strane / s majčine strane
+Pradjed / prabaka
+Polubrat / polusestra
+Polubrat / polusestra (bez zajedničkog roditelja)
+Bratić / sestrična općenito
+Ujak / teta 2. koljena (roditeljev bratić)
+Nećak / nećakinja 2. koljena (bratićevo dijete)
+Svekar ili punac / svekrva ili punica
+Zet / snaha
+Muž ženine sestre (pašanac)
+Žena muževa brata (jetrva)
+Prijatelj / prijateljica (roditelji djetetova supružnika)
+Pijesak
+Veličina teksta na ovom uređaju
+Moderno
+## t04
+Okruglo
+Okviri za djevojčice i dječake
+Ružičasta za djevojčice i žene, plava za dječake i muškarce
+Zaglavlje ujutro toplo, navečer u zalasku, noću sa zvijezdama, s pozdravom
+Zvijezde 17 Shkurt, snijeg za Božić, jaja za Uskrs
+Pozdravna slika pri otvaranju
+Jednom dnevno obiteljska fotografija
+Jednostavni način za djedove i bake
+Albanski nazivi su u kosovskom razgovornom obliku, na primjer
+umjesto
+i
+Ovisno o regiji na Kosovu može se razlikovati.
+Promjene drugih u zadnjih 30 dana.
+Nema promjena drugih.
+Što još nedostaje u stablu. S «Pitaj» šalješ pitanje putem WhatsAppa nekome iz obitelji.
+Pitaj
+Posebni članovi obitelji
+Roditelji, braća i sestre, partner, djeca, unuci, djedovi i bake
+S ujacima, tetama i bratićima
+Uz to ujaci, tete, bratići, nećaci i nećakinje
+Svaki rođendan u stablu
+18, 20, 25, 30, 40 … i kod daljih rođaka
+Najuža obitelj: tjedan ranije i na dan. Svi ostali: na dan.
+Još nema rođendana.
+Još nema podsjetnika. Odaberi osobu koju želiš redovito zvati.
+Koga želiš pustiti da priča?
+Još nema imena koja se ponavljaju u više generacija.
+Osoba
+Kod krvnih srodnika još ništa nije upisano (ili nije podijeljeno s tobom).
+Pošalji poveznicu na ovu osobu
+Tko vidi telefon, rođendan, fotografije …?
+Fotografiraj nadgrobni spomenik, ispravu ili popis
+Mreža s nazivima između više osoba
+Što se nedavno poboljšalo
+Parcele, udjeli, isprave – šifrirano
+Tko je na slici? Prijedlozi za fotografije bez imena, na uređaju
+Usporedi lice s roditeljima i djedovima i bakama, i u istoj dobi
+Video čestitke obitelji, na dan kao film
+Odvoz otpada i vrt s podsjetnikom, za tebe ili s partnerom
+Sat, obiteljske fotografije i što je sutra, dok se mobitel puni
+## t05
+Qilim, Plis, nakit, sat: priča i tko ga dobiva
+Haplogrupe, podudaranja, podrijetlo, usporedba sirovih podataka
+Skeniraj: nadgrobni spomenik, isprava, popis
+Preuzmi imena i datume s fotografije, prepoznato na uređaju
+Sam odluči tko što vidi o tebi
+Što tražiš? npr. plakat, sigurnosna kopija
+Postavke i sigurnost
+Šifrirano s kraja na kraj
+Za školske praznike nedostaje mjesto stanovanja (kanton, savezna zemlja ili država). Odaberi praznike sam.
+Svi članovi vide sve
+Kontakt i fotografije s tobom: najuža obitelj i tvoja obitelj
+Sve samo za najužu obitelj
+Anonimno
+Štedni način za starije mobitele
+Ovaj mobitel je prilično spor: «Automatski» ovdje znači Uključeno.
+Štedni način isključuje animacije, prvo prikazuje male fotografije i mirnije crta stabla.
+Spremaj unose sažeto
+Noću zatamni (22–7)
+Samo slabi crveni sat, bez fotografija
+Jezici za riječi i kartice
+Kasnije ponovno: Izbornik → Otkrij → «Tko je tko».
+Svaki redak kaže tko je ta osoba osobi gore. Dodir izgovara albansku riječ.
+U sljedeća dva tjedna nitko nema rođendan.
+Videozapisi se spremaju šifrirano. Google ih ne vidi.
+Svaka parcela je šifrirana i vidljiva samo vlasnicima, osim ako odabereš drukčije.
+Još nema DNK rezultata. Upiši što navodi pružatelj: haplogrupe, podrijetlo, podudaranja.
+Najstarija generacija: nosi najviše DNK predaka.
+Autosomni test pronalazi rođake
+Očinske linije bez rezultata (Y-DNK)
+Majčinske linije bez rezultata (mtDNK)
+## q01
+{0}S njim kao administrator dolaziš do stabla i sigurnosnih kopija, čak i ako su svi uređaji nestali.
+Izbrisane osobe, fotografije i uspomene ostaju ovdje {0} dana i zatim se trajno brišu.
+Aplikacija te podsjeća kad je vrijeme za poziv{0}. Samo ti vidiš svoje podsjetnike.
+{0} ne vidi ovaj popis. Vidljivo svima sa zlatnim okvirom.
+{0}: nema poznatih okruglih rođendana ni godišnjica braka.
+{0} · za sve koji se još nisu odabrali
+Još nema ideja. Što bi razveselilo: {0}?
+najstariji živući član · {0} godina
+{0} · šifrirano, sa svim fotografijama
+Stablo seže od {0} do {1}{2}.
+Obljetnice smrti na popisu osoba{0}
+Google pohrana: iskorišteno {0} od {1}
+najmlađi član · {0} godina
+Šifrirano s kraja na kraj{0}
+najduži život · {0} godina
+Veza između {0} i {1}
+doživio/la oko {0} godina
+{0} nas je napustio/la
+{0} (ti, ovaj uređaj)
+Nedostajući podaci: {0}
+Obiteljski kalendar {0}
+{0} dolazi na svijet
+u stablu: {0}
+{0} · prije {1} godina
+## q02
+{0} {1} · osobe: {2}
+Bez osobe {0}
+Dodao/la: {0}{1}
+prije {0} godina
+Umro/la: {0}
+Ukloni {0}
+oko {0} godina
+Za {1}: {0} je
+Osobe: {0}
+Osobe: {0}{1}
+Rođen(a): {0}
+Sve · {0}
+{0} {1} i {2} {3}
+Rođen(a){0}{1}
+danas {0}
+{0}{1} godina{2}
+{0} i …
+Sve {0}
+Fotografije{0}
+{0} i {1}
+{0} ({1})
+Samo {0}
+{0}

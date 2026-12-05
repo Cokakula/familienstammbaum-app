@@ -1,0 +1,706 @@
+## u01
+Valikko
+Lisää henkilö
+Osiot
+Sukupuu
+Puu
+Henkilöt
+Kuvat
+Ilmoitustaulu
+Hyvää päivää
+Vanhemmat
+Sisarukset
+Lapset
+Lastenlapset
+Isovanhemmat
+Sedät, enot ja tädit
+Serkut
+Sisarusten lapset
+Appivanhempien suku
+Kumppani
+Molemmat puolet
+Äiti
+Sisko
+Isä
+Tytär
+Isoisä
+isän puolelta
+Uusi
+Etsi henkilöä
+Vahvistettu
+Jälkeläiset
+Esivanhemmat
+Perheet
+Elämänpuu
+Aurinko
+Aurinkonäkymä
+Etsi puusta
+Suurenna
+Pienennä
+Näytä koko puu
+Puun ulkoasu
+## u02
+Minun polkuni
+Aikamatka
+Paperikuva
+Lisää kuvia
+Sinä
+Kaikki
+Julkaisut
+Toiminnot
+Sulje
+Muokkaa
+Lisää kuva
+Aikakapseli
+Se olet sinä
+Puussa
+Perhe
+Muistot
+Tiedot
+Yhteystiedot
+Lisätiedot
+Nimen merkitys
+Lisää nimiä
+Kumppani
+Lapsi
+Miten olemme sukua?
+Sisarusten järjestys
+Kumbar / kummi
+Esivanhempien viuhka
+Elämänlinjat
+Lisää
+Kerro
+Asiakirjat
+Asiakirja
+Poista henkilö
+esivanhempaintaulussasi
+Poika
+Esivanhemman nro
+Vanhempi
+Lahjaideat
+Idea
+Äänitä aamutervehdys
+## u03
+Pyydä kertomaan
+Haastattelu: esivanhemmat
+Elämän elokuva
+Soittomuistutus
+Se olen minä
+Aseta päähenkilöksi
+Koulu / koulutus
+Kuinka pitkä olen?
+Ei vielä kynttilää
+Sytytä kynttilä
+Katso tähtitaivaalta
+Luo muistosivu
+Kumppani
+Asuu (paikka)
+Peruuta
+esim. Gjyshi Ali
+PP.KK.VVVV tai VVVV
+esim. Gjonaj, Has
+esim. Krasniqi
+Uusi henkilö
+Etunimi
+Sukunimi
+Syntymänimi, jos eri
+Lempinimi
+Sukupuoli
+nainen
+mies
+muu
+Syntymäpäivä
+tai vain vuosi
+Syntymäpaikka
+Syntymämaa
+Kellonaika
+Paino (g)
+Pituus (cm)
+Kuollut
+Kuolinpäivä
+Kuolinpaikka
+Hauta
+Haudan sijainti
+## u04
+Tässä
+Kartta
+Asuinpaikka
+Maa
+Alkuperä
+Kotipaikka / kylä
+Fis / klaani
+Ammatti
+Ammatti / toiminta
+Puhelin
+Osoite
+Sähköposti
+Valitse vanhempi
+Valitse kumppani
+Muistiinpanot
+Tallenna
+Syntymäpäiväelokuva
+Ilmoitukset uutisista
+Sukupuu
+Kieli
+Sukupuut
+Luo uusi sukupuu
+Nimeä uudelleen
+Päähenkilö
+Löydä
+Kysy sukupuulta
+Kuka on kuka
+Uutta sukupuussa
+Suvun kronikka
+Vuoden katsaus
+Suvun kartta
+Täydennä aukot
+Kaksoishenkilöt
+Kaksoiskuvat
+Suvun historia
+Etunimet suvussa
+Kuka asuu lähelläni
+Sukulaiset etäisyyden mukaan
+Hautausmaakäynti
+Kotiseutukierros
+## u05
+Nimet ja merkitykset
+Silloin ja nyt
+Perheet ja Fis
+Esivanhempaintaulu
+Matkamme
+Juuremme
+Suvun maailmankartta
+Aikamatka puussa
+Perhe-elämä
+Uusi vauva
+Sukulinkki
+Kuvaseinä juhlissa
+Perhekalenteri
+Koulu ja koulutus
+Sukutapaamiset
+Tasavuosijuhlat
+Tähtitaivas
+Juhlapäivän tervehdykset
+Salainen joulupukki
+Albaniaa lapsille
+Soittomuistutukset
+Suvun reseptit
+Perhepeli
+Terveys suvussa
+Tilastot
+Syntymäpäivämuistutukset
+Kaikki syntymäpäivät
+Minä sukupuussa
+Jäsenet ja käyttöoikeus
+Varmuuskopio laitteelle
+Automaattinen varmuuskopio
+Tarkista varmuuskopio
+Palauta varmuuskopio
+Roskakori
+Tulosta ja jaa
+Julisteena (PDF)
+Sukukirja (PDF)
+Elämän elokuva (video)
+Kasvava puu (video)
+Syntymäpäivälista (PDF)
+## u06
+Seinäkalenteri (PDF)
+Yhteystiedot puhelimeen
+Vie GEDCOM-tiedosto
+Lyhyt esittely
+Kieli ja ulkoasu
+Lataa uudelleen
+Poista sukupuu
+Vaihda
+Valitse henkilö
+Etsi nimeä
+Edellinen kuukausi
+Seuraava kuukausi
+Syntymäpäivät
+Häät
+Muistopäivät
+Juhlapyhät
+Tapaamiset
+Suunnittele tapaaminen
+Lisää resepti
+Kutsu henkilö
+Avaa toisella laitteella
+Vain sinä olet ylläpitäjä
+Nimeä toinen ylläpitäjä
+Jäsenet
+Hätäavain
+Luotetut henkilöt
+Turvallisuus
+Uusi avain nyt
+Tallennettu
+Automaattinen
+Muistutus
+Isoäiti
+Isoisän isoisä …
+Lapsenlapsi
+Lapsenlapsenlapsi
+Veli / sisko
+Veljen- / sisarenlapsi
+Veljen- / sisarenlapsenlapsi
+Isän veli
+Isän sisko
+## u07
+Äidin veli
+Äidin sisko
+Sedän / enon vaimo
+Tädin mies
+Isosetä / isotäti
+Axhan poika / tytär
+… Hallan
+… Dajan
+… Tezjan
+Pikkuserkku
+Kumppani
+Lanko / käly
+Isäpuoli
+Äitipuoli
+Poikapuoli / tytärpuoli
+Isovanhempipuoli
+Tekstin koko
+Fontti
+Sovelluksen kuvake
+Väri
+Vihreä
+Rosé
+Yö
+Vaalea tai tumma
+Kuten puhelin
+Vaalea
+Tumma
+Suuri
+Hyvin suuri
+Klassinen
+Helppolukuinen
+Vuorokaudenajan tunnelma
+Juhlakoristeet
+Näytä muistopäivät
+Vanhemmat ja esivanhemmat
+Lapset ja jälkeläiset
+Kumppanit ja appisukulaiset
+Uusperhe
+Piilota
+Sukupolvet
+## u08
+Reseptit
+Syntymäpäivät kuukausittain
+Etunimet (miehet)
+Etunimet (naiset)
+Sukunimet
+Kuuntele
+Valmis
+Käännä järjestys
+Roskakori on tyhjä.
+Mistä muistutetaan?
+Lähisuku
+Kaikki
+Tasavuodet aina
+Sukupolvien yli
+Yleisimmät
+Ideoita vauvalle
+Pian syntymäpäivä
+Yleiskatsaus
+Lisää sairaus
+Näkökulmasta
+Toinen henkilö
+Väripisteet
+Isän puoli
+Äidin puoli
+Avioliiton kautta
+Minun läheiseni
+Jälkeläiset
+Esivanhemmat
+Perheet
+Elämänpuu
+Näkymä
+Suurennuslasi
+Näytä
+Uutiset
+Seuraava henkilö
+Yksityisyyteni
+Selitä nimitys
+Edellinen henkilö
+Skannaa teksti
+esim. Kosovo
+## u09
+esim. Zürich
+esim. Sveitsi
+Kuka on mitä kenellekin?
+Uutta sovelluksessa
+Tontit
+Tunnista kasvot
+Kenen näköinen olet?
+Koti ja puutarha
+Yöpöytätila
+Suvun aarteet
+Näytä ruutuina
+Etsi toimintoa
+Usein käytetyt
+Kaikki osiot
+Uutiset ja ilmoitustaulu
+Sukulaisuus
+Kuvat ja muistot
+Menot, koti ja puutarha
+Kartat ja paikat
+Sukututkimus
+Lapsille
+Tulosta ja jaa
+Varmuuskopio
+Vaihda
+Kaikki toiminnot listana
+Koululomat
+Valitse lomat
+Yksityisyys
+Avoin
+Kukaan ei näe mitään
+Aseta erikseen
+Puhelin, sähköposti, osoite
+Kaikki jäsenet
+Tarkka syntymäaika
+Ammatti, koulu, muistiinpanot
+Kuvat, joissa olen
+Kuvat, jotka lataan
+Esikatselu
+Näin … näkee sinut
+Data ja nopeus
+## u10
+Kuvat mobiiliverkossa
+Aina pienet
+Aina suuret
+Päällä
+Tallennustila tällä laitteella
+Vapauta tilaa
+Lataa avattaessa
+Ladattaessa (vaaka)
+Vain valikosta
+Katso nyt
+Käyttö
+Puolten värit
+Esikatselu puussa
+Hiljainen
+Uutta
+Ilotulitus
+Äänet
+Hiljaista yöllä (22–7)
+Kuuntele:
+Tyyli
+Kaikki henkilöt
+Muuta valintaa
+on
+Rivi on sarakkeelle
+Lisää aarre
+Lisää ensimmäinen aarre
+Lisää tontti
+Kirjaa tontti
+Osumat
+Vertaa
+Syötä tulos
+Kenen pitäisi testata?
+## k01
+Isovanhempi
+Isoisoisä
+Isoisoäiti
+Isoisovanhempi
+Isoisoisoisä
+Isoisoisoäiti
+Lapsenlapsi (tyttö)
+Lapsenlapsi
+Lapsenlapsenlapsi (poika)
+Lapsenlapsenlapsi (tyttö)
+Lapsenlapsenlapsi
+Veli
+Velipuoli
+Sisarpuoli
+Sisaruspuolet
+Veljen- tai sisarenpoika
+Veljen- tai sisarentytär
+Sisaruksen lapsenlapsi (poika)
+Sisaruksen lapsenlapsi (tyttö)
+Setä / eno
+Täti
+Isosetä
+Isotäti
+Serkku
+Serkku
+Serkku
+Entinen aviomies
+Entinen vaimo
+Entinen kumppani
+Entinen kumppani
+Appi
+Anoppi
+Appivanhempi
+Vävy
+Miniä
+Vävy / miniä
+Lanko
+Käly
+Lanko (avioliiton kautta)
+Käly (avioliiton kautta)
+## k02
+Vanhempipuoli
+Poikapuoli
+Tytärpuoli
+Lapsipuoli
+Velipuoli
+Sisarpuoli
+Sisaruspuolet
+Isoisäpuoli
+Isoäitipuoli
+Lapsen appi
+Lapsen anoppi
+äidin puolelta
+kuollut
+Kummitäti
+Kummisetä
+## p01
+{0} ({1}. aste)
+{0} (avioliiton kautta)
+## t01
+Vaihda sukupuuta ja asetukset
+Tässä on valikko kaikkine toimintoineen
+Sukupuuta ladataan ja puretaan …
+Sukupuu: zoomaa kahdella sormella, siirrä yhdellä
+Minuun tai päähenkilöön
+Suodatin
+Ei vielä kuvia. Lataa perhekuvia ja liitä ne sitten yhteen tai useampaan henkilöön.
+Mitä uutta perheessä?
+On itse rekisteröitynyt sovellukseen tänä henkilönä
+Täydennä puhelin ja osoite
+Selvitä sukulaisuus toiseen henkilöön
+Kuvia ei ole vielä liitetty.
+Tarinoita ja muistoja, myös ääninauhoitteena, esim. kun isoäiti kertoo vanhoista ajoista.
+Vanhoja kirjeitä, todistuksia tai vainajien papereita kuvana tai PDF:nä, salattuna.
+Paikka ja maa riittävät. Tarkka osoite on kohdassa «Yhteystiedot».
+esim. Prizrenin hautausmaa, kortteli 3
+Google Maps -linkki tai 42.21, 20.74
+esim. opettaja, sähköasentaja, opiskelija
+esim. Prizrenin sairaala, yrittäjä
+Muistoja, tarinoita …
+Kellonaika, paino ja pituus syntyessä
+«Tässä» käyttää nykyistä sijaintiasi, esim. kun seisot haudalla
+Aseta kartalle (suvun karttaa varten)
+Vainajilla: aiempi ammatti
+Työnantaja tai työpaikka
+Pois
+Kysy, esim. «Kenellä on syntymäpäivä toukokuussa?»
+Sukulaisuus kahden henkilön välillä
+Toisen silmin
+Kaikki nimitykset hänen näkökulmastaan
+Lähimmät sukulaiset kuvan ja nimityksen kanssa
+Mitä muut ovat lisänneet viime aikoina
+Syntymät, häät, kuvat ja muistot vuosittain
+Meidän vuotemme: syntymät, häät, kauneimmat kuvat, myös PDF:nä
+Alkuperä, asuinpaikat, haudat ja kuvauspaikat
+Etsi ja yhdistä kaksoiskappaleet
+Etsi samat kuvat ja siivoa
+Suvun tarina tekstinä, saksaksi tai kosovonalbaniaksi
+Nimet sukupolvien yli, ideoita vauvalle
+Haudat lähellä, reitin ja kynttilän kanssa
+## t02
+Suvun paikat matkan varrella, ilmoitus lähellä
+Mitä Liri, Drita tai Agim tarkoittavat? Myös ideoita vauvalle
+Sukulaiset samanikäisinä rinnakkain
+Kaikki perheet, Fis ja kotikylät
+Kaikki esivanhemmat puoliympyrässä, myös tulostettavaksi
+Esivanhemmat numeroituina Kekulén mukaan, kuten sukututkimuksessa
+Miten suku on vaeltanut sukupolvien aikana, karttana ja videona
+Kosovon kartta suvun kotiseuduista
+Missä kaikki asuvat, ja vainajien haudat
+Kuka eli minäkin vuonna, ja kuinka vanha hän oli?
+Kuka eli milloin ja kuka ehti nähdä kenet
+Kellonajan, painon, pituuden ja syntymäkortin kanssa
+Kysymyksiä isovanhemmille, vastaukset ääninauhoitteena
+Yhdistä sukupuunne toisen suvun puuhun
+QR-koodi vieraille, diaesitys televisiossa
+Aamutervehdys isovanhemmille
+Lyhyt tervehdys omalla äänelläsi, joka aamu heille
+Isovanhempien kanssa taaksepäin sukupolvi kerrallaan, suoraan sukupuuhun
+Lyhyitä uutisia kuvan kanssa koko perheelle
+Kuukausi kerrallaan: syntymäpäivät, häät, muistopäivät
+Kuka on millä luokalla, oppisopimus, opinnot
+Suunnittele tapaaminen, kuka tulee, kuka tuo mitä
+Tasavuodet ja hääpäivät
+Vainajat tähtinä, kynttilät saavat ne loistamaan
+17 Shkurt, Krishtlindjet, Pashkët
+Arvo kuka lahjoo kenet, jokainen näkee vain oman nimensä
+Sanakortit suvun äänillä, peli
+Lastenkirja «Minun perheeni»
+Kuvakirja saksaksi ja albaniaksi, omalla äänelläsi
+Soita säännöllisesti isovanhemmille ja muille
+Flija, Pite ja muut, kuvan kanssa
+«Kuka tämä on?» ja opi albanialaiset nimitykset
+Perinnölliset sairaudet, näkyvät vain valituille
+Sukupolvet, nimet, syntymäpäivät, missä suku asuu
+Asetukset ja hallinta
+Kutsu, anna oikeudet, hätäavain
+Viikoittain Googlessa, palauta aiempi tila
+Testaa hätäavain ja varmuuskopiot
+Nykyinen puunäkymä tulostettavaksi
+Yksi sivu henkilöä kohden kuvan, perheen ja muistojen kanssa
+## t03
+Henkilön kuvat vuosittain, elämänvaiheiden ja äänen kanssa
+Elämänpuu kasvaa sukupolvi kerrallaan
+Kaikki syntymäpäivät A4-sivulla, isolla
+12 kuukautta perhekuvien ja kaikkien syntymäpäivien kanssa
+Syntymäpäivät kalenteriin
+Kalenteritiedosto iPhonelle ja muille kalentereille
+Sukulaisten numerot puhelinluetteloon
+Salaamaton, esim. Ahnenblattille tai MyHeritagelle
+Tuo MyHeritagesta / Ancestrystä
+Tärkein neljässä vaiheessa
+Kieli, väri, vaalea/tumma, tekstikoko, kehykset
+Hae muutokset muilta laitteilta
+Google-tallennustilaa tarkistetaan …
+Tälle päivälle ei ole merkintöjä.
+Ei suunniteltuja tapaamisia. Esimerkiksi Bajram, Dasma tai grillijuhla.
+Ei vielä reseptejä. Flija, Pite, Bakllava … kuvan kanssa ja kenen resepti on.
+Jäseniä ladataan …
+Ylläpitäjä
+Luo uusi hätäavain
+Lisää luotettu henkilö
+Minä
+Yksityinen
+Normaali
+Sydän
+Virhe
+isän puolelta / äidin puolelta
+Isoisoisä / isoisoäiti
+Velipuoli / sisarpuoli
+Velipuoli / sisarpuoli (uusperhe)
+Serkku yleisesti
+Vanhemman serkku
+Serkun lapsi
+Appi / anoppi
+Vävy / miniä
+Vaimon sisaren mies
+Miehen veljen vaimo
+Lapsen appivanhemmat
+Hiekka
+Tekstikoko tällä laitteella
+Moderni
+## t04
+Pyöreä
+Kehykset tytöille ja pojille
+Pinkki tytöille ja naisille, sininen pojille ja miehille
+Yläpalkki aamulla lämmin, illalla iltarusko, yöllä tähdet, tervehdyksen kanssa
+Tähdet 17 Shkurt, lunta jouluna, munia pääsiäisenä
+Tervetulokuva avattaessa
+Perhekuva kerran päivässä
+Helppo tila isovanhemmille
+Albanialaiset nimitykset ovat kosovolaisessa arkimuodossa, esimerkiksi
+eikä
+ja
+Se voi vaihdella Kosovon alueittain.
+Muiden muutokset viimeisen 30 päivän ajalta.
+Ei muiden muutoksia.
+Mitä sukupuusta vielä puuttuu. «Kysy» lähettää kysymyksen WhatsAppilla jollekulle suvusta.
+Kysy
+Erityiset perheenjäsenet
+Vanhemmat, sisarukset, kumppani, lapset, lastenlapset, isovanhemmat
+Setien, tätien ja serkkujen kanssa
+Lisäksi sedät, tädit, serkut ja sisarusten lapset
+Jokainen syntymäpäivä sukupuussa
+18, 20, 25, 30, 40 … myös kaukaisille sukulaisille
+Lähisuku: viikkoa ennen ja päivänä. Kaikki muut: päivänä.
+Ei vielä syntymäpäiviä.
+Ei vielä muistutusta. Valitse henkilö, jolle haluat soittaa säännöllisesti.
+Kenet haluat saada kertomaan?
+Ei vielä etunimiä, jotka toistuvat useassa sukupolvessa.
+Henkilö
+Verisukulaisilla ei ole vielä merkintöjä (tai niitä ei ole jaettu sinulle).
+Lähetä linkki tähän henkilöön
+Kuka näkee puhelimen, syntymäpäivän, kuvat …?
+Kuvaa hautakivi, todistus tai lista
+Ruudukko nimityksistä usean henkilön välillä
+Mikä on parantunut viime aikoina
+Kiinteistöt, osuudet, asiakirjat – salattuna
+Kuka kuvassa on? Ehdotuksia nimettömiin kuviin, laitteessa
+Vertaa kasvoja vanhempiin ja isovanhempiin, myös samassa iässä
+Suvun videotervehdykset, elokuvana päivänä
+Jätehuolto ja puutarha muistutuksella, sinulle tai kumppanin kanssa
+Kello, perhekuvat ja huominen, kun puhelin latautuu
+## t05
+Qilim, Plis, korut, kello: tarina ja kuka sen saa
+Haploryhmät, osumat, alkuperä, raakadatan vertailu
+Skannaa: hautakivi, todistus, lista
+Nimet ja päivämäärät kuvasta, tunnistettu laitteessa
+Päätä itse, kuka näkee mitä sinusta
+Mitä etsit? esim. juliste, varmuuskopio
+Asetukset ja turvallisuus
+Päästä päähän salattu
+Koululomia varten puuttuu asuinpaikka (kantoni, osavaltio tai maa). Valitse lomat itse.
+Kaikki jäsenet näkevät kaiken
+Yhteystiedot ja kuvat sinusta: lähisuku ja oma perheesi
+Kaikki vain lähisuvulle
+Anonyymi
+Säästötila vanhemmille puhelimille
+Tämä puhelin on melko hidas: «Automaattinen» tarkoittaa tässä Päällä.
+Säästötila poistaa animaatiot, näyttää kuvat ensin pieninä ja piirtää puut rauhallisemmin.
+Tallenna merkinnät pakattuina
+Himmennä yöllä (22–7)
+Vain himmeä punainen kello, ei kuvia
+Sanojen ja korttien kielet
+Myöhemmin: Valikko → Löydä → «Kuka on kuka».
+Jokainen rivi kertoo, mitä tämä henkilö on ylhäällä olevalle. Napautus lausuu albanialaisen sanan.
+Kenelläkään ei ole syntymäpäivää seuraavan kahden viikon aikana.
+Videot tallennetaan salattuina. Google ei näe niitä.
+Jokainen tontti on salattu ja näkyy vain omistajille, ellet valitse toisin.
+Ei vielä DNA-tulosta. Merkitse, mitä palveluntarjoaja ilmoittaa: haploryhmät, alkuperä, osumat.
+Vanhin sukupolvi: sillä on eniten esivanhempien DNA:ta.
+Autosomaalinen testi löytää sukulaisia
+Isälinjat ilman tulosta (Y-DNA)
+Äitilinjat ilman tulosta (mtDNA)
+## q01
+{0}Sillä pääset sukupuuhun ja varmuuskopioihin ylläpitäjänä, vaikka kaikki laitteet olisivat poissa.
+Poistetut henkilöt, kuvat ja muistot säilyvät täällä {0} päivää ja poistetaan sitten lopullisesti.
+Sovellus muistuttaa, kun on aika soittaa{0}. Vain sinä näet muistutuksesi.
+{0} ei näe tätä listaa. Näkyy kaikille, joilla on kultainen kehys.
+{0}: ei tiedossa tasavuosia tai hääpäiviä.
+{0} · kaikille, jotka eivät vielä ole valinneet itseään
+Ei vielä ideoita. Mistä {0} ilahtuisi?
+vanhin elävä jäsen · {0} vuotta
+{0} · salattu, kaikkine kuvineen
+Sukupuu ulottuu vuodesta {0} vuoteen {1}{2}.
+Kuolinpäivät henkilölistassa{0}
+Google-tallennustila: {0} / {1} käytetty
+nuorin jäsen · {0} vuotta
+Päästä päähän salattu{0}
+pisin elämä · {0} vuotta
+Yhteys: {0} ja {1}
+eli noin {0}-vuotiaaksi
+{0} on poistunut keskuudestamme
+{0} (sinä, tämä laite)
+{0} puuttuvaa tietoa
+Perhekalenteri {0}
+{0} syntyy
+sukupuussa: {0}
+{0} · {1} vuotta sitten
+## q02
+{0} {1} · {2} henkilöä
+Ilman henkilöä {0}
+Lisännyt {0}{1}
+{0} vuotta sitten
+Kuollut: {0}
+Poista {0}
+noin {0} vuotta
+{1}: {0} on
+{0} henkilöä
+{0} henkilöä{1}
+Syntynyt: {0}
+Kaikki · {0}
+{0} {1} ja {2} {3}
+Syntynyt{0}{1}
+tänään {0}
+{0}{1} vuotta{2}
+{0} ja …
+Kaikki {0}
+Kuvat{0}
+{0} ja {1}
+{1}: {0}
+Vain {0}
+{0}

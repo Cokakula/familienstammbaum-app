@@ -1,0 +1,706 @@
+## u01
+Menu
+Persoon toevoegen
+Onderdelen
+Stamboom
+Boom
+Personen
+Foto's
+Prikbord
+Goedendag
+Ouders
+Broers en zussen
+Kinderen
+Kleinkinderen
+Grootouders
+Ooms en tantes
+Neven en nichten
+Neefjes en nichtjes
+Schoonfamilie
+Partner
+Beide kanten
+Moeder
+Zus
+Vader
+Dochter
+Opa
+van vaderskant
+Nieuw
+Persoon zoeken
+Geverifieerd
+Nakomelingen
+Voorouders
+Families
+Levensboom
+Zon
+Zonweergave
+Zoeken in de boom
+Vergroten
+Verkleinen
+Hele boom tonen
+Weergave van de boom
+## u02
+Mijn pad
+Tijdreis
+Papieren foto
+Foto's toevoegen
+Jij
+Alles
+Berichten
+Acties
+Sluiten
+Bewerken
+Foto toevoegen
+Tijdcapsule
+Dat ben jij
+In de boom
+Familie
+Herinneringen
+Gegevens
+Contact
+Meer gegevens
+Betekenis van de naam
+Meer namen
+Partner
+Kind
+Hoe zijn we familie?
+Volgorde onder broers en zussen
+Kumbar / peetouder
+Voorouderwaaier
+Levenslijnen
+Toevoegen
+Vertellen
+Documenten
+Document
+Persoon verwijderen
+in je kwartierstaat
+Zoon
+Kwartiernr.
+Ouder
+Cadeau-ideeën
+Idee
+Ochtendgroet opnemen
+## u03
+Laten vertellen
+Interview: voorouders
+Levensfilm
+Belherinnering
+Dat ben ik
+Als hoofdpersoon instellen
+School / opleiding
+Hoe lang ben ik?
+Nog geen kaars
+Kaars aansteken
+Bekijk in de sterrenhemel
+Gedenkpagina maken
+Partner
+Woont in (plaats)
+Annuleren
+bv. Gjyshi Ali
+DD.MM.JJJJ of JJJJ
+bv. Gjonaj, Has
+bv. Krasniqi
+Nieuwe persoon
+Voornaam
+Achternaam
+Geboortenaam, indien anders
+Bijnaam
+Geslacht
+vrouwelijk
+mannelijk
+divers
+Verjaardag
+of alleen het jaar
+Geboorteplaats
+Geboorteland
+Tijd
+Gewicht (g)
+Lengte (cm)
+Overleden
+Sterfdatum
+Plaats van overlijden
+Graf
+Locatie van het graf
+## u04
+Hier
+Kaart
+Woonplaats
+Land
+Herkomst
+Plaats van herkomst / dorp
+Fis / clan
+Beroep
+Beroep / bezigheid
+Telefoon
+Adres
+E-mail
+Ouder kiezen
+Partner kiezen
+Notities
+Opslaan
+Verjaardagsfilm
+Meldingen bij nieuws
+Stamboom
+Taal
+Stambomen
+Nieuwe stamboom maken
+Hernoemen
+Hoofdpersoon
+Ontdekken
+Vraag het de stamboom
+Wie is wie
+Nieuw in de stamboom
+Familiekroniek
+Jaaroverzicht
+Familiekaart
+Gaten vullen
+Dubbele personen
+Dubbele foto's
+Familiegeschiedenis
+Voornamen in de familie
+Wie woont bij mij in de buurt
+Familieleden op afstand
+Bezoek aan de begraafplaats
+Tocht door het thuisland
+## u05
+Namen en betekenissen
+Toen en nu
+Families en Fis
+Kwartierstaat
+Onze reis
+Onze wortels
+Wereldkaart van de familie
+Tijdreis in de boom
+Familieleven
+Nieuwe baby
+Familielink
+Fotomuur op het feest
+Familiekalender
+School en opleiding
+Familiebijeenkomsten
+Ronde feesten
+Sterrenhemel
+Feestdagwensen
+Lootjes trekken
+Albanees voor de kinderen
+Belherinneringen
+Familierecepten
+Familiespel
+Gezondheid in de familie
+Statistiek
+Verjaardagsherinneringen
+Alle verjaardagen
+Ik in de stamboom
+Leden en toegang
+Back-up op apparaat
+Automatische back-up
+Back-up controleren
+Back-up terugzetten
+Prullenbak
+Afdrukken en delen
+Als poster (PDF)
+Familieboek (PDF)
+Levensfilm (video)
+Groeiende boom (video)
+Verjaardagslijst (PDF)
+## u06
+Wandkalender (PDF)
+Contacten op de telefoon
+GEDCOM-bestand exporteren
+Korte introductie
+Taal en weergave
+Opnieuw laden
+Stamboom verwijderen
+Wisselen
+Persoon kiezen
+Naam zoeken
+Vorige maand
+Volgende maand
+Verjaardagen
+Huwelijken
+Gedenkdagen
+Feestdagen
+Bijeenkomsten
+Bijeenkomst plannen
+Recept toevoegen
+Persoon uitnodigen
+Op een ander apparaat openen
+Alleen jij bent beheerder
+Tweede beheerder aanwijzen
+Leden
+Noodsleutel
+Vertrouwenspersonen
+Beveiliging
+Sleutel nu vernieuwen
+Opgeslagen
+Automatisch
+Herinnering
+Oma
+Betovergrootvader …
+Kleinzoon / kleindochter
+Achterkleinzoon / -dochter
+Broer / zus
+Neefje / nichtje
+Achterneef / achternicht
+Broer van vader
+Zus van vader
+## u07
+Broer van moeder
+Zus van moeder
+Vrouw van de oom
+Man van de tante
+Oudoom / oudtante
+Zoon / dochter van Axha
+… van Halla
+… van Daja
+… van Tezja
+Achterneef
+Partner
+Zwager / schoonzus
+Stiefvader
+Stiefmoeder
+Stiefzoon / stiefdochter
+Stiefgrootvader / -moeder
+Tekstgrootte
+Lettertype
+App-pictogram
+Kleur
+Groen
+Rosé
+Nacht
+Licht of donker
+Zoals de telefoon
+Licht
+Donker
+Groot
+Heel groot
+Klassiek
+Goed leesbaar
+Sfeer per tijdstip
+Feestdecoratie
+Gedenkdagen tonen
+Ouders en voorouders
+Kinderen en nakomelingen
+Partners en aangetrouwden
+Stieffamilie
+Verbergen
+Generaties
+## u08
+Recepten
+Verjaardagen per maand
+Voornamen (mannen)
+Voornamen (vrouwen)
+Achternamen
+Beluisteren
+Klaar
+Volgorde omdraaien
+De prullenbak is leeg.
+Waaraan herinneren?
+Naaste familie
+Allen
+Ronde verjaardagen altijd
+Over generaties
+Meest voorkomend
+Ideeën voor de baby
+Binnenkort jarig
+Overzicht
+Ziekte invoeren
+Vanuit het oogpunt van
+Andere persoon
+Kleurpunten
+Vaderskant
+Moederskant
+Aangetrouwd
+Mijn mensen
+Nakomelingen
+Voorouders
+Families
+Levensboom
+Weergave
+Loep
+Tonen
+Nieuws
+Volgende persoon
+Mijn privacy
+Benaming uitleggen
+Vorige persoon
+Tekst scannen
+bv. Kosovo
+## u09
+bv. Zürich
+bv. Zwitserland
+Wie is wat voor wie?
+Nieuw in de app
+Percelen
+Gezichten herkennen
+Op wie lijk je?
+Huis en tuin
+Nachtkastjesmodus
+Familieschatten
+Als tegels tonen
+Functie zoeken
+Vaak gebruikt
+Alle onderdelen
+Nieuws en prikbord
+Verwantschap
+Foto's en herinneringen
+Afspraken, huis en tuin
+Kaarten en plaatsen
+Genealogie
+Voor de kinderen
+Afdrukken en delen
+Back-up
+Wisselen
+Alle functies als lijst
+Schoolvakanties
+Vakanties kiezen
+Privacy
+Open
+Niemand ziet er iets van
+Per onderdeel instellen
+Telefoon, e-mail, adres
+Alle leden
+Exacte geboortedatum
+Beroep, school, notities
+Foto's waar ik op sta
+Foto's die ik upload
+Voorbeeld
+Zo ziet … jou
+Gegevens en snelheid
+## u10
+Foto's via mobiel netwerk
+Altijd klein
+Altijd groot
+Aan
+Opslag op dit apparaat
+Ruimte vrijmaken
+Laden bij openen
+Bij laden (liggend)
+Alleen via het menu
+Nu bekijken
+Bediening
+Kleuren van de kanten
+Voorbeeld in de boom
+Stil
+Nieuws
+Vuurwerk
+Geluiden
+'s Nachts stil (22–7 uur)
+Beluisteren:
+Stijl
+Alle personen
+Selectie wijzigen
+is
+Rij is voor kolom
+Schat toevoegen
+Eerste schat toevoegen
+Perceel toevoegen
+Perceel invoeren
+Treffers
+Vergelijken
+Resultaat invoeren
+Wie zou moeten testen?
+## k01
+Grootouder
+Overgrootvader
+Overgrootmoeder
+Overgrootouder
+Betovergrootvader
+Betovergrootmoeder
+Kleindochter
+Kleinkind
+Achterkleinzoon
+Achterkleindochter
+Achterkleinkind
+Broer
+Halfbroer
+Halfzus
+Halfbroers en -zussen
+Neefje
+Nichtje
+Achterneefje
+Achternichtje
+Oom
+Tante
+Oudoom
+Oudtante
+Neef
+Nicht
+Neef/nicht
+Ex-man
+Ex-vrouw
+Ex-partner
+Ex-partner
+Schoonvader
+Schoonmoeder
+Schoonouder
+Schoonzoon
+Schoondochter
+Schoonkind
+Zwager
+Schoonzus
+Aangetrouwde zwager
+Aangetrouwde schoonzus
+## k02
+Stiefouder
+Stiefzoon
+Stiefdochter
+Stiefkind
+Stiefbroer
+Stiefzus
+Stiefbroers en -zussen
+Stiefgrootvader
+Stiefgrootmoeder
+Vader van de schoonzoon/-dochter
+Moeder van de schoonzoon/-dochter
+van moederskant
+overleden
+Meter
+Peter
+## p01
+{0} in de {1}e graad
+{0} (aangetrouwd)
+## t01
+Stamboom wisselen en instellingen
+Hier is het menu met alle functies
+Stamboom wordt geladen en ontsleuteld …
+Stamboom: zoomen met twee vingers, verschuiven met één
+Naar mij of de hoofdpersoon
+Filter
+Nog geen foto's. Upload familiefoto's en wijs ze daarna toe aan een of meer personen.
+Wat is er nieuw in de familie?
+Heeft zichzelf in de app als deze persoon aangemeld
+Telefoon en adres aanvullen
+Verwantschap met een andere persoon uitzoeken
+Nog geen foto's toegewezen.
+Verhalen en herinneringen, ook als spraakopname, bv. hoe oma over vroeger vertelt.
+Oude brieven, aktes, diploma's of papieren van overledenen als foto of PDF, versleuteld.
+Plaats en land zijn genoeg. Het exacte adres staat onder «Contact».
+bv. begraafplaats Prizren, vak 3
+Google Maps-link of 42.21, 20.74
+bv. lerares, elektricien, studente
+bv. ziekenhuis Prizren, zelfstandig
+Herinneringen, verhalen …
+Tijd, gewicht en lengte bij de geboorte
+«Hier» neemt je huidige locatie, bv. als je bij het graf staat
+Op de kaart zetten (voor de familiekaart)
+Bij overledenen: het vroegere beroep
+Werkgever of werkplek
+Uit
+Vragen stellen, bv. «Wie is in mei jarig?»
+Verwantschap tussen twee personen
+Met de ogen van een ander
+Alle benamingen vanuit diens oogpunt
+De naaste familie met foto en benaming
+Wat anderen onlangs hebben toegevoegd
+Geboortes, huwelijken, foto's en herinneringen per jaar
+Ons jaar: geboortes, huwelijken, de mooiste foto's, ook als PDF
+Herkomst, woonplaatsen, graven en fotolocaties
+Dubbele items vinden en samenvoegen
+Gelijke foto's vinden en opruimen
+De geschiedenis van een familie als tekst, Duits of Kosovaars
+Namen door de generaties, ideeën voor de baby
+Graven in de buurt, met route en kaars
+## t02
+Familieplekken onderweg, met melding in de buurt
+Wat betekenen Liri, Drita of Agim? Ook ideeën voor de baby
+Familieleden op dezelfde leeftijd naast elkaar
+Alle families, Fis en herkomstdorpen
+Alle voorouders in een halve cirkel, ook om af te drukken
+Voorouders genummerd volgens Kekulé, zoals in de genealogie
+Hoe de familie door de generaties trok, als kaart en video
+Kaart van Kosovo met de herkomstplaatsen van de familie
+Waar iedereen woont, en de graven van de overledenen
+Wie leefde in welk jaar, en hoe oud was hij toen?
+Wie wanneer leefde en wie wie nog heeft meegemaakt
+Met tijd, gewicht, lengte en geboortekaartje
+Vragen aan de grootouders, antwoorden als spraakopname
+Jullie stamboom koppelen aan die van een andere familie
+QR-code voor de gasten, diavoorstelling op de tv
+Ochtendgroet voor de grootouders
+Een korte groet met je stem, elke ochtend bij hen
+Met de grootouders generatie voor generatie terug, direct in de stamboom
+Kort nieuws met foto voor de hele familie
+Maand voor maand: verjaardagen, huwelijken, gedenkdagen
+Wie in welke klas zit, opleiding, studie
+Bijeenkomst plannen, wie komt, wie wat meebrengt
+Ronde verjaardagen en huwelijksjubilea
+De overledenen als sterren, kaarsen laten ze stralen
+17 Shkurt, Krishtlindjet, Pashkët
+Loten wie wie verrast, iedereen ziet alleen zijn eigen naam
+Woordkaarten met de stemmen van de familie, spel
+Kinderboek «Mijn familie»
+Prentenboek in het Duits en Shqip, met je eigen stem
+Regelmatig de grootouders en anderen bellen
+Flija, Pite en meer, met foto
+«Wie is dat?» en Albanese benamingen leren
+Erfelijke ziekten, alleen zichtbaar voor wie je kiest
+Generaties, namen, verjaardagen, waar de familie woont
+Instellingen en beheer
+Uitnodigen, rechten geven, noodsleutel
+Wekelijks bij Google, eerdere stand terugzetten
+Noodsleutel en back-ups testen
+Huidige boomweergave om af te drukken
+Een pagina per persoon met foto, familie en herinneringen
+## t03
+De foto's van een persoon per jaar, met levensstations en stem
+De levensboom groeit generatie na generatie
+Alle verjaardagen op een A4, groot geschreven
+12 maanden met familiefoto's en alle verjaardagen
+Verjaardagen in de agenda
+Agendabestand voor iPhone en andere agenda's
+Telefoonnummers van familie in het adresboek
+Onversleuteld, bv. voor Ahnenblatt of MyHeritage
+Importeren uit MyHeritage / Ancestry
+Het belangrijkste in vier stappen
+Taal, kleur, licht/donker, tekstgrootte, randen
+Wijzigingen van andere apparaten ophalen
+Google-opslag wordt gecontroleerd …
+Op deze dag staat niets.
+Nog geen bijeenkomst gepland. Bijvoorbeeld Bajram, een Dasma of een barbecue.
+Nog geen recepten. Flija, Pite, Bakllava … met foto en van wie het recept komt.
+Leden worden geladen …
+Beheerder
+Nieuwe noodsleutel maken
+Vertrouwenspersoon toevoegen
+Ik
+Privé
+Normaal
+Hart
+Fout
+van vaderskant / van moederskant
+Overgrootvader / overgrootmoeder
+Halfbroer / halfzus
+Stiefbroer / stiefzus
+Neef / nicht algemeen
+Oom / tante 2e graad (neef van de ouders)
+Neef / nicht 2e graad (kind van de neef)
+Schoonvader / schoonmoeder
+Schoonzoon / schoondochter
+Man van de zus van de echtgenote
+Vrouw van de broer van de echtgenoot
+Ouders van de schoonzoon/-dochter
+Zand
+Tekstgrootte op dit apparaat
+Modern
+## t04
+Rond
+Randen voor meisjes en jongens
+Roze voor meisjes en vrouwen, blauw voor jongens en mannen
+Kopregel 's ochtends warm, 's avonds avondrood, 's nachts met sterren, met groet
+Sterren op 17 Shkurt, sneeuw met Kerst, eieren met Pasen
+Welkomstfoto bij het openen
+Eén keer per dag kort een familiefoto
+Eenvoudige modus voor de grootouders
+De Albanese benamingen zijn in de Kosovaarse spreektaal, bijvoorbeeld
+in plaats van
+en
+Het kan per regio in Kosovo verschillen.
+Wijzigingen van anderen in de laatste 30 dagen.
+Geen wijzigingen van anderen.
+Wat in de stamboom nog ontbreekt. Met «Vragen» stuur je de vraag via WhatsApp naar iemand uit de familie.
+Vragen
+Bijzondere familieleden
+Ouders, broers en zussen, partner, kinderen, kleinkinderen, grootouders
+Met ooms, tantes en neven
+Plus ooms, tantes, neven en nichten
+Elke verjaardag in de stamboom
+18, 20, 25, 30, 40 … ook bij verre familie
+Naaste familie: een week vooraf en op de dag. Alle anderen: op de dag.
+Nog geen verjaardagen.
+Nog geen herinnering. Kies iemand die je regelmatig wilt bellen.
+Wie wil je laten vertellen?
+Nog geen voornamen die in meerdere generaties voorkomen.
+Persoon
+Bij de bloedverwanten staat nog niets (of het is niet met jou gedeeld).
+Link naar deze persoon sturen
+Wie ziet telefoon, verjaardag, foto's …?
+Grafsteen, akte of lijst fotograferen
+Raster met de benamingen tussen meerdere personen
+Wat er onlangs is verbeterd
+Percelen, aandelen, aktes – versleuteld
+Wie staat erop? Voorstellen voor foto's zonder namen, op het apparaat
+Gezicht vergelijken met ouders en grootouders, ook op dezelfde leeftijd
+Videogroeten van de familie, op de dag als film
+Afvalophaling en tuin met herinnering, voor jou of met je partner
+Klok, familiefoto's en wat er morgen is, terwijl de telefoon laadt
+## t05
+Qilim, Plis, sieraden, horloge: geschiedenis en wie het krijgt
+Haplogroepen, treffers, herkomst, ruwe data vergelijken
+Scannen: grafsteen, akte, lijst
+Namen en data van de foto overnemen, op het apparaat herkend
+Zelf beslissen wie wat van je ziet
+Wat zoek je? bv. poster, back-up
+Instellingen en beveiliging
+End-to-end versleuteld
+Voor de schoolvakanties ontbreekt de woonplaats (kanton, deelstaat of land). Kies de vakanties zelf.
+Alle leden zien alles
+Contact en foto's met jou: naaste familie en je familie
+Alles alleen voor de naaste familie
+Anoniem
+Spaarstand voor oudere telefoons
+Deze telefoon is vrij traag: «Automatisch» betekent hier Aan.
+De spaarstand zet animaties uit, toont foto's eerst klein en tekent de bomen rustiger.
+Items gecomprimeerd opslaan
+'s Nachts dimmen (22–7 uur)
+Alleen een zwakke rode klok, geen foto's
+Talen voor woorden en kaarten
+Later weer: Menu → Ontdekken → «Wie is wie».
+Elke rij zegt wat deze persoon is voor de persoon bovenaan. Aantikken spreekt het Albanese woord uit.
+In de komende twee weken is niemand jarig.
+De video's worden versleuteld opgeslagen. Google ziet ze niet.
+Elk perceel is versleuteld en alleen zichtbaar voor de eigenaren, tenzij je iets anders kiest.
+Nog geen DNA-resultaat. Vul in wat de aanbieder noemt: haplogroepen, herkomst, treffers.
+De oudste generatie: zij draagt het meeste DNA van de voorouders.
+Een autosomale test vindt familieleden
+Vaderlijnen zonder resultaat (Y-DNA)
+Moederlijnen zonder resultaat (mtDNA)
+## q01
+{0}Hiermee kom je als beheerder bij de stamboom en de back-ups, ook als alle apparaten weg zijn.
+Verwijderde personen, foto's en herinneringen blijven hier {0} dagen en worden dan definitief verwijderd.
+De app herinnert je eraan als het tijd is om te bellen{0}. Alleen jij ziet je herinneringen.
+{0} ziet deze lijst niet. Zichtbaar voor iedereen met een gouden rand.
+{0}: geen ronde verjaardagen of huwelijksjubilea bekend.
+{0} · voor iedereen die zichzelf nog niet heeft gekozen
+Nog geen ideeën. Waar zou {0} blij mee zijn?
+het oudste levende lid · {0} jaar
+{0} · versleuteld, met alle foto's
+De stamboom loopt van {0} tot {1}{2}.
+Sterfdagen in de personenlijst{0}
+Google-opslag: {0} van {1} gebruikt
+het jongste lid · {0} jaar
+End-to-end versleuteld{0}
+het langste leven · {0} jaar
+Verbinding tussen {0} en {1}
+werd ongeveer {0} jaar oud
+{0} is van ons heengegaan
+{0} (jij, dit apparaat)
+{0} ontbrekende gegevens
+Familiekalender {0}
+{0} komt ter wereld
+in de stamboom: {0}
+{0} · {1} jaar geleden
+## q02
+{0} {1} · {2} personen
+Zonder persoon {0}
+Toegevoegd door {0}{1}
+{0} jaar geleden
+Overleden: {0}
+{0} verwijderen
+ca. {0} jaar
+Voor {1} is {0}
+{0} personen
+{0} personen{1}
+Geboren: {0}
+Alle · {0}
+{0} {1} en {2} {3}
+Geboren{0}{1}
+vandaag {0}
+{0}{1} jaar{2}
+{0} en …
+Alle {0}
+Foto's{0}
+{0} en {1}
+{0} van {1}
+Alleen {0}
+in {0}

@@ -1,0 +1,706 @@
+## u01
+Menu
+Żid persuna
+Taqsimiet
+Siġra tal-familja
+Siġra
+Persuni
+Ritratti
+Bord
+L-għodwa t-tajba
+Ġenituri
+Aħwa
+Tfal
+Neputijiet
+Nanniet
+Zijiet
+Kuġini
+Neputijiet (ta' aħwa)
+Familja tal-konjuġi
+Sieħba
+Iż-żewġ naħat
+Omm
+Oħt
+Missier
+Bint
+Nannu
+min-naħa tal-missier
+Ġdid
+Fittex persuna
+Ivverifikat
+Dixxendenti
+Antenati
+Familji
+Siġra tal-ħajja
+Xemx
+Dehra tax-xemx
+Fittex fis-siġra
+Kabbar
+Ċekken
+Uri s-siġra kollha
+Dehra tas-siġra
+## u02
+Triqti
+Vjaġġ fiż-żmien
+Ritratt tal-karta
+Żid ritratti
+Int
+Kollox
+Postijiet
+Azzjonijiet
+Agħlaq
+Editja
+Żid ritratt
+Kapsula taż-żmien
+Dan int
+Fis-siġra
+Familja
+Memorji
+Dettalji
+Kuntatt
+Aktar dettalji
+Tifsira tal-isem
+Aktar ismijiet
+Sieħeb/sieħba
+Wild
+Kif aħna qraba?
+Ordni fost l-aħwa
+Kumbar / parrinu
+Fann tal-antenati
+Linji tal-ħajja
+Żid
+Irrakkonta
+Dokumenti
+Dokument
+Ħassar persuna
+fit-tabella tal-antenati tiegħek
+Iben
+Nru tal-antenat
+Ġenitur
+Ideat għal rigali
+Idea
+Irrekordja tislima ta' filgħodu
+## u03
+Ħalli jirrakkontaw
+Intervista: antenati
+Film tal-ħajja
+Tfakkira għal telefonata
+Dan jien
+Agħmel persuna ewlenija
+Skola / taħriġ
+Kemm jien twil?
+Għad ma hemmx xemgħa
+Ixgħel xemgħa
+Ara fis-sema stilla
+Oħloq paġna ta' tifkira
+Sieħeb
+Joqgħod f' (post)
+Ikkanċella
+eż. Gjyshi Ali
+JJ.XX.SSSS jew SSSS
+eż. Gjonaj, Has
+eż. Krasniqi
+Persuna ġdida
+Isem
+Kunjom
+Kunjom tat-twelid, jekk differenti
+Laqam
+Sess
+mara
+raġel
+ieħor
+Għeluq is-snin
+jew is-sena biss
+Post tat-twelid
+Pajjiż tat-twelid
+Ħin
+Piż (g)
+Tul (cm)
+Mejjet/a
+Data tal-mewt
+Post tal-mewt
+Qabar
+Post tal-qabar
+## u04
+Hawn
+Mappa
+Residenza
+Pajjiż
+Oriġini
+Post tal-oriġini / raħal
+Fis / klan
+Professjoni
+Professjoni / attività
+Telefon
+Indirizz
+Email
+Agħżel ġenitur
+Agħżel sieħeb
+Noti
+Issejvja
+Film ta' għeluq is-snin
+Notifiki dwar l-aħbarijiet
+Siġra tal-familja
+Lingwa
+Siġar tal-familja
+Oħloq siġra ġdida
+Ibdel l-isem
+Persuna ewlenija
+Skopri
+Staqsi lis-siġra
+Min hu min
+Ġdid fis-siġra
+Kronaka tal-familja
+Ħarsa lura lejn is-sena
+Mappa tal-familja
+Imla l-vojt
+Persuni doppji
+Ritratti doppji
+Storja tal-familja
+Ismijiet fil-familja
+Min joqgħod qrib tiegħi
+Qraba skont id-distanza
+Żjara fiċ-ċimiterju
+Tour fil-pajjiż nattiv
+## u05
+Ismijiet u tifsiriet
+Dari u llum
+Familji u Fis
+Tabella tal-antenati
+Il-vjaġġ tagħna
+L-għeruq tagħna
+Mappa tad-dinja tal-familja
+Vjaġġ fiż-żmien fis-siġra
+Ħajja tal-familja
+Tarbija ġdida
+Rabta tal-familja
+Ħajt tar-ritratti fil-festa
+Kalendarju tal-familja
+Skola u taħriġ
+Laqgħat tal-familja
+Anniversarji tondi
+Sema stilla
+Awguri tal-festi
+Santa sigriet
+Albaniż għat-tfal
+Tfakkiriet għal telefonati
+Riċetti tal-familja
+Logħba tal-familja
+Saħħa fil-familja
+Statistika
+Tfakkiriet ta' għeluq is-snin
+Għeluq is-snin kollha
+Jien fis-siġra
+Membri u aċċess
+Backup fuq l-apparat
+Backup awtomatiku
+Iċċekkja l-backup
+Irrestawra backup
+Landa taż-żibel
+Ipprintja u aqsam
+Bħala poster (PDF)
+Ktieb tal-familja (PDF)
+Film tal-ħajja (vidjo)
+Siġra li tikber (vidjo)
+Lista ta' għeluq is-snin (PDF)
+## u06
+Kalendarju tal-ħajt (PDF)
+Kuntatti fuq il-mowbajl
+Esporta fajl GEDCOM
+Introduzzjoni qasira
+Lingwa u dehra
+Erġa' tella'
+Ħassar is-siġra
+Ibdel
+Agħżel persuna
+Fittex isem
+Ix-xahar ta' qabel
+Ix-xahar li jmiss
+Għeluq is-snin
+Tiġijiet
+Jiem ta' tifkira
+Festi
+Laqgħat
+Ippjana laqgħa
+Żid riċetta
+Stieden persuna
+Iftaħ fuq apparat ieħor
+Int biss l-admin
+Aħtar admin ieħor
+Membri
+Ċavetta ta' emerġenza
+Persuni ta' fiduċja
+Sigurtà
+Iġġedded iċ-ċavetta issa
+Issejvjat
+Awtomatiku
+Tfakkira
+Nanna
+Bużnannu …
+Neputi / neputija
+Bużnannu / bużnanna (dixxendent)
+Ħu / oħt
+Neputi / neputija
+Neputi / neputija kbar
+Ħu l-missier
+Oħt il-missier
+## u07
+Ħu l-omm
+Oħt l-omm
+Mart iz-ziju
+Raġel iz-zija
+Ziju / zija kbar
+Iben / bint Axha
+… ta' Halla
+… ta' Daja
+… ta' Tezja
+Kuġin tat-tieni grad
+Sieħeb / sieħba
+Kunjat / kunjata
+Missier tar-rabib
+Omm tar-rabib
+Rabib / rabiba
+Nannu / nanna tar-rabib
+Daqs tat-test
+Tipa
+Ikona tal-app
+Kulur
+Aħdar
+Roża
+Lejl
+Ċar jew skur
+Bħall-mowbajl
+Ċar
+Skur
+Kbir
+Kbir ħafna
+Klassiku
+Jinqara faċli
+Atmosfera skont il-ħin
+Dekorazzjoni tal-festi
+Uri l-jiem ta' tifkira
+Ġenituri u antenati
+Tfal u dixxendenti
+Sħab u qraba biż-żwieġ
+Familja tar-rabib
+Aħbi
+Ġenerazzjonijiet
+## u08
+Riċetti
+Għeluq is-snin skont ix-xahar
+Ismijiet (irġiel)
+Ismijiet (nisa)
+Kunjomijiet
+Isma'
+Lest
+Aqleb l-ordni
+Il-landa taż-żibel hija vojta.
+Fakkarni f'xiex?
+Familja mill-qrib
+Kulħadd
+Dejjem l-għeluq is-snin tondi
+Matul il-ġenerazzjonijiet
+L-aktar frekwenti
+Ideat għat-tarbija
+Għeluq is-snin dalwaqt
+Ħarsa ġenerali
+Żid marda
+Mill-perspettiva ta'
+Persuna oħra
+Tikek ikkuluriti
+Naħa tal-missier
+Naħa tal-omm
+Biż-żwieġ
+In-nies tiegħi
+Dixxendenti
+Antenati
+Familji
+Siġra tal-ħajja
+Dehra
+Lenti
+Uri
+Aħbarijiet
+Persuna li jmiss
+Il-privatezza tiegħi
+Spjega t-terminu
+Persuna ta' qabel
+Skennja test
+eż. Kosovo
+## u09
+eż. Zurich
+eż. Żvizzera
+Min hu x'inhu għal min?
+Ġdid fl-app
+Artijiet
+Għaraf uċuħ
+Lil min tixbah?
+Dar u ġnien
+Modalità ta' ħdejn is-sodda
+Teżori tal-familja
+Uri bħala madum
+Fittex funzjoni
+Użat spiss
+It-taqsimiet kollha
+Aħbarijiet u bord
+Qrabat
+Ritratti u memorji
+Appuntamenti, dar u ġnien
+Mapep u postijiet
+Ġenealoġija
+Għat-tfal
+Ipprintja u aqsam
+Backup
+Ibdel
+Il-funzjonijiet kollha bħala lista
+Vaganzi tal-iskola
+Agħżel il-vaganzi
+Privatezza
+Miftuħ
+Ħadd ma jara xejn
+Issettja wieħed wieħed
+Telefon, email, indirizz
+Il-membri kollha
+Data tat-twelid eżatta
+Professjoni, skola, noti
+Ritratti fejn jien
+Ritratti li ntella'
+Dehra minn qabel
+Hekk jarak …
+Data u veloċità
+## u10
+Ritratti fuq in-netwerk mobbli
+Dejjem żgħar
+Dejjem kbar
+Mixgħul
+Ħażna fuq dan l-apparat
+Ħelles spazju
+Tella' meta tiftaħ
+Meta jitella' (orizzontali)
+Mill-menu biss
+Ara issa
+Użu
+Kuluri tan-naħat
+Dehra fis-siġra
+Sieket
+Ġdid
+Logħob tan-nar
+Ħsejjes
+Kwiet bil-lejl (22–7)
+Isma':
+Stil
+Il-persuni kollha
+Ibdel l-għażla
+huwa
+Ir-ringiela hija għall-kolonna
+Żid teżor
+Żid l-ewwel teżor
+Żid art
+Irreġistra art
+Qbil
+Qabbel
+Daħħal ir-riżultat
+Min għandu jagħmel it-test?
+## k01
+Nannu/nanna
+Bużnannu
+Bużnanna
+Bużnannu/bużnanna
+Bużnannu tal-bużnannu
+Bużnanna tal-bużnanna
+Neputija
+Neputi/neputija
+Pronipot
+Pronipota
+Pronipot/pronipota
+Ħu
+Nofs ħu
+Nofs oħt
+Nofs aħwa
+Neputi
+Neputija
+Neputi kbir
+Neputija kbira
+Ziju
+Zija
+Ziju l-kbir
+Zija l-kbira
+Kuġin
+Kuġina
+Kuġin/kuġina
+Eks-raġel
+Eks-mara
+Eks-sieħeb
+Eks-sieħba
+Missier il-mara/raġel
+Omm il-mara/raġel
+Ġenitur tal-konjuġi
+Ġenb
+Kunjata (mart l-iben)
+Ġenb / mart l-iben
+Kunjat
+Kunjata
+Kunjat (biż-żwieġ)
+Kunjata (biż-żwieġ)
+## k02
+Ġenitur tar-rabib
+Rabib
+Rabiba
+Rabib/rabiba
+Ħu tar-rabib
+Oħt tar-rabib
+Aħwa tar-rabib
+Nannu tar-rabib
+Nanna tar-rabib
+Missier il-konjuġi tal-wild
+Omm il-konjuġi tal-wild
+min-naħa tal-omm
+mejjet/a
+Parrinna
+Parrinu
+## p01
+{0} tal-grad {1}
+{0} (biż-żwieġ)
+## t01
+Biddel is-siġra tal-familja u settings
+Hawn hemm il-menu bil-funzjonijiet kollha
+Is-siġra tal-familja qed titgħabba u tiġi deċifrata …
+Siġra tal-familja: kabbar b'żewġ swaba', ċaqlaq b'wieħed
+Għandi jew għand il-persuna ewlenija
+Filtru
+Għad m'hemmx ritratti. Tella' ritratti tal-familja u mbagħad assenjahom lil persuna waħda jew aktar.
+X'hemm ġdid fil-familja?
+Irreġistra/at waħdu/ha fl-app bħala din il-persuna
+Żid it-telefon u l-indirizz
+Sib ir-relazzjoni ma' persuna oħra
+Għad m'hemmx ritratti assenjati.
+Stejjer u tifkiriet, anke bħala reġistrazzjoni tal-vuċi, eż. kif in-nanna tirrakkonta dwar l-imgħoddi.
+Ittri qodma, ċertifikati, rapporti jew dokumenti tal-mejtin bħala ritratt jew PDF, kriptati.
+Il-post u l-pajjiż biżżejjed. L-indirizz eżatt jinsab taħt «Kuntatt».
+eż. iċ-ċimiterju ta' Prizren, qasam 3
+Link ta' Google Maps jew 42.21, 20.74
+eż. għalliema, elettriċist, studenta
+eż. l-isptar ta' Prizren, jaħdem għal rasu
+Tifkiriet, stejjer …
+Il-ħin, il-piż u t-tul mat-twelid
+«Hawn» jieħu l-post attwali tiegħek, eż. meta tkun ħdejn il-qabar
+Poġġi fuq il-mappa (għall-mappa tal-familja)
+Għall-mejtin: ix-xogħol ta' qabel
+Min iħaddem jew post tax-xogħol
+Mitfi
+Staqsi, eż. «Min għandu għeluq sninu f'Mejju?»
+Relazzjoni bejn żewġ persuni
+Bl-għajnejn ta' persuna oħra
+L-ismijiet kollha mill-perspettiva tagħhom
+L-eqreb qraba b'ritratt u isem
+X'żiedu oħrajn reċentement
+Twelid, tiġijiet, ritratti u tifkiriet skont is-sena
+Is-sena tagħna: twelid, tiġijiet, l-isbaħ ritratti, anke bħala PDF
+Oriġini, residenzi, oqbra u postijiet tar-ritratti
+Sib u għaqqad id-duplikati
+Sib stampi identiċi u naddaf
+L-istorja ta' familja bħala test, bil-Ġermaniż jew bil-Kosovar
+Ismijiet tul il-ġenerazzjonijiet, ideat għat-tarbija
+Oqbra fil-qrib, bit-triq u xemgħa
+## t02
+Postijiet tal-familja fit-triq, b'avviż fil-qrib
+Xi jfisser Liri, Drita jew Agim? Ukoll ideat għat-tarbija
+Qraba tal-istess età ħdejn xulxin
+Il-familji kollha, Fis u l-irħula ta' oriġini
+L-antenati kollha f'nofs ċirku, anke għall-istampar
+Antenati nnumerati skont Kekulé, bħal fil-ġenealoġija
+Kif il-familja emigrat tul il-ġenerazzjonijiet, bħala mappa u video
+Mappa tal-Kosovo bil-postijiet ta' oriġini tal-familja
+Fejn joqgħod kulħadd, u l-oqbra tal-mejtin
+Min għex f'liema sena, u kemm kellu żmien dak iż-żmien?
+Min għex meta u min laħaq ra lil min
+Bil-ħin, il-piż, it-tul u karta tat-twelid
+Mistoqsijiet lin-nanniet, tweġibiet bħala reġistrazzjoni tal-vuċi
+Għaqqad is-siġra tagħkom ma' dik ta' familja oħra
+Kodiċi QR għall-mistednin, slideshow fuq it-televixin
+Tislima ta' filgħodu għan-nanniet
+Tislima qasira bil-vuċi tiegħek, kull filgħodu għandhom
+Man-nanniet ġenerazzjoni wara ġenerazzjoni lura, dritt fis-siġra
+Aħbarijiet qosra b'ritratt għall-familja kollha
+Xahar b'xahar: għeluq snin, tiġijiet, anniversarji tal-mewt
+Min f'liema klassi, apprendistat, studji
+Ippjana laqgħa, min ġej, min iġib xiex
+Għeluq snin tondi u anniversarji taż-żwieġ
+Il-mejtin bħala stilel, ix-xemgħat jagħmluhom jiddu
+17 Shkurt, Krishtlindjet, Pashkët
+Agħmel lotterija ta' min jagħti rigal lil min, kulħadd jara biss ismu
+Karti tal-kliem bil-vuċijiet tal-familja, logħba
+Ktieb għat-tfal «Il-familja tiegħi»
+Ktieb tal-istampi bil-Ġermaniż u bl-Albaniż, bil-vuċi tiegħek
+Ċempel regolarment lin-nanniet u lil oħrajn
+Flija, Pite u oħrajn, b'ritratt
+«Min hu dan?» u tgħallem l-ismijiet Albaniżi
+Mard ereditarju, viżibbli biss għal dawk magħżula
+Ġenerazzjonijiet, ismijiet, għeluq snin, fejn tgħix il-familja
+Settings u amministrazzjoni
+Stieden, agħti drittijiet, ċavetta ta' emerġenza
+Kull ġimgħa fuq Google, irrestawra stat preċedenti
+Ittestja ċ-ċavetta ta' emerġenza u l-backups
+Il-veduta attwali tas-siġra għall-istampar
+Paġna waħda għal kull persuna b'ritratt, familja u tifkiriet
+## t03
+Ir-ritratti ta' persuna skont is-sena, b'mumenti tal-ħajja u vuċi
+Is-siġra tal-ħajja tikber ġenerazzjoni wara ġenerazzjoni
+Għeluq is-snin kollha fuq paġna A4, b'ittri kbar
+12-il xahar b'ritratti tal-familja u l-għeluq snin kollha
+Għeluq snin fil-kalendarju
+Fajl tal-kalendarju għall-iPhone u kalendarji oħra
+In-numri tal-qraba fil-ktieb tat-telefon
+Mhux kriptat, eż. għal Ahnenblatt jew MyHeritage
+Importa minn MyHeritage / Ancestry
+L-aktar importanti f'erba' passi
+Lingwa, kulur, ċar/skur, daqs tat-test, gwarniċi
+Ġib bidliet minn apparati oħra
+Il-ħażna ta' Google qed tiġi ċċekkjata …
+Xejn imniżżel f'dan il-jum.
+L-ebda laqgħa ppjanata. Pereżempju Bajram, Dasma jew barbecue.
+Għad m'hemmx riċetti. Flija, Pite, Bakllava … b'ritratt u minn min ġiet ir-riċetta.
+Il-membri qed jitgħabbew …
+Amministratur
+Oħloq ċavetta ta' emerġenza ġdida
+Żid persuna ta' fiduċja
+Jien
+Privat
+Normali
+Qalb
+Żball
+min-naħa tal-missier / min-naħa tal-omm
+Bużnannu / bużnanna
+Nofs ħu / nofs oħt
+Ħu / oħt minn żwieġ ieħor (mingħajr ġenitur komuni)
+Kuġin / kuġina b'mod ġenerali
+Ziju / zija tat-tieni grad (kuġin tal-ġenitur)
+Neputi / neputija tat-tieni grad (wild il-kuġin)
+Ħami / ħmata
+Ġenb / kunjata (mart l-iben)
+Ir-raġel ta' oħt il-mara
+Il-mara ta' ħu r-raġel
+Il-ġenituri tal-mara/raġel ta' ibnek/bintek
+Ramel
+Daqs tat-test fuq dan l-apparat
+Modern
+## t04
+Tond
+Gwarniċi għall-bniet u s-subien
+Roża għall-bniet u n-nisa, blu għas-subien u l-irġiel
+Header sħun filgħodu, aħmar ta' nżul ix-xemx filgħaxija, bl-istilel bil-lejl, b'tislima
+Stilel fis-17 Shkurt, silġ fil-Milied, bajd fl-Għid
+Stampa ta' merħba meta tiftaħ
+Ritratt tal-familja darba kuljum
+Modalità sempliċi għan-nanniet
+L-ismijiet Albaniżi huma fil-forma ta' kuljum tal-Kosovo, pereżempju
+minflok
+u
+Jista' jvarja skont ir-reġjun fil-Kosovo.
+Bidliet minn oħrajn fl-aħħar 30 jum.
+L-ebda bidla minn oħrajn.
+X'għad jonqos fis-siġra. B'«Staqsi» tibgħat il-mistoqsija permezz ta' WhatsApp lil xi ħadd mill-familja.
+Staqsi
+Membri speċjali tal-familja
+Ġenituri, aħwa, sieħeb, tfal, neputijiet, nanniet
+Biz-zijiet u l-kuġini
+Barra minn hekk zijiet, kuġini u neputijiet
+Kull għeluq snin fis-siġra
+18, 20, 25, 30, 40 … anke għal qraba mbiegħda
+L-eqreb familja: ġimgħa qabel u fil-jum. Kulħadd ieħor: fil-jum.
+Għad m'hemmx għeluq snin.
+Għad m'hemmx tfakkira. Agħżel persuna li trid iċċempel regolarment.
+Lil min trid tħalli jirrakkonta?
+Għad m'hemmx ismijiet li jirrepetu ruħhom f'diversi ġenerazzjonijiet.
+Persuna
+Għand il-qraba tad-demm għad m'hemm xejn (jew mhux maqsum miegħek).
+Ibgħat link għal din il-persuna
+Min jara t-telefon, l-għeluq snin, ir-ritratti …?
+Ħu ritratt ta' lapida, ċertifikat jew lista
+Grilja bl-ismijiet bejn diversi persuni
+X'tjieb reċentement
+Artijiet, ishma, atti – kriptati
+Min jidher? Suġġerimenti għal ritratti mingħajr ismijiet, fuq l-apparat
+Qabbel wiċċ mal-ġenituri u n-nanniet, anke fl-istess età
+Tislimiet bil-video mill-familja, fil-jum bħala film
+Ġbir taż-żibel u ġnien b'tfakkira, għalik jew mas-sieħeb
+Arloġġ, ritratti tal-familja u x'hemm għada, waqt li t-telefon jiċċarġja
+## t05
+Qilim, Plis, ġojjelli, arloġġ: l-istorja u min jirċevih
+Aplogruppi, tqabbil, oriġini, qabbel id-data mhux ipproċessata
+Skennja: lapida, ċertifikat, lista
+Ieħu ismijiet u dati mir-ritratt, magħrufa fuq l-apparat
+Iddeċiedi int min jara xiex minnek
+X'qed tfittex? eż. poster, backup
+Settings u sigurtà
+Kriptat minn tarf għal tarf
+Għall-vaganzi tal-iskola jonqos il-post tar-residenza (kanton, stat federali jew pajjiż). Agħżel il-vaganzi int.
+Il-membri kollha jaraw kollox
+Kuntatt u ritratti miegħek: l-eqreb familja u l-familja tiegħek
+Kollox biss għall-eqreb familja
+Anonimu
+Modalità ta' ffrankar għal telefons eqdem
+Dan it-telefon pjuttost bil-mod: «Awtomatiku» hawn ifisser Mixgħul.
+Il-modalità ta' ffrankar titfi l-animazzjonijiet, turi r-ritratti żgħar l-ewwel u tpinġi s-siġar b'mod aktar kwiet.
+Issejvja l-entrati kkompressati
+Iddallam bil-lejl (22–7)
+Arloġġ aħmar dgħajjef biss, mingħajr ritratti
+Lingwi għall-kliem u l-karti
+Aktar tard mill-ġdid: Menu → Skopri → «Min hu min».
+Kull ringiela tgħid x'inhi din il-persuna għall-persuna ta' fuq. Il-mess jippronunzja l-kelma Albaniża.
+Ħadd m'għandu għeluq sninu fil-ġimagħtejn li ġejjin.
+Il-videos jiġu ssejvjati kriptati. Google ma jarahomx.
+Kull art hija kriptata u viżibbli biss għas-sidien, sakemm ma tagħżilx mod ieħor.
+Għad m'hemmx riżultat tad-DNA. Daħħal dak li jagħti l-fornitur: aplogruppi, oriġini, tqabbil.
+L-eqdem ġenerazzjoni: għandha l-aktar DNA tal-antenati.
+Test awtosomali jsib il-qraba
+Linji tal-missier mingħajr riżultat (Y-DNA)
+Linji tal-omm mingħajr riżultat (mtDNA)
+## q01
+{0}Biha bħala amministratur tasal għas-siġra u l-backups, anke jekk l-apparati kollha jkunu għebu.
+Persuni, ritratti u tifkiriet imħassra jibqgħu hawn għal {0} jum u mbagħad jitħassru għal kollox.
+L-app tfakkrek meta jkun wasal il-ħin għal telefonata{0}. Int biss tara t-tfakkiriet tiegħek.
+{0} ma jarax din il-lista. Viżibbli għal kulħadd b'gwarniċ tad-deheb.
+{0}: l-ebda għeluq snin tond jew anniversarju taż-żwieġ magħruf.
+{0} · għal kulħadd li għadu ma għażilx lilu nnifsu
+Għad m'hemmx ideat. X'jagħmel kuntent lil {0}?
+l-eqdem membru ħaj · {0} sena
+{0} · kriptat, bir-ritratti kollha
+Is-siġra tmur minn {0} sa {1}{2}.
+Anniversarji tal-mewt fil-lista tal-persuni{0}
+Ħażna ta' Google: {0} minn {1} użati
+l-iżgħar membru · {0} sena
+Kriptat minn tarf għal tarf{0}
+l-itwal ħajja · {0} sena
+Konnessjoni bejn {0} u {1}
+għex madwar {0} sena
+{0} ħalliena
+{0} (int, dan l-apparat)
+{0} dettalji neqsin
+Kalendarju tal-familja {0}
+{0} jitwieled
+fis-siġra: {0}
+{0} · {1} sena ilu
+## q02
+{0} {1} · {2} persuni
+Mingħajr persuna {0}
+Miżjud minn {0}{1}
+{0} sena ilu
+Miet: {0}
+Neħħi {0}
+madwar {0} sena
+Għal {1}, {0} hu
+{0} persuni
+{0} persuni{1}
+Twieled: {0}
+Kollha · {0}
+{0} {1} u {2} {3}
+Twieled{0}{1}
+illum {0}
+{0}{1} sena{2}
+{0} u …
+Kollha {0}
+Ritratti{0}
+{0} u {1}
+{0} ta' {1}
+Biss {0}
+f'{0}

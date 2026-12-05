@@ -1,0 +1,706 @@
+## u01
+Menü
+Személy hozzáadása
+Területek
+Családfa
+Fa
+Személyek
+Fotók
+Üzenőfal
+Jó napot
+Szülők
+Testvérek
+Gyerekek
+Unokák
+Nagyszülők
+Nagybácsik és nagynénik
+Unokatestvérek
+Unokaöcsök és unokahúgok
+Házastárs családja
+Partner
+Mindkét oldal
+Anya
+Nővér / húg
+Apa
+Lány
+Nagyapa
+apai ágon
+Új
+Személy keresése
+Ellenőrzött
+Leszármazottak
+Felmenők
+Családok
+Életfa
+Nap
+Nap nézet
+Keresés a fában
+Nagyítás
+Kicsinyítés
+Az egész fa mutatása
+A fa megjelenése
+## u02
+Az utam
+Időutazás
+Papírfotó
+Fotók hozzáadása
+Te
+Minden
+Bejegyzések
+Műveletek
+Bezárás
+Szerkesztés
+Fotó hozzáadása
+Időkapszula
+Ez te vagy
+A fában
+Család
+Emlékek
+Adatok
+Kapcsolat
+További adatok
+A név jelentése
+További nevek
+Partner
+Gyermek
+Hogyan vagyunk rokonok?
+Testvérsorrend
+Kumbar / keresztszülő
+Felmenők legyezője
+Életvonalak
+Hozzáadás
+Mesélj
+Dokumentumok
+Dokumentum
+Személy törlése
+az ősfádban
+Fiú
+Ős-szám
+Szülő
+Ajándékötletek
+Ötlet
+Reggeli üdvözlet felvétele
+## u03
+Meséltetés
+Interjú: felmenők
+Életfilm
+Hívás-emlékeztető
+Ez vagyok én
+Beállítás fő személyként
+Iskola / képzés
+Milyen magas vagyok?
+Még nincs gyertya
+Gyertyagyújtás
+Megnézés a csillagos égen
+Emlékoldal létrehozása
+Partner
+Itt él (hely)
+Mégse
+pl. Gjyshi Ali
+NN.HH.ÉÉÉÉ vagy ÉÉÉÉ
+pl. Gjonaj, Has
+pl. Krasniqi
+Új személy
+Keresztnév
+Vezetéknév
+Születési név, ha eltér
+Becenév
+Nem
+nő
+férfi
+egyéb
+Születésnap
+vagy csak az év
+Születési hely
+Születési ország
+Időpont
+Súly (g)
+Magasság (cm)
+Elhunyt
+Halálozás dátuma
+Halálozás helye
+Sír
+A sír helye
+## u04
+Itt
+Térkép
+Lakóhely
+Ország
+Származás
+Származási hely / falu
+Fis / klán
+Foglalkozás
+Foglalkozás / tevékenység
+Telefon
+Lakcím
+E-mail
+Szülő kiválasztása
+Partner kiválasztása
+Jegyzetek
+Mentés
+Születésnapi film
+Értesítések újdonságokról
+Családfa
+Nyelv
+Családfák
+Új családfa létrehozása
+Átnevezés
+Fő személy
+Felfedezés
+Kérdezd a családfát
+Ki kicsoda
+Új a családfában
+Családi krónika
+Az év összefoglalója
+Családi térkép
+Hiányok pótlása
+Ismétlődő személyek
+Ismétlődő fotók
+A család története
+Keresztnevek a családban
+Ki lakik a közelemben
+Rokonok távolság szerint
+Temetőlátogatás
+Szülőföld-túra
+## u05
+Nevek és jelentések
+Akkor és most
+Családok és Fis
+Ősfa táblázat
+Utazásunk
+Gyökereink
+A család világtérképe
+Időutazás a fában
+Családi élet
+Új baba
+Családi kapcsolat
+Fotófal az ünnepen
+Családi naptár
+Iskola és képzés
+Családi összejövetelek
+Kerek ünnepek
+Csillagos ég
+Ünnepi üdvözletek
+Titkos Mikulás
+Albán a gyerekeknek
+Hívás-emlékeztetők
+Családi receptek
+Családi játék
+Egészség a családban
+Statisztika
+Születésnapi emlékeztetők
+Minden születésnap
+Én a családfában
+Tagok és hozzáférés
+Biztonsági mentés az eszközre
+Automatikus biztonsági mentés
+Biztonsági mentés ellenőrzése
+Biztonsági mentés visszaállítása
+Lomtár
+Nyomtatás és megosztás
+Poszterként (PDF)
+Családi könyv (PDF)
+Életfilm (videó)
+Növekvő fa (videó)
+Születésnapi lista (PDF)
+## u06
+Falinaptár (PDF)
+Névjegyek a telefonra
+GEDCOM-fájl exportálása
+Rövid bevezető
+Nyelv és megjelenés
+Újratöltés
+Családfa törlése
+Csere
+Személy kiválasztása
+Név keresése
+Előző hónap
+Következő hónap
+Születésnapok
+Esküvők
+Emléknapok
+Ünnepnapok
+Találkozók
+Találkozó tervezése
+Recept hozzáadása
+Személy meghívása
+Megnyitás másik eszközön
+Csak te vagy adminisztrátor
+Második adminisztrátor kijelölése
+Tagok
+Vészkulcs
+Megbízható személyek
+Biztonság
+Kulcs megújítása most
+Mentve
+Automatikus
+Emlékeztető
+Nagymama
+Ükapa …
+Unoka
+Dédunoka
+Fiútestvér / lánytestvér
+Unokaöcs / unokahúg
+Testvér unokája
+Apa fiútestvére
+Apa lánytestvére
+## u07
+Anya fiútestvére
+Anya lánytestvére
+A nagybácsi felesége
+A nagynéni férje
+Nagyapa testvére
+Axha fia / lánya
+… Halla
+… Daja
+… Tezja
+Másod-unokatestvér
+Partner
+Sógor / sógornő
+Mostohaapa
+Mostohaanya
+Mostohafiú / mostohalány
+Mostoha-nagyszülő
+Betűméret
+Betűtípus
+Alkalmazásikon
+Szín
+Zöld
+Rózsaszín
+Éjszaka
+Világos vagy sötét
+Mint a telefon
+Világos
+Sötét
+Nagy
+Nagyon nagy
+Klasszikus
+Jól olvasható
+Napszak hangulata
+Ünnepi díszítés
+Emléknapok mutatása
+Szülők és felmenők
+Gyerekek és leszármazottak
+Partnerek és sógorság
+Mostohacsalád
+Elrejtés
+Generációk
+## u08
+Receptek
+Születésnapok havonta
+Keresztnevek (férfiak)
+Keresztnevek (nők)
+Vezetéknevek
+Meghallgatás
+Kész
+Sorrend megfordítása
+A lomtár üres.
+Mire emlékeztessen?
+Szűk család
+Mindenki
+Kerek születésnapok mindig
+Nemzedékeken át
+Leggyakoribb
+Ötletek a babának
+Hamarosan születésnap
+Áttekintés
+Betegség rögzítése
+Szemszögéből
+Másik személy
+Színes pontok
+Apai oldal
+Anyai oldal
+Házasság révén
+Az én embereim
+Leszármazottak
+Felmenők
+Családok
+Életfa
+Nézet
+Nagyító
+Mutatás
+Hírek
+Következő személy
+Az adatvédelmem
+Elnevezés magyarázata
+Előző személy
+Szöveg beolvasása
+pl. Koszovó
+## u09
+pl. Zürich
+pl. Svájc
+Ki kinek kicsodája?
+Újdonságok az alkalmazásban
+Telkek
+Arcok felismerése
+Kire hasonlítasz?
+Ház és kert
+Éjjeliszekrény-mód
+Családi kincsek
+Mutatás csempékként
+Funkció keresése
+Gyakran használt
+Minden terület
+Újdonságok és üzenőfal
+Rokonság
+Fotók és emlékek
+Időpontok, ház és kert
+Térképek és helyek
+Családfakutatás
+A gyerekeknek
+Nyomtatás és megosztás
+Biztonsági mentés
+Váltás
+Minden funkció listában
+Iskolai szünetek
+Szünetek kiválasztása
+Adatvédelem
+Nyitott
+Senki sem lát semmit
+Egyenként beállítani
+Telefon, e-mail, cím
+Minden tag
+Pontos születési dátum
+Foglalkozás, iskola, jegyzetek
+Fotók, amelyeken rajta vagyok
+Fotók, amelyeket feltöltök
+Előnézet
+Így lát téged …
+Adatok és sebesség
+## u10
+Fotók mobilhálózaton
+Mindig kicsi
+Mindig nagy
+Be
+Tárhely ezen az eszközön
+Hely felszabadítása
+Betöltés megnyitáskor
+Betöltéskor (fekvő)
+Csak a menüből
+Megnézés most
+Kezelés
+Oldalszínek
+Előnézet a fában
+Néma
+Újdonságok
+Tűzijáték
+Hangok
+Éjjel csend (22–7)
+Meghallgatás:
+Stílus
+Minden személy
+Kijelölés módosítása
+az
+A sor az oszlopnak
+Kincs hozzáadása
+Első kincs hozzáadása
+Telek hozzáadása
+Telek rögzítése
+Egyezések
+Összehasonlítás
+Eredmény megadása
+Kinek kellene tesztelnie?
+## k01
+Nagyszülő
+Dédapa
+Dédanya
+Dédszülő
+Ükapa
+Ükanya
+Lányunoka
+Unoka
+Dédunoka (fiú)
+Dédunoka (lány)
+Dédunoka
+Fiútestvér
+Féltestvér (fiú)
+Féltestvér (lány)
+Féltestvérek
+Unokaöcs
+Unokahúg
+Unokaöcs fia
+Unokaöcs lánya
+Nagybácsi
+Nagynéni
+Nagyapa fivére
+Nagyapa nővére
+Unokatestvér (fiú)
+Unokatestvér (lány)
+Unokatestvér
+Volt férj
+Volt feleség
+Volt partner
+Volt partner
+Após
+Anyós
+Após / anyós
+Vő
+Meny
+Vő / meny
+Sógor
+Sógornő
+Sógor (házasság révén)
+Sógornő (házasság révén)
+## k02
+Mostohaszülő
+Mostohafiú
+Mostohalány
+Mostohagyerek
+Mostohatestvér (fiú)
+Mostohatestvér (lány)
+Mostohatestvérek
+Mostoha-nagyapa
+Mostoha-nagyanya
+Nászapa
+Násznagy-anya
+anyai ágon
+elhunyt
+Keresztanya
+Keresztapa
+## p01
+{1}. fokú {0}
+{0} (házasság révén)
+## t01
+Családfa váltása és beállítások
+Itt a menü az összes funkcióval
+A családfa betöltése és visszafejtése …
+Családfa: nagyítás két ujjal, mozgatás eggyel
+Hozzám vagy a főszereplőhöz
+Szűrő
+Még nincsenek fotók. Tölts fel családi fotókat, majd rendeld őket egy vagy több személyhez.
+Mi újság a családban?
+Saját maga regisztrált az alkalmazásban e személyként
+Telefon és lakcím kiegészítése
+Rokonság megállapítása egy másik személlyel
+Még nincsenek hozzárendelt fotók.
+Történetek és emlékek, hangfelvételként is, pl. ahogy a nagymama mesél a régi időkről.
+Régi levelek, okiratok, bizonyítványok vagy az elhunytak iratai fotóként vagy PDF-ként, titkosítva.
+Elég a hely és az ország. A pontos cím a «Kapcsolat» alatt található.
+pl. prizreni temető, 3. parcella
+Google Maps link vagy 42.21, 20.74
+pl. tanárnő, villanyszerelő, egyetemista
+pl. prizreni kórház, vállalkozó
+Emlékek, történetek …
+Születéskori időpont, súly és hossz
+«Itt» a jelenlegi helyzetedet veszi, pl. amikor a sírnál állsz
+Térképre helyezés (a családi térképhez)
+Elhunytaknál: a korábbi foglalkozás
+Munkáltató vagy munkahely
+Ki
+Kérdezz, pl. «Kinek van májusban születésnapja?»
+Rokonság két személy között
+Egy másik személy szemével
+Minden megnevezés az ő szemszögéből
+A legközelebbi rokonok képpel és megnevezéssel
+Amit mások nemrég kiegészítettek
+Születések, esküvők, fotók és emlékek évek szerint
+A mi évünk: születések, esküvők, a legszebb fotók, PDF-ként is
+Származás, lakóhelyek, sírok és fotóhelyszínek
+Ismétlődő bejegyzések keresése és összevonása
+Azonos képek keresése és rendrakás
+Egy család története szövegként, németül vagy koszovóiul
+Nevek generációkon át, ötletek a babának
+Közeli sírok, útvonallal és gyertyával
+## t02
+Családi helyek útközben, értesítéssel a közelben
+Mit jelent Liri, Drita vagy Agim? Ötletek a babának is
+Azonos korú rokonok egymás mellett
+Minden család, Fis és származási falu
+Minden ős félkörben, nyomtatáshoz is
+Ősök Kekulé szerint számozva, mint a családfakutatásban
+Hogyan vándorolt a család a generációk során, térképként és videóként
+Koszovó-térkép a család származási helyeivel
+Hol lakik mindenki, és az elhunytak sírjai
+Ki élt melyik évben, és hány éves volt akkor?
+Ki mikor élt, és ki érte még meg kit
+Időponttal, súllyal, hosszal és születési kártyával
+Kérdések a nagyszülőknek, válaszok hangfelvételként
+Kapcsold össze a családfátokat egy másik családéval
+QR-kód a vendégeknek, diavetítés a tévén
+Reggeli üdvözlet a nagyszülőknek
+Rövid üdvözlet a hangoddal, minden reggel náluk
+A nagyszülőkkel generációról generációra vissza, egyenesen a családfába
+Rövid hírek fotóval az egész családnak
+Hónapról hónapra: születésnapok, esküvők, emléknapok
+Ki melyik osztályba jár, szakképzés, egyetem
+Találkozó szervezése, ki jön, ki mit hoz
+Kerek születésnapok és házassági évfordulók
+Az elhunytak csillagként, a gyertyák felragyogtatják őket
+17 Shkurt, Krishtlindjet, Pashkët
+Sorsolás, ki kit ajándékoz meg, mindenki csak a saját nevét látja
+Szókártyák a család hangjával, játék
+Gyerekkönyv «Az én családom»
+Képeskönyv németül és albánul, saját hangoddal
+Rendszeresen hívd a nagyszülőket és másokat
+Flija, Pite és társai, fotóval
+«Ki ez?» és az albán megnevezések tanulása
+Örökletes betegségek, csak a kiválasztottaknak látható
+Generációk, nevek, születésnapok, hol él a család
+Beállítások és kezelés
+Meghívás, jogok kiosztása, vészkulcs
+Hetente a Google-nál, korábbi állapot visszaállítása
+Vészkulcs és biztonsági mentések tesztelése
+Az aktuális fanézet nyomtatáshoz
+Személyenként egy oldal fotóval, családdal és emlékekkel
+## t03
+Egy személy fotói évek szerint, életállomásokkal és hanggal
+Az életfa generációról generációra nő
+Minden születésnap egy A4-es oldalon, nagy betűvel
+12 hónap családi fotókkal és az összes születésnappal
+Születésnapok a naptárba
+Naptárfájl iPhone-hoz és más naptárakhoz
+A rokonok számai a telefonkönyvbe
+Titkosítatlan, pl. Ahnenblatthoz vagy MyHeritage-hez
+Importálás MyHeritage-ből / Ancestryből
+A legfontosabb négy lépésben
+Nyelv, szín, világos/sötét, betűméret, keretek
+Változások lekérése más eszközökről
+Google-tárhely ellenőrzése …
+Erre a napra nincs bejegyzés.
+Nincs tervezett találkozó. Például Bajram, egy Dasma vagy egy grillparti.
+Még nincsenek receptek. Flija, Pite, Bakllava … fotóval és hogy kitől származik a recept.
+Tagok betöltése …
+Adminisztrátor
+Új vészkulcs létrehozása
+Megbízható személy hozzáadása
+Én
+Privát
+Normál
+Szív
+Hiba
+apai ágon / anyai ágon
+Dédnagyapa / dédnagymama
+Féltestvér (fiú / lány)
+Mostohatestvér (fiú / lány)
+Unokatestvér általában
+Másodfokú nagybácsi / nagynéni (a szülő unokatestvére)
+Másodfokú unokaöcs / unokahúg (az unokatestvér gyermeke)
+Após / anyós
+Vő / meny
+A feleség nővérének/húgának férje (sógor)
+A férj fivérének felesége (sógornő)
+Nászapa / nászasszony
+Homok
+Betűméret ezen az eszközön
+Modern
+## t04
+Kerek
+Keretek lányoknak és fiúknak
+Rózsaszín a lányoknak és nőknek, kék a fiúknak és férfiaknak
+Fejléc reggel meleg, este alkonypír, éjjel csillagokkal, üdvözlettel
+Csillagok 17 Shkurt, hó karácsonykor, tojás húsvétkor
+Üdvözlőkép megnyitáskor
+Naponta egyszer egy családi fotó
+Egyszerű mód a nagyszülőknek
+Az albán megnevezések koszovói köznyelvi formában vannak, például
+helyett
+és
+Koszovó régiójától függően eltérhet.
+Mások változásai az elmúlt 30 napban.
+Nincsenek mások általi változások.
+Ami még hiányzik a családfából. A «Kérdezd» gombbal WhatsAppon küldöd el a kérdést valakinek a családból.
+Kérdezd
+Különleges családtagok
+Szülők, testvérek, partner, gyerekek, unokák, nagyszülők
+Nagybácsikkal, nagynénikkel és unokatestvérekkel
+Továbbá nagybácsik, nagynénik, unokatestvérek, unokaöccsök és unokahúgok
+Minden születésnap a családfában
+18, 20, 25, 30, 40 … távoli rokonoknál is
+Legszűkebb család: egy héttel előtte és a napon. Mindenki más: a napon.
+Még nincsenek születésnapok.
+Még nincs emlékeztető. Válassz valakit, akit rendszeresen szeretnél hívni.
+Kit szeretnél mesélni hagyni?
+Még nincsenek több generációban ismétlődő utónevek.
+Személy
+A vérrokonoknál még nincs bejegyzés (vagy nincs megosztva veled).
+Link küldése ehhez a személyhez
+Ki látja a telefont, születésnapot, fotókat …?
+Sírkő, okirat vagy lista lefotózása
+Rács a megnevezésekkel több személy között
+Ami nemrég javult
+Telkek, részesedések, okiratok – titkosítva
+Ki van a képen? Javaslatok név nélküli fotókhoz, az eszközön
+Arc összehasonlítása szülőkkel és nagyszülőkkel, azonos korban is
+A család videoüdvözletei, a napon filmként
+Szemétszállítás és kert emlékeztetővel, neked vagy a partnerrel
+Óra, családi fotók és mi lesz holnap, amíg a telefon tölt
+## t05
+Qilim, Plis, ékszer, óra: történet és ki kapja
+Haplocsoportok, egyezések, származás, nyers adatok összevetése
+Beolvasás: sírkő, okirat, lista
+Nevek és dátumok átvétele a fotóról, az eszközön felismerve
+Döntsd el magad, ki mit lát rólad
+Mit keresel? pl. poszter, biztonsági mentés
+Beállítások és biztonság
+Végponttól végpontig titkosítva
+Az iskolai szünetekhez hiányzik a lakóhely (kanton, tartomány vagy ország). Válaszd ki magad a szüneteket.
+Minden tag mindent lát
+Kapcsolat és fotók veled: legszűkebb család és a családod
+Minden csak a legszűkebb családnak
+Névtelen
+Takarékos mód régebbi telefonokhoz
+Ez a telefon elég lassú: az «Automatikus» itt Be-t jelent.
+A takarékos mód kikapcsolja az animációkat, előbb kicsiben mutatja a fotókat és nyugodtabban rajzolja a fákat.
+Bejegyzések tömörített mentése
+Éjjeli sötétítés (22–7)
+Csak halvány piros óra, fotók nélkül
+Nyelvek a szavakhoz és kártyákhoz
+Később újra: Menü → Felfedezés → «Ki kicsoda».
+Minden sor megmondja, ki ez a személy a fent lévő számára. Koppintásra elhangzik az albán szó.
+A következő két hétben senkinek sincs születésnapja.
+A videók titkosítva tárolódnak. A Google nem látja őket.
+Minden telek titkosított, és csak a tulajdonosok látják, hacsak másként nem döntesz.
+Még nincs DNS-eredmény. Írd be, amit a szolgáltató közöl: haplocsoportok, származás, egyezések.
+A legidősebb generáció: ők hordozzák a legtöbb ősi DNS-t.
+Az autoszomális teszt rokonokat talál
+Apai ágak eredmény nélkül (Y-DNS)
+Anyai ágak eredmény nélkül (mtDNS)
+## q01
+{0}Ezzel adminként hozzáférsz a családfához és a biztonsági mentésekhez, akkor is, ha az összes eszköz odavan.
+A törölt személyek, fotók és emlékek {0} napig itt maradnak, utána véglegesen törlődnek.
+Az alkalmazás emlékeztet, ha ideje telefonálni{0}. Csak te látod az emlékeztetőidet.
+{0} nem látja ezt a listát. Mindenki látja, akinek arany kerete van.
+{0}: nincs ismert kerek születésnap vagy házassági évforduló.
+{0} · mindenkinek, aki még nem választotta ki magát
+Még nincsenek ötletek. Minek örülne: {0}?
+a legidősebb élő tag · {0} év
+{0} · titkosítva, az összes fotóval
+A családfa {0} és {1} között ível{2}.
+Halálozási évfordulók a személylistában{0}
+Google-tárhely: {0} / {1} használatban
+a legfiatalabb tag · {0} év
+Végponttól végpontig titkosítva{0}
+a leghosszabb élet · {0} év
+Kapcsolat: {0} és {1}
+kb. {0} évet élt
+{0} eltávozott közülünk
+{0} (te, ez az eszköz)
+Hiányzó adatok: {0}
+Családi naptár {0}
+{0} világra jön
+a családfában: {0}
+{0} · {1} évvel ezelőtt
+## q02
+{0} {1} · {2} személy
+Személy nélkül: {0}
+Hozzáadta: {0}{1}
+{0} évvel ezelőtt
+Elhunyt: {0}
+{0} eltávolítása
+kb. {0} év
+{1} számára {0}
+{0} személy
+{0} személy{1}
+Született: {0}
+Mind · {0}
+{0} {1} és {2} {3}
+Született{0}{1}
+ma {0}
+{0}{1} év{2}
+{0} és …
+Mind {0}
+Fotók{0}
+{0} és {1}
+{1}: {0}
+Csak {0}
+{0}

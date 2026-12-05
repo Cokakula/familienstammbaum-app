@@ -1,0 +1,706 @@
+## u01
+Menüü
+Lisa isik
+Jaotised
+Sugupuu
+Puu
+Isikud
+Fotod
+Teadetetahvel
+Tere päevast
+Vanemad
+Õed-vennad
+Lapsed
+Lapselapsed
+Vanavanemad
+Onud ja tädid
+Nõod
+Õe- ja vennalapsed
+Abikaasa sugulased
+Partner
+Mõlemad pooled
+Ema
+Õde
+Isa
+Tütar
+Vanaisa
+isapoolne
+Uus
+Otsi isikut
+Kinnitatud
+Järeltulijad
+Esivanemad
+Pered
+Elupuu
+Päike
+Päikesevaade
+Otsi puust
+Suurenda
+Vähenda
+Näita kogu puud
+Puu välimus
+## u02
+Minu tee
+Ajarännak
+Paberfoto
+Lisa fotosid
+Sina
+Kõik
+Postitused
+Toimingud
+Sulge
+Muuda
+Lisa foto
+Ajakapsel
+See oled sina
+Puus
+Pere
+Mälestused
+Andmed
+Kontakt
+Lisaandmed
+Nime tähendus
+Veel nimesid
+Partner
+Laps
+Kuidas me sugulased oleme?
+Õdede-vendade järjekord
+Kumbar / ristivanem
+Esivanemate lehvik
+Eluliinid
+Lisa
+Jutusta
+Dokumendid
+Dokument
+Kustuta isik
+sinu esivanemate tabelis
+Poeg
+Esivanema nr
+Vanem
+Kingiideed
+Idee
+Salvesta hommikutervitus
+## u03
+Lase jutustada
+Intervjuu: esivanemad
+Elufilm
+Helistamise meeldetuletus
+See olen mina
+Määra peamiseks isikuks
+Kool / haridus
+Kui pikk ma olen?
+Veel pole küünalt
+Süüta küünal
+Vaata tähistaevas
+Loo mälestusleht
+Partner
+Elab (koht)
+Tühista
+nt Gjyshi Ali
+PP.KK.AAAA või AAAA
+nt Gjonaj, Has
+nt Krasniqi
+Uus isik
+Eesnimi
+Perekonnanimi
+Sünnijärgne nimi, kui erinev
+Hüüdnimi
+Sugu
+naine
+mees
+muu
+Sünnipäev
+või ainult aasta
+Sünnikoht
+Sünniriik
+Kellaaeg
+Kaal (g)
+Pikkus (cm)
+Surnud
+Surmakuupäev
+Surmakoht
+Haud
+Haua asukoht
+## u04
+Siin
+Kaart
+Elukoht
+Riik
+Päritolu
+Päritolukoht / küla
+Fis / klann
+Amet
+Amet / tegevus
+Telefon
+Aadress
+E-post
+Vali vanem
+Vali partner
+Märkmed
+Salvesta
+Sünnipäevafilm
+Teavitused uudistest
+Sugupuu
+Keel
+Sugupuud
+Loo uus sugupuu
+Nimeta ümber
+Peamine isik
+Avasta
+Küsi sugupuult
+Kes on kes
+Uut sugupuus
+Perekonnakroonika
+Aasta kokkuvõte
+Perekonna kaart
+Täida lüngad
+Topeltisikud
+Topeltfotod
+Perekonna lugu
+Eesnimed perekonnas
+Kes elab minu lähedal
+Sugulased kauguse järgi
+Kalmistukülastus
+Kodumaa ringreis
+## u05
+Nimed ja tähendused
+Siis ja nüüd
+Pered ja Fis
+Esivanemate tabel
+Meie teekond
+Meie juured
+Perekonna maailmakaart
+Ajarännak puus
+Pereelu
+Uus beebi
+Perekonna link
+Fotosein peol
+Perekalender
+Kool ja haridus
+Perekokkutulekud
+Juubelid
+Tähistaevas
+Pühadetervitused
+Salajane jõuluvana
+Albaania keel lastele
+Helistamise meeldetuletused
+Perekonna retseptid
+Perekonnamäng
+Tervis perekonnas
+Statistika
+Sünnipäeva meeldetuletused
+Kõik sünnipäevad
+Mina sugupuus
+Liikmed ja ligipääs
+Varukoopia seadmesse
+Automaatne varukoopia
+Kontrolli varukoopiat
+Taasta varukoopia
+Prügikast
+Prindi ja jaga
+Plakatina (PDF)
+Perekonnaraamat (PDF)
+Elufilm (video)
+Kasvav puu (video)
+Sünnipäevade nimekiri (PDF)
+## u06
+Seinakalender (PDF)
+Kontaktid telefoni
+Ekspordi GEDCOM-fail
+Lühitutvustus
+Keel ja välimus
+Laadi uuesti
+Kustuta sugupuu
+Vaheta
+Vali isik
+Otsi nime
+Eelmine kuu
+Järgmine kuu
+Sünnipäevad
+Pulmad
+Mälestuspäevad
+Pühad
+Kokkutulekud
+Planeeri kokkutulek
+Lisa retsept
+Kutsu isik
+Ava teises seadmes
+Ainult sina oled admin
+Määra teine admin
+Liikmed
+Hädavõti
+Usaldusisikud
+Turvalisus
+Uuenda võti kohe
+Salvestatud
+Automaatne
+Meeldetuletus
+Vanaema
+Vanavanavanaisa …
+Lapselaps
+Lapselapselaps
+Vend / õde
+Venna- / õepoeg või -tütar
+Venna- / õelapselaps
+Isa vend
+Isa õde
+## u07
+Ema vend
+Ema õde
+Onu naine
+Tädi mees
+Vanaonu / vanatädi
+Axha poeg / tütar
+… Halla
+… Daja
+… Tezja
+Teise astme nõbu
+Partner
+Õemees / vennanaine
+Kasuisa
+Kasuema
+Kasupoeg / kasutütar
+Kasuvanaisa / -ema
+Teksti suurus
+Kirjatüüp
+Rakenduse ikoon
+Värv
+Roheline
+Roosa
+Öö
+Hele või tume
+Nagu telefon
+Hele
+Tume
+Suur
+Väga suur
+Klassikaline
+Hästi loetav
+Kellaaja meeleolu
+Pühadekaunistused
+Näita mälestuspäevi
+Vanemad ja esivanemad
+Lapsed ja järeltulijad
+Partnerid ja hõimlased
+Kasupere
+Peida
+Põlvkonnad
+## u08
+Retseptid
+Sünnipäevad kuude kaupa
+Eesnimed (mehed)
+Eesnimed (naised)
+Perekonnanimed
+Kuula
+Valmis
+Pööra järjekord ümber
+Prügikast on tühi.
+Mida meelde tuletada?
+Lähim pere
+Kõik
+Juubelid alati
+Läbi põlvkondade
+Kõige sagedasemad
+Ideid beebile
+Varsti sünnipäev
+Ülevaade
+Lisa haigus
+Vaatenurgast
+Teine isik
+Värvitäpid
+Isa pool
+Ema pool
+Hõimlane
+Minu inimesed
+Järeltulijad
+Esivanemad
+Pered
+Elupuu
+Vaade
+Luup
+Näita
+Uudised
+Järgmine isik
+Minu privaatsus
+Selgita nimetust
+Eelmine isik
+Skanni tekst
+nt Kosovo
+## u09
+nt Zürich
+nt Šveits
+Kes on kellele kes?
+Uut rakenduses
+Krundid
+Tuvasta näod
+Kelle moodi sa oled?
+Kodu ja aed
+Öökapirežiim
+Perekonna aarded
+Näita paanidena
+Otsi funktsiooni
+Sageli kasutatud
+Kõik jaotised
+Uudised ja teadetetahvel
+Sugulus
+Fotod ja mälestused
+Kohtumised, kodu ja aed
+Kaardid ja kohad
+Sugupuu-uurimine
+Lastele
+Prindi ja jaga
+Varukoopia
+Vaheta
+Kõik funktsioonid loendina
+Koolivaheajad
+Vali vaheajad
+Privaatsus
+Avatud
+Keegi ei näe midagi
+Seadista eraldi
+Telefon, e-post, aadress
+Kõik liikmed
+Täpne sünnikuupäev
+Amet, kool, märkmed
+Fotod, kus ma olen
+Fotod, mida üles laadin
+Eelvaade
+Nii näeb … sind
+Andmed ja kiirus
+## u10
+Fotod mobiilivõrgus
+Alati väikesed
+Alati suured
+Sees
+Salvestusruum selles seadmes
+Vabasta ruumi
+Laadi avamisel
+Laadimisel (rõhtpaigutus)
+Ainult menüüst
+Vaata kohe
+Kasutamine
+Poolte värvid
+Eelvaade puus
+Vaikne
+Uut
+Ilutulestik
+Helid
+Öösel vaikne (22–7)
+Kuula:
+Stiil
+Kõik isikud
+Muuda valikut
+on
+Rida on veerule
+Lisa aare
+Lisa esimene aare
+Lisa krunt
+Registreeri krunt
+Vasted
+Võrdle
+Sisesta tulemus
+Kes peaks testima?
+## k01
+Vanavanem
+Vanavanaisa
+Vanavanaema
+Vanavanavanem
+Vanavanavanaisa
+Vanavanavanaema
+Lapselaps (tüdruk)
+Lapselaps
+Lapselapselaps (poiss)
+Lapselapselaps (tüdruk)
+Lapselapselaps
+Vend
+Poolvend
+Poolõde
+Poolõed-vennad
+Vennapoeg / õepoeg
+Vennatütar / õetütar
+Venna- või õelapse poeg
+Venna- või õelapse tütar
+Onu
+Tädi
+Vanaonu
+Vanatädi
+Nõbu
+Nõbu
+Nõbu
+Endine abikaasa (mees)
+Endine abikaasa (naine)
+Endine partner
+Endine partner
+Äi
+Ämm
+Abikaasa vanem
+Väimees
+Minia
+Väimees / minia
+Õemees / naisevend
+Käli / vennanaine
+Hõimlane (mees)
+Hõimlane (naine)
+## k02
+Kasuvanem
+Kasupoeg
+Kasutütar
+Kasulaps
+Kasuvend
+Kasuõde
+Kasuõed-vennad
+Kasuvanaisa
+Kasuvanaema
+Lapse äi
+Lapse ämm
+emapoolne
+surnud
+Ristiema
+Ristiisa
+## p01
+{0} ({1}. aste)
+{0} (abielu kaudu)
+## t01
+Vaheta sugupuud ja seaded
+Siin on menüü kõigi funktsioonidega
+Sugupuud laaditakse ja dekrüpteeritakse …
+Sugupuu: suumi kahe sõrmega, liiguta ühega
+Minu või peamise isiku juurde
+Filter
+Fotosid veel pole. Laadi üles perefotod ja seo need siis ühe või mitme isikuga.
+Mis on peres uut?
+On end ise rakenduses selle isikuna registreerinud
+Lisa telefon ja aadress
+Leia sugulus teise isikuga
+Fotosid pole veel seotud.
+Lood ja mälestused, ka helisalvestisena, nt kui vanaema räägib vanast ajast.
+Vanad kirjad, tunnistused või lahkunute paberid fotona või PDF-ina, krüpteeritult.
+Koht ja riik piisavad. Täpne aadress on jaotises «Kontakt».
+nt Prizreni kalmistu, plats 3
+Google Mapsi link või 42.21, 20.74
+nt õpetaja, elektrik, üliõpilane
+nt Prizreni haigla, füüsilisest isikust ettevõtja
+Mälestused, lood …
+Kellaaeg, kaal ja pikkus sündides
+«Siin» võtab sinu praeguse asukoha, nt kui seisad haua juures
+Pane kaardile (perekonna kaardi jaoks)
+Lahkunutel: varasem amet
+Tööandja või töökoht
+Väljas
+Esita küsimusi, nt «Kellel on mais sünnipäev?»
+Sugulus kahe isiku vahel
+Teise silmadega
+Kõik nimetused tema vaatenurgast
+Lähimad sugulased pildi ja nimetusega
+Mida teised on hiljuti lisanud
+Sünnid, pulmad, fotod ja mälestused aastate kaupa
+Meie aasta: sünnid, pulmad, ilusaimad fotod, ka PDF-ina
+Päritolu, elukohad, hauad ja fotokohad
+Leia ja ühenda topeltkirjed
+Leia ühesugused pildid ja korrasta
+Perekonna lugu tekstina, saksa või kosovo albaania keeles
+Nimed läbi põlvkondade, ideed beebile
+Hauad lähedal, tee ja küünlaga
+## t02
+Perekonna kohad teel, teavitus läheduses
+Mida tähendavad Liri, Drita või Agim? Ka ideed beebile
+Sugulased samas vanuses kõrvuti
+Kõik pered, Fis ja päritoluküla
+Kõik esivanemad poolringis, ka printimiseks
+Esivanemad Kekulé järgi nummerdatud, nagu sugupuu-uurimises
+Kuidas pere on põlvkondade jooksul rännanud, kaardi ja videona
+Kosovo kaart pere päritolukohtadega
+Kus kõik elavad, ja lahkunute hauad
+Kes elas mis aastal ja kui vana ta siis oli?
+Kes elas millal ja kes jõudis keda veel näha
+Kellaaja, kaalu, pikkuse ja sünnikaardiga
+Küsimused vanavanematele, vastused helisalvestisena
+Ühenda oma sugupuu teise perekonna omaga
+QR-kood külalistele, slaidiesitlus teleris
+Hommikutervitus vanavanematele
+Lühike tervitus sinu häälega, igal hommikul nende juures
+Vanavanematega põlvkond põlvkonna haaval tagasi, otse sugupuusse
+Lühikesed uudised fotoga kogu perele
+Kuu kuu haaval: sünnipäevad, pulmad, mälestuspäevad
+Kes on mis klassis, õpipoisiõpe, õpingud
+Planeeri kokkutulek, kes tuleb, kes mida toob
+Juubelid ja pulma-aastapäevad
+Lahkunud tähtedena, küünlad panevad nad särama
+17 Shkurt, Krishtlindjet, Pashkët
+Loosi, kes kellele kingib, igaüks näeb vaid oma nime
+Sõnakaardid pere häältega, mäng
+Lasteraamat «Minu pere»
+Pildiraamat saksa ja albaania keeles, sinu oma häälega
+Helista regulaarselt vanavanematele ja teistele
+Flija, Pite ja muu, fotoga
+«Kes see on?» ja õpi albaaniakeelseid nimetusi
+Pärilikud haigused, nähtavad ainult valitutele
+Põlvkonnad, nimed, sünnipäevad, kus pere elab
+Seaded ja haldus
+Kutsu, anna õigused, hädavõti
+Iga nädal Google'is, taasta varasem seis
+Testi hädavõtit ja varukoopiaid
+Praegune puuvaade printimiseks
+Üks leht isiku kohta fotoga, pere ja mälestustega
+## t03
+Isiku fotod aastate kaupa, elusündmuste ja häälega
+Elupuu kasvab põlvkond põlvkonna haaval
+Kõik sünnipäevad ühel A4-lehel, suurelt
+12 kuud perefotode ja kõigi sünnipäevadega
+Sünnipäevad kalendrisse
+Kalendrifail iPhone'i ja teiste kalendrite jaoks
+Sugulaste numbrid telefoniraamatusse
+Krüpteerimata, nt Ahnenblatti või MyHeritage'i jaoks
+Impordi MyHeritage'ist / Ancestryst
+Kõige olulisem neljas sammus
+Keel, värv, hele/tume, teksti suurus, raamid
+Too muudatused teistest seadmetest
+Google'i salvestusruumi kontrollitakse …
+Sellel päeval pole midagi kirjas.
+Kokkutulekut pole plaanitud. Näiteks Bajram, Dasma või grillipidu.
+Retsepte veel pole. Flija, Pite, Bakllava … fotoga ja kellelt retsept pärineb.
+Liikmeid laaditakse …
+Admin
+Loo uus hädavõti
+Lisa usaldusisik
+Mina
+Privaatne
+Tavaline
+Süda
+Viga
+isapoolne / emapoolne
+Vanavanaisa / vanavanaema
+Poolvend / poolõde
+Kasuvend / kasuõde
+Nõbu üldiselt
+Vanema nõbu
+Nõbu laps
+Äi / ämm
+Väimees / minia
+Naise õe mees
+Mehe venna naine
+Lapse äiapere
+Liiv
+Teksti suurus selles seadmes
+Moodne
+## t04
+Ümar
+Raamid tüdrukutele ja poistele
+Roosa tüdrukutele ja naistele, sinine poistele ja meestele
+Päis hommikul soe, õhtul eha, öösel tähtedega, tervitusega
+Tähed 17 Shkurt, lumi jõulude ajal, munad lihavõtteks
+Tervituspilt avamisel
+Üks perefoto kord päevas
+Lihtne režiim vanavanematele
+Albaaniakeelsed nimetused on kosovo igapäevases vormis, näiteks
+asemel
+ja
+Võib Kosovo piirkonniti erineda.
+Teiste muudatused viimase 30 päeva jooksul.
+Teiste muudatusi pole.
+Mis sugupuust veel puudub. «Küsi» saadab küsimuse WhatsAppiga kellelegi perest.
+Küsi
+Erilised pereliikmed
+Vanemad, õed-vennad, partner, lapsed, lapselapsed, vanavanemad
+Onude, tädide ja nõbudega
+Lisaks onud, tädid, nõod ja õe-vennalapsed
+Iga sünnipäev sugupuus
+18, 20, 25, 30, 40 … ka kaugetel sugulastel
+Lähim pere: nädal enne ja päeval. Kõik teised: päeval.
+Sünnipäevi veel pole.
+Meeldetuletust veel pole. Vali isik, kellele tahad regulaarselt helistada.
+Keda tahad jutustama panna?
+Veel pole eesnimesid, mis korduvad mitmes põlvkonnas.
+Isik
+Veresugulastel pole veel midagi (või pole see sinuga jagatud).
+Saada link sellele isikule
+Kes näeb telefoni, sünnipäeva, fotosid …?
+Pildista hauakivi, tunnistust või nimekirja
+Ruudustik nimetustega mitme isiku vahel
+Mis on hiljuti paranenud
+Krundid, osad, dokumendid – krüpteeritult
+Kes on peal? Soovitused nimeta fotodele, seadmes
+Võrdle nägu vanemate ja vanavanematega, ka samas vanuses
+Pere videotervitused, päeval filmina
+Prügivedu ja aed meeldetuletusega, sulle või koos partneriga
+Kell, perefotod ja homne päev, kui telefon laeb
+## t05
+Qilim, Plis, ehted, kell: lugu ja kes selle saab
+Haplogrupid, vasted, päritolu, toorandmete võrdlus
+Skanni: hauakivi, tunnistus, nimekiri
+Võta nimed ja kuupäevad fotolt, tuvastatud seadmes
+Otsusta ise, kes mida sinust näeb
+Mida otsid? nt plakat, varukoopia
+Seaded ja turvalisus
+Otspunktkrüpteeritud
+Koolivaheaegade jaoks puudub elukoht (kanton, liidumaa või riik). Vali vaheajad ise.
+Kõik liikmed näevad kõike
+Kontakt ja fotod sinuga: lähim pere ja sinu pere
+Kõik ainult lähimale perele
+Anonüümne
+Säästurežiim vanematele telefonidele
+See telefon on üsna aeglane: «Automaatne» tähendab siin Sees.
+Säästurežiim lülitab animatsioonid välja, näitab fotosid esmalt väikselt ja joonistab puud rahulikumalt.
+Salvesta kirjed tihendatult
+Tumenda öösel (22–7)
+Ainult nõrk punane kell, fotosid pole
+Sõnade ja kaartide keeled
+Hiljem uuesti: Menüü → Avasta → «Kes on kes».
+Iga rida ütleb, kes see isik on ülal olevale isikule. Puudutus hääldab albaaniakeelse sõna.
+Järgmise kahe nädala jooksul pole kellelgi sünnipäeva.
+Videod salvestatakse krüpteeritult. Google ei näe neid.
+Iga krunt on krüpteeritud ja nähtav ainult omanikele, kui sa ei vali teisiti.
+DNA-tulemust veel pole. Sisesta, mida pakkuja teatab: haplogrupid, päritolu, vasted.
+Vanim põlvkond: neil on kõige rohkem esivanemate DNA-d.
+Autosomaalne test leiab sugulasi
+Isaliinid ilma tulemuseta (Y-DNA)
+Emaliinid ilma tulemuseta (mtDNA)
+## q01
+{0}Sellega pääsed adminina sugupuu ja varukoopiate juurde ka siis, kui kõik seadmed on kadunud.
+Kustutatud isikud, fotod ja mälestused jäävad siia {0} päevaks ja kustutatakse siis lõplikult.
+Rakendus tuletab meelde, kui on aeg helistada{0}. Ainult sina näed oma meeldetuletusi.
+{0} ei näe seda nimekirja. Nähtav kõigile kuldse raamiga.
+{0}: juubeleid ega pulma-aastapäevi pole teada.
+{0} · kõigile, kes pole end veel valinud
+Ideid veel pole. Mis {0} rõõmustaks?
+vanim elav liige · {0} aastat
+{0} · krüpteeritud, kõigi fotodega
+Sugupuu ulatub aastast {0} aastani {1}{2}.
+Surma-aastapäevad isikute loendis{0}
+Google'i salvestusruum: {0} / {1} kasutatud
+noorim liige · {0} aastat
+Otspunktkrüpteeritud{0}
+pikim elu · {0} aastat
+Ühendus: {0} ja {1}
+elas umbes {0}-aastaseks
+{0} on meie seast lahkunud
+{0} (sina, see seade)
+{0} puuduvat andmet
+Perekalender {0}
+{0} sünnib
+sugupuus: {0}
+{0} · {1} aastat tagasi
+## q02
+{0} {1} · {2} isikut
+Ilma isikuta {0}
+Lisanud {0}{1}
+{0} aastat tagasi
+Surnud: {0}
+Eemalda {0}
+umbes {0} aastat
+{1}: {0} on
+{0} isikut
+{0} isikut{1}
+Sündinud: {0}
+Kõik · {0}
+{0} {1} ja {2} {3}
+Sündinud{0}{1}
+täna {0}
+{0}{1} aastat{2}
+{0} ja …
+Kõik {0}
+Fotod{0}
+{0} ja {1}
+{1}: {0}
+Ainult {0}
+{0}

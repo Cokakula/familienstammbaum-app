@@ -1,0 +1,706 @@
+## u01
+Meniu
+Pridėti asmenį
+Skiltys
+Giminės medis
+Medis
+Asmenys
+Nuotraukos
+Skelbimų lenta
+Laba diena
+Tėvai
+Broliai ir seserys
+Vaikai
+Anūkai
+Seneliai
+Dėdės ir tetos
+Pusbroliai ir pusseserės
+Sūnėnai ir dukterėčios
+Sutuoktinio giminė
+Partnerė
+Abi pusės
+Motina
+Sesuo
+Tėvas
+Dukra
+Senelis
+iš tėvo pusės
+Nauja
+Ieškoti asmens
+Patvirtinta
+Palikuonys
+Protėviai
+Šeimos
+Gyvenimo medis
+Saulė
+Saulės vaizdas
+Ieškoti medyje
+Padidinti
+Sumažinti
+Rodyti visą medį
+Medžio išvaizda
+## u02
+Mano kelias
+Kelionė laiku
+Popierinė nuotrauka
+Pridėti nuotraukų
+Tu
+Viskas
+Įrašai
+Veiksmai
+Uždaryti
+Redaguoti
+Pridėti nuotrauką
+Laiko kapsulė
+Tai tu
+Medyje
+Šeima
+Prisiminimai
+Duomenys
+Kontaktai
+Daugiau duomenų
+Vardo reikšmė
+Daugiau vardų
+Partneris (-ė)
+Vaikas
+Kaip mes giminingi?
+Brolių ir seserų eilė
+Kumbar / krikšto tėvas
+Protėvių vėduoklė
+Gyvenimo linijos
+Pridėti
+Papasakoti
+Dokumentai
+Dokumentas
+Ištrinti asmenį
+tavo protėvių lentelėje
+Sūnus
+Protėvio nr.
+Tėvas / motina
+Dovanų idėjos
+Idėja
+Įrašyti rytinį pasveikinimą
+## u03
+Paprašyti papasakoti
+Interviu: protėviai
+Gyvenimo filmas
+Skambučio priminimas
+Tai aš
+Nustatyti kaip pagrindinį asmenį
+Mokykla / išsilavinimas
+Koks mano ūgis?
+Dar nėra žvakės
+Uždegti žvakę
+Žiūrėti žvaigždėtame danguje
+Sukurti atminimo puslapį
+Partneris
+Gyvena (vieta)
+Atšaukti
+pvz. Gjyshi Ali
+DD.MM.MMMM arba MMMM
+pvz. Gjonaj, Has
+pvz. Krasniqi
+Naujas asmuo
+Vardas
+Pavardė
+Gimimo pavardė, jei kita
+Pravardė
+Lytis
+moteris
+vyras
+kita
+Gimtadienis
+arba tik metai
+Gimimo vieta
+Gimimo šalis
+Laikas
+Svoris (g)
+Ūgis (cm)
+Miręs (-usi)
+Mirties data
+Mirties vieta
+Kapas
+Kapo vieta
+## u04
+Čia
+Žemėlapis
+Gyvenamoji vieta
+Šalis
+Kilmė
+Kilmės vieta / kaimas
+Fis / klanas
+Profesija
+Profesija / veikla
+Telefonas
+Adresas
+El. paštas
+Pasirinkti tėvą / motiną
+Pasirinkti partnerį
+Pastabos
+Išsaugoti
+Gimtadienio filmas
+Pranešimai apie naujienas
+Giminės medis
+Kalba
+Giminės medžiai
+Sukurti naują giminės medį
+Pervadinti
+Pagrindinis asmuo
+Atrasti
+Klausk giminės medžio
+Kas yra kas
+Nauja giminės medyje
+Šeimos kronika
+Metų apžvalga
+Šeimos žemėlapis
+Užpildyti spragas
+Pasikartojantys asmenys
+Pasikartojančios nuotraukos
+Šeimos istorija
+Vardai šeimoje
+Kas gyvena netoli manęs
+Giminės pagal atstumą
+Kapinių lankymas
+Gimtinės kelionė
+## u05
+Vardai ir reikšmės
+Tada ir dabar
+Šeimos ir Fis
+Protėvių lentelė
+Mūsų kelionė
+Mūsų šaknys
+Šeimos pasaulio žemėlapis
+Kelionė laiku medyje
+Šeimos gyvenimas
+Naujas kūdikis
+Šeimos nuoroda
+Nuotraukų siena šventėje
+Šeimos kalendorius
+Mokykla ir išsilavinimas
+Šeimos susitikimai
+Jubiliejai
+Žvaigždėtas dangus
+Šventiniai sveikinimai
+Slaptasis Kalėdų senelis
+Albanų kalba vaikams
+Skambučių priminimai
+Šeimos receptai
+Šeimos žaidimas
+Sveikata šeimoje
+Statistika
+Gimtadienių priminimai
+Visi gimtadieniai
+Aš giminės medyje
+Nariai ir prieiga
+Atsarginė kopija įrenginyje
+Automatinė atsarginė kopija
+Patikrinti atsarginę kopiją
+Atkurti atsarginę kopiją
+Šiukšlinė
+Spausdinti ir dalintis
+Kaip plakatas (PDF)
+Šeimos knyga (PDF)
+Gyvenimo filmas (vaizdo įrašas)
+Augantis medis (vaizdo įrašas)
+Gimtadienių sąrašas (PDF)
+## u06
+Sieninis kalendorius (PDF)
+Kontaktai į telefoną
+Eksportuoti GEDCOM failą
+Trumpas įvadas
+Kalba ir išvaizda
+Įkelti iš naujo
+Ištrinti giminės medį
+Sukeisti
+Pasirinkti asmenį
+Ieškoti vardo
+Ankstesnis mėnuo
+Kitas mėnuo
+Gimtadieniai
+Vestuvės
+Atminimo dienos
+Šventės
+Susitikimai
+Planuoti susitikimą
+Pridėti receptą
+Pakviesti asmenį
+Atidaryti kitame įrenginyje
+Tik tu esi administratorius
+Paskirti antrą administratorių
+Nariai
+Avarinis raktas
+Patikimi asmenys
+Saugumas
+Atnaujinti raktą dabar
+Išsaugota
+Automatiškai
+Priminimas
+Senelė
+Prosenelio tėvas …
+Anūkas / anūkė
+Proanūkis / proanūkė
+Brolis / sesuo
+Sūnėnas / dukterėčia
+Sūnėno arba dukterėčios vaikas
+Tėvo brolis
+Tėvo sesuo
+## u07
+Motinos brolis
+Motinos sesuo
+Dėdės žmona
+Tetos vyras
+Senelio brolis / sesuo
+Axhos sūnus / dukra
+… Hallos
+… Dajos
+… Tezjos
+Antros eilės pusbrolis
+Partneris / partnerė
+Svainis / svainė
+Patėvis
+Pamotė
+Podukras / podukra
+Patėvis / pamotė (senelis)
+Teksto dydis
+Šriftas
+Programėlės piktograma
+Spalva
+Žalia
+Rožinė
+Naktis
+Šviesu ar tamsu
+Kaip telefone
+Šviesu
+Tamsu
+Didelis
+Labai didelis
+Klasikinis
+Gerai įskaitomas
+Paros laiko nuotaika
+Šventinės dekoracijos
+Rodyti atminimo dienas
+Tėvai ir protėviai
+Vaikai ir palikuonys
+Partneriai ir sutuoktinių giminės
+Patėvio šeima
+Slėpti
+Kartos
+## u08
+Receptai
+Gimtadieniai pagal mėnesius
+Vardai (vyrai)
+Vardai (moterys)
+Pavardės
+Klausyti
+Baigta
+Apversti tvarką
+Šiukšlinė tuščia.
+Apie ką priminti?
+Artimiausia šeima
+Visi
+Visada jubiliejai
+Per kartas
+Dažniausi
+Idėjos kūdikiui
+Netrukus gimtadienis
+Apžvalga
+Įrašyti ligą
+Žiūrint iš
+Kitas asmuo
+Spalvoti taškai
+Tėvo pusė
+Motinos pusė
+Per santuoką
+Mano žmonės
+Palikuonys
+Protėviai
+Šeimos
+Gyvenimo medis
+Vaizdas
+Lupa
+Rodyti
+Naujienos
+Kitas asmuo
+Mano privatumas
+Paaiškinti pavadinimą
+Ankstesnis asmuo
+Skenuoti tekstą
+pvz. Kosovas
+## u09
+pvz. Ciurichas
+pvz. Šveicarija
+Kas kam yra kas?
+Naujienos programėlėje
+Sklypai
+Atpažinti veidus
+Į ką tu panašus?
+Namai ir sodas
+Naktinio staliuko režimas
+Šeimos lobiai
+Rodyti plytelėmis
+Ieškoti funkcijos
+Dažnai naudojama
+Visos skiltys
+Naujienos ir lenta
+Giminystė
+Nuotraukos ir prisiminimai
+Susitikimai, namai ir sodas
+Žemėlapiai ir vietos
+Genealogija
+Vaikams
+Spausdinti ir dalintis
+Atsarginė kopija
+Keisti
+Visos funkcijos sąraše
+Mokinių atostogos
+Pasirinkti atostogas
+Privatumas
+Atvira
+Niekas nieko nemato
+Nustatyti atskirai
+Telefonas, el. paštas, adresas
+Visi nariai
+Tiksli gimimo data
+Profesija, mokykla, pastabos
+Nuotraukos, kuriose esu
+Nuotraukos, kurias įkeliu
+Peržiūra
+Taip tave mato …
+Duomenys ir greitis
+## u10
+Nuotraukos mobiliajame tinkle
+Visada mažos
+Visada didelės
+Įjungta
+Saugykla šiame įrenginyje
+Atlaisvinti vietos
+Įkelti atidarant
+Įkeliant (gulsčiai)
+Tik per meniu
+Žiūrėti dabar
+Naudojimas
+Pusių spalvos
+Peržiūra medyje
+Tylu
+Naujienos
+Fejerverkai
+Garsai
+Naktį tylu (22–7)
+Klausyti:
+Stilius
+Visi asmenys
+Keisti pasirinkimą
+yra
+Eilutė stulpeliui
+Pridėti lobį
+Pridėti pirmą lobį
+Pridėti sklypą
+Užregistruoti sklypą
+Atitikmenys
+Palyginti
+Įvesti rezultatą
+Kas turėtų pasitikrinti?
+## k01
+Senelis / senelė
+Prosenelis
+Prosenelė
+Prosenelis / prosenelė
+Proprosenelis
+Proprosenelė
+Anūkė
+Anūkas / anūkė
+Proanūkis
+Proanūkė
+Proanūkis / proanūkė
+Brolis
+Įbrolis
+Įseserė
+Įbroliai ir įseserės
+Sūnėnas
+Dukterėčia
+Sūnėno sūnus
+Sūnėno dukra
+Dėdė
+Teta
+Senelio brolis
+Senelio sesuo
+Pusbrolis
+Pusseserė
+Pusbrolis / pusseserė
+Buvęs vyras
+Buvusi žmona
+Buvęs partneris
+Buvusi partnerė
+Uošvis / šešuras
+Uošvė / anyta
+Sutuoktinio tėvas / motina
+Žentas
+Marti
+Žentas / marti
+Svainis
+Svainė
+Svainis (per santuoką)
+Svainė (per santuoką)
+## k02
+Patėvis / pamotė
+Podukras
+Podukra
+Posūnis / podukra
+Įbrolis (per santuoką)
+Įseserė (per santuoką)
+Įbroliai ir įseserės
+Patėvis (senelis)
+Pamotė (senelė)
+Vaiko uošvis
+Vaiko uošvė
+iš motinos pusės
+miręs (-usi)
+Krikšto motina
+Krikšto tėvas
+## p01
+{0} ({1} eilės)
+{0} (per santuoką)
+## t01
+Keisti giminės medį ir nustatymai
+Čia yra meniu su visomis funkcijomis
+Giminės medis įkeliamas ir iššifruojamas …
+Giminės medis: didinkite dviem pirštais, stumkite vienu
+Prie manęs arba pagrindinio asmens
+Filtras
+Dar nėra nuotraukų. Įkelkite šeimos nuotraukas ir priskirkite jas vienam ar keliems asmenims.
+Kas naujo šeimoje?
+Pats užsiregistravo programėlėje kaip šis asmuo
+Papildyti telefoną ir adresą
+Sužinoti giminystę su kitu asmeniu
+Dar nepriskirta nuotraukų.
+Istorijos ir prisiminimai, taip pat garso įrašu, pvz., kaip močiutė pasakoja apie senus laikus.
+Seni laiškai, liudijimai, pažymėjimai ar mirusiųjų dokumentai nuotrauka arba PDF, užšifruoti.
+Pakanka vietovės ir šalies. Tikslus adresas yra skiltyje «Kontaktai».
+pvz., Prizreno kapinės, 3 laukas
+Google Maps nuoroda arba 42.21, 20.74
+pvz., mokytoja, elektrikas, studentė
+pvz., Prizreno ligoninė, savarankiškai dirbantis
+Prisiminimai, istorijos …
+Laikas, svoris ir ūgis gimstant
+«Čia» paima jūsų dabartinę vietą, pvz., kai stovite prie kapo
+Pažymėti žemėlapyje (šeimos žemėlapiui)
+Mirusiesiems: buvusi profesija
+Darbdavys arba darbo vieta
+Išjungta
+Užduokite klausimus, pvz., «Kas gimė gegužę?»
+Giminystė tarp dviejų asmenų
+Kito asmens akimis
+Visi pavadinimai iš jo požiūrio
+Artimiausi giminaičiai su nuotrauka ir pavadinimu
+Ką kiti neseniai papildė
+Gimimai, vestuvės, nuotraukos ir prisiminimai pagal metus
+Mūsų metai: gimimai, vestuvės, gražiausios nuotraukos, taip pat PDF
+Kilmė, gyvenamosios vietos, kapai ir fotografavimo vietos
+Rasti ir sujungti dublikatus
+Rasti vienodus paveikslėlius ir sutvarkyti
+Šeimos istorija kaip tekstas, vokiškai ar kosovietiškai
+Vardai per kartas, idėjos kūdikiui
+Kapai netoliese, su keliu ir žvake
+## t02
+Šeimos vietos kelyje, su pranešimu netoliese
+Ką reiškia Liri, Drita ar Agim? Taip pat idėjos kūdikiui
+Bendraamžiai giminaičiai greta
+Visos šeimos, Fis ir gimtieji kaimai
+Visi protėviai pusapskritimyje, taip pat spausdinti
+Protėviai sunumeruoti pagal Kekulė, kaip genealogijoje
+Kaip šeima keliavo per kartas, žemėlapiu ir vaizdo įrašu
+Kosovo žemėlapis su šeimos kilmės vietomis
+Kur visi gyvena, ir mirusiųjų kapai
+Kas gyveno kuriais metais ir kiek jam tada buvo metų?
+Kas kada gyveno ir kas dar sulaukė ko
+Su laiku, svoriu, ūgiu ir gimimo kortele
+Klausimai seneliams, atsakymai garso įrašu
+Sujungti jūsų giminės medį su kitos šeimos medžiu
+QR kodas svečiams, skaidrių peržiūra televizoriuje
+Rytinis sveikinimas seneliams
+Trumpas sveikinimas jūsų balsu, kiekvieną rytą pas juos
+Su seneliais karta po kartos atgal, tiesiai į giminės medį
+Trumpos naujienos su nuotrauka visai šeimai
+Mėnuo po mėnesio: gimtadieniai, vestuvės, minėjimo dienos
+Kas kurioje klasėje, mokymasis amato, studijos
+Planuoti susitikimą, kas ateina, kas ką atsineša
+Jubiliejai ir vestuvių metinės
+Mirusieji kaip žvaigždės, žvakės jas uždega
+17 Shkurt, Krishtlindjet, Pashkët
+Ištraukti, kas kam dovanoja, kiekvienas mato tik savo vardą
+Žodžių kortelės su šeimos balsais, žaidimas
+Vaikų knyga «Mano šeima»
+Paveikslėlių knyga vokiečių ir albanų kalbomis, jūsų balsu
+Reguliariai skambinti seneliams ir kitiems
+Flija, Pite ir kt., su nuotrauka
+«Kas tai?» ir albaniškų pavadinimų mokymasis
+Paveldimos ligos, matomos tik pasirinktiems
+Kartos, vardai, gimtadieniai, kur gyvena šeima
+Nustatymai ir valdymas
+Pakviesti, suteikti teises, avarinis raktas
+Kas savaitę Google, atkurti ankstesnę būseną
+Patikrinti avarinį raktą ir atsargines kopijas
+Dabartinis medžio vaizdas spausdinti
+Vienas puslapis asmeniui su nuotrauka, šeima ir prisiminimais
+## t03
+Asmens nuotraukos pagal metus, su gyvenimo etapais ir balsu
+Gyvybės medis auga karta po kartos
+Visi gimtadieniai A4 lape, dideliu šriftu
+12 mėnesių su šeimos nuotraukomis ir visais gimtadieniais
+Gimtadieniai į kalendorių
+Kalendoriaus failas iPhone ir kitiems kalendoriams
+Giminaičių numeriai į telefonų knygą
+Nešifruota, pvz., Ahnenblatt ar MyHeritage
+Importuoti iš MyHeritage / Ancestry
+Svarbiausia keturiais žingsniais
+Kalba, spalva, šviesus/tamsus, teksto dydis, rėmeliai
+Gauti pakeitimus iš kitų įrenginių
+Tikrinama Google saugykla …
+Šiai dienai nieko neįrašyta.
+Nėra suplanuoto susitikimo. Pavyzdžiui, Bajram, Dasma ar kepsninės vakarėlis.
+Dar nėra receptų. Flija, Pite, Bakllava … su nuotrauka ir iš ko receptas.
+Įkeliami nariai …
+Administratorius
+Sukurti naują avarinį raktą
+Pridėti patikimą asmenį
+Aš
+Privatu
+Įprastas
+Širdis
+Klaida
+iš tėvo pusės / iš motinos pusės
+Prosenelis / prosenelė
+Įbrolis / įseserė (vienas bendras tėvas)
+Įbrolis / įseserė
+Pusbrolis / pusseserė apskritai
+Tėvų pusbrolis / pusseserė
+Pusbrolio vaikas
+Uošvis / uošvė
+Žentas / marti
+Žmonos sesers vyras
+Vyro brolio žmona
+Vaiko uošviai
+Smėlis
+Teksto dydis šiame įrenginyje
+Modernus
+## t04
+Apvalus
+Rėmeliai mergaitėms ir berniukams
+Rožinė mergaitėms ir moterims, mėlyna berniukams ir vyrams
+Antraštė ryte šilta, vakare saulėlydis, naktį su žvaigždėmis, su sveikinimu
+Žvaigždės 17 Shkurt, sniegas per Kalėdas, kiaušiniai per Velykas
+Pasveikinimo paveikslėlis atidarant
+Kartą per dieną šeimos nuotrauka
+Paprastas režimas seneliams
+Albaniški pavadinimai pateikti kosovietiška kasdiene forma, pavyzdžiui
+vietoj
+ir
+Priklausomai nuo Kosovo regiono gali skirtis.
+Kitų pakeitimai per pastarąsias 30 dienų.
+Kitų pakeitimų nėra.
+Ko dar trūksta giminės medyje. Su «Klausti» išsiųsite klausimą per WhatsApp kam nors iš šeimos.
+Klausti
+Ypatingi šeimos nariai
+Tėvai, broliai ir seserys, partneris, vaikai, anūkai, seneliai
+Su dėdėmis, tetomis ir pusbroliais
+Dar dėdės, tetos, pusbroliai, sūnėnai ir dukterėčios
+Kiekvienas gimtadienis giminės medyje
+18, 20, 25, 30, 40 … ir tolimiems giminaičiams
+Artimiausia šeima: savaitę prieš ir tą dieną. Visi kiti: tą dieną.
+Dar nėra gimtadienių.
+Dar nėra priminimo. Pasirinkite asmenį, kuriam norite reguliariai skambinti.
+Ką norėtumėte paprašyti papasakoti?
+Dar nėra vardų, pasikartojančių keliose kartose.
+Asmuo
+Pas kraujo giminaičius dar nieko neįrašyta (arba nebendrinama su jumis).
+Siųsti nuorodą į šį asmenį
+Kas mato telefoną, gimtadienį, nuotraukas …?
+Nufotografuoti antkapį, liudijimą ar sąrašą
+Tinklelis su pavadinimais tarp kelių asmenų
+Kas neseniai pagerėjo
+Sklypai, dalys, dokumentai – užšifruoti
+Kas nuotraukoje? Pasiūlymai nuotraukoms be vardų, įrenginyje
+Palyginti veidą su tėvais ir seneliais, taip pat tame pačiame amžiuje
+Šeimos vaizdo sveikinimai, tą dieną kaip filmas
+Atliekų išvežimas ir sodas su priminimu, jums ar su partneriu
+Laikrodis, šeimos nuotraukos ir kas rytoj, kai telefonas kraunasi
+## t05
+Qilim, Plis, papuošalai, laikrodis: istorija ir kas jį gaus
+Haplogrupės, atitikmenys, kilmė, neapdorotų duomenų palyginimas
+Skenuoti: antkapis, liudijimas, sąrašas
+Perimti vardus ir datas iš nuotraukos, atpažinta įrenginyje
+Patys nuspręskite, kas ką apie jus mato
+Ko ieškote? pvz., plakatas, atsarginė kopija
+Nustatymai ir saugumas
+Šifruota nuo galo iki galo
+Mokyklinėms atostogoms trūksta gyvenamosios vietos (kantono, žemės ar šalies). Pasirinkite atostogas patys.
+Visi nariai mato viską
+Kontaktai ir nuotraukos su jumis: artimiausia šeima ir jūsų šeima
+Viskas tik artimiausiai šeimai
+Anonimiškai
+Taupymo režimas senesniems telefonams
+Šis telefonas gana lėtas: «Automatiškai» čia reiškia Įjungta.
+Taupymo režimas išjungia animacijas, iš pradžių rodo mažas nuotraukas ir ramiau piešia medžius.
+Įrašus saugoti suglaudintus
+Naktį pritemdyti (22–7)
+Tik silpnas raudonas laikrodis, be nuotraukų
+Kalbos žodžiams ir kortelėms
+Vėliau vėl: Meniu → Atrasti → «Kas yra kas».
+Kiekviena eilutė sako, kas šis asmuo yra viršuje esančiam asmeniui. Palietus ištariamas albaniškas žodis.
+Per artimiausias dvi savaites niekas neturi gimtadienio.
+Vaizdo įrašai saugomi užšifruoti. Google jų nemato.
+Kiekvienas sklypas užšifruotas ir matomas tik savininkams, nebent pasirinksite kitaip.
+Dar nėra DNR rezultato. Įveskite, ką nurodo paslaugų teikėjas: haplogrupes, kilmę, atitikmenis.
+Vyriausia karta: ji turi daugiausia protėvių DNR.
+Autosominis testas randa giminaičius
+Tėvo linijos be rezultato (Y-DNR)
+Motinos linijos be rezultato (mtDNR)
+## q01
+{0}Su juo kaip administratorius pasieksite giminės medį ir atsargines kopijas, net jei visi įrenginiai dingo.
+Ištrinti asmenys, nuotraukos ir prisiminimai lieka čia {0} d., tada ištrinami galutinai.
+Programėlė primins, kai laikas paskambinti{0}. Tik jūs matote savo priminimus.
+{0} nemato šio sąrašo. Matoma visiems su auksiniu rėmeliu.
+{0}: nežinoma jubiliejų ar vestuvių metinių.
+{0} · visiems, kurie dar nepasirinko savęs
+Dar nėra idėjų. Kas pradžiugintų: {0}?
+vyriausias gyvas narys · {0} m.
+{0} · užšifruota, su visomis nuotraukomis
+Giminės medis apima laikotarpį nuo {0} iki {1}{2}.
+Mirties dienos asmenų sąraše{0}
+Google saugykla: panaudota {0} iš {1}
+jauniausias narys · {0} m.
+Šifruota nuo galo iki galo{0}
+ilgiausias gyvenimas · {0} m.
+Ryšys tarp {0} ir {1}
+sulaukė apie {0} m.
+{0} paliko mus
+{0} (jūs, šis įrenginys)
+Trūksta duomenų: {0}
+Šeimos kalendorius {0}
+{0} gimsta
+giminės medyje: {0}
+{0} · prieš {1} m.
+## q02
+{0} {1} · asmenų: {2}
+Be asmens {0}
+Pridėjo {0}{1}
+prieš {0} m.
+Mirė: {0}
+Pašalinti {0}
+apie {0} m.
+Asmeniui {1}: {0} yra
+Asmenų: {0}
+Asmenų: {0}{1}
+Gimė: {0}
+Visi · {0}
+{0} {1} ir {2} {3}
+Gimė{0}{1}
+šiandien {0}
+{0}{1} m.{2}
+{0} ir …
+Visi {0}
+Nuotraukos{0}
+{0} ir {1}
+{0} ({1})
+Tik {0}
+{0}
