@@ -1,0 +1,706 @@
+## u01
+Menü
+Person derzuetue
+Bereiche
+Familiestammboum
+Boum
+Persone
+Fotene
+Pinnwand
+Grüessech
+Eltere
+Gschwüschterti
+Ching
+Grossching
+Grosseltere
+Unggle u Tante
+Cousins u Cousine
+Neffe u Nichte
+Schwigerfamilie
+Partnerin
+Beidi Syte
+Mueter
+Schwöschter
+Vater
+Tochter
+Grossätti
+vo dr Vatersyte
+Nöi
+Person sueche
+Verifiziert
+Nachkomme
+Vorfahre
+Familie
+Läbesboum
+Sunne
+Sunne-Asicht
+Im Boum sueche
+Grösser mache
+Chlyner mache
+Ganze Boum zeige
+Darstellig vom Boum
+## u02
+My Wäg
+Zytreis
+Papierfoto
+Fotene derzuetue
+Du
+Aues
+Byträg
+Aktione
+Zuemache
+Bearbeite
+Foto derzuetue
+Zytkapsle
+Das bisch du
+Im Boum
+Familie
+Erinnerige
+Agabe
+Kontakt
+Wyteri Agabe
+Bedütig vom Name
+Meh Näme
+Partner/in
+Ching
+Wie si mir verwandt?
+Gschwüschterti-Reihe
+Kumbar / Götti
+Vorfahre-Fächer
+Läbesliinie
+Derzuetue
+Verzeue
+Dokumänt
+Dokumänt
+Person lösche
+i dyre Ahnetafele
+Suhn
+Ahne-Nr.
+Elterteil
+Gschänkidee
+Idee
+Morgegruess ufnäh
+## u03
+La verzeue
+Interview: Vorfahre
+Läbesfium
+Alüte-Erinnerig
+Das bi-n-i
+Aus Houptperson feschtlege
+Schueu / Usbiudig
+Wie gross bi-n-i?
+No ke Cherze
+Cherze azünte
+Im Stärnehimu aaluege
+Gedänksyte mache
+Partner
+Wohnt in (Ort)
+Abbräche
+z.B. Gjyshi Ali
+TT.MM.JJJJ oder JJJJ
+z.B. Gjonaj, Has
+z.B. Krasniqi
+Nöii Person
+Vorname
+Nachname
+Ledigname, we angers
+Übername
+Gschlächt
+wyblech
+männlech
+divers
+Geburtstag
+oder nume ds Jahr
+Geburtsort
+Geburtsland
+Uhrzyt
+Gwicht (g)
+Grössi (cm)
+Gstorbe
+Todestag
+Todesort
+Grab
+Standort vom Grab
+## u04
+Da
+Charte
+Wohnort
+Land
+Härkunft
+Härkunftsort / Dorf
+Fis / Vllazni
+Bruef
+Bruef / Tätigkeit
+Telefon
+Wohnadrässe
+E-Mail
+Elterteil uswähle
+Partner/in uswähle
+Notize
+Spychere
+Geburi-Fium
+Mitteilige bi Nöiem
+Stammboum
+Sprach
+Stammböim
+Nöie Stammboum alege
+Umtoufe
+Houptperson
+Entdecke
+Frag dr Stammboum
+Wär isch wär
+Nöi im Stammboum
+Familiechronik
+Jahresrückblick
+Familiecharte
+Lücke füue
+Doppleti Persone
+Doppleti Fotene
+Familiegschicht
+Vornäme i dr Familie
+Wär wohnt i myre Nöchi
+Verwandti nach Entfärnig
+Friedhofbsuech
+Heimat-Tour
+## u05
+Näme u Bedütige
+Früecher u hüt
+Familie u Fis
+Ahnetafele
+Üsi Reis
+Üsi Wurzle
+Wäutcharte vo dr Familie
+Zytreis im Boum
+Familieläbe
+Nöis Baby
+Familielink
+Fotowand am Fescht
+Familiekaländer
+Schueu u Usbiudig
+Familietreffe
+Rundi Fescht
+Stärnehimu
+Fyrtigsgrüess
+Wichtle
+Albanisch für d Ching
+Alüte-Erinnerige
+Familierezäpt
+Familiespiu
+Gsundheit i dr Familie
+Statistik
+Geburi-Erinnerige
+A aui Geburtstage
+Ig im Stammboum
+Mitglieder & Zuegriff
+Sicherig ufs Grät
+Outomatischi Sicherig
+Sicherig prüefe
+Sicherig yspile
+Papierchorb
+Usdrucke u teile
+Aus Poster (PDF)
+Familiebuech (PDF)
+Läbesfium (Video)
+Wachsende Boum (Video)
+Geburtstagslischte (PDF)
+## u06
+Wandkaländer (PDF)
+Kontäkt ufs Handy
+GEDCOM-Datei exportiere
+Churzi Yfüerig
+Sprach & Darstelig
+Nöi lade
+Stammboum lösche
+Tuusche
+Person uswähle
+Name sueche
+Vorige Monet
+Nächschte Monet
+Geburtstage
+Hochzyte
+Gedänktage
+Fyrtige
+Träffe
+Träffe plane
+Rezäpt derzuetue
+Person ylade
+Uf emne angere Grät öffne
+Nume du bisch Admin
+Zwöite Admin bestimme
+Mitglieder
+Notfau-Schlüssu
+Vertrouenspersone
+Sicherheit
+Schlüssu jitz erneuere
+Gspycheret
+Outomatisch
+Erinnerig
+Grosi
+Ururgrossätti …
+Grosssuhn / Grosstochter
+Urgrosssuhn / Urgrosstochter
+Brueder / Schwöschter
+Neffe / Nichte
+Grossneffe / Grossnichte
+Brueder vom Vater
+Schwöschter vom Vater
+## u07
+Brueder vo dr Mueter
+Schwöschter vo dr Mueter
+Frou vom Unggle
+Ma vo dr Tante
+Grossunggle / Grosstante
+Suhn / Tochter vom Axha
+… vo dr Halla
+… vom Daja
+… vo dr Tezja
+Cousin 2. Grads
+Partner / Partnerin
+Schwager / Schwägeri
+Stiefvater
+Stiefmueter
+Stiefsuhn / Stieftochter
+Stiefgrossätti / -grosi
+Schriftgrössi
+Schriftart
+App-Symbou
+Farb
+Grüen
+Rosé
+Nacht
+Häu oder dunku
+Wie ds Handy
+Häu
+Dunku
+Gross
+Sehr gross
+Klassisch
+Guet läsbar
+Tageszyt-Stimmig
+Fyrtigs-Deko
+Gedänktage azeige
+Eltere u Vorfahre
+Ching u Nachkomme
+Partner u Aaghürateti
+Stiefverwandti
+Usblände
+Generatione
+## u08
+Rezäpt
+Geburtstage pro Monet
+Vornäme (Manne)
+Vornäme (Froue)
+Nachnäme
+Lose
+Fertig
+Reihefoug umchehre
+Dr Papierchorb isch läär.
+Wora erinnere?
+Engschti Familie
+Aui
+Rundi Geburtstage geng
+Über Generatione
+Am hüfigschte
+Idee fürs Baby
+Gly Geburi
+Übersicht
+Chrankheit ytrage
+Us dr Sicht vo
+Angeri Person
+Farbpünkt
+Vatersyte
+Muetersyte
+Aaghüratet
+Myni Lüt
+Nach­komme
+Vor­fahre
+Fami­lie
+Läbes­boum
+Asicht
+Lupe
+Azeige
+Nöiigkeite
+Nächschti Person
+Myni Privatsphäre
+Bezeichnig erkläre
+Vorigi Person
+Text scanne
+z. B. Kosovo
+## u09
+z. B. Bärn
+z. B. Schwyz
+Wär isch was für wän?
+Nöi i dr App
+Grundstück
+Gsichter erchenne
+Wäm gsehsch du ähnlech?
+Huus u Garte
+Nachttisch-Modus
+Familieschätz
+Aus Kachle azeige
+Funktion sueche
+Viu bruucht
+Aui Bereiche
+Nöi u Pinnwand
+Verwandtschaft
+Fotene u Erinnerige
+Termine, Huus u Garte
+Charte u Ort
+Ahneforschig
+Für d Ching
+Drucke u teile
+Sicherig
+Wächsle
+Aui Funktione aus Lischte
+Schueuferie
+Ferie uswähle
+Privatsphäre
+Offe
+Niemer gseht öppis dervo
+Einzeln ystelle
+Telefon, E-Mail, Adrässe
+Aui Mitglieder
+Gnaus Geburtsdatum
+Bruef, Schueu, Notize
+Fotene, wo-n-i druf bi
+Fotene, wo-n-i ufelade
+Vorschou
+So gseht di …
+Date u Tempo
+## u10
+Fotene im Mobiunetz
+Geng chlii
+Geng gross
+Aa
+Spycher uf däm Grät
+Platz freigä
+Bim Öffne lade
+Bim Lade (quer)
+Nume über ds Menü
+Jitz aaluege
+Bedienig
+Sytefarbe
+Vorschou im Boum
+Liislig
+Nöis
+Füürwärch
+Tön
+Znacht still (22–7 Uhr)
+Lose:
+Stiu
+Aui Persone
+Uswau ändere
+isch
+Zyle isch für Spaute
+Schatz ytrage
+Erschte Schatz ytrage
+Grundstück derzuetue
+Grundstück ytrage
+Träffer
+Verglyche
+Ergäbnis ytrage
+Wär sött teschte?
+## k01
+Grosselterteil
+Urgrossätti
+Urgrosi
+Urgrosselterteil
+Ururgrossätti
+Ururgrosi
+Grosstochter
+Grossching
+Urgrosssuhn
+Urgrosstochter
+Urgrossching
+Brueder
+Haubbrueder
+Haubschwöschter
+Haubgschwüschterti
+Neffe
+Nichte
+Grossneffe
+Grossnichte
+Unggle
+Tante
+Grossunggle
+Grosstante
+Cousin
+Cousine
+Cousin/Cousine
+Ex-Ma
+Ex-Frou
+Ex-Partner
+Ex-Partnerin
+Schwigervater
+Schwigermueter
+Schwigerelterteil
+Schwigersuhn
+Schwigertochter
+Schwigerching
+Schwager
+Schwägeri
+Schwippschwager
+Schwippschwägeri
+## k02
+Stiefelterteil
+Stiefsuhn
+Stieftochter
+Stiefching
+Stiefbrueder
+Stiefschwöschter
+Stiefgschwüschterti
+Stiefgrossätti
+Stiefgrosi
+Gägeschwigervater
+Gägeschwigermueter
+vo dr Muetersyte
+gstorbe
+Gotte
+Götti
+## p01
+{0} {1}. Grads
+{0} (aaghürate)
+## t01
+Stammboum wächsle u Ystellige
+Da isch ds Menü mit aune Funktione
+Dr Stammboum wird glade u entschlüsslet …
+Stammboum: mit zwöi Finger zoome, mit eim Finger verschiebe
+Zu mir oder zur Houptperson
+Filter
+No ke Fotene. Lad Familiefotene ufe u ordne se de eire oder mehrere Persone zue.
+Was git s Nöis i dr Familie?
+Het sech i dr App säuber aus di Person ytreit
+Telefonnummere u Wohnadrässe ergänze
+Verwandtschaft zu re angere Person usefinge
+No ke Fotene zuegordnet.
+Gschichte u Erinnerige, o aus Sprachufnahm, z.B. wie ds Grosi vo früecher verzeut.
+Auti Brief, Urkunde, Zügnis oder Uswyse vo de Verstorbene aus Foto oder PDF, verschlüsslet.
+Ort u Land länge. D gnaui Adrässe steit unger «Kontakt».
+z.B. Friedhof Prizren, Fäud 3
+Google-Maps-Link oder 42.21, 20.74
+z.B. Lehrere, Elektriker, Studäntin
+z.B. Spitau Prizren, säubständig
+Erinnerige, Gschichte …
+Uhrzyt, Gwicht u Grössi bi dr Geburt
+«Da» nimmt di aktuelle Standort, z.B. we du bim Grab steisch
+Uf d Charte setze (für d Familiecharte)
+Bi Verstorbene: dr früecher Bruef
+Arbeitgäber oder Arbeitsort
+Us
+Frage steue, z. B. «Wär het im Mai Geburi?»
+Verwandtschaft zwüsche zwöi Persone
+Mit de Ouge vo re angere Person
+Aui Bezeichnige us ihrer Sicht
+D nächschte Verwandte mit Biud u Bezeichnig
+Was angeri zletscht ergänzt hei
+Geburte, Hochzyte, Fotene u Erinnerige nach Jahr
+Üses Jahr: Geburte, Hochzyte, di schönschte Fotene, o aus PDF
+Härkunft, Wohnort, Greber u Fotoorte
+Ähnlechi Yträg finge u zämefüere
+Glychi Biuder finge u ufruume
+D Gschicht vo re Familie aus Text, Dütsch oder Kosovarisch
+Näme über Generatione, Idee fürs Baby
+Greber i dr Nöchi, mit Wäg u Cherze
+## t02
+Familieorte ungerwägs, mit Hiiwys i dr Nöchi
+Was bedütet Liri, Drita oder Agim? O Idee fürs Baby
+Verwandti im glyche Auter näbenang
+Aui Familie, Fis u Härkunftsdörfer
+Aui Vorfahre im Haubkreis, o zum Usdrucke
+Vorfahre mit Nummere nach Kekulé, wie i dr Ahneforschig
+Wie d Familie über d Generatione gwanderet isch, aus Charte u Video
+Kosovo-Charte mit de Härkunftsorte vo dr Familie
+Wo aui wohne, u d Greber vo de Verstorbene
+Wär het i wäuem Jahr gläbt, u wie aut isch er denn gsi?
+Wär wenn gläbt het u wär wän no erläbt het
+Mit Uhrzyt, Gwicht, Grössi u Geburtscharte
+Frage a d Grosseltere, Antworte aus Sprachufnahm
+Öie Stammboum mit däm vo re angere Familie verbinge
+QR-Code für d Gescht, Diashow ufem Färnseh
+Morgegruess für d Grosseltere
+Churze Gruess mit dyre Stimm, jede Morge bi ne
+Mit de Grosseltere Generation für Generation zrügg, diräkt i Stammboum
+Churzi Nöiigkeite mit Foto für di ganzi Familie
+Monet für Monet: Geburtstage, Hochzyte, Gedänktage
+Wär i wäuer Klass isch, Lehr, Studium
+Träffe plane, wär chunnt, wär was mitbringt
+Rundi Geburtstage u Hochzytsjubiläe
+D Verstorbene aus Stärne, Cherze lö se lüüchte
+17 Shkurt, Krishtlindjet, Pashkët
+Uslose, wär wäm es Gschänk macht, jede gseht nume sy Name
+Wortcharte mit de Stimme vo dr Familie, Spiu
+Chinderbuech «Myni Familie»
+Biuderbuech uf Dütsch u Shqip, mit eigeter Stimm
+Regumässig d Grosseltere u angeri alüte
+Flija, Pite u Co. mit Foto
+«Wär isch das?» u albanischi Bezeichnige lehre
+Erblechi Chrankheite, nume für Usgwäuti sichtbar
+Generatione, Näme, Geburtstage, wo d Familie läbt
+Ystellige u Verwautig
+Ylade, Rächt vergä, Notfau-Schlüssu
+Wöchentlech bi Google, früechere Stand zrügghole
+Notfau-Schlüssu u Sicherige teschte
+Aktuelli Boumasicht zum Usdrucke
+Ei Syte pro Person mit Foto, Familie u Erinnerige
+## t03
+D Fotene vo re Person nach Jahr, mit Läbesstatione u Stimm
+Dr Läbesboum wachst Generation für Generation
+Aui Geburtstage uf ere A4-Syte, gross gschribe
+12 Monet mit Familiefotene u aune Geburtstage
+Geburtstage i Kaländer
+Kaländerdatei fürs iPhone u angeri Kaländer
+Telefonnummere vo de Verwandte i ds Telefonbuech
+Unverschlüsslet, z.B. für Ahneblatt oder MyHeritage
+Us MyHeritage / Ancestry importiere
+Ds Wichtigschte i vier Schritt
+Dütsch/Kosovarisch, Farb, häu/dunku, Schriftgrössi, Rahme
+Änderige vo angere Grät hole
+Dr Google-Spycher wird prüeft …
+A däm Tag isch nüt ytreit.
+No kes Träffe planet. Zum Byspiu Bajram, e Dasma oder es Grillfescht.
+No ke Rezäpt. Flija, Pite, Bakllava … mit Foto u vo wäm ds Rezäpt stammt.
+Mitglieder wärde glade …
+Admin
+Nöie Notfau-Schlüssu mache
+Vertrouensperson derzuetue
+Ig
+Privat
+Normau
+Härz
+Fähler
+vo dr Vatersyte / vo dr Muetersyte
+Urgrossätti / Urgrosi
+Haubbrueder / Haubschwöschter
+Stiefbrueder / Stiefschwöschter
+Cousin / Cousine augemein
+Unggle / Tante 2. Grads (Cousin vo de Eltere)
+Neffe / Nichte 2. Grads (Ching vom Cousin)
+Schwigervater / Schwigermueter
+Schwigersuhn / Schwigertochter
+Ma vo dr Schwöschter vo dr Frou
+Frou vom Brueder vom Ma
+Gägeschwigervater / -mueter
+Sand
+Schriftgrössi uf däm Grät
+Modärn
+## t04
+Rund
+Rahme für Meitschi u Buebe
+Rosa für Meitschi u Froue, blau für Buebe u Manne
+Chopfzyle am Morge warm, am Abe im Aberot, znacht mit Stärne, mit Gruess
+Stärne am 17 Shkurt, Schnee a dr Wiehnacht, Eier a Oschtere
+Begrüessigsbiud bim Öffne
+Einisch am Tag churz es Familiefoto
+Eifache Modus für d Grosseltere
+D albanische Bezeichnige si i dr kosovarische Autagsform, zum Byspiu
+statt
+u
+Je nach Region im Kosovo cha s angers sy.
+Änderige vo angere i de letschte 30 Täg.
+Ke Änderige vo angere.
+Was im Stammboum no fäut. Mit «Frage» schicksch d Frag per WhatsApp a öpper us dr Familie.
+Frage
+Bsungeri Familiemitglieder
+Eltere, Gschwüschterti, Partner, Ching, Grossching, Grosseltere
+Mit Unggle, Tante u Cousins
+Derzue Unggle, Tante, Cousins, Neffe u Nichte
+Jede Geburtstag im Stammboum
+18, 20, 25, 30, 40 … o bi entfärnte Verwandte
+Engschti Familie: e Wuche vorhär u am Tag. Aui angere: am Tag.
+No ke Geburtstage ytreit.
+No ke Erinnerig. Wäu e Person, wo du regumässig wosch alüte.
+Wän wosch la verzeue?
+No ke Vornäme, wo i mehrere Generatione vorchöme.
+Person
+Bi de Bluetsverwandte isch no nüt ytreit (oder nid für di freigä).
+Link zu dere Person schicke
+Wär gseht Telefon, Geburtstag, Fotene …?
+Grabstei, Urkund oder Lischte fotografiere
+Raster mit de Bezeichnige zwüsche mehrere Persone
+Was sech zletscht verbesseret het
+Parzäue, Ateile, Urkunde – verschlüsslet
+Wär isch druf? Vorschläg für Fotene ohni Näme, im Grät
+Gsicht mit Eltere u Grosseltere verglyche, o im glyche Auter
+Video-Grüess vo dr Familie, am Tag aus Fium
+Abfuer-Termine u Gartepfleg mit Erinnerig, für di oder mit Partner
+Uhr, Familiefotene u was morn isch, we ds Handy ladet
+## t05
+Qilim, Plis, Schmuck, Uhr: Gschicht u wär s überchunnt
+Haplogruppe, Träffer, Härkunft, Rohdate verglyche
+Scanne: Grabstei, Urkund, Lischte
+Näme u Date vom Foto übernäh, im Grät erchennt
+Säuber entscheide, wär was vo dir gseht
+Was suechsch? z. B. Poster, Sicherig
+Ystellige u Sicherheit
+Ändi-zu-Ändi-verschlüsslet
+Für d Schueuferie fäut dr Wohnort (Kanton, Bundesland oder Land). Wäu d Ferie säuber.
+Aui Mitglieder gseh aues
+Kontakt u Fotene mit dir: engschti Familie u dyni Familie
+Aues nume für d engschti Familie
+Anonym
+Sparmodus für äuteri Handys
+Das Handy isch eher langsam: «Outomatisch» heisst hie Aa.
+Dr Sparmodus schautet Animatione ab, zeigt Fotene zersch chlii u zeichnet d Böim ruehiger.
+Yträg komprimiert spychere
+Znacht abdunkle (22–7 Uhr)
+Nume e schwachi roti Uhr, ke Fotene
+Sprache für Wörter u Charte
+Speter wider: Menü → Entdecke → «Wär isch wär».
+Jedi Zyle seit, was die Person für d Person obe isch. Atippe seit ds albanische Wort.
+I de nächschte zwöi Wuche het niemer Geburi.
+D Videos wärde verschlüsslet gspycheret. Google gseht se nid.
+Jedes Grundstück isch verschlüsslet u nume für d Eigetümer sichtbar, usser du wäusch angers.
+No kes DNA-Ergäbnis. Trag y, was dr Abieter seit: Haplogruppe, Härkunftsateile, Träffer.
+D äutischti Generation: Si treit am meischte DNA vo de Vorfahre.
+En autosomale Test fingt Verwandti
+Vaterliinie ohni Ergäbnis (Y-DNA)
+Mueterliinie ohni Ergäbnis (mtDNA)
+## q01
+{0}Dermit chunnsch aus Admin a Stammboum u a d Sicherigsdateie, o we aui Grät wäg si.
+Glöschti Persone, Fotene u Erinnerige blybe {0} Täg da u wärde de definitiv glöscht.
+D App erinneret di, we s Zyt zum Alüte isch{0}. Nume du gsehsch dyni Erinnerige.
+{0} gseht die Lischte nid. Sichtbar für aui mit guldigem Rahme.
+{0}: ke rundi Geburtstage oder Hochzytsjubiläe bekannt.
+{0} · für aui, wo sech no nid usgwäut hei
+No ke Idee. Was würd {0} fröie?
+ds äutischte läbige Mitglied · {0} Jahr
+{0} · verschlüsslet, mit aune Fotene
+Dr Stammboum geit vo {0} bis {1}{2}.
+Todestage i dr Personelischte{0}
+Google-Spycher: {0} vo {1} bruucht
+ds jüngschte Mitglied · {0} Jahr
+Ändi-zu-Ändi-verschlüsslet{0}
+ds längschte Läbe · {0} Jahr
+Verbindig zwüsche {0} u {1}
+öppe {0} Jahr aut worde
+{0} isch vo üs gange
+{0} (du, das Grät)
+{0} fählendi Agabe
+Familiekaländer {0}
+{0} chunnt uf d Wäut
+im Stammboum: {0}
+{0} · vor {1} Jahr
+## q02
+{0} {1} · {2} Persone
+Ohni Person {0}
+Ytreit vo {0}{1}
+vor {0} Jahr
+{0} gstorbe
+{0} entfärne
+öppe {0} Jahr
+{0} isch für {1}
+{0} Persone
+{0} Persone{1}
+{0} gebore
+Aui · {0}
+{0} {1} u {2} {3}
+Gebore{0}{1}
+hüt {0}
+{0}{1} Jahr{2}
+{0} u …
+Aui {0}
+Fotene{0}
+{0} u {1}
+{0} vo {1}
+Nume {0}
+in {0}

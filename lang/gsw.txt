@@ -1,0 +1,706 @@
+## u01
+Menü
+Person dezuefüege
+Beriich
+Familiestammbaum
+Baum
+Persone
+Fotos
+Pinnwand
+Grüezi
+Eltere
+Gschwüschterti
+Chind
+Grosschind
+Grosseltere
+Unggle und Tante
+Cousins und Cousine
+Neffe und Nichte
+Schwigerfamilie
+Partnerin
+Beidi Siite
+Mueter
+Schwöschter
+Vatter
+Tochter
+Grossvatter
+vo de Vattersiite
+Neu
+Person sueche
+Verifiziert
+Nachkomme
+Vorfahre
+Familie
+Läbesbaum
+Sunne
+Sunne-Aasicht
+Im Baum sueche
+Grösser mache
+Chliiner mache
+Ganze Baum zeige
+Darstellig vom Baum
+## u02
+Min Wäg
+Ziitreis
+Papierfoti
+Fotos dezuefüege
+Du
+Alles
+Biiträg
+Aktione
+Zuemache
+Bearbeite
+Foti dezuefüege
+Ziitkapsle
+Das bisch du
+Im Baum
+Familie
+Erinnerige
+Aagabe
+Kontakt
+Witeri Aagabe
+Bedüütig vom Name
+Meh Näme
+Partner/in
+Chind
+Wie sind mir verwandt?
+Gschwüschterti-Reihe
+Kumbar / Götti
+Vorfahre-Fächer
+Läbesliinie
+Dezuefüege
+Verzelle
+Dokumänt
+Dokumänt
+Person lösche
+i dinere Ahnetafle
+Sohn
+Ahne-Nr.
+Elterteil
+Gschänkidee
+Idee
+Morgegruess ufneh
+## u03
+Verzelle laa
+Interview: Vorfahre
+Läbesfilm
+Aalüüt-Erinnerig
+Das bin ich
+Als Hauptperson feschtlege
+Schuel / Usbildig
+Wie gross bin ich?
+No kei Cherze
+Cherze aazünde
+Im Stärnehimmel aaluege
+Gedänksiite mache
+Partner
+Wohnt in (Ort)
+Abbräche
+z.B. Gjyshi Ali
+TT.MM.JJJJ oder JJJJ
+z.B. Gjonaj, Has
+z.B. Krasniqi
+Neui Person
+Vorname
+Nachname
+Ledigname, falls anders
+Übername
+Gschlächt
+wiiblich
+männlich
+divers
+Geburtstag
+oder nur s Jahr
+Geburtsort
+Geburtsland
+Uhrziit
+Gwicht (g)
+Grössi (cm)
+Gstorbe
+Todestag
+Todesort
+Grab
+Standort vom Grab
+## u04
+Da
+Charte
+Wohnort
+Land
+Herkunft
+Herkunftsort / Dorf
+Fis / Vllazni
+Bruef
+Bruef / Tätigkeit
+Telefon
+Wohnadrässe
+E-Mail
+Elterteil uswähle
+Partner/in uswähle
+Notize
+Spichere
+Geburi-Film
+Mitteilige bi Neuem
+Stammbaum
+Sprach
+Stammbäum
+Neue Stammbaum aalege
+Umtaufe
+Hauptperson
+Entdecke
+Frag de Stammbaum
+Wer isch wer
+Neu im Stammbaum
+Familiechronik
+Jahresrückblick
+Familiecharte
+Lücke fülle
+Doppleti Persone
+Doppleti Fotos
+Familiegschicht
+Vornäme i de Familie
+Wer wohnt i minere Nächi
+Verwandti nach Entfernig
+Friedhofsbsuech
+Heimat-Tour
+## u05
+Näme und Bedüütige
+Früener und hüt
+Familie und Fis
+Ahnetafle
+Üsi Reis
+Üsi Wurzle
+Wältcharte vo de Familie
+Ziitreis im Baum
+Familieläbe
+Neus Baby
+Familielink
+Fotowand am Fescht
+Familiekaländer
+Schuel und Usbildig
+Familietreffe
+Rundi Fescht
+Stärnehimmel
+Fiirtigsgrüess
+Wichtle
+Albanisch für d Chind
+Aalüüt-Erinnerige
+Familierezäpt
+Familiespiel
+Gsundheit i de Familie
+Statistik
+Geburi-Erinnerige
+A alli Geburtstäg
+Ich im Stammbaum
+Mitglieder & Zuegriff
+Sicherig ufs Grät
+Automatischi Sicherig
+Sicherig prüefe
+Sicherig iispile
+Papierchorb
+Usdrucke und teile
+Als Poster (PDF)
+Familiebuech (PDF)
+Läbesfilm (Video)
+Wachsende Baum (Video)
+Geburtstagslischte (PDF)
+## u06
+Wandkaländer (PDF)
+Kontäkt ufs Handy
+GEDCOM-Datei exportiere
+Churzi Iifüerig
+Sprach & Darstellig
+Neu lade
+Stammbaum lösche
+Tuusche
+Person uswähle
+Name sueche
+Vorige Monet
+Nächschte Monet
+Geburtstäg
+Hochziite
+Gedänktäg
+Fiirtig
+Treffe
+Treffe plane
+Rezäpt dezuefüege
+Person iilade
+Uf emene andere Grät öffne
+Nur du bisch Admin
+Zweite Admin bestimme
+Mitglieder
+Notfall-Schlüssel
+Vertrauenspersone
+Sicherheit
+Schlüssel jetzt erneuere
+Gspicheret
+Automatisch
+Erinnerig
+Grosi
+Ururgrossvatter …
+Grosssohn / Grosstochter
+Urgrosssohn / Urgrosstochter
+Brüeder / Schwöschter
+Neffe / Nichte
+Grossneffe / Grossnichte
+Brüeder vom Vatter
+Schwöschter vom Vatter
+## u07
+Brüeder vo de Mueter
+Schwöschter vo de Mueter
+Frau vom Unggle
+Maa vo de Tante
+Grossunggle / Grosstante
+Sohn / Tochter vom Axha
+… vo de Halla
+… vom Daja
+… vo de Tezja
+Cousin 2. Grads
+Partner / Partnerin
+Schwager / Schwägerin
+Stiefvatter
+Stiefmueter
+Stiefsohn / Stieftochter
+Stiefgrossvatter / -mueter
+Schriftgrössi
+Schriftart
+App-Symbol
+Farb
+Grüen
+Rosé
+Nacht
+Hell oder dunkel
+Wie s Handy
+Hell
+Dunkel
+Gross
+Sehr gross
+Klassisch
+Guet läsbar
+Tagesziit-Stimmig
+Fiirtigs-Deko
+Gedänktäg aazeige
+Eltere und Vorfahre
+Chind und Nachkomme
+Partner und Aaghüratete
+Stiefverwandti
+Usblände
+Generatione
+## u08
+Rezäpt
+Geburtstäg pro Monet
+Vornäme (Manne)
+Vornäme (Fraue)
+Nachnäme
+Lose
+Fertig
+Reihefolg umchere
+De Papierchorb isch leer.
+Woran erinnere?
+Engschti Familie
+Alli
+Rundi Geburtstäg immer
+Über Generatione
+Am hüüfigschte
+Idee fürs Baby
+Bald Geburi
+Übersicht
+Chrankheit iitrage
+Us de Sicht vo
+Anderi Person
+Farbpünkt
+Vattersiite
+Muetersiite
+Aaghüratet
+Mini Lüüt
+Nach­komme
+Vor­fahre
+Fami­lie
+Läbes­baum
+Aasicht
+Lupe
+Aazeige
+Neuigkeite
+Nächschti Person
+Mini Privatsphäre
+Bezeichnig erchläre
+Vorigi Person
+Text scanne
+z. B. Kosovo
+## u09
+z. B. Züri
+z. B. Schwiiz
+Wer isch was für wer?
+Neu i de App
+Grundstück
+Gsichter erchänne
+Wem gsehsch du ähnlich?
+Huus und Garte
+Nachttisch-Modus
+Familieschätz
+Als Kachle aazeige
+Funktion sueche
+Oft bruucht
+Alli Beriich
+Neu und Pinnwand
+Verwandtschaft
+Fotos und Erinnerige
+Termin, Huus und Garte
+Charte und Ort
+Ahneforschig
+Für d Chind
+Drucke und teile
+Sicherig
+Wächsle
+Alli Funktione als Lischte
+Schuelferie
+Ferie uswähle
+Privatsphäre
+Offe
+Niemer gseht öppis devo
+Einzeln iistelle
+Telefon, E-Mail, Adrässe
+Alli Mitglieder
+Gnaus Geburtsdatum
+Bruef, Schuel, Notize
+Fotos, wo ich druf bin
+Fotos, wo ich ufelade
+Vorschau
+So gseht di …
+Date und Tempo
+## u10
+Fotos im Mobilnetz
+Immer chlii
+Immer gross
+Aa
+Spicher uf dem Grät
+Platz freigää
+Bim Öffne lade
+Bim Lade (quer)
+Nur über s Menü
+Jetzt aaluege
+Bedienig
+Siitefarbe
+Vorschau im Baum
+Liislig
+Neus
+Füürwerch
+Tön
+Znacht still (22–7 Uhr)
+Lose:
+Stil
+Alli Persone
+Uswahl ändere
+isch
+Ziile isch für Spalte
+Schatz iitrage
+Erschte Schatz iitrage
+Grundstück dezuefüege
+Grundstück iitrage
+Träffer
+Vergliiche
+Ergebnis iitrage
+Wer sött teschte?
+## k01
+Grosselterteil
+Urgrossvatter
+Urgrossmueter
+Urgrosselterteil
+Ururgrossvatter
+Ururgrossmueter
+Grosstochter
+Grosschind
+Urgrosssohn
+Urgrosstochter
+Urgrosschind
+Brüeder
+Halbbrüeder
+Halbschwöschter
+Halbgschwüschterti
+Neffe
+Nichte
+Grossneffe
+Grossnichte
+Unggle
+Tante
+Grossunggle
+Grosstante
+Cousin
+Cousine
+Cousin/Cousine
+Ex-Maa
+Ex-Frau
+Ex-Partner
+Ex-Partnerin
+Schwigervatter
+Schwigermueter
+Schwigerelterteil
+Schwigersohn
+Schwigertochter
+Schwigerchind
+Schwager
+Schwägerin
+Schwippschwager
+Schwippschwägerin
+## k02
+Stiefelterteil
+Stiefsohn
+Stieftochter
+Stiefchind
+Stiefbrüeder
+Stiefschwöschter
+Stiefgschwüschterti
+Stiefgrossvatter
+Stiefgrossmueter
+Gägeschwigervatter
+Gägeschwigermueter
+vo de Muetersiite
+gstorbe
+Gotte
+Götti
+## p01
+{0} {1}. Grads
+{0} (aaghüratet)
+## t01
+Stammbaum wächsle und Iistellige
+Da isch s Menü mit allne Funktione
+De Stammbaum wird glade und entschlüsslet …
+Stammbaum: mit zwei Finger zoome, mit eim Finger verschiebe
+Zu mir oder zur Hauptperson
+Filter
+No kei Fotos. Lad Familiefotos ufe und ordne si dänn einere oder mehrere Persone zue.
+Was git s Neus i de Familie?
+Hät sich i de App sälber als die Person iitreit
+Telefonnummere und Wohnadrässe ergänze
+Verwandtschaft zu enere andere Person usefinde
+No kei Fotos zuegordnet.
+Gschichte und Erinnerige, au als Sprachufnahm, z.B. wie s Grosi vo früener verzellt.
+Alti Brief, Urkunde, Zügnis oder Uswiis vo de Verstorbene als Foti oder PDF, verschlüsslet.
+Ort und Land längt. Di gnau Adrässe staht under «Kontakt».
+z.B. Friedhof Prizren, Feld 3
+Google-Maps-Link oder 42.21, 20.74
+z.B. Lehreri, Elektriker, Studäntin
+z.B. Spital Prizren, sälbständig
+Erinnerige, Gschichte …
+Uhrziit, Gwicht und Grössi bi de Geburt
+«Da» nimmt din aktuelle Standort, z.B. wänn du bim Grab staasch
+Uf d Charte setze (für d Familiecharte)
+Bi Verstorbene: de früener Bruef
+Arbetgäber oder Arbetsort
+Us
+Frage stelle, z. B. «Wer hät im Mai Geburi?»
+Verwandtschaft zwüsche zwei Persone
+Mit de Auge vo enere andere Person
+Alli Bezeichnige us ihrere Sicht
+Di nächschte Verwandte mit Bild und Bezeichnig
+Was anderi zletscht ergänzt händ
+Geburte, Hochziite, Fotos und Erinnerige nach Jahr
+Üses Jahr: Geburte, Hochziite, di schönschte Fotos, au als PDF
+Herkunft, Wohnort, Gräber und Fotoort
+Ähnlichi Iiträg finde und zämefüere
+Gliichi Bilder finde und ufruume
+D Gschicht vo enere Familie als Text, Dütsch oder Kosovarisch
+Näme über Generatione, Idee fürs Baby
+Gräber i de Nächi, mit Wäg und Cherze
+## t02
+Familieort unterwägs, mit Hiiwiis i de Nächi
+Was bedüütet Liri, Drita oder Agim? Au Idee fürs Baby
+Verwandti im gliiche Alter näbenand
+Alli Familie, Fis und Herkunftsdörfer
+Alli Vorfahre im Halbchreis, au zum Usdrucke
+Vorfahre mit Nummere nach Kekulé, wie i de Ahneforschig
+Wie d Familie über d Generatione gwanderet isch, als Charte und Video
+Kosovo-Charte mit de Herkunftsort vo de Familie
+Wo alli wohned, und d Gräber vo de Verstorbene
+Wer hät i welem Jahr gläbt, und wie alt isch er dänn gsi?
+Wer wänn gläbt hät und wer wen no erläbt hät
+Mit Uhrziit, Gwicht, Grössi und Geburtscharte
+Frage a d Grosseltere, Antworte als Sprachufnahm
+Eue Stammbaum mit dem vo enere andere Familie verbinde
+QR-Code für d Gäscht, Diashow ufem Färnseh
+Morgegruess für d Grosseltere
+Churze Gruess mit dinere Stimm, jede Morge bi ihne
+Mit de Grosseltere Generation für Generation zrugg, diräkt in Stammbaum
+Churzi Neuigkeite mit Foti für di ganz Familie
+Monet für Monet: Geburtstäg, Hochziite, Gedänktäg
+Wer i welere Klass isch, Lehr, Studium
+Treffe plane, wer chunnt, wer was mitbringt
+Rundi Geburtstäg und Hochziitsjubiläe
+D Verstorbene als Stärne, Cherze lönd si lüüchte
+17 Shkurt, Krishtlindjet, Pashkët
+Uslose, wer wem es Gschänk macht, jede gseht nur sin Name
+Wortcharte mit de Stimme vo de Familie, Spiel
+Chinderbuech «Mini Familie»
+Bilderbuech uf Dütsch und Shqip, mit eigener Stimm
+Regelmässig d Grosseltere und anderi aalüüte
+Flija, Pite und Co. mit Foti
+«Wer isch das?» und albanischi Bezeichnige lerne
+Erblichi Chrankheite, nur für Usgwählti sichtbar
+Generatione, Näme, Geburtstäg, wo d Familie läbt
+Iistellige und Verwaltig
+Iilade, Rächt vergää, Notfall-Schlüssel
+Wöchentlich bi Google, früenere Stand zrugghole
+Notfall-Schlüssel und Sicherige teschte
+Aktuelli Baumaasicht zum Usdrucke
+Ei Siite pro Person mit Foti, Familie und Erinnerige
+## t03
+D Fotos vo enere Person nach Jahr, mit Läbesstatione und Stimm
+De Läbesbaum wachst Generation für Generation
+Alli Geburtstäg uf einere A4-Siite, gross gschribe
+12 Mönet mit Familiefotos und allne Geburtstäg
+Geburtstäg in Kaländer
+Kaländerdatei fürs iPhone und anderi Kaländer
+Telefonnummere vo de Verwandte is Telefonbuech
+Unverschlüsslet, z.B. für Ahneblatt oder MyHeritage
+Us MyHeritage / Ancestry importiere
+S Wichtigscht i vier Schritt
+Dütsch/Kosovarisch, Farb, hell/dunkel, Schriftgrössi, Rahme
+Änderige vo andere Grät hole
+De Google-Spicher wird prüeft …
+A dem Tag isch nüt iitreit.
+No keis Treffe planet. Zum Biispiel Bajram, e Dasma oder es Grillfescht.
+No kei Rezäpt. Flija, Pite, Bakllava … mit Foti und vo wem s Rezäpt stammt.
+Mitglieder wärded glade …
+Admin
+Neue Notfall-Schlüssel mache
+Vertrauensperson dezuefüege
+Ich
+Privat
+Normal
+Härz
+Fähler
+vo de Vattersiite / vo de Muetersiite
+Urgrossvatter / Urgrossmueter
+Halbbrüeder / Halbschwöschter
+Stiefbrüeder / Stiefschwöschter
+Cousin / Cousine allgemein
+Unggle / Tante 2. Grads (Cousin vo de Eltere)
+Neffe / Nichte 2. Grads (Chind vom Cousin)
+Schwigervatter / Schwigermueter
+Schwigersohn / Schwigertochter
+Maa vo de Schwöschter vo de Frau
+Frau vom Brüeder vom Maa
+Gägeschwigervatter / -mueter
+Sand
+Schriftgrössi uf dem Grät
+Modern
+## t04
+Rund
+Rahme für Meitli und Buebe
+Rosa für Meitli und Fraue, blau für Buebe und Manne
+Chopfziile am Morge warm, am Abig im Abigrot, znacht mit Stärne, mit Gruess
+Stärne am 17 Shkurt, Schnee a de Wiehnachte, Eier a de Oschtere
+Begrüessigsbild bim Öffne
+Eimal am Tag churz es Familiefoti
+Eifache Modus für d Grosseltere
+Di albanische Bezeichnige sind i de kosovarische Alltagsform, zum Biispiel
+statt
+und
+Je nach Region im Kosovo chas andersch sii.
+Änderige vo andere i de letschte 30 Täg.
+Kei Änderige vo andere.
+Was im Stammbaum no fählt. Mit «Frage» schicksch d Frag per WhatsApp a öpper us de Familie.
+Frage
+Bsunderi Familiemitglieder
+Eltere, Gschwüschterti, Partner, Chind, Grosschind, Grosseltere
+Mit Unggle, Tante und Cousins
+Dezue Unggle, Tante, Cousins, Neffe und Nichte
+Jede Geburtstag im Stammbaum
+18, 20, 25, 30, 40 … au bi entfernte Verwandte
+Engschti Familie: e Wuche vorher und am Tag. Alli andere: am Tag.
+No kei Geburtstäg iitreit.
+No kei Erinnerig. Wähl e Person, wo du regelmässig wotsch aalüüte.
+Wen wotsch verzelle laa?
+No kei Vornäme, wo i mehrere Generatione vorchömed.
+Person
+Bi de Bluetsverwandte isch no nüt iitreit (oder nöd für dich freigää).
+Link zu dere Person schicke
+Wer gseht Telefon, Geburtstag, Fotos …?
+Grabstei, Urkund oder Lischte fotografiere
+Raster mit de Bezeichnige zwüsche mehrere Persone
+Was sich zletscht verbesseret hät
+Parzälle, Aateil, Urkunde – verschlüsslet
+Wer isch druf? Vorschläg für Fotos ohni Näme, im Grät
+Gsicht mit Eltere und Grosseltere vergliiche, au im gliiche Alter
+Video-Grüess vo de Familie, am Tag als Film
+Abfuer-Termin und Gartepfleg mit Erinnerig, für dich oder mit Partner
+Uhr, Familiefotos und was morn isch, wänn s Handy ladet
+## t05
+Qilim, Plis, Schmuck, Uhr: Gschicht und wer s überchunnt
+Haplogruppe, Träffer, Herkunft, Rohdate vergliiche
+Scanne: Grabstei, Urkund, Lischte
+Näme und Date vom Foti übernää, im Grät erchännt
+Sälber entscheide, wer was vo dir gseht
+Was suechsch? z. B. Poster, Sicherig
+Iistellige und Sicherheit
+Ende-zu-Ende-verschlüsslet
+Für d Schuelferie fählt de Wohnort (Kanton, Bundesland oder Land). Wähl d Ferie sälber.
+Alli Mitglieder gsehnd alles
+Kontakt und Fotos mit dir: engschti Familie und dini Familie
+Alles nur für d engschti Familie
+Anonym
+Sparmodus für älteri Handys
+Das Handy isch eher langsam: «Automatisch» heisst da Aa.
+De Sparmodus schaltet Animatione ab, zeigt Fotos zerscht chlii und zeichnet d Bäum ruehiger.
+Iiträg komprimiert spichere
+Znacht abdunkle (22–7 Uhr)
+Nur e schwachi roti Uhr, kei Fotos
+Sprache für Wörter und Charte
+Spöter wieder: Menü → Entdecke → «Wer isch wer».
+Jedi Ziile seit, was die Person für d Person obe isch. Aatippe seit s albanische Wort.
+I de nächschte zwei Wuche hät niemer Geburi.
+D Videos wärded verschlüsslet gspicheret. Google gseht si nöd.
+Jedes Grundstück isch verschlüsslet und nur für d Eigetümer sichtbar, usser du wählsch andersch.
+No kes DNA-Ergebnis. Trag ii, was de Aabieter seit: Haplogruppe, Herkunftsaateil, Träffer.
+Di eltischt Generation: Si treit am meischte DNA vo de Vorfahre.
+En autosomale Test findet Verwandti
+Vatterliinie ohni Ergebnis (Y-DNA)
+Muetterliinie ohni Ergebnis (mtDNA)
+## q01
+{0}Dämit chunnsch als Admin a de Stammbaum und a d Sicherigsdateie, au wänn alli Grät weg sind.
+Glöschti Persone, Fotos und Erinnerige bliibed {0} Täg da und wärded dänn definitiv glöscht.
+D App erinneret dich, wänn s Ziit zum Aalüüte isch{0}. Nur du gsehsch dini Erinnerige.
+{0} gseht die Lischte nöd. Sichtbar für alli mit goldigem Rahme.
+{0}: kei rundi Geburtstäg oder Hochziitsjubiläe bekannt.
+{0} · für alli, wo sich no nöd usgwählt händ
+No kei Idee. Was würd {0} freue?
+s eltischt läbige Mitglied · {0} Jahr
+{0} · verschlüsslet, mit allne Fotos
+De Stammbaum gaht vo {0} bis {1}{2}.
+Todestäg i de Personelischte{0}
+Google-Spicher: {0} vo {1} bruucht
+s jüngscht Mitglied · {0} Jahr
+Ende-zu-Ende-verschlüsslet{0}
+s längscht Läbe · {0} Jahr
+Verbindig zwüsche {0} und {1}
+öppe {0} Jahr alt worde
+{0} isch vo üs gange
+{0} (du, das Grät)
+{0} fählendi Aagabe
+Familiekaländer {0}
+{0} chunnt uf d Wält
+im Stammbaum: {0}
+{0} · vor {1} Jahr
+## q02
+{0} {1} · {2} Persone
+Ohni Person {0}
+Iitreit vo {0}{1}
+vor {0} Jahr
+{0} gstorbe
+{0} entferne
+öppe {0} Jahr
+{0} isch für {1}
+{0} Persone
+{0} Persone{1}
+{0} gebore
+Alli · {0}
+{0} {1} und {2} {3}
+Gebore{0}{1}
+hüt {0}
+{0}{1} Jahr{2}
+{0} und …
+Alli {0}
+Fotos{0}
+{0} und {1}
+{0} vo {1}
+Nur {0}
+in {0}
