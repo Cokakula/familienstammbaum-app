@@ -715,8 +715,9 @@ class MainActivity : AppCompatActivity() {
         /* Startsymbol wechseln: Baum, Kosovo, Herz oder Tradita */
         @JavascriptInterface fun setIcon(name: String): Boolean {
             if (!ours()) return false
-            val all = listOf("Baum", "Kosovo", "Herz", "Tradita")
-            val pick = all.firstOrNull { it.equals(name, ignoreCase = true) } ?: return false
+            /* «Kosovo» gibt es nicht mehr zur Wahl; der Eintrag bleibt (zeigt die Weltkugel), damit niemand ohne Startsymbol dasteht */
+            val all = listOf("Baum", "Welt", "Familie", "Herz", "Tradita", "Kosovo")
+            val pick = all.firstOrNull { it.equals(name, ignoreCase = true) && it != "Kosovo" } ?: return false
             return try {
                 val pm = packageManager
                 pm.setComponentEnabledSetting(android.content.ComponentName(this@MainActivity, "ch.familienstammbaum.app.Icon$pick"), PackageManager.COMPONENT_ENABLED_STATE_ENABLED, PackageManager.DONT_KILL_APP)

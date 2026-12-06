@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-Symbol «Familie»: zwei Erwachsene und ein Kind -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:fillColor="#FFFFFFFF"
+        android:pathData="M32.5,39a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0zM27,72C27,59.5 32.5,51 40,51C47.5,51 53,59.5 53,72zM60.5,39a7.5,7.5 0 1,0 15,0a7.5,7.5 0 1,0 -15,0zM55,72C55,59.5 60.5,51 68,51C75.5,51 81,59.5 81,72z" />
+    <path android:fillColor="#FFFFFFFF" android:strokeColor="#FFD9683A" android:strokeWidth="3" android:strokeLineJoin="round"
+        android:pathData="M47.5,53a6.5,6.5 0 1,0 13,0a6.5,6.5 0 1,0 -13,0zM43.5,79C43.5,70 48,63.5 54,63.5C60,63.5 64.5,70 64.5,79z" />
+</vector>

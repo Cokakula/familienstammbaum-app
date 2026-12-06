@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- App-Symbol «Welt»: Weltkugel mit Herz -->
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp" android:height="108dp"
+    android:viewportWidth="108" android:viewportHeight="108">
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="4"
+        android:pathData="M32,54a22,22 0 1,0 44,0a22,22 0 1,0 -44,0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3"
+        android:pathData="M44.5,54a9.5,22 0 1,0 19,0a9.5,22 0 1,0 -19,0z" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="3" android:strokeLineCap="round"
+        android:pathData="M32,54H76" />
+    <path android:strokeColor="#FFFFFFFF" android:strokeWidth="2.5" android:strokeLineCap="round"
+        android:pathData="M36,43H72M36,65H72" />
+    <path android:fillColor="#FFF2C230" android:strokeColor="#FF1D5D9B" android:strokeWidth="2.5" android:strokeLineJoin="round"
+        android:pathData="M66,76.5C62.2,73.6 57,69.6 57,65.4A4.4,4.4 0 0,1 66,63.6A4.4,4.4 0 0,1 75,65.4C75,69.6 69.8,73.6 66,76.5z" />
+</vector>

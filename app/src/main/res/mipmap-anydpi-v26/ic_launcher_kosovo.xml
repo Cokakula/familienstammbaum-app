@@ -1,6 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- Früher «Kosovo»; seit 06.12.2026 zeigt dieser Eintrag die Weltkugel (wer Kosovo gewählt hatte, behält ein Symbol) -->
 <adaptive-icon xmlns:android="http://schemas.android.com/apk/res/android">
-    <background android:drawable="@color/icon_bg_kosovo" />
-    <foreground android:drawable="@drawable/ic_launcher_fg_kosovo" />
-    <monochrome android:drawable="@drawable/ic_launcher_fg_kosovo" />
+    <background android:drawable="@color/icon_bg_welt" />
+    <foreground android:drawable="@drawable/ic_launcher_fg_welt" />
+    <monochrome android:drawable="@drawable/ic_launcher_fg_welt" />
 </adaptive-icon>

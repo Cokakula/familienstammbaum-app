@@ -22,8 +22,10 @@
   color-scheme:light;
 }
 /* Farbthemen (hell) */
-:root[data-pal="kosovo"]{--bg:#EBEFF6;--surface-2:#F3F5FA;--line:#D2D9E7;--accent:#244AA5;--accent-ink:#FFFFFF;--accent-soft:#DCE4F5;--branch:#9AA8C6;--warm:#9C7316;--warm-soft:#F3EAD2}
-:root[data-pal="shqiperia"]{--bg:#F1ECEC;--surface-2:#F8F4F4;--line:#E1D3D4;--accent:#B3122B;--accent-ink:#FFFFFF;--accent-soft:#F6DADE;--branch:#B9A1A4}
+:root[data-pal="kosovo"]{--bg:#EBEFF6;--surface-2:#F3F5FA;--line:#D2D9E7;--accent:#244AA5;--accent-ink:#FFFFFF;--accent-soft:#DCE4F5;--branch:#9AA8C6;--warm:#A88300;--warm-soft:#F8EEC4}
+:root[data-pal="kirsche"]{--bg:#F7F3F3;--surface-2:#FFFFFF;--line:#EAD9DB;--accent:#C8102E;--accent-ink:#FFFFFF;--accent-soft:#FADADF;--branch:#CFA4AA}
+:root[data-pal="tinte"]{--bg:#F1F1F1;--surface-2:#FAFAFA;--line:#D9D9D9;--accent:#1A1A1A;--accent-ink:#FFFFFF;--accent-soft:#E3E3E3;--branch:#A6A6A6;--warm:#5C5C5C;--warm-soft:#EDEDED}
+:root[data-pal="shqiperia"]{--bg:#EFEBEB;--surface-2:#F8F4F4;--line:#DCCFD0;--accent:#B3122B;--accent-ink:#FFFFFF;--accent-soft:#F2D6DA;--branch:#7A6365;--ink:#141010}
 :root[data-pal="sand"]{--bg:#F2ECE2;--surface-2:#F8F3EA;--line:#E2D7C4;--accent:#8E5F27;--accent-ink:#FFFFFF;--accent-soft:#F0E2CA;--branch:#BCA88A}
 :root[data-pal="rose"]{--bg:#F4EBEF;--surface-2:#F9F3F6;--line:#E6D4DC;--accent:#A13A5F;--accent-ink:#FFFFFF;--accent-soft:#F6DBE5;--branch:#C3A2B0}
 :root[data-pal="nacht"]{--bg:#ECEDF5;--surface-2:#F4F5FA;--line:#D6D8E8;--accent:#34449A;--accent-ink:#FFFFFF;--accent-soft:#DFE2F5;--branch:#A1A7C8}
@@ -50,6 +52,10 @@
 :root[data-pal="kosovo"][data-theme="dark"]{--bg:#0C1018;--surface:#151B27;--surface-2:#1C2332;--line:#2A3346;--accent:#9DBDF0;--accent-ink:#0A1428;--accent-soft:#1D2A45;--branch:#46577A;--warm:#E2C27A;--warm-soft:#33291A}
 @media (prefers-color-scheme: dark){:root[data-pal="shqiperia"]:not([data-theme="light"]){--bg:#120D0E;--surface:#1C1517;--surface-2:#251C1E;--line:#3A2C2F;--accent:#F28C99;--accent-ink:#200A0E;--accent-soft:#3B1D22;--branch:#6A4A4F}}
 :root[data-pal="shqiperia"][data-theme="dark"]{--bg:#120D0E;--surface:#1C1517;--surface-2:#251C1E;--line:#3A2C2F;--accent:#F28C99;--accent-ink:#200A0E;--accent-soft:#3B1D22;--branch:#6A4A4F}
+:root[data-pal="kirsche"][data-theme="dark"]{--bg:#140C0D;--surface:#1E1416;--surface-2:#271A1D;--line:#3D2A2E;--accent:#FF8394;--accent-ink:#2A070D;--accent-soft:#401B22;--branch:#6E4A50}
+@media (prefers-color-scheme: dark){:root[data-pal="kirsche"]:not([data-theme="light"]){--bg:#140C0D;--surface:#1E1416;--surface-2:#271A1D;--line:#3D2A2E;--accent:#FF8394;--accent-ink:#2A070D;--accent-soft:#401B22;--branch:#6E4A50}}
+:root[data-pal="tinte"][data-theme="dark"]{--bg:#0B0B0B;--surface:#151515;--surface-2:#1D1D1D;--line:#2E2E2E;--accent:#F0F0F0;--accent-ink:#0B0B0B;--accent-soft:#2A2A2A;--branch:#5A5A5A;--warm:#BDBDBD;--warm-soft:#262626}
+@media (prefers-color-scheme: dark){:root[data-pal="tinte"]:not([data-theme="light"]){--bg:#0B0B0B;--surface:#151515;--surface-2:#1D1D1D;--line:#2E2E2E;--accent:#F0F0F0;--accent-ink:#0B0B0B;--accent-soft:#2A2A2A;--branch:#5A5A5A;--warm:#BDBDBD;--warm-soft:#262626}}
 @media (prefers-color-scheme: dark){:root[data-pal="sand"]:not([data-theme="light"]){--bg:#12100C;--surface:#1C1915;--surface-2:#25211B;--line:#3A3328;--accent:#E2B97A;--accent-ink:#20160A;--accent-soft:#3A2E1C;--branch:#6E5E44}}
 :root[data-pal="sand"][data-theme="dark"]{--bg:#12100C;--surface:#1C1915;--surface-2:#25211B;--line:#3A3328;--accent:#E2B97A;--accent-ink:#20160A;--accent-soft:#3A2E1C;--branch:#6E5E44}
 @media (prefers-color-scheme: dark){:root[data-pal="rose"]:not([data-theme="light"]){--bg:#120D10;--surface:#1C1519;--surface-2:#251C21;--line:#3A2C33;--accent:#F0A3BE;--accent-ink:#22101A;--accent-soft:#3A1F2A;--branch:#6E4A5A}}
@@ -1171,7 +1177,7 @@ a.opt{color:var(--ink);text-decoration:none}
 .pal-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .pal-b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:10px 4px;border-radius:14px;border:1.5px solid var(--line);background:var(--surface);font:inherit;font-size:.82rem;font-weight:600;color:var(--ink);cursor:pointer}
 .pal-b[aria-pressed="true"]{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent-soft)}
-.pal-sw{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pa) 50%,var(--pb) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.1)}
+.pal-sw{width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--pa) 50%,var(--pb) 50%);box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
 .tl-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:10px 0 12px}
 .tbg-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:8px 0 4px}
 .tbg-b{display:flex;flex-direction:column;align-items:center;gap:6px;padding:0;border:0;background:none;color:var(--ink);font:inherit;font-weight:600;cursor:pointer;-webkit-tap-highlight-color:transparent}
@@ -1489,8 +1495,8 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .av .vbadge{z-index:2}
 
 /* ---- Flaggen bei der Sprachwahl ---- */
-.flag{display:inline-flex;height:1.05em;margin-right:.42em;vertical-align:-.17em;flex:none}
-.flag svg{height:100%;width:auto;display:block;border-radius:3px;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.flag{display:inline-flex;height:1.05em;margin-right:.42em;vertical-align:-.17em;flex:none;border-radius:3px;overflow:hidden;box-shadow:0 0 0 1px rgba(0,0,0,.14)}
+.flag svg{height:100%;width:auto;display:block}
 .fl-de svg{border-radius:3px}
 .flag-pair{display:inline-flex;gap:2px;margin-right:.4em}.flag-pair .flag{margin-right:0}
 .segctl button .flag,.lang-sw button .flag{margin-right:.38em}
@@ -2807,8 +2813,15 @@ button.bv-banner{padding:12px 14px}
 .lang-quick .flag svg{width:18px;height:auto;display:block;border-radius:2px}
 .lf-pick{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem;padding:0 12px;margin:4px 0 12px;text-align:left;cursor:pointer}
 .lf-pick .flag{height:1.25em;margin:0}
-.lf-pick .lf-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lf-pick .lf-nm{flex:1;min-width:0;overflow:hidden}
+.lf-lbl{display:flex;flex-direction:column;min-width:0;line-height:1.2;text-align:left}
+.lf-lbl b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lf-lbl small{font-size:.78em;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lang-grid .lang-opt .lf-lbl b{font-weight:500}
 .lf-pick svg.ic{width:18px;height:18px;color:var(--muted);flex:none}
+.lang-sw.lang-one{display:block}
+.lang-one .lf-pick{margin:0;min-height:46px}
+.lang-one .lf-pick .lf-nm{flex:1}
 .lf-pick:active{background:var(--accent-soft)}
 .lf-pick .lf-dash{width:1.6em;text-align:center;color:var(--muted)}
 .lf-grid .lang-opt[disabled]{opacity:.35}
@@ -7232,10 +7245,10 @@ function openWords() {
   };
   const startRec = async key => {
     if (recMime() === null || !navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { code: 'user', message: 'Aufnehmen geht auf diesem Gerät nicht.' };
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); }
     catch (e) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
     const mt = recMime();
-    rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
+    rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream);
     recKey = key; chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => act(async () => {
@@ -8036,7 +8049,7 @@ const APP_FEATS = [
     x: ['Bei jedem Elternteil «adoptiert» oder «Pflegekind», bei Paaren «geschieden» oder «getrennt» mit Jahr. Im Baum mit eigenen Linien, dazu Ex-Frau, Pflegevater, 2. Ehe und verwitwet.', 'Te çdo prind «i birësuar» ose «në kujdestari», te çiftet «të ndarë» me vit. Në trung me vija të veta, plus ish-gruja, babai kujdestar, martesa e dytë dhe e ve.', 'For each parent «adopted» or «foster child», for couples «divorced» or «separated» with the year. Own lines in the tree, plus ex-wife, foster father, second marriage and widowed.'] },
   { id: 'styles', d: '2026-11-29', ic: () => ICN_GEAR,
     t: ['Neue Stile für die App', 'Stile të reja për aplikacionin', 'New styles for the app'],
-    x: ['Papier und Serif, Dunkle Galerie, Kosovo modern oder Bento mit Kacheln für den Tag. Unter Sprache & Darstellung → Stil.', 'Letër dhe serif, Galeria e errët, Kosova moderne ose Bento me pllaka për ditën. Te Gjuha dhe pamja → Stili.', 'Paper and serif, Dark gallery, Kosovo modern or Bento with tiles for your day. Under Language & appearance → Style.'] },
+    x: ['Papier und Serif, Dunkle Galerie, Modern oder Bento mit Kacheln für den Tag. Unter Sprache & Darstellung → Stil.', 'Letër dhe serif, Galeria e errët, Moderne ose Bento me pllaka për ditën. Te Gjuha dhe pamja → Stili.', 'Paper and serif, Dark gallery, Kosovo modern or Bento with tiles for your day. Under Language & appearance → Style.'] },
   { id: 'nightstand', d: '2026-11-29', ok: () => nsPhone(), ic: () => ICN_NS,
     t: ['Nachttisch-Modus', 'Modaliteti i komodinës', 'Bedside mode'],
     x: ['Handy laden und quer hinlegen: grosse Uhr, wechselnde Familienfotos und was morgen ist. Nachts nur eine schwache rote Uhr.', 'Karikoje telefonin dhe shtrije: orë e madhe, foto të familjes që ndërrohen dhe çka ka nesër. Natën vetëm një orë e kuqe e zbehtë.', 'Charge your phone and lay it sideways: a large clock, changing family photos and what is on tomorrow. At night just a faint red clock.'] },
@@ -8747,12 +8760,12 @@ async function bvTranscode(file, onPct) {
   try {
     const v = document.createElement('video'); v.muted = true; v.playsInline = true; v.src = url;
     await new Promise((res, rej) => { v.onloadedmetadata = res; v.onerror = () => rej({ code: 'user', message: wkL('Das Video kann nicht gelesen werden.', 'Videoja s\'lexohet.', 'The video cannot be read.') }); });
-    const dur = Math.min(BV_MAX, v.duration || BV_MAX), w = v.videoWidth || 640, h = v.videoHeight || 480, k = Math.min(1, 640 / Math.max(w, h));
+    const dur = Math.min(BV_MAX, v.duration || BV_MAX), w = v.videoWidth || 640, h = v.videoHeight || 480, k = Math.min(1, recVideoMax() / Math.max(w, h));
     const cv = document.createElement('canvas'); cv.width = Math.round(w * k / 2) * 2; cv.height = Math.round(h * k / 2) * 2; const x = cv.getContext('2d');
     const ac = new (window.AudioContext || window.webkitAudioContext)(); const dest = ac.createMediaStreamDestination();
     let buf = null; try { buf = await ac.decodeAudioData(await file.arrayBuffer()); } catch (e) {}
     const ms = new MediaStream([...cv.captureStream(30).getVideoTracks(), ...dest.stream.getAudioTracks()]);
-    const rec = new MediaRecorder(ms, { mimeType: mime, videoBitsPerSecond: 1200000 }), chunks = [];
+    const rec = new MediaRecorder(ms, { mimeType: mime, videoBitsPerSecond: recVideoBps() }), chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     const stopped = new Promise(r => { rec.onstop = r; });
     await v.play(); rec.start(250);
@@ -8796,7 +8809,7 @@ function bvRecord(pid, onDone) {
   };
   const startCam = async () => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || !bvRecMime()) { state = 'nocam'; err = wkL('Auf diesem Gerät kann die App nicht filmen. Wähle ein Video aus der Galerie.', 'Në këtë pajisje aplikacioni s\'mund të filmojë. Zgjidh një video nga galeria.', 'The app cannot film on this device. Choose a video from the gallery.'); return draw(); }
-    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'user', width: { ideal: 640 }, height: { ideal: 480 } }, audio: { echoCancellation: true, noiseSuppression: true } }); }
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: Object.assign({ facingMode: 'user' }, recVideoIn()), audio: { echoCancellation: true, noiseSuppression: true } }); }
     catch (e) { state = 'nocam'; err = wkL('Kamera oder Mikrofon sind nicht erlaubt. Du kannst ein Video aus der Galerie wählen.', 'Kamera ose mikrofoni s\'janë të lejuar. Mund të zgjedhësh një video nga galeria.', 'Camera or microphone not allowed. You can choose a video from the gallery.'); return draw(); }
     if (!layers.includes(L)) return stopCam();
     draw();
@@ -8809,7 +8822,7 @@ function bvRecord(pid, onDone) {
     state = 'count'; draw();
     for (const k of [3, 2, 1]) { const c = L.el.querySelector('.bv-count'); if (c) c.textContent = k; await new Promise(r => setTimeout(r, 800)); if (!layers.includes(L) || state !== 'count') return; }
     const mime = bvRecMime(); chunks = [];
-    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: 1200000 });
+    rec = new MediaRecorder(stream, { mimeType: mime, videoBitsPerSecond: recVideoBps() });
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => { cancelAnimationFrame(raf); clearTimeout(tick); if (layers.includes(L) && chunks.length) finish(new Blob(chunks, { type: mime.split(';')[0] })); };
     state = 'rec'; draw(); rec.start(250); t0 = performance.now();
@@ -14743,10 +14756,11 @@ function openHoerbuch(pid) {
   pushLayer(L); draw();
 }
 
-/* ---------- App-Symbol wählen: Baum, Kosovo, Herz, Tradita ---------- */
-const APP_ICONS = [['baum', 'Baum'], ['kosovo', 'Kosovo'], ['herz', 'Herz'], ['tradita', 'Tradita']];
+/* ---------- App-Symbol wählen: Baum, Welt, Familie, Herz, Tradita (Kosovo seit 06.12.2026 ersetzt durch Welt) ---------- */
+const APP_ICONS = [['baum', 'Baum'], ['welt', 'Welt'], ['familie', 'Familie'], ['herz', 'Herz'], ['tradita', 'Tradita']];
 const APP_ICON_SVG = {"baum": "<rect width=\"108\" height=\"108\" fill=\"#2B5A4C\"/><path d=\"M54,44V54M36,54H72M36,54V62M54,54V62M72,54V62\" fill=\"none\" stroke=\"#FFFFFF\" stroke-width=\"4\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M45.00,36.00a9,9 0 1,0 18,0a9,9 0 1,0 -18,0zM28.00,70.00a8,8 0 1,0 16,0a8,8 0 1,0 -16,0zM46.00,70.00a8,8 0 1,0 16,0a8,8 0 1,0 -16,0zM64.00,70.00a8,8 0 1,0 16,0a8,8 0 1,0 -16,0z\" fill=\"#FFFFFF\"/>", "kosovo": "<rect width=\"108\" height=\"108\" fill=\"#244AA5\"/><path d=\"M51.45,41.40L57.00,45.90L61.65,50.25L66.15,52.05L69.90,55.20L73.65,61.35L72.75,67.50L68.40,73.05L62.25,76.65L55.95,74.25L51.00,78.90L46.95,84.75L45.00,79.80L43.50,74.25L39.00,70.20L34.50,63.45L35.10,58.20L40.80,54.30L44.55,49.65L48.30,44.70z\" fill=\"#D0A650\"/><path d=\"M29.28,32.11L30.15,34.61L32.79,34.66L30.68,36.26L31.45,38.80L29.28,37.29L27.10,38.80L27.87,36.26L25.76,34.66L28.41,34.61zM38.93,29.04L39.80,31.55L42.45,31.60L40.34,33.20L41.10,35.74L38.93,34.22L36.75,35.74L37.52,33.20L35.41,31.60L38.06,31.55zM48.94,27.49L49.81,30.00L52.46,30.05L50.34,31.65L51.11,34.19L48.94,32.67L46.76,34.19L47.53,31.65L45.42,30.05L48.07,30.00zM59.06,27.49L59.93,30.00L62.58,30.05L60.47,31.65L61.24,34.19L59.06,32.67L56.89,34.19L57.66,31.65L55.54,30.05L58.19,30.00zM69.07,29.04L69.94,31.55L72.59,31.60L70.48,33.20L71.25,35.74L69.07,34.22L66.90,35.74L67.66,33.20L65.55,31.60L68.20,31.55zM78.72,32.11L79.59,34.61L82.24,34.66L80.13,36.26L80.90,38.80L78.72,37.29L76.55,38.80L77.32,36.26L75.21,34.66L77.85,34.61z\" fill=\"#FFFFFF\"/>", "herz": "<rect width=\"108\" height=\"108\" fill=\"#D4566F\"/><path d=\"M54,82C46,76 28,64 28,48A12.5,12.5 0 0,1 54,42.5A12.5,12.5 0 0,1 80,48C80,64 62,76 54,82z\" fill=\"#FFFFFF\"/><path d=\"M54,57V62M46,62H62M46,62V65M62,62V65\" fill=\"none\" stroke=\"#C2455F\" stroke-width=\"3\" stroke-linecap=\"round\" stroke-linejoin=\"round\"/><path d=\"M49.40,52.00a4.6,4.6 0 1,0 9.2,0a4.6,4.6 0 1,0 -9.2,0zM42.20,68.00a3.8,3.8 0 1,0 7.6,0a3.8,3.8 0 1,0 -7.6,0zM58.20,68.00a3.8,3.8 0 1,0 7.6,0a3.8,3.8 0 1,0 -7.6,0z\" fill=\"#C2455F\"/>", "tradita": "<rect width=\"108\" height=\"108\" fill=\"#8E2424\"/><path d=\"M54,26L82,54L54,82L26,54z\" fill=\"#C8962E\"/><path d=\"M54,32L76,54L54,76L32,54z\" fill=\"#F6EEE2\"/><path d=\"M54,40L68,54L54,68L40,54z\" fill=\"#8E2424\"/><path d=\"M54,47.5L60.5,54L54,60.5L47.5,54z\" fill=\"#2B2140\"/>"};
-function appIcon() { const v = LS.get('appIcon'); return APP_ICONS.some(x => x[0] === v) ? v : 'baum'; }
+Object.assign(APP_ICON_SVG, { welt: "<rect width=\"108\" height=\"108\" fill=\"#1D5D9B\"/><g fill=\"none\" stroke=\"#FFFFFF\" stroke-linecap=\"round\"><circle cx=\"54\" cy=\"54\" r=\"22\" stroke-width=\"4\"/><ellipse cx=\"54\" cy=\"54\" rx=\"9.5\" ry=\"22\" stroke-width=\"3\"/><path d=\"M32,54H76\" stroke-width=\"3\"/><path d=\"M36,43H72M36,65H72\" stroke-width=\"2.5\"/></g><path d=\"M66,76.5C62.2,73.6 57,69.6 57,65.4A4.4,4.4 0 0,1 66,63.6A4.4,4.4 0 0,1 75,65.4C75,69.6 69.8,73.6 66,76.5z\" fill=\"#F2C230\" stroke=\"#1D5D9B\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/>", familie: "<rect width=\"108\" height=\"108\" fill=\"#D9683A\"/><g fill=\"#FFFFFF\"><circle cx=\"40\" cy=\"39\" r=\"7.5\"/><path d=\"M27,72C27,59.5 32.5,51 40,51C47.5,51 53,59.5 53,72z\"/><circle cx=\"68\" cy=\"39\" r=\"7.5\"/><path d=\"M55,72C55,59.5 60.5,51 68,51C75.5,51 81,59.5 81,72z\"/></g><g fill=\"#FFFFFF\" stroke=\"#D9683A\" stroke-width=\"3\" stroke-linejoin=\"round\"><circle cx=\"54\" cy=\"53\" r=\"6.5\"/><path d=\"M43.5,79C43.5,70 48,63.5 54,63.5C60,63.5 64.5,70 64.5,79z\"/></g>" });
+function appIcon() { let v = LS.get('appIcon'); if (v === 'kosovo') v = 'welt'; return APP_ICONS.some(x => x[0] === v) ? v : 'baum'; }
 function appIconSvg(k) { return `<svg viewBox="0 0 108 108" aria-hidden="true">${APP_ICON_SVG[k] || APP_ICON_SVG.baum}</svg>`; }
 function isIOSDev() { return /iP(hone|ad|od)/.test(navigator.userAgent) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1); }
 /* Symbol im Browser-Tab, für «Zum Home-Bildschirm» und für die installierte Web-App */
@@ -14895,10 +14909,10 @@ async function openInterview(subjectId) {
     if (a === 'rec-drop') { recBlob = null; return draw(); }
     if (a === 'rec-stop') { stopRec(); return; }
     if (a === 'rec-start') return act(async () => {
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); }
       catch (err) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
       try { stopSpeak(); } catch (err) {}
-      const mt = recMime(); rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream); chunks = [];
+      const mt = recMime(); rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream); chunks = [];
       const vals = ['#iv-first', '#iv-last', '#iv-year', '#iv-or'].map(k => L.el.querySelector(k).value), dec = L.el.querySelector('#iv-dec').checked;
       rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
       rec.onstop = () => {
@@ -15041,10 +15055,10 @@ function openKidBook(cid) {
   };
   const startRec = async pid => {
     if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || recMime() === null) throw { code: 'user', message: 'Aufnehmen geht auf diesem Gerät nicht.' };
-    try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+    try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); }
     catch (e) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
     const mt = recMime();
-    rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
+    rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream);
     recKey = kbKey(cid, pid); chunks = [];
     rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
     rec.onstop = () => act(async () => {
@@ -15314,7 +15328,7 @@ function txIn(l, de, sq) { return l === 'sq' ? (sq != null ? sq : de) : l === 'd
 /* Chips zum Wählen: einzeln oder kombiniert, mindestens eine */
 function langChipsHtml(sel, attr = 'data-wl') {
   const L = attr === 'data-wl' ? WLx() : CLx();
-  return `<div class="segctl seg${L.length} wl-chips" role="group" translate="no">${L.map(l => `<button type="button" ${attr}="${l}" aria-pressed="${sel.includes(l)}">${flagHtml(l)}${WL_NAME[l] || (isDia(l) ? DIA_SHORT[l] : langName(l))}</button>`).join('')}</div>`;
+  return `<div class="segctl seg${L.length} wl-chips" role="group" translate="no">${L.map(l => `<button type="button" ${attr}="${l}" aria-pressed="${sel.includes(l)}">${flagHtml(l)}${WL_NAME[l] || (isDia(l) ? DIA_SHORT[l] : langIntl(l))}</button>`).join('')}</div>`;
 }
 function langToggle(sel, l) {
   const has = sel.includes(l);
@@ -15420,10 +15434,33 @@ async function tPackLoad(l, strict) {
 function wDiaLoad() { const t = tLang(); if (t) tPackLoad(t, false).then(ok => { if (ok) scheduleRender(); }); }
 /* Beispiel: «Grossvater» in beiden Sprachen */
 function lfExample(l) { return l === 'de' ? 'Grossvater' : l === 'sq' ? 'Gjyshi' : l === 'en' ? 'Grandfather' : (TR_TAB[l] && trText('Grossvater', l)) || ''; }
-function lfName(c) { const x = allUiLangs().find(y => y[0] === c); return x ? x[1] : c; }
+/* Sprachnamen verständlich: in der Sprache der App (Deutsch, Kosovarisch, sonst Englisch), der eigene Name klein dazu */
+const LANG_INTL = {
+  de: ['Deutsch', 'Gjermanisht', 'German'], sq: ['Kosovarisch', 'Kosovarisht', 'Kosovar Albanian'], en: ['Englisch', 'Anglisht', 'English'],
+  gsw: ['Schweizerdeutsch (Zürich)', 'Gjermanisht zvicerane (Cyrih)', 'Swiss German (Zurich)'], 'gsw-bs': ['Baseldeutsch', 'Gjermanisht e Bazelit', 'Basel German'], 'gsw-be': ['Berndeutsch', 'Gjermanisht e Bernës', 'Bernese German'],
+  fr: ['Französisch', 'Frëngjisht', 'French'], it: ['Italienisch', 'Italisht', 'Italian'], es: ['Spanisch', 'Spanjisht', 'Spanish'], pt: ['Portugiesisch', 'Portugalisht', 'Portuguese'],
+  nl: ['Niederländisch', 'Holandisht', 'Dutch'], da: ['Dänisch', 'Danisht', 'Danish'], sv: ['Schwedisch', 'Suedisht', 'Swedish'], nb: ['Norwegisch', 'Norvegjisht', 'Norwegian'],
+  fi: ['Finnisch', 'Finlandisht', 'Finnish'], et: ['Estnisch', 'Estonisht', 'Estonian'], lv: ['Lettisch', 'Letonisht', 'Latvian'], lt: ['Litauisch', 'Lituanisht', 'Lithuanian'],
+  pl: ['Polnisch', 'Polonisht', 'Polish'], cs: ['Tschechisch', 'Çekisht', 'Czech'], sk: ['Slowakisch', 'Sllovakisht', 'Slovak'], sl: ['Slowenisch', 'Sllovenisht', 'Slovenian'],
+  hr: ['Kroatisch', 'Kroatisht', 'Croatian'], hu: ['Ungarisch', 'Hungarisht', 'Hungarian'], ro: ['Rumänisch', 'Rumanisht', 'Romanian'], bg: ['Bulgarisch', 'Bullgarisht', 'Bulgarian'],
+  el: ['Griechisch', 'Greqisht', 'Greek'], mt: ['Maltesisch', 'Maltisht', 'Maltese'], ga: ['Irisch', 'Irlandisht', 'Irish'], ru: ['Russisch', 'Rusisht', 'Russian'],
+  uk: ['Ukrainisch', 'Ukrainisht', 'Ukrainian'], ar: ['Arabisch', 'Arabisht', 'Arabic'], zh: ['Chinesisch', 'Kinezisht', 'Chinese'], ja: ['Japanisch', 'Japonisht', 'Japanese'],
+};
+function langIntl(c, ui) {
+  const n = LANG_INTL[c]; if (!n) return lfNative(c);
+  const u = ui || uiLang();
+  return u === 'sq' ? n[1] : (u === 'de' || /^gsw/.test(u)) ? n[0] : n[2];
+}
+function lfNative(c) { const x = allUiLangs().find(y => y[0] === c); return x ? x[1] : c; }
+function lfName(c) { return langIntl(c); }
+/* Name, darunter klein der eigene Name, wenn er anders ist (z. B. «Chinesisch» · 中文) */
+function lfLabelHtml(c) {
+  const n = langIntl(c), nat = lfNative(c);
+  return `<span class="lf-lbl"><b>${esc(n)}</b>${nat && nat !== n ? `<small lang="${esc(c)}"${c === 'ar' ? ' dir="rtl"' : ''}>${esc(nat)}</small>` : ''}</span>`;
+}
 /* Sprache wählen: eigene Liste mit Flaggen (statt Auswahlfeld, das sich in manchen Handys nicht öffnete) */
 async function lfPickLang(which, cur, other) {
-  const opt = ([c, n]) => `<button type="button" class="opt lang-opt${c === cur ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}${c === other ? ' disabled' : ''}>${flagHtml(c)}<span>${esc(n)}</span></button>`;
+  const opt = ([c]) => `<button type="button" class="opt lang-opt${c === cur ? ' on' : ''}" data-v="${c}"${c === other ? ' disabled' : ''}>${flagHtml(c)}${lfLabelHtml(c)}</button>`;
   const base = [['de', 'Deutsch'], ['sq', 'Kosovarisht'], ['en', 'English']];
   const v = await dialog(`<div class="dlg-title">${esc(which === 'a' ? wkL('1. Sprache: alles in dieser Sprache', 'Gjuha 1: gjithçka në këtë gjuhë', '1st language: everything in it') : wkL('2. Sprache: als Übersetzung daneben', 'Gjuha 2: si përkthim pranë', '2nd language: as translation alongside'))}</div>
     ${which === 'b' ? `<button type="button" class="opt lang-opt lf-none${!cur ? ' on' : ''}" data-v="__none"><span>${esc(wkL('Keine 2. Sprache', 'Pa gjuhë të dytë', 'No 2nd language'))}</span></button>` : ''}
@@ -15435,7 +15472,7 @@ async function lfPickLang(which, cur, other) {
   return v && lqValid(v) ? v : null;
 }
 function lfPickBtn(which, c) {
-  return `<button type="button" class="lf-pick" data-lfp="${which}" data-code="${esc(c || '')}" aria-haspopup="dialog">${c ? flagHtml(c) : '<span class="lf-dash">–</span>'}<span class="lf-nm" translate="no">${esc(c ? lfName(c) : wkL('Keine', 'Asnjë', 'None'))}</span>${I.chevR}</button>`;
+  return `<button type="button" class="lf-pick" data-lfp="${which}" data-code="${esc(c || '')}" aria-haspopup="dialog">${c ? flagHtml(c) : '<span class="lf-dash">–</span>'}<span class="lf-nm" translate="no">${c ? lfLabelHtml(c) : esc(wkL('Keine', 'Asnjë', 'None'))}</span>${I.chevR}</button>`;
 }
 /* Einstellungen unter Sprache & Darstellung */
 function lfavSetMount(el, onChange) {
@@ -16235,9 +16272,13 @@ function camMenuRows() {
 
 /* ---------- Darstellung: Farbthemen, hell/dunkel, Baum-Stile, Generationen-Bänder, Lebensbaum ---------- */
 const PALETTES = [
-  ['gruen', 'Grün', '#2B5A4C', '#DBE9E2'], ['kosovo', 'Kosovo', '#244AA5', '#D0A650'], ['shqiperia', 'Shqipëria', '#B3122B', '#1A1A1A'],
+  ['gruen', 'Grün', '#2B5A4C', '#DBE9E2'], ['kosovo', 'Meer & Sonne', '#244AA5', '#F2C230'], ['shqiperia', 'Glut', '#1A1A1A', '#C8102E'],
+  ['kirsche', 'Kirsche', '#C8102E', '#FFFFFF'], ['tinte', 'Tinte', '#1A1A1A', '#FFFFFF'],
   ['sand', 'Sand', '#9A6A2F', '#F0E3CC'], ['rose', 'Rosé', '#A83E64', '#F6DCE6'], ['nacht', 'Nacht', '#34449A', '#0F1328'], ['tradita', 'Tradita', '#8E2424', '#C8962E'],
 ];
+/* Namen der Farben (blau/gelb, schwarz/rot, rot/weiss, schwarz/weiss) und App-Symbole in Kosovarisch und Englisch */
+Object.assign(SQ_EXACT, { 'Meer & Sonne': 'Deti & dielli', 'Glut': 'Prushi', 'Kirsche': 'Qershia', 'Tinte': 'Bojë', 'Welt': 'Bota', 'Familie': 'Familja', 'Modern': 'Moderne' });
+Object.assign(EN_EXACT, { 'Meer & Sonne': 'Sea & sun', 'Glut': 'Ember', 'Kirsche': 'Cherry', 'Tinte': 'Ink', 'Welt': 'World', 'Familie': 'Family', 'Modern': 'Modern' });
 function palette() { const v = LS.get('pal'); return PALETTES.some(p => p[0] === v) ? v : 'gruen'; }
 function lookMode() { const v = LS.get('look'); return v === 'light' || v === 'dark' ? v : 'auto'; }
 function applyLook() {
@@ -16254,7 +16295,7 @@ function bindLookSettings(box) {
   const paint = () => {
     const pal = palette(), m = lookMode();
     box.innerHTML = `${stylePickerHtml()}<div class="field${appStyle() !== 'std' ? ' st-off' : ''}" style="margin-top:4px"><span class="lbl">Farbe</span>
-        <div class="pal-grid" role="group">${PALETTES.map(([k, n, a, b]) => `<button type="button" class="pal-b" data-pal="${k}" aria-pressed="${pal === k}"><span class="pal-sw${k === 'tradita' ? ' trad' : ''}" style="--pa:${a};--pb:${b}"></span><span translate="${k === 'shqiperia' || k === 'tradita' ? 'no' : 'yes'}">${esc(n)}</span></button>`).join('')}</div></div>
+        <div class="pal-grid" role="group">${PALETTES.map(([k, n, a, b]) => `<button type="button" class="pal-b" data-pal="${k}" aria-pressed="${pal === k}"><span class="pal-sw${k === 'tradita' ? ' trad' : ''}" style="--pa:${a};--pb:${b}"></span><span translate="${k === 'tradita' ? 'no' : 'yes'}">${esc(n)}</span></button>`).join('')}</div></div>
       <div class="field" style="margin-top:4px"><span class="lbl">Hell oder dunkel</span>
         <div class="segctl seg3" role="group" data-lookmode>${[['auto', 'Wie das Handy'], ['light', 'Hell'], ['dark', 'Dunkel']].map(([v, t]) => `<button type="button" data-look="${v}" aria-pressed="${m === v}">${t}</button>`).join('')}</div></div>`;
   };
@@ -17987,8 +18028,8 @@ async function openMorgengruss(toId) {
     if (a === 'photo') return act(async () => { const ph = await pickPhoto('Foto für den Gruss'); if (ph) photo = ph.id; else if (ph === null) photo = ''; draw(); });
     if (a === 'rec' || a === 'redo') return act(async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia || recMime() === null) throw { code: 'user', message: 'Aufnehmen geht auf diesem Gerät nicht.' };
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); } catch (err) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
-      const mt = recMime(); rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream); chunks = []; blob = null;
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); } catch (err) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
+      const mt = recMime(); rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream); chunks = []; blob = null;
       rec.ondataavailable = ev => { if (ev.data && ev.data.size) chunks.push(ev.data); };
       rec.onstop = () => { dur = (Date.now() - t0) / 1000; blob = new Blob(chunks, { type: (rec.mimeType || mt || 'audio/mp4').split(';')[0] }); clearInterval(tick); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; rec = null; draw(); };
       t0 = Date.now(); rec.start(500);
@@ -20396,10 +20437,10 @@ function openPhNote(ph0) {
     };
     const startRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { code: 'user', message: wkL('Aufnehmen geht auf diesem Gerät nicht.', 'Regjistrimi nuk punon në këtë pajisje.', 'Recording isn\'t available on this device.') };
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); }
       catch (e) { throw { code: 'user', message: wkL('Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen erlauben.', 'Mikrofoni nuk lejohet. Lejoje te cilësimet.', 'The microphone isn\'t allowed. Please allow it in the settings.') }; }
       const mt = recMime();
-      rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
+      rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream);
       chunks = []; blob = null;
       rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = () => { dur = (Date.now() - t0) / 1000; blob = new Blob(chunks, { type: (rec.mimeType || mt || 'audio/mp4').split(';')[0] }); clearInterval(tick); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; paintRec(); };
@@ -20732,7 +20773,7 @@ function postForm({ id = null } = {}) {
       if (v.file) {
         showBusy('Foto wird verschlüsselt …');
         try {
-          const img = await loadImg(v.file); const full = await scaleTo(img, 1600, 0.85), thumb = await scaleTo(img, 480, 0.8);
+          const img = await loadImg(v.file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
           const F = await encryptAndUpload(full.blob), Tm = await encryptAndUpload(thumb.blob);
           setImg(Tm.id, thumb.blob); idb.put(Tm.id, Tm.data); setImg(F.id, full.blob);
           if (prev && prev.photo) dropPhotoFiles(prev.photo);
@@ -21818,6 +21859,28 @@ function confetti() {
     if (t < 3200) requestAnimationFrame(step); else { cv.remove(); cfBusy = false; }
   };
   requestAnimationFrame(step);
+}
+
+/* ---------- Hochauflösende Aufnahmen (wählbar pro Gerät: Standard · Hoch) ----------
+ * Standard: Fotos bis 1600 Pixel, Video-Grüsse 640 Pixel (1,2 Mbit/s), Sprache 48 kbit/s.
+ * Hoch:     Fotos bis 4096 Pixel (Qualität 92), Video-Grüsse Full HD 1080p (5 Mbit/s), Sprache 128 kbit/s.
+ * Verschlüsselt wird wie immer; hoch braucht etwa 3- bis 5-mal mehr Platz im Google-Speicher.
+ */
+function recHi() { return LS.get('recQ') === 'hi'; }
+function recPhotoMax(std) { return recHi() ? 4096 : std; }
+function recPhotoQ(std) { return recHi() ? 0.92 : std; }
+function recAudioBps() { return recHi() ? 128000 : 48000; }
+function recAudioIn() { return recHi() ? { echoCancellation: true, noiseSuppression: true, autoGainControl: true, channelCount: 1, sampleRate: 48000 } : { echoCancellation: true, noiseSuppression: true }; }
+function recVideoMax() { return recHi() ? 1920 : 640; }
+function recVideoIn() { return recHi() ? { width: { ideal: 1920 }, height: { ideal: 1080 } } : { width: { ideal: 640 }, height: { ideal: 480 } }; }
+function recVideoBps() { return recHi() ? 5000000 : 1200000; }
+function recSetHtml() {
+  const q = recHi() ? 'hi' : 'std';
+  return `<div class="field" style="margin-top:16px"><span class="lbl">${wkL('Aufnahmequalität', 'Cilësia e regjistrimeve', 'Recording quality')}</span>
+    <div class="segctl seg2" role="group">${[['std', wkL('Standard', 'Standard', 'Standard')], ['hi', wkL('Hoch', 'E lartë', 'High')]].map(([k, n]) => `<button type="button" data-recq="${k}" aria-pressed="${q === k}">${esc(n)}</button>`).join('')}</div>
+    <p class="gl-note">${esc(q === 'hi'
+      ? wkL('Hoch: neue Fotos bis 4096 Pixel, Video-Grüsse in Full HD (1080p), Sprachaufnahmen in Musikqualität (128 kbit/s). Braucht etwa 3- bis 5-mal mehr Platz im Google-Speicher. Gilt für dieses Gerät und für neue Aufnahmen.', 'E lartë: fotot e reja deri në 4096 piksel, urimet me video në Full HD (1080p), regjistrimet e zërit në cilësi muzike (128 kbit/s). Zë 3 deri 5 herë më shumë vend në Google. Vlen për këtë pajisje dhe për regjistrimet e reja.', 'High: new photos up to 4096 pixels, video greetings in Full HD (1080p), voice recordings in music quality (128 kbit/s). Uses about 3 to 5 times more Google storage. Applies to this device and to new recordings.')
+      : wkL('Standard: Fotos bis 1600 Pixel, Video-Grüsse 640 Pixel, Sprache in Telefonqualität. Spart Platz und Daten. «Hoch» für Fotos zum Drucken oder Vergrössern.', 'Standard: fotot deri në 1600 piksel, urimet me video 640 piksel, zëri në cilësi telefoni. Kursen vend dhe të dhëna. «E lartë» për foto për shtypje ose zmadhim.', 'Standard: photos up to 1600 pixels, video greetings 640 pixels, voice in phone quality. Saves space and data. “High” for photos to print or enlarge.'))}</p></div>`;
 }
 
 /* ---------- Unsere Reise: die Wanderung der Familie über die Generationen ----------
@@ -23505,7 +23568,7 @@ function uiSetMount(el) {
   const pk = LS.get('treePeek') !== 'off';
   el.innerHTML = `<h3 class="section-h">${wkL('Bedienung', 'Përdorimi', 'Handling')}</h3>${sidesSetHtml()}
     <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Vorschau im Baum', 'Parapamja në trung', 'Preview in the tree')}</span><div class="segctl" role="group"><button type="button" data-peekset="on" aria-pressed="${pk}">${wkL('An', 'Ndezur', 'On')}</button><button type="button" data-peekset="off" aria-pressed="${!pk}">${wkL('Aus', 'Fikur', 'Off')}</button></div><p class="gl-note">${wkL('An: Eine Person im Baum antippen zeigt zuerst ein halbes Blatt mit Anrufen, WhatsApp und «Profil». Aus: Das ganze Profil öffnet sich sofort.', 'Ndezur: prekja e një personi në trung shfaq fillimisht një gjysmë faqe me Telefono, WhatsApp dhe «Profili». Fikur: hapet menjëherë profili i plotë.', 'On: tapping a person in the tree first shows a half sheet with Call, WhatsApp and «Profile». Off: the full profile opens right away.')}</p></div>${sndSetHtml()}`;
-  el.addEventListener('click', e => { const b = e.target.closest('[data-peekset]'); if (!b) return; LS.set('treePeek', b.dataset.peekset); el.querySelectorAll('[data-peekset]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
+  if (!el._uiOn) el._uiOn = 1, el.addEventListener('click', e => { const b = e.target.closest('[data-peekset]'); if (!b) return; LS.set('treePeek', b.dataset.peekset); el.querySelectorAll('[data-peekset]').forEach(x => x.setAttribute('aria-pressed', String(x === b))); });
   if (!el._sndBound) { el._sndBound = 1; sndSetBind(el); }
 }
 
@@ -23596,10 +23659,8 @@ function langLbl(v, t, ui) { const d = !ui && isEn() ? 'en' : 'de'; return v ===
  * Arabisch: Saudi-Arabien (vereinfacht), Chinesisch: China, Japanisch: Japan.
  */
 (() => {
-  const svg = body => {
-    const id = 'fc' + Math.random().toString(36).slice(2, 8);
-    return `<svg viewBox="0 0 60 40" aria-hidden="true"><defs><clipPath id="${id}"><rect width="60" height="40" rx="4"/></clipPath></defs><g clip-path="url(#${id})">${body}</g></svg>`;
-  };
+  /* Ohne clipPath und IDs: die Rundung macht das CSS (.flag), so stört es nicht, wenn eine Flagge mehrmals auf der Seite ist */
+  const svg = body => `<svg viewBox="0 0 60 40" aria-hidden="true">${body}</svg>`;
   const v3 = (a, b, c) => svg(`<rect width="20" height="40" fill="${a}"/><rect x="20" width="20" height="40" fill="${b}"/><rect x="40" width="20" height="40" fill="${c}"/>`);
   const h3 = (a, b, c) => svg(`<rect width="60" height="14" fill="${a}"/><rect y="13.3" width="60" height="13.4" fill="${b}"/><rect y="26.6" width="60" height="13.4" fill="${c}"/>`);
   const nord = (bg, cross, inner) => svg(`<rect width="60" height="40" fill="${bg}"/><path d="M0 20h60M21 0v40" stroke="${cross}" stroke-width="${inner ? 10 : 8}"/>${inner ? `<path d="M0 20h60M21 0v40" stroke="${inner}" stroke-width="5"/>` : ''}`);
@@ -23777,6 +23838,7 @@ function dataSaver() {
 function fmtMB(b) { return b >= 1e9 ? (b / 1e9).toFixed(1).replace('.', ',') + ' GB' : Math.max(1, Math.round(b / 1e6)) + ' MB'; }
 function perfSetMount(el) {
   if (!el) return;
+  if (el._perfDraw) return el._perfDraw();
   const seg = (attr, cur, opts) => `<div class="segctl seg3" role="group">${opts.map(([k, n]) => `<button type="button" data-${attr}="${k}" aria-pressed="${cur === k}">${esc(n)}</button>`).join('')}</div>`;
   const draw = () => {
     const pn = LS.get('photoNet') || 'auto', lt = LS.get('lite') || 'auto';
@@ -23786,13 +23848,15 @@ function perfSetMount(el) {
         <p class="gl-note">${wkL('Automatisch: im Mobilnetz und im Sparmodus zeigt ein Foto zuerst die kleine Fassung, «Volle Grösse laden» holt das ganze Bild. Im WLAN immer gross.', 'Automatikisht: në rrjetin mobil dhe në modin e kursimit fotoja shfaqet fillimisht e vogël; «Ngarko madhësinë e plotë» e merr të plotë. Në WLAN gjithmonë e madhe.', 'Automatic: on mobile data and in saver mode a photo first shows the small version; «Load full size» fetches the whole picture. On Wi-Fi always full size.')} ${net}</p></div>
       <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Sparmodus für ältere Handys', 'Modi i kursimit për telefona të vjetër', 'Saver mode for older phones')}</span>${seg('lite', lt, [['auto', wkL('Automatisch', 'Automatikisht', 'Automatic')], ['on', wkL('An', 'Ndezur', 'On')], ['off', wkL('Aus', 'Fikur', 'Off')]])}
         <p class="gl-note">${liteAuto() ? wkL('Dieses Handy ist eher langsam: «Automatisch» heisst hier An.', 'Ky telefon është më i ngadalshëm: «Automatikisht» këtu do të thotë Ndezur.', 'This phone is rather slow: «Automatic» means On here.') : wkL('Dieses Handy ist schnell genug: «Automatisch» heisst hier Aus.', 'Ky telefon është mjaft i shpejtë: «Automatikisht» këtu do të thotë Fikur.', 'This phone is fast enough: «Automatic» means Off here.')} ${wkL('Der Sparmodus schaltet Animationen ab, zeigt Fotos zuerst klein und zeichnet die Bäume ruhiger.', 'Modi i kursimit i fik animacionet, i shfaq fotot fillimisht të vogla dhe i vizaton trungjet më qetë.', 'Saver mode turns off animations, shows photos small first and draws the trees more calmly.')}</p></div>
+      ${recSetHtml()}
       <div class="field" style="margin-top:16px"><span class="lbl">${wkL('Speicher auf diesem Gerät', 'Hapësira në këtë pajisje', 'Storage on this device')}</span>
         <div class="store-row"><span data-store>…</span><button type="button" class="mini-btn" data-freestore>${wkL('Platz freigeben', 'Liro hapësirë', 'Free up space')}</button></div>
         <p class="gl-note">${wkL('«Platz freigeben» löscht die gespeicherten Bilder auf diesem Gerät; sie werden bei Bedarf neu geladen. Die Angaben bleiben.', '«Liro hapësirë» i fshin fotot e ruajtura në këtë pajisje; ato ngarkohen sërish kur duhen. Të dhënat mbesin.', '«Free up space» deletes the stored pictures on this device; they are loaded again when needed. The details stay.')}</p></div>${loadSetHtml()}${zipSetHtml()}`;
     try { navigator.storage.estimate().then(r => { const s = el.querySelector('[data-store]'); if (s) s.textContent = wkL(`Der Stammbaum braucht hier etwa ${fmtMB(r.usage || 0)}.`, `Trungu zë këtu rreth ${fmtMB(r.usage || 0)}.`, `The family tree uses about ${fmtMB(r.usage || 0)} here.`); }).catch(() => {}); } catch (e) { const s = el.querySelector('[data-store]'); if (s) s.textContent = ''; }
   };
   el.addEventListener('click', e => {
-    const b = e.target.closest('[data-pnet],[data-lite],[data-freestore],[data-zipforce]'); if (!b) return;
+    const b = e.target.closest('[data-pnet],[data-lite],[data-freestore],[data-zipforce],[data-recq]'); if (!b) return;
+    if (b.dataset.recq) { LS.set('recQ', b.dataset.recq); draw(); toast(wkL('Gespeichert', 'U ruajt', 'Saved')); return; }
     if (b.dataset.zipforce !== undefined) return act(async () => { if (await zipForce()) draw(); });
     if (b.dataset.pnet) { LS.set('photoNet', b.dataset.pnet); draw(); return; }
     if (b.dataset.lite) { LS.set('lite', b.dataset.lite); applyLite(); draw(); toast(wkL('Gespeichert', 'U ruajt', 'Saved')); return; }
@@ -23802,7 +23866,7 @@ function perfSetMount(el) {
       await idb.clearBlobs(); draw(); toast(wkL('Platz freigegeben', 'Hapësira u lirua', 'Space freed'));
     });
   });
-  draw();
+  el._perfDraw = draw; draw();
 }
 
 /* 26 · Ortszeit am Wohnort */
@@ -24398,7 +24462,7 @@ const APP_STYLES = [
   ['std', ['Standard', 'Standard', 'Standard'], ['Wie bisher, mit der gewählten Farbe', 'Si më parë, me ngjyrën e zgjedhur', 'As before, with the chosen colour'], '#2B5A4C', '#ECF0ED', '"Young Serif",Georgia,serif'],
   ['papier', ['Papier und Serif', 'Letër dhe serif', 'Paper and serif'], ['Warm, wie ein Familienbuch', 'I ngrohtë, si një libër familjeje', 'Warm, like a family book'], '#8B5E34', '#F5F0E6', '"Fraunces",Georgia,serif'],
   ['galerie', ['Dunkle Galerie', 'Galeria e errët', 'Dark gallery'], ['Fotos zuerst, edel dunkel', 'Fotot së pari, e errët dhe elegante', 'Photos first, elegant dark'], '#E8C27A', '#0F0F10', '"Instrument Serif",Georgia,serif'],
-  ['kosovo', ['Kosovo modern', 'Kosova moderne', 'Kosovo modern'], ['Nachtblau und Gold', 'Blu nate dhe ar', 'Midnight blue and gold'], '#0E2147', '#F6F5F1', '"Fraunces",Georgia,serif'],
+  ['kosovo', ['Modern', 'Moderne', 'Modern'], ['Nachtblau und Gold', 'Blu nate dhe ar', 'Midnight blue and gold'], '#0E2147', '#F6F5F1', '"Fraunces",Georgia,serif'],
   ['bento', ['Bento', 'Bento', 'Bento'], ['Kacheln für den Tag', 'Pllaka për ditën', 'Tiles for your day'], '#1E2320', '#EFEDE8', '"Inter Tight",system-ui,sans-serif'],
 ];
 const STYLE_FONTS = { papier: 'Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400', kosovo: 'Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,500;0,9..144,600;1,9..144,400', galerie: 'Instrument+Serif:ital@0;1', bento: 'Inter+Tight:wght@400;500;600;700' };
@@ -25049,7 +25113,7 @@ function openTreasureForm(id, onDone, presetPid) {
         try {
           for (const file of list) {
             showBusy(wkL(`Foto wird verschlüsselt … ${++n} von ${list.length}`, `Fotoja po kodohet … ${n} nga ${list.length}`, `Encrypting photo … ${n} of ${list.length}`));
-            const img = await loadImg(file); const full = await scaleTo(img, 1600, 0.85), thumb = await scaleTo(img, 480, 0.8);
+            const img = await loadImg(file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
             const F = await encryptAndUpload(full.blob), T = await encryptAndUpload(thumb.blob);
             setImg(T.id, thumb.blob); idb.put(T.id, T.data); setImg(F.id, full.blob);
             const ph = { full: F.id, fk: F.key, thumb: T.id, tk: T.key, w: full.w, h: full.h };
@@ -27619,7 +27683,6 @@ function openGlossary() {
     const gl = langsOrder([...wordLangs(), 'sq']);
     L.el.querySelector('[data-gloss]').innerHTML = GLOSSARY.map(([h, rows]) => `<h3 class="section-h">${esc(h)}</h3><div class="card gl">${rows.map(([de, sq]) => `<div class="gl-row c${gl.length}">${gl.map(l => `<span class="gl-${l}" lang="${l}" translate="no">${esc(txIn(l, de, sq))}</span>`).join('')}</div>`).join('')}</div>`).join('');
     const ul = uiLang();
-    L.el.querySelector('[data-uilang]').innerHTML = UI_LANGS.map(([v, t]) => `<button type="button" data-ui="${v}" aria-pressed="${ul === v}">${langLbl(v, t, true)}</button>`).join('') + `<button type="button" data-ui="more" aria-pressed="${LANG_X.has(ul)}">🌐 ${LANG_X.has(ul) ? esc(langName(ul)) : wkL('Weitere', 'Të tjera', 'More') + ' (' + UI_MORE.length + ')'}</button>`;
     const fs = fontScale();
     L.el.querySelector('[data-ffs]').innerHTML = FONT_FAMS.map(([k, n, fam]) => `<button type="button" class="ff-b" data-ff="${k}" aria-pressed="${fontFam() === k}" style="font-family:${fam.replace(/"/g, '&quot;')}"><b translate="no">Aa</b><span>${n}</span></button>`).join('');
     L.el.querySelector('[data-aicons]').innerHTML = APP_ICONS.map(([k, n]) => `<button type="button" class="ai-b" data-aicon="${k}" aria-pressed="${appIcon() === k}"><span class="ai-ic">${appIconSvg(k)}</span><span${k === 'tradita' ? ' translate="no"' : ''}>${n}</span></button>`).join('');
@@ -27627,7 +27690,6 @@ function openGlossary() {
   };
   L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Sprache &amp; Darstellung</h2></div>
     <div class="layer-body narrow">
-      <div class="field" style="margin-top:4px"><span class="lbl" translate="no">Sprache der App · Gjuha e aplikacionit · App language</span><div class="segctl" role="group" data-uilang translate="no"></div></div>
       <div data-lfset></div>
       <div data-lookset></div>
       <div class="field" style="margin-top:4px"><span class="lbl">Schriftgrösse auf diesem Gerät</span><div class="segctl seg3" role="group" aria-label="Schriftgrösse" data-fonts></div></div>
@@ -27648,7 +27710,7 @@ function openGlossary() {
     </div>`;
   perfSetMount(L.el.querySelector('[data-perfset]'));
   nsSetMount(L.el.querySelector('[data-nsset]'));
-  lfavSetMount(L.el.querySelector('[data-lfset]'), paint);
+  lfavSetMount(L.el.querySelector('[data-lfset]'), () => { paint(); perfSetMount(L.el.querySelector('[data-perfset]')); uiSetMount(L.el.querySelector('[data-uiset]')); const lb = L.el.querySelector('[data-lookset]'); if (lb && lb._paint) lb._paint(); });
   thSetMount(L.el.querySelector('[data-thset]'));
   uiSetMount(L.el.querySelector('[data-uiset]'));
   L.el.addEventListener('click', e => {
@@ -27715,11 +27777,13 @@ function lpWk(de, en) {
   if (LP && LP.c === uiLang()) { if (Object.prototype.hasOwnProperty.call(LP.ex, de)) return LP.ex[de]; const r = trCore(de, 0, LP.c); if (r != null) return r; }
   return isDia() ? de : en;
 }
+/* App-Sprache wählen: Liste aller Sprachen mit Flagge (Menü, Startseiten). Die 2. Sprache bleibt; wird sie zur 1., tauschen beide. */
 async function pickMoreLang() {
-  const ul = uiLang();
-  const btn = ([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}>${flagHtml(c)}<span>${n}</span></button>`;
-  const v = await dialog(`<div class="dlg-title" translate="no">🌐 Sprache · Gjuha · Language</div><div class="lang-sub" translate="no">Schwiizerdütsch</div><div class="lang-grid dia" translate="no">${UI_MORE.filter(([c]) => isDia(c)).map(btn).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Mundart: was noch fehlt, steht auf Hochdeutsch. Vorlesen geht auf Hochdeutsch.', 'Dialekti zviceran: çka mungon, shfaqet në gjermanisht standarde.', 'Swiss German: anything missing appears in standard German.'))}</p><div class="lang-sub" translate="no">${esc(wkL('Weitere Sprachen', 'Gjuhë të tjera', 'More languages'))}</div><div class="lang-grid" translate="no">${UI_MORE.filter(([c]) => !isDia(c)).map(([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}><span>${n}</span></button>`).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Diese Sprachen werden in Etappen übersetzt. Was noch fehlt, erscheint auf Englisch.', 'Këto gjuhë përkthehen me radhë. Çka mungon ende, shfaqet në anglisht.', 'These languages are being translated in stages. Anything missing appears in English.'))}</p><button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
-  if (v && LANG_X.has(v)) return setUiLang(v);
+  const a = uiLang(), b = secondLang();
+  const v = await lfPickLang('a', a, '');
+  if (!v || v === a) return;
+  LS.set('langsChosen', '1');
+  return setTwoLangs(v, v === b ? a : b);
 }
 /* Übersetzungstabellen: Deutsch → Shqip bzw. Deutsch → Englisch */
 function trLit(r) { return r.replace(/\(\.\*\?\)/g, '').replace(/[\\^$]/g, '').length; }
@@ -28178,7 +28242,10 @@ function renderTabs() {
 function stateHtml(title, text, extra = '') { return `<div class="state">${ART}<h2>${esc(title)}</h2><p>${esc(text)}</p>${extra}${S.loaded ? '' : langSwitch('act')}</div>`; }
 /* Sprache schnell umschalten: Deutsch oder Kosovarisch */
 const UI_LANGS = [['de', 'Deutsch'], ['sq', 'Kosovarisht'], ['en', 'English']];
-function langSwitch(mode) { const ul = uiLang(), x = LANG_X.has(ul); return `<div class="lang-sw segctl seg4" role="group" translate="no" aria-label="Sprache · Gjuha · Language">${UI_LANGS.map(([v, t]) => `<button type="button" ${mode === 'v' ? `data-v="ui:${v}"` : `data-act="ui-${v}"`} aria-pressed="${ul === v}">${langLbl(v, t, true)}</button>`).join('')}<button type="button" ${mode === 'v' ? 'data-v="ui:more"' : 'data-act="ui-more"'} aria-pressed="${x}">🌐 ${x ? esc(langName(ul)) : '+' + UI_MORE.length}</button></div>`; }
+function langSwitch(mode) {
+  const ul = uiLang();
+  return `<div class="lang-sw lang-one" translate="no"><button type="button" class="lf-pick lang-cur" ${mode === 'v' ? 'data-v="ui:more"' : 'data-act="ui-more"'} aria-label="Sprache · Gjuha · Language" aria-haspopup="dialog">${flagHtml(ul)}<span class="lf-nm">${lfLabelHtml(ul)}</span>${I.chevR}</button></div>`;
+}
 function setMain(key, html, noScroll) {
   const main = $('#main');
   if (key !== 'fotos') phScrubRemove();
@@ -28277,7 +28344,7 @@ function onMainClick(e) {
     case 'backup-now': return act(backupToDevice);
     case 'lost-access': return act(askNewLink);
     case 'ui-de': case 'ui-sq': case 'ui-en': setUiLang(t.dataset.act.slice(3)); $('#main').dataset.v = ''; return render();
-    case 'ui-more': return act(pickMoreLang);
+    case 'ui-more': return act(async () => { await pickMoreLang(); $('#main').dataset.v = ''; render(); });
     case 'apk-go': return act(openApkUpdate);
     case 'edu-year': LS.set('eduNews' + new Date().getFullYear(), '1'); renderMain(); return openEduOverview();
     case 'apk-later': apkLater(); return renderMain();
@@ -29338,7 +29405,7 @@ async function uploadOne(f, personIds, tid, picked) {
   const ex = Object.assign({}, nat, exifInfo(await f.arrayBuffer()));
   if (ex.lat == null && nat.lat != null) { ex.lat = nat.lat; ex.lon = nat.lon; }
   const img = await loadImg(f);
-  const full = await scaleTo(img, 1800, 0.85);
+  const full = await scaleTo(img, recPhotoMax(1800), recPhotoQ(0.85));
   const thumb = await scaleTo(img, 480, 0.8);
   const F = await encryptAndUpload(full.blob);
   const T = await encryptAndUpload(thumb.blob);
@@ -29629,6 +29696,7 @@ async function openTreeMenu() {
   if (v === 'bkmenu') v = await menuBackupSheet();
   if (!v) return;
   menuUse(v);
+  if (v === 'ui:more') return pickMoreLang();
   if (v.startsWith('ui:')) { setUiLang(v.slice(3)); return; }
   if (v.startsWith('tree:')) { switchTree(v.slice(5)); return; }
   if (v === 'glossary') return openGlossary();
@@ -30307,10 +30375,10 @@ function storyForm({ id = null, personIds = [], capsule = false, greet = null, o
     L.el.querySelector('form').addEventListener('submit', e => e.preventDefault());
     const startRec = async () => {
       if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) throw { code: 'user', message: 'Aufnehmen geht auf diesem Gerät nicht.' };
-      try { stream = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: true, noiseSuppression: true } }); }
+      try { stream = await navigator.mediaDevices.getUserMedia({ audio: recAudioIn() }); }
       catch (e) { throw { code: 'user', message: 'Das Mikrofon ist nicht erlaubt. Bitte in den Einstellungen das Mikrofon für die App oder den Browser erlauben.' }; }
       const mt = recMime();
-      rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: 48000 }) : new MediaRecorder(stream);
+      rec = mt ? new MediaRecorder(stream, { mimeType: mt, audioBitsPerSecond: recAudioBps() }) : new MediaRecorder(stream);
       chunks = [];
       rec.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
       rec.onstop = () => { recDur = (Date.now() - recStart) / 1000; recBlob = new Blob(chunks, { type: (rec.mimeType || mt || 'audio/mp4').split(';')[0] }); clearInterval(tick); if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; paintRec(); };
@@ -31356,7 +31424,7 @@ function recipeForm({ id = null, fromId = null } = {}) {
       if (v.file) {
         showBusy('Foto wird verschlüsselt …');
         try {
-          const img = await loadImg(v.file); const full = await scaleTo(img, 1600, 0.85), thumb = await scaleTo(img, 480, 0.8);
+          const img = await loadImg(v.file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
           const F = await encryptAndUpload(full.blob), Tm = await encryptAndUpload(thumb.blob);
           setImg(Tm.id, thumb.blob); idb.put(Tm.id, Tm.data); setImg(F.id, full.blob);
           if (prev && prev.photo) dropPhotoFiles(prev.photo);
