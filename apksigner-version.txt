@@ -1,0 +1,2 @@
+37.0.0
+2defad215d7ff52968a409cde528cdaef7918b115e276b8e3378ca7a178e4180  /tmp/out/apksigner.jar
