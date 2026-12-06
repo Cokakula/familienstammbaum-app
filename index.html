@@ -119,6 +119,16 @@ main.no-scroll{overflow:hidden}
 .nw-x svg{width:26px;height:26px}
 @media (prefers-reduced-motion:reduce){.nw-it,.nw-x,.nw-bg{transition:none}}
 html.lite .nw-it,html.lite .nw-x,html.lite .nw-bg{transition:none}
+.nw-tip{position:fixed;z-index:940;background:var(--surface);color:var(--ink);border-radius:16px;padding:12px 16px 8px;box-shadow:0 10px 30px rgba(0,0,0,.28);display:flex;flex-direction:column;gap:4px;font-size:.93rem;line-height:1.4;opacity:0;transform:translateY(8px);transition:opacity .22s,transform .22s}
+.nw-tip.on{opacity:1;transform:none}
+.nw-tip::after{content:'';position:absolute;left:calc(var(--ax) - 9px);bottom:-8px;width:18px;height:18px;background:var(--surface);transform:rotate(45deg);border-radius:0 0 4px 0}
+.nw-tip b{font-size:1.02rem}
+.nw-tip span{color:var(--muted)}
+.nw-tip button{align-self:flex-end;color:var(--accent);font-weight:700;padding:8px 4px;min-height:40px;position:relative;z-index:1}
+.tab-new.hint .tn-c{animation:nwPulse 1.6s ease-out infinite}
+@keyframes nwPulse{0%{box-shadow:0 0 0 4px var(--surface),0 0 0 4px color-mix(in srgb,var(--accent) 55%,transparent)}100%{box-shadow:0 0 0 4px var(--surface),0 0 0 20px color-mix(in srgb,var(--accent) 0%,transparent)}}
+@media (prefers-reduced-motion:reduce){.tab-new.hint .tn-c{animation:none}.nw-tip{transition:none}}
+html.lite .tab-new.hint .tn-c{animation:none}
 .np-field{position:relative}
 .np-field .search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}
 .dlg-form .np-field input{padding-left:46px!important;font-size:1.05rem}
@@ -18383,7 +18393,7 @@ function openNewsFromNative(tree) {
   setTimeout(() => openNews(), 80);
 }
 
-/* ---------- 307 + 308 · Knopf «Neu» in der Mitte der Navigation und «Suchen oder hinzufügen» ----------
+/* ---------- 307 + 308 + 318 · Knopf «Hinzufügen» (bis 06.12.2026 «Neu») in der Mitte der Navigation und «Suchen oder hinzufügen» ----------
  * Ersetzt das Plus oben rechts (legte immer eine lose Person an, egal wo).
  * «Neu» öffnet einen Bogen: Person · Fotos · Beitrag · Erzählen.
  * «Person» und die Personensuche zeigen zuerst, ob es die Person schon gibt, dann «neu hinzufügen als …»
@@ -18394,8 +18404,9 @@ function nwPaint(on) {
   const b = $('#tabNew'), nav = $('#tabs'); if (!b || !nav) return;
   on = !!on && !simpleOn();
   b.hidden = !on; nav.classList.toggle('has-new', on);
-  b.innerHTML = `<span class="tn-c">${I.plus}</span><span class="tn-l">${esc(wkL('Neu', 'E re', 'New'))}</span>`;
-  b.setAttribute('aria-label', wkL('Neu hinzufügen: Person, Fotos, Beitrag, Erzählen', 'Shto: person, foto, postim, tregim', 'Add: person, photos, post, story'));
+  b.innerHTML = `<span class="tn-c">${I.plus}</span><span class="tn-l">${esc(wkL('Hinzufügen', 'Shto', 'Add'))}</span>`;
+  b.setAttribute('aria-label', wkL('Hinzufügen: Person, Fotos, Beitrag, Erzählen', 'Shto: person, foto, postim, tregim', 'Add: person, photos, post, story'));
+  if (on) nwTipMaybe();
 }
 function nwInit() {
   const nav = $('#tabs'); if (!nav || $('#tabNew')) return;
@@ -18417,7 +18428,7 @@ function nwOpen() {
   ];
   const ang = [160, 112, 68, 20], R = Math.max(96, Math.min(140, innerWidth / 2 - 52));
   const ov = document.createElement('div');
-  ov.className = 'nw-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', wkL('Neu hinzufügen', 'Shto të re', 'Add new'));
+  ov.className = 'nw-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', wkL('Hinzufügen', 'Shto', 'Add'));
   ov.innerHTML = '<div class="nw-bg" data-nwx></div>' + items.map(([k, ic, l], i) => {
     const a = ang[i] * Math.PI / 180, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
     return `<button type="button" class="nw-it" data-new="${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--dx:${(cx - x).toFixed(1)}px;--dy:${(cy - y).toFixed(1)}px;--d:${i * 35}ms"><span class="nw-ic">${ic}</span><span class="nw-l">${esc(l)}</span></button>`;
@@ -18533,6 +18544,40 @@ document.addEventListener('click', e => {
   if (v === 'more') return act(() => addPersonSheet(name));
   return act(() => npRun(v, name));
 }, true);
+
+/* 318 · Einmal erklären, wofür der Knopf da ist (pro Gerät, erst wenn nichts anderes offen ist) */
+let nwTipT = 0;
+function nwTipMaybe() {
+  if (nwTipT || LS.get('nwTip')) return;
+  let n = 0;
+  nwTipT = setInterval(() => {
+    if (++n > 80 || LS.get('nwTip')) { clearInterval(nwTipT); return; }
+    const b = $('#tabNew');
+    if (!b || b.hidden || !b.offsetParent || document.hidden || layers.length || $('.nw-ov') || $('.splash') || $('.nw-tip') || simpleOn()) return;
+    clearInterval(nwTipT); nwTipShow();
+  }, 1500);
+}
+function nwTipShow() {
+  const b = $('#tabNew'), c = b && b.querySelector('.tn-c'); if (!c) return;
+  LS.set('nwTip', '1');
+  const r = c.getBoundingClientRect(), cx = r.left + r.width / 2;
+  const w = Math.min(290, innerWidth - 24), left = Math.max(12, Math.min(innerWidth - w - 12, cx - w / 2));
+  const tip = document.createElement('div');
+  tip.className = 'nw-tip'; tip.setAttribute('role', 'status');
+  tip.style.cssText = `left:${left.toFixed(0)}px;width:${w.toFixed(0)}px;bottom:${(innerHeight - r.top + 16).toFixed(0)}px;--ax:${(cx - left).toFixed(0)}px`;
+  tip.innerHTML = `<b>${esc(wkL('Hier fügst du hinzu', 'Këtu shton', 'Add things here'))}</b>
+    <span>${esc(wkL('Personen, Fotos, Beiträge und Erinnerungen. Bei Personen zeigt die App zuerst, ob es sie schon gibt.', 'Persona, foto, postime dhe kujtime. Te personat aplikacioni të tregon fillimisht nëse ekzistojnë tashmë.', 'People, photos, posts and memories. For people, the app first shows whether they already exist.'))}</span>
+    <button type="button" data-nwtip>${esc(wkL('Verstanden', 'Në rregull', 'Got it'))}</button>`;
+  document.body.appendChild(tip); b.classList.add('hint');
+  requestAnimationFrame(() => requestAnimationFrame(() => tip.classList.add('on')));
+  let to = 0;
+  const away = e => { if (!tip.contains(e.target)) end(); };
+  const end = () => { tip.remove(); b.classList.remove('hint'); document.removeEventListener('pointerdown', away, true); removeEventListener('resize', end); clearTimeout(to); };
+  to = setTimeout(end, 15000);
+  tip.querySelector('[data-nwtip]').addEventListener('click', end);
+  document.addEventListener('pointerdown', away, true);
+  addEventListener('resize', end);
+}
 
 /* ---------- 115 · Nachttisch-Modus ----------
  * Lädt das Handy und liegt es quer, zeigt die App nach kurzer Ruhe eine grosse Uhr, wechselnde Familienfotos und
