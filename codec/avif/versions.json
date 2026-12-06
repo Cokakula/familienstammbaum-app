@@ -1,0 +1,14 @@
+{
+  "EMSDK_VERSION": "6.0.12",
+  "LIBAVIF_VERSION": "v1.4.2",
+  "LIBAVIF_URL": "https://github.com/AOMediaCodec/libavif.git",
+  "DAV1D_VERSION": "1.5.4",
+  "DAV1D_URL": "https://github.com/videolan/dav1d.git",
+  "AOM_VERSION": "v3.15.2",
+  "AOM_URL": "https://aomedia.googlesource.com/aom",
+  "AOM_TARBALL_URL": "https://storage.googleapis.com/aom-releases/libaom-3.15.2.tar.gz",
+  "LIBYUV_VERSION": "644251f25",
+  "LIBYUV_URL": "https://chromium.googlesource.com/libyuv/libyuv",
+  "LIBWEBP_VERSION": "v1.6.0",
+  "LIBWEBP_URL": "https://github.com/webmproject/libwebp.git"
+}
