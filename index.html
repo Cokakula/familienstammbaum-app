@@ -551,6 +551,88 @@ html.fs-2 .row{min-height:66px}
 .sl-ctl .icon-btn{color:#fff;background:rgba(255,255,255,.12);border-radius:50%}
 .sl-ctl .icon-btn.big{width:60px;height:60px}
 .layer.slides.hide-ui .sl-top,.layer.slides.hide-ui .sl-ctl{pointer-events:none}
+.layer.slides.abend{overflow:hidden}
+.ab-stage .sl-img{overflow:hidden}
+.ab-slide .ab-bg{position:absolute;inset:-6%;background-size:cover;background-position:center;filter:blur(28px) brightness(.42) saturate(1.1);transform:scale(1.08)}
+.ab-slide img{position:absolute;inset:0;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;transform-origin:50% 45%;will-change:transform}
+.ab-slide video{position:relative;max-width:100%;max-height:100%;width:100%;height:100%;object-fit:contain;background:#000}
+.ab-card{position:relative;text-align:center;padding:0 8vw;animation:abIn 1.4s ease both}
+.ab-big{font:700 clamp(2.4rem,9vw,7.5rem)/1.05 var(--font-display,inherit);letter-spacing:-.01em;text-shadow:0 2px 24px rgba(0,0,0,.4)}
+.ab-card-title .ab-big{font-size:clamp(2.2rem,8vw,6.5rem)}
+.ab-sub{margin-top:.6em;font-size:clamp(1.05rem,2.6vw,2.2rem);opacity:.88}
+.ab-cnt{margin-top:1.1em;font-size:clamp(.9rem,1.8vw,1.4rem);opacity:.6}
+.ab-card-yr .ab-big{font-size:clamp(3.4rem,15vw,12rem);color:#F2D49B}
+@keyframes abIn{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.ab-cap{position:absolute;left:0;right:0;bottom:0;padding:clamp(40px,9vh,120px) clamp(16px,4vw,64px) calc(clamp(18px,4vh,48px) + env(safe-area-inset-bottom));background:linear-gradient(transparent,rgba(0,0,0,.72));text-shadow:0 1px 10px rgba(0,0,0,.55);opacity:0;transition:opacity .9s ease,bottom .3s ease;pointer-events:none}
+.ab-cap.on{opacity:1}
+.layer.slides.abend:not(.hide-ui) .ab-cap{bottom:84px}
+.ab-when{display:flex;align-items:baseline;gap:.5em;margin-bottom:.2em}
+.ab-when b{font:700 clamp(1.9rem,5.2vw,4.4rem)/1 var(--font-display,inherit)}
+.ab-when span{font-size:clamp(1rem,2.4vw,1.9rem);opacity:.9}
+.ab-ppl{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:clamp(1rem,2.3vw,1.9rem);font-weight:600}
+.ab-ppl span{white-space:nowrap}
+.ab-ppl span:not(:last-child)::after{content:',';opacity:.6}
+.ab-ppl .m{opacity:.7}
+.ab-c{margin-top:.3em;font-size:clamp(.95rem,2vw,1.6rem);opacity:.95}
+.ab-note{margin-top:.35em;font-style:italic;font-size:clamp(.95rem,2vw,1.6rem);color:#F2D49B;display:flex;gap:.4em;align-items:center}
+.ab-note svg{width:1em;height:1em;flex:none}
+.ab-meta{margin-top:.3em;font-size:clamp(.85rem,1.7vw,1.35rem);opacity:.8}
+.ab-bar{position:absolute;left:0;right:0;top:0;height:3px;background:rgba(255,255,255,.12);z-index:1}
+.ab-bar i{display:block;height:100%;width:0;background:rgba(242,212,155,.85)}
+.layer.slides.abend .sl-ui{z-index:2}
+.layer.slides.ab-tv:not(.hide-ui) .ab-cap{bottom:0}
+.layer.slides.ab-tv .sl-ctl{background:rgba(0,0,0,.35)}
+.ab-form .ab-th{display:grid;grid-template-columns:auto 1fr;align-items:center;gap:4px 10px;padding:8px 2px;border-bottom:1px solid var(--line);cursor:pointer}
+.ab-form .ab-th:last-of-type{border-bottom:0}
+.ab-form .ab-th input[type=radio]{width:20px;height:20px;accent-color:var(--accent)}
+.ab-form .ab-th-l{font-weight:600}
+.ab-form .ab-th-l small{font-weight:400;color:var(--muted);margin-left:4px}
+.ab-form .ab-th select{grid-column:2;width:100%;height:40px;border-radius:10px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 8px}
+.ab-form .segctl{margin:4px 0 8px}
+.ab-sum{margin-top:8px}
+.ab-btns{flex-wrap:wrap}
+.ab-btns .btn svg,.tvl-row .btn svg,.tvl-end svg{width:18px;height:18px;vertical-align:-3px}
+.tvl-ill{display:flex;align-items:center;justify-content:center;gap:14px;margin:6px 0 10px;color:var(--accent)}
+.tvl-ill svg{width:34px;height:34px}
+.tvl-ill .tvl-tv svg{width:54px;height:54px}
+.tvl-ill .tvl-wave svg{width:26px;height:26px;opacity:.7}
+.tvl-steps li{margin-bottom:6px}
+.layer.tvr{background:#0f1714;color:#F4F7F5;overflow:hidden}
+.tvr-top{display:flex;align-items:center;gap:10px;padding:14px 18px;opacity:.75;font-size:clamp(.9rem,1.4vw,1.3rem)}
+.tvr-top .icon-btn{color:#fff}
+.tvr-top .icon-btn:focus-visible,.tvr-btn:focus-visible{outline:4px solid #F2D49B;outline-offset:3px}
+.tvr-body{position:absolute;inset:60px 0 0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:2vh 4vw}
+.tvr-grid{display:grid;grid-template-columns:auto minmax(0,1fr);gap:5vw;align-items:center;text-align:left;max-width:1500px}
+.tvr-qr{background:#fff;border-radius:18px;padding:14px;width:min(40vmin,420px);line-height:0}
+.tvr-qr svg{width:100%;height:auto}
+.tvr-how h2{font:700 clamp(1.6rem,3.6vw,3.2rem)/1.1 var(--font-display,inherit);margin:0 0 .6em}
+.tvr-how ol{margin:0;padding-left:1.2em;font-size:clamp(1rem,2vw,1.8rem);line-height:1.45}
+.tvr-code{font-size:clamp(2.4rem,6vw,5.4rem);letter-spacing:.14em;margin:.25em 0 .35em;color:#F2D49B}
+.tvr-msg{font-size:clamp(1.1rem,2.4vw,2.2rem);max-width:1100px}
+.tvr-small{font-size:clamp(.85rem,1.4vw,1.25rem);opacity:.7;max-width:1100px}
+.tvr-small svg{width:1em;height:1em;vertical-align:-.12em}
+.layer.tvr .pair-words{max-width:min(900px,90vw);gap:2vw}
+.layer.tvr .pair-words .pw{background:rgba(255,255,255,.06);border-color:rgba(255,255,255,.18);padding:2vh 1vw}
+.layer.tvr .pair-words .pw-e{font-size:clamp(2.4rem,7vw,6rem)}
+.layer.tvr .pair-words b{font-size:clamp(1rem,2vw,1.8rem)}
+.layer.tvr .pair-ok{color:#8FD3A9}
+.tvr-hello .tvr-ic svg{width:clamp(70px,12vw,150px);height:auto;color:#F2D49B}
+.tvr-hello h2{font:700 clamp(1.6rem,4vw,3.4rem)/1.1 var(--font-display,inherit);margin:.4em 0 .8em}
+.tvr-btn{font-size:clamp(1.1rem,2.2vw,2rem);padding:.7em 1.4em;height:auto}
+.tvr-play{position:absolute;inset:0;background:#000}
+.tvl-live{display:flex;align-items:center;gap:8px;justify-content:center;font-weight:600;color:var(--accent);margin:4px 0 10px}
+.tvl-live .dot{width:10px;height:10px;border-radius:50%;background:#E0493C;animation:tvlDot 1.6s ease-in-out infinite}
+@keyframes tvlDot{50%{opacity:.25}}
+.tvl-now{display:grid;gap:8px}
+.tvl-thumb{aspect-ratio:16/9;border-radius:14px;background:#111 center/cover no-repeat;display:grid;place-items:center;color:#F2D49B;font:700 2.2rem/1 var(--font-display,inherit)}
+.tvl-cnt{font-size:.85rem;color:var(--muted);text-align:right}
+.tvl-cap{white-space:pre-line;font-size:.95rem;min-height:2.6em}
+.tvl .sl-ctl.tvl-ctl{background:none;padding:12px 0}
+.tvl .sl-ctl.tvl-ctl .icon-btn{color:var(--accent);background:var(--surface);border:1px solid var(--line);border-radius:50%}
+.tvl .sl-ctl.tvl-ctl .icon-btn.big{background:var(--accent);color:#fff;border-color:var(--accent)}
+.tvl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.tvl-end{margin-bottom:10px}
+
 .quiz-menu{display:flex;flex-direction:column;gap:12px}
 .quiz-card{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
 .quiz-card>.ic{width:34px;height:34px;color:var(--accent);flex:none}
@@ -7125,6 +7207,437 @@ function openWords() {
   pushLayer(L); L.render();
 }
 
+/* ---------- 288 · Familienabend-Diashow ----------
+ * Diashow mit Thema: alle Fotos, ein Jahr, eine Person, eine Familie, «heute vor …» oder ein Album.
+ * Ruhige Kamerafahrt (zum markierten Gesicht), Namen mit Verwandtschaft aus deiner Sicht in den gewählten Sprachen,
+ * leise Musik (im Gerät erzeugt, nichts wird geladen), dazwischen Jahreszahlen, Video-Grüsse und Sprachnotizen zu den Fotos.
+ * Die Anzeige (abPlayer) bekommt nur fertige Angaben und holt Bilder, Töne und Videos über «io». So spielt dieselbe
+ * Anzeige auch auf dem verbundenen Fernseher (286), wo die Daten über die Direktverbindung vom Handy kommen.
+ */
+const AB_MAX = 160;
+const ICN_TV = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="4.5" width="19" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M8 21h8M12 17.5V21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+const ICN_MUSIC = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.5" cy="16" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></svg>';
+const ICN_MUTE = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V6l11-2v12" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" opacity=".45"/><circle cx="6.5" cy="18" r="2.5" fill="none" stroke="currentColor" stroke-width="2" opacity=".45"/><path d="M3 3l18 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const ICN_NEXT = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 5.5l9 6.5-9 6.5z" fill="currentColor"/><path d="M18 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+const ICN_PREV = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 5.5l-9 6.5 9 6.5z" fill="currentColor"/><path d="M6 5.5v13" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>';
+
+function abCfg() {
+  let c = {}; try { c = JSON.parse(LS.get('abCfg') || '{}') || {}; } catch (e) {}
+  return { tempo: [5, 8, 12].includes(+c.tempo) ? +c.tempo : 8, music: c.music !== false, extras: c.extras !== false, rel: c.rel !== false };
+}
+function abCfgSave(c) { LS.set('abCfg', JSON.stringify({ tempo: c.tempo, music: c.music, extras: c.extras, rel: c.rel })); }
+function abNPh(n) { return wkL(`${n} ${n === 1 ? 'Foto' : 'Fotos'}`, `${n} foto`, `${n} ${n === 1 ? 'photo' : 'photos'}`); }
+function abNClip(n) { return wkL(`${n} ${n === 1 ? 'Video-Gruss' : 'Video-Grüsse'}`, `${n} ${n === 1 ? 'urim' : 'urime'} me video`, `${n} video ${n === 1 ? 'greeting' : 'greetings'}`); }
+function abKey(ph) { return ph && (ph.full || ph.thumb) || ''; }
+function abOk(ph) { const k = abKey(ph); return !!(ph && !ph._del && k && BK.has(k)); }
+function abPeople(ph) { return [...new Set([...(ph.personIds || []), ...(ph.tags || []).map(t => t && t.pid)].filter(id => id && S.people.has(id)))]; }
+function abYears() { const m = new Map(); S.photos.forEach(ph => { if (!abOk(ph)) return; const y = filmYear(ph.date); if (y) m.set(y, (m.get(y) || 0) + 1); }); return [...m].sort((a, b) => b[0] - a[0]); }
+function abPersons() {
+  const m = new Map(); S.photos.forEach(ph => { if (abOk(ph)) abPeople(ph).forEach(id => m.set(id, (m.get(id) || 0) + 1)); });
+  const me = refId();
+  return [...m].sort((a, b) => (b[0] === me) - (a[0] === me) || b[1] - a[1] || callName(P(a[0])).localeCompare(callName(P(b[0]))));
+}
+function abFams() {
+  const fm = famMap(), cnt = new Map();
+  S.photos.forEach(ph => { if (!abOk(ph)) return; const ks = new Set(abPeople(ph).map(id => (fm.byId.get(id) || {}).k).filter(Boolean)); ks.forEach(k => cnt.set(k, (cnt.get(k) || 0) + 1)); });
+  return fm.list.filter(f => f.k && cnt.get(f.k)).map(f => [f.k, famLabel(f), cnt.get(f.k)]);
+}
+function abOtd(list) {
+  const now = new Date(), y0 = now.getFullYear(), t0 = new Date(y0, now.getMonth(), now.getDate()).getTime();
+  const near = ph => { const d = parseIso(ph.date); if (!d || !d.m || !d.d || d.y >= y0) return false; return Math.abs(new Date(y0, d.m - 1, d.d).getTime() - t0) <= 7 * 864e5; };
+  let x = list.filter(near);
+  if (x.length < 6) x = list.filter(ph => { const d = parseIso(ph.date); return d && d.m === now.getMonth() + 1 && d.y < y0; });
+  return x;
+}
+/* Fotos zum Thema, nach Aufnahmedatum; von fast gleichen Fotos nur das beste */
+function abPool(cfg) {
+  let l = [...S.photos.values()].filter(abOk);
+  if (cfg.t === 'year') l = l.filter(ph => filmYear(ph.date) === +cfg.y);
+  else if (cfg.t === 'person') l = l.filter(ph => abPeople(ph).includes(cfg.pid));
+  else if (cfg.t === 'fam') { const ids = famIds(famMap(), cfg.fk); l = l.filter(ph => abPeople(ph).some(id => ids.has(id))); }
+  else if (cfg.t === 'otd') l = abOtd(l);
+  else if (cfg.t === 'album') l = l.filter(ph => ph.album === cfg.a);
+  else if (cfg.t === 'list') l = (cfg.list || []).filter(abOk);
+  try { if (cfg.t !== 'list' && stackOn()) { const sg = stackGroups(l); l = l.filter(ph => { const s = sg.get(ph.id); return !s || s.ids[0] === ph.id; }); } } catch (e) {}
+  if (cfg.t !== 'list') {
+    const dated = l.filter(ph => filmYear(ph.date)).sort((a, b) => String(a.date).localeCompare(String(b.date)) || (a.createdAt || 0) - (b.createdAt || 0));
+    const und = l.filter(ph => !filmYear(ph.date)).sort((a, b) => (a.createdAt || 0) - (b.createdAt || 0));
+    l = dated.concat(und);
+  }
+  if (l.length > AB_MAX) { const step = l.length / AB_MAX; l = Array.from({ length: AB_MAX }, (_, i) => l[Math.floor(i * step)]); }
+  return l;
+}
+function abClips(cfg) {
+  if (!cfg.extras || !['all', 'year', 'person', 'fam'].includes(cfg.t)) return [];
+  let l = (typeof bvAll === 'function' ? bvAll() : []).filter(c => c && c.blob && c.key && !bvHidden(c));
+  if (cfg.t === 'year') l = l.filter(c => filmYear(c.day) === +cfg.y);
+  else if (cfg.t === 'person') l = l.filter(c => c.to === cfg.pid || c.by === cfg.pid);
+  else if (cfg.t === 'fam') { const ids = famIds(famMap(), cfg.fk); l = l.filter(c => ids.has(c.to)); }
+  return l.sort((a, b) => String(a.day || '').localeCompare(String(b.day || '')) || (a.createdAt || 0) - (b.createdAt || 0)).slice(-8);
+}
+/* «Rexhep · Grossvater · Gjyshi» aus deiner Sicht (bzw. «Mit den Augen von …») */
+function abWho(pid, rel) {
+  const p = P(pid); if (!p) return '';
+  const me = refId();
+  if (pid === me) return `${callName(p)} · ${wkL('du', 'ti', 'you')}`;
+  if (!rel || !me) return callName(p);
+  let ws = []; try { const r = relation(me, pid); ws = r ? [...new Set(relWordsIn(r, { short: true }))] : []; } catch (e) {}
+  return [callName(p), ...ws].join(' · ');
+}
+function abWhen(iso) { const d = parseIso(iso); if (!d) return ''; return d.d ? fmtDate(iso, true) : d.m ? fmtDate(iso, true) : ''; }
+function abPhotoItem(ph, cfg) {
+  const ids = abPeople(ph), lead = cfg.t === 'person' ? cfg.pid : (ids.find(id => (ph.tags || []).some(t => t && t.pid === id)) || '');
+  const tag = (ph.tags || []).find(t => t && t.pid && (t.pid === lead || !lead) && typeof t.x === 'number');
+  const order = cfg.t === 'person' ? [cfg.pid, ...ids.filter(id => id !== cfg.pid)] : ids;
+  const ns = cfg.extras ? phNotes(ph) : [], na = ns.find(n => n.audio), nt = ns.find(n => n.text);
+  return {
+    k: 'ph', key: abKey(ph), phid: ph.id, fx: tag ? tag.x : 0.5, fy: tag ? tag.y : 0.42,
+    yr: filmYear(ph.date) || '', when: abWhen(ph.date), place: ph.place || '', cap: ph.caption || '',
+    ppl: order.slice(0, 4).map(id => abWho(id, cfg.rel)).filter(Boolean), more: Math.max(0, order.length - 4),
+    age: cfg.t === 'person' && P(cfg.pid) ? filmAgeTxt(P(cfg.pid), ph.date) : '',
+    note: na ? { id: na.id } : null, ntxt: (na && na.text) || (nt && nt.text) || ''
+  };
+}
+function abClipItem(c, cfg) {
+  const to = P(c.to), by = c.by && P(c.by);
+  return {
+    k: 'clip', cid: c.id, mime: c.mime || 'video/webm', dur: c.dur || 0, yr: filmYear(c.day) || '', when: abWhen(c.day),
+    who: by ? abWho(by.id, cfg.rel) : (c.createdBy || ''), to: to ? callName(to) : ''
+  };
+}
+function abTitle(cfg, nPh, nClip) {
+  const t = curTree(), fam = (t && t.name) || wkL('Familie', 'Familja', 'Family');
+  let big = wkL('Familienabend', 'Mbrëmje familjare', 'Family evening'), sub = fam;
+  if (cfg.t === 'year') { big = String(cfg.y); sub = wkL(`Unser Jahr ${cfg.y}`, `Viti ynë ${cfg.y}`, `Our year ${cfg.y}`); }
+  else if (cfg.t === 'person' && P(cfg.pid)) { const p = P(cfg.pid); big = callName(p); sub = abWho(p.id, cfg.rel).split(' · ').slice(1).join(' · ') || fam; }
+  else if (cfg.t === 'fam') { const f = famMap().byKey.get(cfg.fk); big = f ? famLabel(f) : fam; sub = wkL('Familienabend', 'Mbrëmje familjare', 'Family evening'); }
+  else if (cfg.t === 'otd') { big = wkL('Heute vor … Jahren', 'Sot para … vitesh', 'On this day'); sub = fmtDate(isoOf(new Date()), true).replace(/\s*\d{4}$/, ''); }
+  else if (cfg.t === 'album') { big = cfg.a; sub = wkL('Album', 'Albumi', 'Album'); }
+  else if (cfg.t === 'list') { big = cfg.title || big; sub = ''; }
+  const cnt = [nPh ? abNPh(nPh) : '', nClip ? abNClip(nClip) : ''].filter(Boolean).join(' · ');
+  return { big, sub, cnt };
+}
+/* Die Show zusammenstellen: reine Angaben, ohne Schlüssel */
+function abBuild(cfg) {
+  const photos = abPool(cfg), clips = abClips(cfg);
+  const seq = photos.map((ph, i) => ({ ph, d: ph.date && filmYear(ph.date) ? String(ph.date).padEnd(10, '0') : '9999-' + String(i).padStart(5, '0') }))
+    .concat(clips.map(c => ({ c, d: String(c.day || '9999').padEnd(10, '0') + '~' })));
+  if (cfg.t !== 'list') seq.sort((a, b) => a.d.localeCompare(b.d));
+  const ti = abTitle(cfg, photos.length, clips.length);
+  const items = [];
+  if (cfg.t !== 'list') items.push({ k: 'title', big: ti.big, sub: ti.sub, cnt: ti.cnt });
+  const years = new Set(photos.map(ph => filmYear(ph.date)).filter(Boolean));
+  const cards = cfg.t !== 'list' && cfg.t !== 'year' && years.size > 1 && photos.length >= 8;
+  let lastY = 0;
+  seq.forEach(s => {
+    const y = filmYear(s.ph ? s.ph.date : s.c.day);
+    if (cards && y && y !== lastY) {
+      const n = photos.filter(ph => filmYear(ph.date) === y).length;
+      const p = cfg.t === 'person' ? P(cfg.pid) : null, age = p ? filmAgeTxt(p, `${y}-07-01`) : '';
+      items.push({ k: 'yr', big: String(y), sub: [age, abNPh(n)].filter(Boolean).join(' · ') });
+      lastY = y;
+    }
+    items.push(s.ph ? abPhotoItem(s.ph, cfg) : abClipItem(s.c, cfg));
+  });
+  if (cfg.t !== 'list' && items.length > 2) items.push({ k: 'end', big: ((curTree() && curTree().name) || ''), sub: wkL('Ende', 'Fund', 'The end') });
+  return { title: cfg.t === 'list' ? (cfg.title || '') : ti.big, items, music: !!cfg.music, tempo: cfg.tempo || 8, extras: !!cfg.extras, nPh: photos.length, nClip: clips.length, nNote: items.filter(it => it.note).length };
+}
+
+/* Leise Musik, im Gerät erzeugt: ruhige Akkorde, bei Stimmen und Videos leiser */
+function abMusic() {
+  let ac; try { ac = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { return null; }
+  const out = ac.createGain(); out.gain.value = 0.0001; out.connect(ac.destination);
+  const lp = ac.createBiquadFilter(); lp.type = 'lowpass'; lp.frequency.value = 1200; lp.connect(out);
+  const prog = [[220, 261.6, 329.6, 110], [174.6, 220, 261.6, 87.3], [196, 246.9, 293.7, 98], [164.8, 207.7, 246.9, 82.4], [146.8, 174.6, 220, 73.4], [196, 246.9, 293.7, 98]];
+  let c = 0, next = ac.currentTime + 0.2, on = false, duck = false;
+  const sched = () => {
+    if (ac.state === 'closed') return;
+    while (next < ac.currentTime + 7) {
+      prog[c++ % prog.length].forEach((fq, k) => {
+        const o = ac.createOscillator(), g = ac.createGain(); o.type = k === 3 ? 'sine' : k === 0 ? 'triangle' : 'sine'; o.frequency.value = fq;
+        const pk = k === 3 ? 0.55 : k === 0 ? 0.42 : 0.3;
+        g.gain.setValueAtTime(0.0001, next); g.gain.exponentialRampToValueAtTime(pk, next + 1.4); g.gain.exponentialRampToValueAtTime(0.0001, next + 5.6);
+        o.connect(g); g.connect(lp); o.start(next); o.stop(next + 5.7);
+      });
+      next += 5;
+    }
+  };
+  sched(); const iv = setInterval(sched, 1500);
+  const level = () => { const v = !on ? 0.0001 : duck ? 0.01 : 0.045; try { out.gain.setTargetAtTime(v, ac.currentTime, on ? 0.6 : 0.25); } catch (e) {} };
+  return {
+    set(o, d) { on = !!o; duck = !!d; if (on && ac.state === 'suspended') ac.resume().catch(() => {}); level(); },
+    wake() { if (ac.state === 'suspended') ac.resume().catch(() => {}); },
+    stop() { clearInterval(iv); try { out.gain.setTargetAtTime(0.0001, ac.currentTime, 0.15); } catch (e) {} setTimeout(() => ac.close().catch(() => {}), 500); }
+  };
+}
+
+/* Die Anzeige: Fotos mit Kamerafahrt, Tafeln, Videos, Sprachnotizen. host = leeres Element, das den Bildschirm füllt. */
+function abPlayer(host, show, io, opt = {}) {
+  const items = show.items, n = items.length;
+  const st = { i: -1, playing: true, timer: 0, gen: 0, audio: null, video: null, anim: null, until: 0, left: 0, musicOn: !!show.music, ended: false };
+  host.insertAdjacentHTML('afterbegin', `<div class="sl-stage ab-stage"></div><div class="ab-cap" aria-live="polite"></div><div class="ab-bar" aria-hidden="true"><i></i></div>`);
+  const stage = host.querySelector('.ab-stage'), cap = host.querySelector('.ab-cap'), bar = host.querySelector('.ab-bar i');
+  const music = opt.noMusic ? null : abMusic();
+  const ducked = () => !!(st.audio || st.video);
+  const lvl = () => { if (music) music.set(st.musicOn && st.playing, ducked()); };
+  const stopMedia = () => {
+    if (st.audio) { try { st.audio.pause(); } catch (e) {} st.audio = null; }
+    if (st.video) { try { st.video.pause(); } catch (e) {} st.video = null; }
+  };
+  const base = it => it.k === 'title' ? 5000 : it.k === 'yr' ? 2800 : it.k === 'end' ? 5000 : (show.tempo || 8) * 1000;
+  const progress = ms => { bar.style.transition = 'none'; bar.style.width = '0%'; void bar.offsetWidth; if (st.playing && ms > 0) { bar.style.transition = `width ${ms}ms linear`; bar.style.width = '100%'; } };
+  const schedule = ms => {
+    clearTimeout(st.timer); st.left = ms; st.until = Date.now() + ms;
+    if (st.playing) st.timer = setTimeout(() => go(st.i + 1, true), ms);
+    progress(ms);
+  };
+  const capHtml = it => {
+    if (it.k === 'ph') {
+      const head = (it.yr || it.age) ? `<div class="ab-when">${it.yr ? `<b>${esc(it.yr)}</b>` : ''}${it.age ? `<span>${esc(it.age)}</span>` : ''}</div>` : '';
+      const ppl = it.ppl && it.ppl.length ? `<div class="ab-ppl">${it.ppl.map(x => `<span>${esc(x)}</span>`).join('')}${it.more ? `<span class="m">+${it.more}</span>` : ''}</div>` : '';
+      const meta = [it.when, it.place].filter(Boolean).join(' · ');
+      return head + ppl + (it.cap ? `<div class="ab-c">${esc(it.cap)}</div>` : '') + (it.ntxt ? `<div class="ab-note">${it.note ? I.mic : ''}«${esc(it.ntxt)}»</div>` : '') + (meta ? `<div class="ab-meta">${esc(meta)}</div>` : '');
+    }
+    if (it.k === 'clip') return `<div class="ab-ppl"><span>${esc(wkL('Video-Gruss', 'Urim me video', 'Video greeting'))}${it.to ? ' · ' + esc(it.to) : ''}</span></div><div class="ab-c">${esc(it.who)}</div>${it.when ? `<div class="ab-meta">${esc(it.when)}</div>` : ''}`;
+    return '';
+  };
+  const swap = box => {
+    stage.querySelectorAll('.sl-img.cur').forEach(old => { old.classList.remove('cur'); old.classList.add('out'); setTimeout(() => old.remove(), 1300); });
+    stage.appendChild(box); requestAnimationFrame(() => requestAnimationFrame(() => box.classList.add('cur')));
+  };
+  const kenBurns = (img, it, ms) => {
+    if (reduced || !img.animate) return null;
+    const dx = (0.5 - (it.fx == null ? 0.5 : it.fx)) * 7, dy = (0.45 - (it.fy == null ? 0.42 : it.fy)) * 7, z = 1.11 + Math.random() * 0.04;
+    try { return img.animate([{ transform: 'scale(1.015) translate(0,0)' }, { transform: `scale(${z.toFixed(3)}) translate(${dx.toFixed(2)}%,${dy.toFixed(2)}%)` }], { duration: ms + 1500, fill: 'forwards', easing: 'linear' }); } catch (e) { return null; }
+  };
+  async function go(i, auto) {
+    if (!n) return;
+    if (auto && i >= n && opt.loop === false) { st.ended = true; if (opt.onEnd) opt.onEnd(); return; }
+    const my = ++st.gen; clearTimeout(st.timer); stopMedia(); st.anim = null;
+    st.i = ((i % n) + n) % n; const it = items[st.i];
+    if (opt.onChange) opt.onChange(st.i, it);
+    const box = document.createElement('div'); box.className = 'sl-img ab-slide ab-' + it.k;
+    let ms = base(it);
+    if (it.k === 'ph') {
+      let url = ''; try { url = await io.img(it); } catch (e) {}
+      if (my !== st.gen) return;
+      if (!url) { st.timer = setTimeout(() => go(st.i + 1, true), 60); return; }
+      box.innerHTML = `<div class="ab-bg" style="background-image:url('${url}')"></div><img src="${url}" alt="" draggable="false" decoding="async">`;
+      swap(box);
+      st.anim = kenBurns(box.querySelector('img'), it, ms);
+    } else if (it.k === 'clip') {
+      let url = ''; try { url = await io.clip(it); } catch (e) {}
+      if (my !== st.gen) return;
+      if (!url) { st.timer = setTimeout(() => go(st.i + 1, true), 60); return; }
+      const v = document.createElement('video'); v.playsInline = true; v.preload = 'auto'; v.src = url; v.setAttribute('playsinline', '');
+      box.appendChild(v); swap(box); st.video = v;
+      ms = Math.max(4000, ((it.dur || 10) + 1) * 1000);
+      v.onloadedmetadata = () => { if (my === st.gen && isFinite(v.duration) && v.duration > 0) schedule(Math.round(v.duration * 1000) + 900); };
+      v.onended = () => { if (my === st.gen && st.playing) go(st.i + 1, true); };
+      if (st.playing) v.play().catch(() => { v.muted = true; v.play().catch(() => {}); });
+    } else {
+      box.innerHTML = `<div class="ab-card ab-card-${it.k}"><div class="ab-big">${esc(it.big || '')}</div>${it.sub ? `<div class="ab-sub">${esc(it.sub)}</div>` : ''}${it.cnt ? `<div class="ab-cnt">${esc(it.cnt)}</div>` : ''}</div>`;
+      swap(box);
+    }
+    cap.innerHTML = capHtml(it); cap.classList.toggle('on', !!cap.innerHTML);
+    lvl(); schedule(ms);
+    if (it.k === 'ph' && it.note && show.extras !== false && io.note) {
+      try {
+        const u = await io.note(it); if (my !== st.gen || !u) return;
+        const a = new Audio(u); st.audio = a; lvl();
+        a.onloadedmetadata = () => { if (my === st.gen && isFinite(a.duration) && a.duration > 0) schedule(Math.max(ms, Math.round(a.duration * 1000) + 1800)); };
+        a.onended = () => { if (my !== st.gen) return; st.audio = null; lvl(); };
+        if (st.playing) await a.play();
+      } catch (e) { if (my === st.gen) { st.audio = null; lvl(); } }
+    }
+    if (io.prep) { for (let k = 1; k <= 2; k++) { const nx = items[(st.i + k) % n]; if (nx && nx.k === 'ph') io.prep(nx); } }
+  }
+  const api = {
+    get i() { return st.i; }, get playing() { return st.playing; }, get musicOn() { return st.musicOn; }, get n() { return n; },
+    go: i => go(i), next: () => go(st.i + 1), prev: () => go(st.i - 1),
+    play(on) {
+      if (on === st.playing) return;
+      st.playing = !!on;
+      if (!st.playing) {
+        clearTimeout(st.timer); st.left = Math.max(400, st.until - Date.now());
+        if (st.anim) try { st.anim.pause(); } catch (e) {}
+        if (st.audio) st.audio.pause(); if (st.video) st.video.pause();
+        const w = getComputedStyle(bar).width; bar.style.transition = 'none'; bar.style.width = w;
+      } else {
+        if (st.anim) try { st.anim.play(); } catch (e) {}
+        if (st.audio) st.audio.play().catch(() => {}); if (st.video) st.video.play().catch(() => {});
+        if (st.ended) { st.ended = false; go(0); } else schedule(st.left || 1000);
+      }
+      lvl();
+    },
+    toggle() { api.play(!st.playing); },
+    music(on) { st.musicOn = on == null ? !st.musicOn : !!on; lvl(); return st.musicOn; },
+    wake() { if (music) music.wake(); },
+    stop() { st.gen++; clearTimeout(st.timer); stopMedia(); if (music) music.stop(); }
+  };
+  go(0);
+  return api;
+}
+
+/* Bilder, Töne und Videos auf diesem Gerät: entschlüsseln, nur die letzten paar im Speicher */
+function abLocalIO() {
+  const urls = new Map(), order = [];
+  const keep = (k, p) => { urls.set(k, p); order.push(k); while (order.length > 12) { const old = order.shift(); const q = urls.get(old); urls.delete(old); if (q) q.then(u => { if (u && u.startsWith('blob:') && ![...urls.values()].includes(q)) setTimeout(() => URL.revokeObjectURL(u), 4000); }).catch(() => {}); } return p; };
+  const bytes = async id => {
+    let c = await idb.get(id);
+    if (!c) { const r = await api('apiGetBlobs', [id]); c = r && r[id] ? FSC.unb64(r[id]) : null; }
+    return c ? FSC.decBlob(id, BK.get(id), c) : null;
+  };
+  const img = it => {
+    const u0 = IMG.get(it.key); if (u0) return Promise.resolve(u0);
+    if (urls.has(it.key)) return urls.get(it.key);
+    return keep(it.key, bytes(it.key).then(b => b ? URL.createObjectURL(new Blob([b], { type: 'image/jpeg' })) : '').catch(() => ''));
+  };
+  const clipUrl = it => {
+    const c = S.clips && S.clips.get(it.cid); if (!c) return Promise.resolve('');
+    const k = 'c:' + it.cid; if (urls.has(k)) return urls.get(k);
+    return keep(k, blobPlain(c.blob, c.key).then(b => URL.createObjectURL(new Blob([b], { type: c.mime || 'video/webm' }))).catch(() => ''));
+  };
+  const noteUrl = async it => { const ph = S.photos.get(it.phid), nt = phNotes(ph).find(x => x.id === it.note.id); return nt ? audioUrl(nt) : ''; };
+  return {
+    img, clip: clipUrl, note: noteUrl, prep: it => { img(it); },
+    /* Rohdaten für den Fernseher (286) */
+    async raw(it) {
+      if (it.k === 'ph') { const u = await img(it); return u ? new Uint8Array(await (await fetch(u)).arrayBuffer()) : null; }
+      if (it.k === 'clip') { const u = await clipUrl(it); return u ? new Uint8Array(await (await fetch(u)).arrayBuffer()) : null; }
+      if (it.k === 'note') { const u = await noteUrl(it); return u ? new Uint8Array(await (await fetch(u)).arrayBuffer()) : null; }
+      return null;
+    },
+    free() { urls.forEach(p => p.then(u => { if (u && u.startsWith('blob:')) URL.revokeObjectURL(u); }).catch(() => {})); urls.clear(); }
+  };
+}
+
+/* Abspielen auf diesem Gerät (auch beim Spiegeln auf den Fernseher) */
+function abRun(show, o = {}) {
+  if (!show.items.some(it => it.k === 'ph' || it.k === 'clip')) { toast(wkL('Keine Fotos für die Diashow.', 'S\'ka foto për diashow.', 'No photos for the slideshow.')); return null; }
+  const L = mkLayer('layer slides abend' + (o.tv ? ' ab-tv' : ''), 'abend');
+  const io = abLocalIO();
+  const noMusic = !!o.noMusic;
+  L.el.innerHTML = `<div class="sl-ui ab-ui"><div class="sl-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><span class="sl-title">${esc(show.title)}</span><span class="sl-count"></span>
+      ${noMusic ? '' : `<button type="button" class="icon-btn" data-act="mus" aria-label="${esc(wkL('Musik', 'Muzika', 'Music'))}">${show.music ? ICN_MUSIC : ICN_MUTE}</button>`}
+      ${o.tvBtn === false ? '' : `<button type="button" class="icon-btn" data-act="tv" aria-label="${esc(wkL('Auf Fernseher', 'Në televizor', 'On TV'))}">${ICN_TV}</button>`}</div>
+    <div class="sl-ctl"><button type="button" class="icon-btn" data-act="prev" aria-label="${esc(wkL('Zurück', 'Mbrapa', 'Back'))}">${ICN_PREV}</button><button type="button" class="icon-btn big" data-act="pp" aria-label="${esc(wkL('Pause', 'Pauzë', 'Pause'))}">${I.pause}</button><button type="button" class="icon-btn" data-act="next" aria-label="${esc(wkL('Weiter', 'Tjetra', 'Next'))}">${ICN_NEXT}</button></div></div>`;
+  let uiT = 0, wake = null;
+  const showUi = on => { L.el.classList.toggle('hide-ui', !on); clearTimeout(uiT); if (on) uiT = setTimeout(() => L.el.classList.add('hide-ui'), 3500); };
+  const pl = abPlayer(L.el, show, io, {
+    noMusic,
+    onChange: i => { const c = L.el.querySelector('.sl-count'); if (c) c.textContent = `${i + 1} / ${show.items.length}`; }
+  });
+  const ppIcon = () => { const b = L.el.querySelector('[data-act="pp"]'); if (b) b.innerHTML = pl.playing ? I.pause : I.play; };
+  L.el.addEventListener('click', e => {
+    pl.wake();
+    const b = e.target.closest('[data-act]');
+    if (!b) { showUi(L.el.classList.contains('hide-ui')); return; }
+    showUi(true);
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (a === 'pp') { pl.toggle(); ppIcon(); }
+    else if (a === 'next') pl.next();
+    else if (a === 'prev') pl.prev();
+    else if (a === 'mus') { const on = pl.music(); b.innerHTML = on ? ICN_MUSIC : ICN_MUTE; }
+    else if (a === 'tv') { pl.play(false); ppIcon(); act(() => abTvSheet(show, { from: L, resume: () => { pl.play(true); ppIcon(); } })); }
+  });
+  const onKey = e => {
+    if (layers[layers.length - 1] !== L) return;
+    const k = e.key;
+    if (k === 'ArrowRight' || k === 'MediaTrackNext') { pl.next(); showUi(true); }
+    else if (k === 'ArrowLeft' || k === 'MediaTrackPrevious') { pl.prev(); showUi(true); }
+    else if (k === ' ' || k === 'Enter' || k === 'MediaPlayPause') { e.preventDefault(); pl.toggle(); ppIcon(); showUi(true); }
+    else return;
+  };
+  document.addEventListener('keydown', onKey);
+  L.onClose = () => {
+    pl.stop(); io.free(); clearTimeout(uiT); document.removeEventListener('keydown', onKey);
+    if (wake) wake.release().catch(() => {});
+    try { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(false); } catch (e) {}
+    try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {}
+    if (o.onClose) o.onClose();
+  };
+  pushLayer(L); showUi(true);
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); } catch (e) {}
+  try { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(true); } catch (e) {}
+  if (o.tv) abTvLandscape(L.el);
+  return { L, pl };
+}
+/* Fernseher-Ansicht: quer und Vollbild, wenn das Gerät es erlaubt */
+function abTvLandscape(el) {
+  try {
+    const lock = () => { try { if (screen.orientation && screen.orientation.lock) screen.orientation.lock('landscape').catch(() => {}); } catch (e) {} };
+    if (el.requestFullscreen && !document.fullscreenElement) el.requestFullscreen().then(lock).catch(() => {}); else lock();
+  } catch (e) {}
+}
+
+/* Bisherige Diashow (Jahresrückblick, einfacher Modus) mit der neuen Anzeige */
+function slideshow(list, title, o = {}) {
+  const c = abCfg();
+  const show = abBuild({ t: 'list', list, title, rel: c.rel, extras: false, tempo: 6, music: false });
+  if (!show.items.length) { toast(wkL('Keine Fotos für die Diashow.', 'S\'ka foto për diashow.', 'No photos for the slideshow.')); return; }
+  return abRun(show, Object.assign({ noMusic: !!o.simple, tvBtn: !o.simple }, o));
+}
+
+/* Auswahl: Thema und Einstellungen */
+async function openAbend(pre = {}, mode = {}) {
+  const c0 = Object.assign(abCfg(), { t: 'all' }, pre);
+  const years = abYears(), ppl = abPersons(), fams = abFams(), albums = albumsOf(), otd = abOtd([...S.photos.values()].filter(abOk)).length;
+  const total = [...S.photos.values()].filter(abOk).length;
+  if (!total) { toast(wkL('Es gibt noch keine Fotos.', 'Ende s\'ka foto.', 'There are no photos yet.')); return; }
+  const opt = (v, cur, label) => `<option value="${esc(v)}"${String(v) === String(cur) ? ' selected' : ''}>${esc(label)}</option>`;
+  const row = (t, label, extra, n) => `<label class="ab-th"><input type="radio" name="ab-t" value="${t}"${c0.t === t ? ' checked' : ''}><span class="ab-th-l">${esc(label)}${n != null ? ` <small>${esc(String(n))}</small>` : ''}</span>${extra || ''}</label>`;
+  const me = refId();
+  const html = `<div class="dlg-title">${esc(wkL('Familienabend-Diashow', 'Diashow për mbrëmjen familjare', 'Family evening slideshow'))}</div>
+    <div class="dlg-text">${esc(wkL('Fotos mit Namen und Verwandtschaft, leiser Musik, Video-Grüssen und Sprachnotizen. Schön am Fernseher.', 'Foto me emra dhe farefisni, muzikë të butë, urime me video dhe shënime zanore. E bukur në televizor.', 'Photos with names and relationships, soft music, video greetings and voice notes. Lovely on the TV.'))}</div>
+    <div class="dlg-form ab-form">
+      <div class="lbl">${esc(wkL('Was zeigen?', 'Çka me tregu?', 'What to show?'))}</div>
+      ${row('all', wkL('Alle Fotos', 'Krejt fotot', 'All photos'), '', total)}
+      ${years.length ? row('year', wkL('Ein Jahr', 'Një vit', 'One year'), `<select data-ab="y">${years.map(([y, k]) => opt(y, c0.y || years[0][0], `${y} · ${k}`)).join('')}</select>`) : ''}
+      ${ppl.length ? row('person', wkL('Eine Person', 'Një person', 'One person'), `<select data-ab="pid">${ppl.slice(0, 200).map(([id, k]) => opt(id, c0.pid || ppl[0][0], `${callName(P(id))}${id === me ? ' (' + wkL('du', 'ti', 'you') + ')' : ''} · ${k}`)).join('')}</select>`) : ''}
+      ${fams.length > 1 ? row('fam', wkL('Eine Familie', 'Një familje', 'One family'), `<select data-ab="fk">${fams.map(([k, l, m]) => opt(k, c0.fk || fams[0][0], `${l} · ${m}`)).join('')}</select>`) : ''}
+      ${otd ? row('otd', wkL('Heute vor … Jahren', 'Sot para … vitesh', 'On this day'), '', otd) : ''}
+      ${albums.length ? row('album', wkL('Ein Album', 'Një album', 'One album'), `<select data-ab="a">${albums.map(([a, k]) => opt(a, c0.a || albums[0][0], `${a} · ${k}`)).join('')}</select>`) : ''}
+      <div class="lbl" style="margin-top:10px">${esc(wkL('Tempo', 'Shpejtësia', 'Pace'))}</div>
+      <div class="segctl" role="group" data-ab-tempo>${[[12, wkL('Ruhig', 'Qetë', 'Calm')], [8, wkL('Normal', 'Normal', 'Normal')], [5, wkL('Flott', 'Shpejt', 'Brisk')]].map(([s, l]) => `<button type="button" data-s="${s}" aria-pressed="${c0.tempo === s}">${esc(l)}</button>`).join('')}</div>
+      <label class="check"><input type="checkbox" data-ab="music"${c0.music ? ' checked' : ''}> ${esc(wkL('Leise Musik', 'Muzikë e butë', 'Soft music'))}</label>
+      <label class="check"><input type="checkbox" data-ab="extras"${c0.extras ? ' checked' : ''}> ${esc(wkL('Video-Grüsse und Sprachnotizen', 'Urime me video dhe shënime zanore', 'Video greetings and voice notes'))}</label>
+      <label class="check"><input type="checkbox" data-ab="rel"${c0.rel ? ' checked' : ''}> ${esc(wkL('Namen mit Verwandtschaft', 'Emrat me farefisni', 'Names with relationship'))}</label>
+      <p class="gl-note ab-sum" data-ab-sum></p>
+    </div>
+    <div class="dlg-btns ab-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>${mode.pick ? '' : `<button type="button" class="btn" data-v="tv">${ICN_TV} ${esc(wkL('Auf Fernseher', 'Në televizor', 'On TV'))}</button>`}<button type="button" class="btn primary" data-v="ok">${I.play} ${esc(mode.pick ? wkL('Zeigen', 'Shfaq', 'Show') : wkL('Starten', 'Fillo', 'Start'))}</button></div>`;
+  const read = el => {
+    const g = k => { const x = el.querySelector(`[data-ab="${k}"]`); return x ? (x.type === 'checkbox' ? x.checked : x.value) : undefined; };
+    const t = (el.querySelector('input[name="ab-t"]:checked') || {}).value || 'all';
+    const tp = el.querySelector('[data-ab-tempo] [aria-pressed="true"]');
+    return { t, y: g('y'), pid: g('pid'), fk: g('fk'), a: g('a'), tempo: tp ? +tp.dataset.s : 8, music: g('music'), extras: g('extras'), rel: g('rel') };
+  };
+  const sum = el => {
+    const s = el.querySelector('[data-ab-sum]'); if (!s) return;
+    const c = read(el), photos = abPool(c).length, clips = abClips(c).length;
+    s.textContent = [abNPh(photos), clips ? abNClip(clips) : '', (m => wkL(`etwa ${m} ${m === 1 ? 'Minute' : 'Minuten'}`, `rreth ${m} ${m === 1 ? 'minutë' : 'minuta'}`, `about ${m} ${m === 1 ? 'minute' : 'minutes'}`))(Math.max(1, Math.round((photos + clips) * c.tempo / 60)))].filter(Boolean).join(' · ');
+  };
+  const r = await dialog(html, {
+    onOpen: el => {
+      sum(el);
+      el.addEventListener('change', e => { const s = e.target.closest('select[data-ab]'); if (s) { const rb = s.closest('.ab-th').querySelector('input[type="radio"]'); if (rb) rb.checked = true; } sum(el); });
+      el.querySelector('[data-ab-tempo]').addEventListener('click', e => { const b = e.target.closest('[data-s]'); if (!b) return; el.querySelectorAll('[data-ab-tempo] [data-s]').forEach(x => x.setAttribute('aria-pressed', x === b)); sum(el); });
+    },
+    map: (v, el) => v === 'ok' || v === 'tv' ? Object.assign(read(el), { go: v }) : null
+  });
+  if (!r) return;
+  abCfgSave(r);
+  const show = abBuild(r);
+  if (!show.items.some(it => it.k === 'ph' || it.k === 'clip')) { toast(wkL('Zu diesem Thema gibt es keine Fotos.', 'S\'ka foto për këtë temë.', 'There are no photos for this theme.')); return; }
+  if (mode.pick) return show;
+  if (r.go === 'tv') return abTvSheet(show, {});
+  abRun(show);
+}
+function abMenuRow() {
+  return `<button type="button" class="opt" data-v="abend">${ICN_TV}<span>${esc(wkL('Familienabend-Diashow', 'Diashow për mbrëmjen familjare', 'Family evening slideshow'))}<small>${esc(wkL('Fotos mit Namen, Musik und Video-Grüssen, auch auf dem Fernseher', 'Foto me emra, muzikë dhe urime, edhe në televizor', 'Photos with names, music and greetings, also on the TV'))}</small></span></button>`;
+}
+
 /* ---------- Zugang verloren: fertige Bitte um einen neuen Link ---------- */
 function lostAccessText() {
   const n = LS.get('meName') || '';
@@ -7364,6 +7877,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'abend', d: '2026-12-06', ok: () => S.photos.size >= 3, ic: () => ICN_TV,
+    t: ['Familienabend-Diashow', 'Diashow për mbrëmjen familjare', 'Family evening slideshow'],
+    x: ['Fotos mit Namen und Verwandtschaft, leiser Musik, Video-Grüssen und Sprachnotizen, nach Thema: ein Jahr, eine Person, eine Familie oder ein Album. «Auf Fernseher» zeigt sie gross: spiegeln oder den Fernseher direkt verbinden.', 'Foto me emra dhe farefisni, muzikë të butë, urime me video dhe shënime zanore, sipas temës: një vit, një person, një familje ose një album. «Në televizor» e tregon të madhe.', 'Photos with names and relationships, soft music, video greetings and voice notes, by theme: a year, a person, a family or an album. “On TV” shows it big.'] },
   { id: 'zweisprachen', d: '2026-12-05', ic: () => flagHtml('de'),
     t: ['Zwei Sprachen: Hauptsprache und Übersetzung', 'Dy gjuhë: kryesore dhe përkthim', 'Two languages: main and translation'],
     x: ['Unter Sprache & Darstellung zwei Sprachen wählen: Die 1. zeigt Menüs und Texte ganz, die 2. steht als Übersetzung daneben, wie Kosovarisch neben Deutsch. Jede Sprache geht, auch Bärndütsch, Baseldytsch und Züritüütsch. Auf Wunsch tauscht ein Knopf oben die beiden mit einem Tipp.', 'Te Gjuha & pamja zgjidh dy gjuhë: e para tregon menytë dhe tekstet, e dyta del si përkthim pranë, si shqipja pranë gjermanishtes. Me dëshirë një buton lart i ndërron me një prekje.', 'Choose two languages under Language & display: the 1st shows menus and texts, the 2nd appears as a translation alongside. Optionally a button at the top swaps them with one tap.'] },
@@ -7507,6 +8023,7 @@ async function appNewsGo(id) {
     case 'freunde': return openFriends();
     case 'sagen': return openSay();
     case 'zweisprachen': return openGlossary();
+    case 'abend': return openAbend();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
     case 'albumscan': return openAlbumScan();
     case 'besprechen': return setView('fotos');
@@ -16841,7 +17358,7 @@ const MENU_GROUPS = [
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
     items: ['askq', 'say', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
-    items: ['ask', 'mg', 'faces', 'livenames', 'albscan', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
+    items: ['abend', 'tvlink', 'ask', 'mg', 'faces', 'livenames', 'albscan', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
     items: ['mcal', 'events', 'bvideo', 'chores', 'calls', 'bdn', 'round', 'fest', 'hol', 'wichtel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
@@ -16855,7 +17372,7 @@ const MENU_GROUPS = [
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -22889,7 +23406,7 @@ function renderSimpleView(main) {
       e.stopPropagation();
       if (b.dataset.sp) return openSimpleContact(b.dataset.sp);
       if (b.dataset.act === 'sm-ask') return askByVoice();
-      if (b.dataset.act === 'sm-photos') return slideshow(sortedPhotos(), T('Fotos der Familie'));
+      if (b.dataset.act === 'sm-photos') return slideshow(sortedPhotos(), T('Fotos der Familie'), { simple: true });
       if (b.dataset.act === 'sm-exit') toast('Zum Verlassen lange drücken');
     }, true);
   }
@@ -22914,7 +23431,7 @@ function openSimpleContact(pid) {
     if (e.target === L.el) return closeLayer(L);
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
-    if (b.dataset.act === 'photos') return slideshow(ph, callName(p));
+    if (b.dataset.act === 'photos') return slideshow(ph, callName(p), { simple: true });
   });
   pushLayer(L);
 }
@@ -24521,6 +25038,461 @@ async function showPathInTree(id) {
   if (S.lay && (nodeKeyOf(id) == null || nodeKeyOf(refId()) == null) && S.treeMode !== 'alle') { S.treeMode = 'alle'; S.centeredFor = null; renderMain(); await new Promise(r => setTimeout(r, 120)); }
   showPath(id);
 }
+
+/* ---------- 286 · Fernseher verbinden · 287 · Spiegeln mit einem Tipp ----------
+   286: Der Browser des Fernsehers (Smart-TV, Android TV, Fire TV, Laptop am HDMI) öffnet «…/?tv» und zeigt QR-Code und Code.
+        Das Handy scannt, beide zeigen 4 Bilder (wie bei «Computer verbinden»). Erst nach «Ja, gleich» schickt das Handy
+        verschlüsselt sein Verbindungsangebot (WebRTC) über die Vermittlung; danach gehen Fotos, Sprachnotizen und Videos
+        direkt im WLAN vom Handy zum Fernseher (DTLS, Fingerabdrücke im verschlüsselten Angebot). Der Fernseher bekommt
+        keinen Zugang zum Stammbaum, nur die Bilder der laufenden Diashow, und speichert nichts. Das Handy ist die Fernbedienung.
+   287: «Bildschirm spiegeln»: In der Android-App öffnet ein Tipp gleich «Bildschirm übertragen», sonst eine kurze Anleitung;
+        danach läuft die Diashow in der ruhigen Fernseher-Ansicht (quer, Vollbild, grosse Schrift). */
+const TVL_CHUNK = 48 * 1024;
+const ICN_CAST = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 8V6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5H14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/><path d="M3 18.5h.01M3 15a3.5 3.5 0 0 1 3.5 3.5M3 11.5a7 7 0 0 1 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>';
+function tvlOn() { return pairOn() && !!window.RTCPeerConnection; }
+async function tvlSid(code) { return (await FSC.sha256hex('fs-tvsid|' + code)).slice(0, 32); }
+const tvlErr = e => e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Das hat nicht geklappt. Bitte nochmals versuchen.', 'Nuk funksionoi. Provo prapë.', 'That did not work. Please try again.');
+const tvlUrl = () => pairWebHost() + '/?tv';
+function tvlPlat() { if (IN_APP) return 'app'; if (IS_IOS) return 'ios'; if (/Android/i.test(navigator.userAgent)) return 'android'; return 'pc'; }
+function tvlGather(pc, ms) {
+  return new Promise(res => {
+    if (pc.iceGatheringState === 'complete') return res();
+    const t = setTimeout(res, ms || 3000);
+    pc.addEventListener('icegatheringstatechange', () => { if (pc.iceGatheringState === 'complete') { clearTimeout(t); res(); } });
+  });
+}
+/* Angebot klein halten (die Vermittlung nimmt höchstens 4096 Zeichen): keine TCP-Kandidaten, höchstens 6 */
+function tvlSdp(sdp) {
+  let n = 0;
+  return String(sdp || '').split('\r\n').filter(l => { if (!/^a=candidate:/.test(l)) return true; if (/ tcp /i.test(l)) return false; return ++n <= 6; }).join('\r\n');
+}
+function tvlFrame(head, bytes) {
+  const h = FSC.TE.encode(JSON.stringify(head)), out = new Uint8Array(4 + h.length + bytes.length);
+  new DataView(out.buffer).setUint32(0, h.length); out.set(h, 4); out.set(bytes, 4 + h.length); return out.buffer;
+}
+function tvlUnframe(buf) {
+  const u = new Uint8Array(buf), n = new DataView(buf).getUint32(0);
+  return { head: JSON.parse(FSC.TD.decode(u.subarray(4, 4 + n))), bytes: u.subarray(4 + n) };
+}
+
+/* ---- 287: Auswahl «Auf dem Fernseher zeigen» ---- */
+async function abTvSheet(show, o = {}) {
+  const plat = tvlPlat(), nativeCast = IN_APP && NATIVE && typeof NATIVE.openCast === 'function';
+  const mirrorSub = plat === 'ios' ? wkL('Mit Apple TV oder AirPlay-Fernseher: Kontrollzentrum → Bildschirmsynchronisierung', 'Me Apple TV ose televizor AirPlay: Qendra e kontrollit → Pasqyrimi i ekranit', 'With Apple TV or an AirPlay TV: Control Centre → Screen Mirroring')
+    : plat === 'pc' ? wkL('Chrome-Menü → Streamen, oder Laptop per HDMI am Fernseher', 'Menyja e Chrome → Transmeto, ose laptopi me HDMI', 'Chrome menu → Cast, or laptop via HDMI')
+    : nativeCast ? wkL('Ein Tipp öffnet «Bildschirm übertragen», dann läuft die Diashow quer', 'Një prekje e hap «Transmeto ekranin», pastaj diashow shkon horizontal', 'One tap opens screen casting, then the slideshow plays in landscape')
+    : wkL('Mit Chromecast oder Smart-TV: Schnelleinstellungen → Bildschirm übertragen / Smart View', 'Me Chromecast ose Smart-TV: Cilësimet e shpejta → Transmeto ekranin / Smart View', 'With Chromecast or a smart TV: Quick settings → Screen cast / Smart View');
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('Auf dem Fernseher zeigen', 'Shfaq në televizor', 'Show on the TV'))}</div>
+    ${tvlOn() ? `<button type="button" class="opt" data-v="link">${ICN_TV}<span>${esc(wkL('Fernseher verbinden', 'Lidh televizorin', 'Connect the TV'))}<small>${esc(wkL('Am Fernseher die Seite öffnen und den Code scannen. Das Handy wird zur Fernbedienung.', 'Në televizor hape faqen dhe skanoje kodin. Celulari bëhet telekomandë.', 'Open the page on the TV and scan the code. Your phone becomes the remote.'))}</small></span></button>` : ''}
+    <button type="button" class="opt" data-v="mirror">${ICN_CAST}<span>${esc(wkL('Bildschirm spiegeln', 'Pasqyro ekranin', 'Mirror the screen'))}<small>${esc(mirrorSub)}</small></span></button>
+    ${!tvlOn() && S.isAdmin && !HAS_GAS ? `<p class="gl-note">${esc(wkL('«Fernseher verbinden» erscheint hier, sobald die «FS Vermittlung» eingerichtet ist (wie bei «Computer verbinden»).', '«Lidh televizorin» shfaqet këtu, sapo të jetë rregulluar «FS Vermittlung».', '“Connect the TV” appears here once the relay script is set up.'))}</p>` : ''}
+    <button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
+  if (!v) { if (o.resume) o.resume(); return; }
+  if (v === 'link') { if (o.from) await closeLayer(o.from); return tvlPhoneStart(show); }
+  if (nativeCast) {
+    let ok = false; try { ok = !!NATIVE.openCast(); } catch (e) {}
+    if (ok) {
+      if (o.from) await closeLayer(o.from);
+      let done = false;
+      const go = () => { if (done) return; done = true; document.removeEventListener('visibilitychange', onVis); setTimeout(() => abRun(show, { tv: true }), 350); };
+      const onVis = () => { if (document.visibilityState === 'visible') go(); };
+      document.addEventListener('visibilitychange', onVis);
+      setTimeout(() => { if (!done && document.visibilityState === 'visible') go(); }, 4000);
+      return;
+    }
+  }
+  const start = await tvlMirrorGuide(plat);
+  if (!start) { if (o.resume) o.resume(); return; }
+  if (o.from) await closeLayer(o.from);
+  abRun(show, { tv: true });
+}
+function tvlMirrorGuide(plat) {
+  const steps = plat === 'ios'
+    ? [wkL('Kontrollzentrum öffnen: oben rechts nach unten wischen.', 'Hape Qendrën e kontrollit: rrëshqit poshtë nga këndi lart djathtas.', 'Open Control Centre: swipe down from the top right.'),
+      wkL('«Bildschirmsynchronisierung» antippen (zwei Rechtecke).', 'Prek «Pasqyrimi i ekranit» (dy drejtkëndësha).', 'Tap “Screen Mirroring” (two rectangles).'),
+      wkL('Apple TV oder den AirPlay-Fernseher wählen.', 'Zgjedh Apple TV ose televizorin AirPlay.', 'Choose your Apple TV or AirPlay TV.')]
+    : plat === 'pc'
+      ? [wkL('In Chrome oben rechts ⋮ → «Streamen …» und den Fernseher wählen.', 'Në Chrome lart djathtas ⋮ → «Transmeto …» dhe zgjedh televizorin.', 'In Chrome, ⋮ at the top right → “Cast …” and choose the TV.'),
+        wkL('Oder den Laptop mit einem HDMI-Kabel am Fernseher anschliessen.', 'Ose lidhe laptopin me kabllo HDMI në televizor.', 'Or connect the laptop to the TV with an HDMI cable.')]
+      : [wkL('Von oben zweimal nach unten wischen (Schnelleinstellungen).', 'Rrëshqit dy herë poshtë nga lart (cilësimet e shpejta).', 'Swipe down twice from the top (quick settings).'),
+        wkL('«Bildschirm übertragen», «Smart View» (Samsung) oder «Streamen» antippen.', 'Prek «Transmeto ekranin», «Smart View» (Samsung) ose «Transmeto».', 'Tap “Screen cast”, “Smart View” (Samsung) or “Cast”.'),
+        wkL('Den Fernseher oder Chromecast wählen.', 'Zgjedh televizorin ose Chromecast.', 'Choose the TV or Chromecast.')];
+  steps.push(wkL('Hier «Diashow starten» und das Handy quer halten.', 'Këtu «Fillo diashow» dhe mbaje celularin horizontal.', 'Tap “Start slideshow” here and hold the phone sideways.'));
+  return dialog(`<div class="dlg-title">${esc(wkL('Bildschirm spiegeln', 'Pasqyro ekranin', 'Mirror the screen'))}</div>
+    <div class="tvl-ill" aria-hidden="true"><span class="tvl-ph">${I.photos}</span><span class="tvl-wave">${ICN_CAST}</span><span class="tvl-tv">${ICN_TV}</span></div>
+    <ol class="pair-how tvl-steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <p class="gl-note">${esc(wkL('Tipp: «Nicht stören» einschalten. Sonst sieht man Mitteilungen des Handys auch auf dem Fernseher.', 'Këshillë: ndize «Mos shqetëso». Përndryshe njoftimet e celularit shihen edhe në televizor.', 'Tip: turn on “Do not disturb”, otherwise your phone\'s notifications show on the TV too.'))}</p>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${I.play} ${esc(wkL('Diashow starten', 'Fillo diashow', 'Start slideshow'))}</button></div>`);
+}
+
+/* ---- 286: Fernseher (Empfänger) ---- */
+function tvlTvBtn() {
+  if (!tvlOn() || IN_APP) return '';
+  return `<button type="button" class="btn" data-act="tv-recv">${ICN_TV} ${esc(wkL('Als Fernseher verwenden', 'Përdore si televizor', 'Use as TV'))}</button>`;
+}
+function tvlTvOpen(o = {}) {
+  if (!tvlOn()) { toast(wkL('Auf diesem Gerät geht das nicht.', 'Në këtë pajisje nuk funksionon.', 'This does not work on this device.')); return; }
+  if (S.tvRecvL && layers.includes(S.tvRecvL)) return;
+  const L = mkLayer('layer tvr', 'tvr'); S.tvRecvL = L;
+  const st = { gen: 0, t: 0, pc: null, dc: null, pl: null, show: null, blobs: new Map(), order: [], waits: new Map(), parts: new Map(), name: '' };
+  const title = `<div class="tvr-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><span>${esc(wkL('Familienstammbaum · Fernseher', 'Trungu familjar · Televizor', 'Family tree · TV'))}</span></div>`;
+  const paint = body => { if (st.pl) { st.pl.stop(); st.pl = null; } L.el.innerHTML = title + `<div class="tvr-body">${body}</div>`; const f = L.el.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 50); };
+  const send = o => { try { if (st.dc && st.dc.readyState === 'open') st.dc.send(JSON.stringify(o)); } catch (e) {} };
+  const freeAll = () => { st.blobs.forEach(u => URL.revokeObjectURL(u)); st.blobs.clear(); st.order = []; st.waits.forEach(w => w.res('')); st.waits.clear(); st.parts.clear(); };
+  const hangup = () => {
+    if (st.pl) { st.pl.stop(); st.pl = null; }
+    try { if (st.dc) st.dc.close(); } catch (e) {} try { if (st.pc) st.pc.close(); } catch (e) {}
+    st.dc = null; st.pc = null; st.show = null; freeAll();
+  };
+  const later = (msg, ms) => { hangup(); st.gen++; paint(`<p class="tvr-msg">${esc(msg)}</p><p class="tvr-small">${esc(wkL('Auf diesem Fernseher wurde nichts gespeichert.', 'Në këtë televizor nuk u ruajt asgjë.', 'Nothing was stored on this TV.'))}</p>`); const g = st.gen; st.t = setTimeout(() => { if (g === st.gen) start(); }, ms || 6000); };
+  /* Bilder, Töne, Videos vom Handy: nur im Speicher, die letzten paar */
+  const want = id => {
+    if (st.blobs.has(id)) return Promise.resolve(st.blobs.get(id));
+    if (st.waits.has(id)) return st.waits.get(id).p;
+    let res; const p = new Promise(r => { res = r; });
+    st.waits.set(id, { p, res }); send({ t: 'want', id });
+    setTimeout(() => { const w = st.waits.get(id); if (w && w.p === p) { st.waits.delete(id); res(''); } }, 45000);
+    return p;
+  };
+  const got = (id, bytes, mime) => {
+    const u = URL.createObjectURL(new Blob([bytes], { type: mime || 'application/octet-stream' }));
+    st.blobs.set(id, u); st.order.push(id);
+    while (st.order.length > 14) { const old = st.order.shift(); const ou = st.blobs.get(old); st.blobs.delete(old); if (ou) setTimeout(() => URL.revokeObjectURL(ou), 3000); }
+    const w = st.waits.get(id); if (w) { st.waits.delete(id); w.res(u); }
+  };
+  const io = { img: it => want('i' + it.ix), note: it => want('n' + it.ix), clip: it => want('c' + it.ix), prep: it => { want('i' + it.ix); } };
+  const report = () => { if (st.pl) send({ t: 'at', i: st.pl.i, playing: st.pl.playing, music: st.pl.musicOn }); };
+  const play = show => {
+    if (st.pl) { st.pl.stop(); st.pl = null; }
+    freeAll();
+    show.items.forEach((it, ix) => { it.ix = ix; });
+    st.show = show;
+    L.el.innerHTML = `<div class="tvr-play"></div>`;
+    st.pl = abPlayer(L.el.querySelector('.tvr-play'), show, io, { onChange: () => setTimeout(report, 30) });
+    if (show.at) st.pl.go(show.at);
+    report();
+  };
+  const onMsg = e => {
+    if (typeof e.data === 'string') {
+      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+      if (m.t === 'hello') { st.name = String(m.name || '').slice(0, 40); paint(`<div class="pair-ok">${I.check}</div><p class="tvr-msg"><b>${esc(wkL('Verbunden', 'U lidh', 'Connected'))}</b>${st.name ? ' · ' + esc(st.name) : ''}</p><p class="tvr-small">${esc(wkL('Die Diashow startet am Handy.', 'Diashow niset prej celularit.', 'Start the slideshow on the phone.'))}</p>`); }
+      else if (m.t === 'show' && m.show && Array.isArray(m.show.items)) play(m.show);
+      else if (m.t === 'miss') { const w = st.waits.get(m.id); if (w) { st.waits.delete(m.id); w.res(''); } }
+      else if (m.t === 'cmd' && st.pl) {
+        if (m.c === 'next') st.pl.next(); else if (m.c === 'prev') st.pl.prev(); else if (m.c === 'go') st.pl.go(+m.i || 0);
+        else if (m.c === 'play') st.pl.play(true); else if (m.c === 'pause') st.pl.play(false); else if (m.c === 'music') st.pl.music(!!m.on);
+        report();
+      } else if (m.t === 'end') later(wkL('Die Diashow ist zu Ende.', 'Diashow mbaroi.', 'The slideshow has ended.'), 5000);
+      return;
+    }
+    try {
+      const { head, bytes } = tvlUnframe(e.data);
+      let pt = st.parts.get(head.id);
+      if (!pt) { pt = { buf: new Uint8Array(head.n), got: 0 }; st.parts.set(head.id, pt); }
+      pt.buf.set(bytes, head.o); pt.got += bytes.length;
+      if (pt.got >= head.n) { st.parts.delete(head.id); got(head.id, pt.buf, head.m); }
+    } catch (x) {}
+  };
+  const start = async () => {
+    hangup(); const my = ++st.gen; clearTimeout(st.t);
+    paint(`<div class="spinner" style="margin:60px auto"></div>`);
+    let kp, code, sid;
+    try { kp = await pairKeys(); code = await pairCodeOf(kp.pub); sid = await tvlSid(code); await relayApi('pairPut', [sid + '.a', kp.pub]); }
+    catch (e) { if (my === st.gen) { paint(`<p class="tvr-msg">${esc(tvlErr(e))}</p><button type="button" class="btn primary" data-act="tvr-new" autofocus>${I.refresh} ${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); } return; }
+    if (my !== st.gen) return;
+    const until = Date.now() + PAIR_TTL;
+    paint(`<div class="tvr-grid"><div class="tvr-qr">${QR.svg(webBase() + '#tv=' + kp.pub, { border: 2, color: '#16201B' })}</div>
+      <div class="tvr-how"><h2>${esc(wkL('Fotos auf diesem Fernseher', 'Fotot në këtë televizor', 'Photos on this TV'))}</h2>
+      <ol><li>${esc(wkL('Am Handy den Stammbaum öffnen: Fotos → Diashow → «Auf Fernseher» → «Fernseher verbinden».', 'Në celular hape trungun: Fotot → Diashow → «Në televizor» → «Lidh televizorin».', 'On your phone, open the family tree: Photos → Slideshow → “On TV” → “Connect the TV”.'))}</li>
+      <li>${esc(wkL('Diesen Code scannen oder eintippen:', 'Skanoje ose shkruaje këtë kod:', 'Scan or type in this code:'))}</li></ol>
+      <div class="pair-code tvr-code" translate="no">${esc(FSC.fmtCode(code))}</div>
+      <p class="tvr-small">${I.lock} ${esc(wkL('Handy und Fernseher verschlüsseln selbst. Der Fernseher bekommt keinen Zugang zum Stammbaum und speichert nichts.', 'Celulari dhe televizori e shifrojnë vetë. Televizori nuk merr qasje në trung dhe nuk ruan asgjë.', 'Phone and TV encrypt everything themselves. The TV gets no access to the family tree and stores nothing.'))}</p>
+      <p class="tvr-small tvr-net" hidden>${esc(wkL('Verbindung unterbrochen, versuche weiter …', 'Lidhja u ndërpre, po provoj prapë …', 'Connection lost, still trying …'))}</p></div></div>`);
+    let key = null, php = null;
+    const poll = async () => {
+      if (my !== st.gen) return;
+      if (Date.now() > until) { start(); return; }
+      try {
+        const r = await relayApi('pairGet', [[sid + '.b', sid + '.c']]);
+        if (my !== st.gen) return;
+        const net = L.el.querySelector('.tvr-net'); if (net) net.hidden = true;
+        if (r[sid + '.b'] && !key) {
+          php = r[sid + '.b'];
+          key = await pairKey(kp.priv, php, sid, kp.pub, php);
+          const words = await pairWords(kp.pub, php);
+          paint(`<p class="tvr-msg">${esc(wkL('Zeigt das Handy dieselben 4 Bilder?', 'A i tregon celulari të njëjtat 4 fotografi?', 'Does the phone show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
+            <p class="tvr-msg">${wkL('Dann am Handy <b>«Ja, gleich»</b> antippen.', 'Atëherë prek në celular <b>«Po, njësoj»</b>.', 'Then tap <b>“Yes, same”</b> on the phone.')}</p><div class="spinner" style="margin:14px auto"></div>`);
+        }
+        const box = r[sid + '.c'];
+        if (box && key) {
+          let o; try { o = await pairOpen(key, sid, box); } catch (e) { later(wkL('Die Nachricht vom Handy liess sich nicht entschlüsseln.', 'Mesazhi prej celularit nuk u deshifru.', 'The message from the phone could not be decrypted.')); return; }
+          if (!o || !o.sdp) { later(tvlErr(null)); return; }
+          const pc = new RTCPeerConnection({ iceServers: [] }); st.pc = pc;
+          pc.ondatachannel = ev => {
+            const dc = ev.channel; dc.binaryType = 'arraybuffer'; st.dc = dc;
+            dc.onmessage = onMsg;
+            dc.onclose = () => { if (st.dc === dc && my === st.gen) later(wkL('Die Verbindung zum Handy ist beendet.', 'Lidhja me celularin mbaroi.', 'The connection to the phone has ended.')); };
+          };
+          pc.onconnectionstatechange = () => { if (my === st.gen && st.pc === pc && pc.connectionState === 'failed') later(wkL('Keine Direktverbindung. Sind Handy und Fernseher im gleichen WLAN?', 'S\'ka lidhje direkte. A janë celulari dhe televizori në të njëjtin WLAN?', 'No direct connection. Are phone and TV on the same Wi-Fi?'), 9000); };
+          await pc.setRemoteDescription({ type: 'offer', sdp: o.sdp });
+          await pc.setLocalDescription(await pc.createAnswer());
+          await tvlGather(pc, 3000);
+          if (my !== st.gen) return;
+          await relayApi('pairPut', [sid + '.d', await pairSeal(key, sid, { sdp: tvlSdp(pc.localDescription.sdp) })]);
+          paint(`<div class="spinner" style="margin:60px auto"></div><p class="tvr-msg">${esc(wkL('Verbinde direkt mit dem Handy …', 'Po lidhet direkt me celularin …', 'Connecting directly to the phone …'))}</p>`);
+          st.t = setTimeout(() => { if (my === st.gen && !(st.dc && st.dc.readyState === 'open')) later(wkL('Keine Direktverbindung. Sind Handy und Fernseher im gleichen WLAN?', 'S\'ka lidhje direkte. A janë celulari dhe televizori në të njëjtin WLAN?', 'No direct connection. Are phone and TV on the same Wi-Fi?'), 9000); }, 25000);
+          return;
+        }
+      } catch (e) { const net = L.el.querySelector('.tvr-net'); if (net) net.hidden = false; }
+      st.t = setTimeout(poll, key ? 1500 : 2500);
+    };
+    st.t = setTimeout(poll, 1500);
+  };
+  const ready = () => {
+    paint(`<div class="tvr-hello"><div class="tvr-ic">${ICN_TV}</div><h2>${esc(wkL('Fotos der Familie auf dem Fernseher', 'Fotot e familjes në televizor', 'Family photos on the TV'))}</h2>
+      <button type="button" class="btn primary tvr-btn" data-act="tvr-go" autofocus>${I.play} ${esc(wkL('Fernseher bereit machen', 'Përgatit televizorin', 'Get the TV ready'))}</button>
+      <p class="tvr-small">${esc(wkL('Mit der Fernbedienung «OK» drücken. Danach darf der Fernseher auch Musik und Videos abspielen.', 'Shtyp «OK» me telekomandë. Pastaj televizori mund të luajë muzikë dhe video.', 'Press “OK” on the remote. Then the TV may also play music and videos.'))}</p></div>`);
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) { if (st.pl) st.pl.wake(); return; }
+    const a = b.dataset.act;
+    if (a === 'close') closeLayer(L);
+    else if (a === 'tvr-new' || a === 'tvr-go') start();
+  });
+  const onKey = e => {
+    if (layers[layers.length - 1] !== L || !st.pl) return;
+    if (e.key === 'ArrowRight') { st.pl.next(); } else if (e.key === 'ArrowLeft') { st.pl.prev(); } else if (e.key === 'Enter' || e.key === ' ' || e.key === 'MediaPlayPause') { e.preventDefault(); st.pl.toggle(); } else return;
+    setTimeout(report, 30);
+  };
+  document.addEventListener('keydown', onKey);
+  let wake = null;
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); } catch (e) {}
+  L.onClose = () => {
+    st.gen++; clearTimeout(st.t); hangup(); document.removeEventListener('keydown', onKey); S.tvRecvL = null;
+    if (wake) wake.release().catch(() => {});
+    try { const u = new URL(location.href); if (u.searchParams.has('tv')) { u.searchParams.delete('tv'); history.replaceState(history.state, '', u.pathname + u.search + u.hash); } } catch (e) {}
+  };
+  pushLayer(L);
+  if (o.ready) ready(); else start();
+}
+
+/* ---- 286: Handy (Sender und Fernbedienung) ---- */
+function tvlMenuRow() {
+  if (!tvlOn()) return '';
+  return `<button type="button" class="opt" data-v="tvlink">${ICN_TV}<span>${esc(wkL('Fernseher verbinden', 'Lidh televizorin', 'Connect the TV'))}<small>${esc(wkL('Diashow auf dem Fernseher, das Handy ist die Fernbedienung', 'Diashow në televizor, celulari është telekomanda', 'Slideshow on the TV, your phone is the remote'))}</small></span></button>`;
+}
+async function tvlPhoneStart(show, pubIn) {
+  if (!tvlOn()) return;
+  if (!show) { const c = abCfg(); show = abBuild(Object.assign({ t: 'all' }, c)); }
+  const L = mkLayer('layer pair tvl', 'tvl');
+  const st = { gen: 0, t: 0, stop: null, pc: null, dc: null, io: null, show, at: 0, playing: true, music: !!show.music, q: Promise.resolve(), wake: null, live: false };
+  const head = t => pairHead(t);
+  const stopCam = () => { if (st.stop) { try { st.stop(); } catch (e) {} st.stop = null; } };
+  const paint = (body, t) => { stopCam(); L.el.innerHTML = head(t || wkL('Fernseher verbinden', 'Lidh televizorin', 'Connect the TV')) + `<div class="layer-body narrow pair-body">${body}</div>`; };
+  const hangup = () => { try { if (st.dc) st.dc.close(); } catch (e) {} try { if (st.pc) st.pc.close(); } catch (e) {} st.dc = null; st.pc = null; st.live = false; if (st.io) { st.io.free(); st.io = null; } };
+  const fail = msg => { st.gen++; hangup(); paint(`<p class="pair-msg">${esc(msg)}</p><button type="button" class="btn primary" data-act="tvl-home">${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); };
+  const home = () => {
+    st.gen++; hangup();
+    paint(`<ol class="pair-how">
+        <li>${wkL(`Am Fernseher im Browser öffnen: <b translate="no">${esc(tvlUrl())}</b>`, `Në televizor hape në shfletues: <b translate="no">${esc(tvlUrl())}</b>`, `On the TV, open in the browser: <b translate="no">${esc(tvlUrl())}</b>`)}</li>
+        <li>${esc(wkL('Den Code am Fernseher hier scannen oder eintippen.', 'Skanoje ose shkruaje këtu kodin e televizorit.', 'Scan or type the code from the TV here.'))}</li></ol>
+      ${pairCamOk() ? `<button type="button" class="btn primary block" data-act="tvl-scan">${I.camera} ${esc(wkL('QR-Code scannen', 'Skano kodin QR', 'Scan QR code'))}</button><div class="pair-or">${esc(wkL('oder Code eintippen', 'ose shkruaje kodin', 'or type the code'))}</div>` : ''}
+      <form class="pair-form" data-tvlform><input id="tvl-code" class="pair-in" autocomplete="off" autocapitalize="characters" autocorrect="off" spellcheck="false" maxlength="9" placeholder="ABCD-EFGH" aria-label="${esc(wkL('Code', 'Kodi', 'Code'))}"></form>
+      <p class="pair-small pair-err" hidden></p>
+      <p class="gl-note">${I.lock} ${esc(wkL('Handy und Fernseher müssen im gleichen WLAN sein. Die Fotos gehen verschlüsselt direkt zum Fernseher; er bekommt keinen Zugang zum Stammbaum und speichert nichts.', 'Celulari dhe televizori duhet të jenë në të njëjtin WLAN. Fotot shkojnë të shifruara direkt te televizori; ai nuk merr qasje në trung dhe nuk ruan asgjë.', 'Phone and TV must be on the same Wi-Fi. Photos go encrypted straight to the TV; it gets no access to the family tree and stores nothing.'))}</p>`);
+  };
+  const send = o => { if (st.dc && st.dc.readyState === 'open') st.dc.send(JSON.stringify(o)); };
+  const drain = async () => { const dc = st.dc; while (dc && dc.readyState === 'open' && dc.bufferedAmount > (1 << 20)) await new Promise(r => { const t = setTimeout(r, 250); dc.onbufferedamountlow = () => { clearTimeout(t); r(); }; }); };
+  /* Der Fernseher fragt nach einem Bild, einer Sprachnotiz oder einem Video */
+  const serve = id => {
+    st.q = st.q.then(async () => {
+      const ix = +id.slice(1), it = st.show.items[ix];
+      if (!it || !st.io) return;
+      let bytes = null, mime = 'application/octet-stream';
+      try {
+        if (id[0] === 'i' && it.k === 'ph') { bytes = await st.io.raw(it); mime = 'image/jpeg'; }
+        else if (id[0] === 'n' && it.note) { const ph = S.photos.get(it.phid), nt = phNotes(ph).find(x => x.id === it.note.id); bytes = await st.io.raw({ k: 'note', phid: it.phid, note: it.note }); mime = (nt && nt.mime) || 'audio/mp4'; }
+        else if (id[0] === 'c' && it.k === 'clip') { bytes = await st.io.raw(it); mime = it.mime || 'video/webm'; }
+      } catch (e) { bytes = null; }
+      if (!bytes || !st.dc || st.dc.readyState !== 'open') { send({ t: 'miss', id }); return; }
+      for (let o = 0; o < bytes.length; o += TVL_CHUNK) {
+        await drain(); if (!st.dc || st.dc.readyState !== 'open') return;
+        st.dc.send(tvlFrame({ id, o, n: bytes.length, m: mime }, bytes.subarray(o, o + TVL_CHUNK)));
+      }
+    }).catch(() => {});
+  };
+  const sendShow = (sh, at) => {
+    st.show = sh; st.at = at || 0; st.music = !!sh.music;
+    send({ t: 'show', show: { title: sh.title, items: sh.items, music: sh.music, tempo: sh.tempo, extras: sh.extras, at: at || 0 } });
+    paintRemote();
+  };
+  const ppl = it => it.k === 'ph' ? [...(it.ppl || []), it.cap, [it.when, it.place].filter(Boolean).join(' · ')].filter(Boolean).join('\n') : it.k === 'clip' ? `${wkL('Video-Gruss', 'Urim me video', 'Video greeting')} · ${it.who}` : [it.big, it.sub].filter(Boolean).join('\n');
+  const paintNow = () => {
+    const it = st.show.items[st.at] || {}, box = L.el.querySelector('.tvl-now'); if (!box) return;
+    box.querySelector('.tvl-cap').textContent = ppl(it);
+    box.querySelector('.tvl-cnt').textContent = `${st.at + 1} / ${st.show.items.length}`;
+    const th = box.querySelector('.tvl-thumb');
+    if (it.k === 'ph' && st.io) { const want = it.key; st.io.img(it).then(u => { if (u && st.show.items[st.at] && st.show.items[st.at].key === want) th.style.backgroundImage = `url("${u}")`; }); }
+    else th.style.backgroundImage = '';
+    th.classList.toggle('card', it.k !== 'ph');
+    th.textContent = it.k === 'ph' ? '' : (it.k === 'clip' ? '▶' : (it.big || ''));
+    const pp = L.el.querySelector('[data-act="tvl-pp"]'); if (pp) pp.innerHTML = st.playing ? I.pause : I.play;
+    const mu = L.el.querySelector('[data-act="tvl-mus"]'); if (mu) mu.innerHTML = `${st.music ? ICN_MUSIC : ICN_MUTE} ${esc(st.music ? wkL('Musik an', 'Muzika ndezur', 'Music on') : wkL('Musik aus', 'Muzika fikur', 'Music off'))}`;
+  };
+  const paintRemote = () => {
+    paint(`<div class="tvl-live"><span class="dot"></span>${esc(wkL('Läuft auf dem Fernseher', 'Po shfaqet në televizor', 'Playing on the TV'))}</div>
+      <div class="tvl-now"><div class="tvl-thumb"></div><div class="tvl-cnt"></div><div class="tvl-cap"></div></div>
+      <div class="sl-ctl tvl-ctl"><button type="button" class="icon-btn" data-act="tvl-prev" aria-label="${esc(wkL('Zurück', 'Mbrapa', 'Back'))}">${ICN_PREV}</button><button type="button" class="icon-btn big" data-act="tvl-pp" aria-label="${esc(wkL('Pause', 'Pauzë', 'Pause'))}">${I.pause}</button><button type="button" class="icon-btn" data-act="tvl-next" aria-label="${esc(wkL('Weiter', 'Tjetra', 'Next'))}">${ICN_NEXT}</button></div>
+      <div class="tvl-row"><button type="button" class="btn" data-act="tvl-mus"></button><button type="button" class="btn" data-act="tvl-theme">${I.photos} ${esc(wkL('Anderes Thema', 'Temë tjetër', 'Other theme'))}</button></div>
+      <button type="button" class="btn block tvl-end" data-act="tvl-end">${I.close} ${esc(wkL('Auf dem Fernseher beenden', 'Përfundo në televizor', 'Stop on the TV'))}</button>
+      <p class="gl-note">${I.lock} ${esc(wkL('Direktverbindung im WLAN, verschlüsselt. Das Handy bleibt an, solange die Diashow läuft.', 'Lidhje direkte në WLAN, e shifruar. Celulari mbetet ndezur sa të shkojë diashow.', 'Direct encrypted Wi-Fi connection. The phone stays on while the slideshow runs.'))}</p>`, wkL('Auf dem Fernseher', 'Në televizor', 'On the TV'));
+    paintNow();
+  };
+  const connect = async (tvPub, typed) => {
+    const my = ++st.gen;
+    paint(`<div class="spinner" style="margin:40px auto"></div>`);
+    try {
+      const code = await pairCodeOf(tvPub);
+      if (typed && code !== typed) { fail(wkL('Der Code passt nicht. Bitte am Fernseher den neuen Code verwenden.', 'Kodi nuk përshtatet. Përdor kodin e ri në televizor.', 'The code does not match. Please use the new code on the TV.')); return; }
+      const sid = await tvlSid(code);
+      const r0 = await relayApi('pairGet', [[sid + '.a']]);
+      if (r0[sid + '.a'] !== tvPub) { fail(wkL('Dieser Code ist abgelaufen. Der Fernseher zeigt gleich einen neuen.', 'Ky kod ka skadu. Televizori tregon së shpejti një të ri.', 'This code has expired. The TV will show a new one shortly.')); return; }
+      const kp = await pairKeys();
+      const put = await relayApi('pairPut', [sid + '.b', kp.pub]);
+      if (!put || !put.stored) { fail(wkL('Dieser Code wurde schon verwendet.', 'Ky kod është përdorë tashmë.', 'This code has already been used.')); return; }
+      const key = await pairKey(kp.priv, tvPub, sid, tvPub, kp.pub), words = await pairWords(tvPub, kp.pub);
+      if (my !== st.gen) return;
+      paint(`<p class="pair-msg">${esc(wkL('Zeigt der Fernseher dieselben 4 Bilder?', 'A i tregon televizori të njëjtat 4 fotografi?', 'Does the TV show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
+        <div class="dlg-btns pair-btns"><button type="button" class="btn" data-act="tvl-no">${esc(wkL('Nein', 'Jo', 'No'))}</button><button type="button" class="btn primary" data-act="tvl-yes">${I.check} ${esc(wkL('Ja, gleich', 'Po, njësoj', 'Yes, same'))}</button></div>
+        <p class="pair-small">${esc(wkL('Erst nach «Ja, gleich» bekommt der Fernseher die Fotos der Diashow, sonst nichts.', 'Veç pas «Po, njësoj» televizori merr fotot e diashow, asgjë tjetër.', 'Only after “Yes, same” does the TV get the slideshow photos, nothing else.'))}</p>`);
+      st.go = async () => {
+        if (my !== st.gen) return;
+        paint(`<div class="spinner" style="margin:40px auto"></div><p class="pair-msg">${esc(wkL('Verbinde direkt mit dem Fernseher …', 'Po lidhet direkt me televizorin …', 'Connecting directly to the TV …'))}</p>`);
+        const pc = new RTCPeerConnection({ iceServers: [] }); st.pc = pc;
+        const dc = pc.createDataChannel('fs', { ordered: true }); dc.binaryType = 'arraybuffer'; dc.bufferedAmountLowThreshold = 256 * 1024; st.dc = dc;
+        await pc.setLocalDescription(await pc.createOffer());
+        await tvlGather(pc, 3000);
+        if (my !== st.gen) return;
+        await relayApi('pairPut', [sid + '.c', await pairSeal(key, sid, { sdp: tvlSdp(pc.localDescription.sdp) })]);
+        const until = Date.now() + 60e3;
+        let answered = false;
+        const opened = new Promise((res, rej) => { dc.onopen = res; setTimeout(() => rej(new Error('timeout')), 85e3); });
+        while (!answered) {
+          if (my !== st.gen) return;
+          if (Date.now() > until) { fail(wkL('Der Fernseher antwortet nicht. Ist die Seite dort noch offen?', 'Televizori nuk përgjigjet. A është faqja ende e hapur atje?', 'The TV is not answering. Is the page still open there?')); return; }
+          await new Promise(r => setTimeout(r, 1500));
+          try {
+            const r = await relayApi('pairGet', [[sid + '.d']]);
+            if (r[sid + '.d']) { const o = await pairOpen(key, sid, r[sid + '.d']); await pc.setRemoteDescription({ type: 'answer', sdp: o.sdp }); answered = true; }
+          } catch (e) { if (e && e.code !== 'net') { fail(tvlErr(e)); return; } }
+        }
+        try { await Promise.race([opened, new Promise((res, rej) => setTimeout(() => rej(new Error('timeout')), 25e3))]); }
+        catch (e) { if (my === st.gen) fail(wkL('Keine Direktverbindung. Sind Handy und Fernseher im gleichen WLAN?', 'S\'ka lidhje direkte. A janë celulari dhe televizori në të njëjtin WLAN?', 'No direct connection. Are phone and TV on the same Wi-Fi?')); return; }
+        if (my !== st.gen) return;
+        st.live = true; st.io = abLocalIO();
+        dc.onmessage = e => {
+          if (typeof e.data !== 'string') return;
+          let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+          if (m.t === 'want' && typeof m.id === 'string') serve(m.id);
+          else if (m.t === 'at') { st.at = +m.i || 0; st.playing = !!m.playing; st.music = !!m.music; paintNow(); }
+        };
+        const lost = () => { if (st.live && my === st.gen) { st.live = false; fail(wkL('Die Verbindung zum Fernseher ist unterbrochen.', 'Lidhja me televizorin u ndërpre.', 'The connection to the TV was lost.')); } };
+        dc.onclose = lost; pc.onconnectionstatechange = () => { if (pc.connectionState === 'failed' || pc.connectionState === 'closed') lost(); };
+        const me = P(myPersonId());
+        send({ t: 'hello', name: me ? callName(me) : '' });
+        try { if (navigator.wakeLock) st.wake = await navigator.wakeLock.request('screen'); } catch (e) {}
+        try { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(true); } catch (e) {}
+        sendShow(st.show, 0);
+      };
+    } catch (e) { if (my === st.gen) fail(tvlErr(e)); }
+  };
+  const byCode = async raw => {
+    const code = FSC.normCode(raw), err = L.el.querySelector('.pair-err');
+    if (code.length !== 8) { if (err) { err.hidden = false; err.textContent = wkL('Der Code hat 8 Zeichen, z. B. ABCD-EFGH.', 'Kodi ka 8 shenja, p.sh. ABCD-EFGH.', 'The code has 8 characters, e.g. ABCD-EFGH.'); } return; }
+    const my = ++st.gen;
+    paint(`<div class="spinner" style="margin:40px auto"></div>`);
+    try {
+      const sid = await tvlSid(code), r = await relayApi('pairGet', [[sid + '.a']]);
+      if (my !== st.gen) return;
+      const pub = r[sid + '.a'];
+      if (!pub) { fail(wkL('Diesen Code gibt es nicht (mehr). Stimmt er?', 'Ky kod nuk ekziston (ma). A është i saktë?', 'This code does not exist (any more). Is it correct?')); return; }
+      await connect(pub, code);
+    } catch (e) { if (my === st.gen) fail(tvlErr(e)); }
+  };
+  const scan = async () => {
+    const my = ++st.gen;
+    paint(`<div class="pair-cam"><video playsinline muted autoplay></video><div class="pair-frame"></div></div>
+      <p class="pair-msg">${esc(wkL('Richte die Kamera auf den QR-Code am Fernseher.', 'Drejtoje kamerën te kodi QR në televizor.', 'Point the camera at the QR code on the TV.'))}</p>
+      <button type="button" class="btn" data-act="tvl-home">${esc(wkL('Code eintippen', 'Shkruaj kodin', 'Type the code'))}</button>`);
+    const video = L.el.querySelector('video');
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: 'environment' }, audio: false }); }
+    catch (e) { if (my === st.gen) { home(); toast(wkL('Die Kamera ist nicht erlaubt. Tippe den Code ein.', 'Kamera nuk lejohet. Shkruaje kodin.', 'The camera is not allowed. Type the code instead.')); } return; }
+    if (my !== st.gen) { stream.getTracks().forEach(t => t.stop()); return; }
+    let live = true; st.stop = () => { live = false; stream.getTracks().forEach(t => t.stop()); };
+    video.srcObject = stream; try { await video.play(); } catch (e) {}
+    let det = null, jsqr = null;
+    try { if ('BarcodeDetector' in window && (await BarcodeDetector.getSupportedFormats()).includes('qr_code')) det = new BarcodeDetector({ formats: ['qr_code'] }); } catch (e) { det = null; }
+    if (!det) { try { jsqr = await pairLoadJsQR(); } catch (e) { jsqr = null; } }
+    if (!live) return;
+    if (!det && !jsqr) { home(); toast(wkL('Scannen geht auf diesem Gerät nicht. Tippe den Code ein.', 'Skanimi nuk funksionon në këtë pajisje. Shkruaje kodin.', 'Scanning does not work on this device. Type the code instead.')); return; }
+    const cv = document.createElement('canvas'), cx = cv.getContext('2d', { willReadFrequently: true });
+    const tick = async () => {
+      if (!live) return;
+      let txt = '';
+      try {
+        if (video.readyState >= 2 && video.videoWidth) {
+          if (det) { const r = await det.detect(video); if (r && r[0]) txt = r[0].rawValue || ''; }
+          else { const w = Math.min(720, video.videoWidth), h = Math.round(video.videoHeight * w / video.videoWidth); cv.width = w; cv.height = h; cx.drawImage(video, 0, 0, w, h); const q = jsqr(cx.getImageData(0, 0, w, h).data, w, h); if (q) txt = q.data || ''; }
+        }
+      } catch (e) {}
+      if (!live) return;
+      const m = /#(?:[^#]*&)?tv=([A-Za-z0-9_-]{80,100})/.exec(txt);
+      if (m) { try { navigator.vibrate && navigator.vibrate(40); } catch (e) {} connect(m[1], ''); return; }
+      if (txt) toast(wkL('Das ist kein Code eines Fernsehers.', 'Ky nuk është kod i televizorit.', 'That is not a TV code.'));
+      setTimeout(tick, txt ? 1500 : 160);
+    };
+    tick();
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') closeLayer(L);
+    else if (a === 'tvl-home') home();
+    else if (a === 'tvl-scan') scan();
+    else if (a === 'tvl-yes' && st.go) { const go = st.go; st.go = null; go().catch(err => fail(tvlErr(err))); }
+    else if (a === 'tvl-no') { st.go = null; st.gen++; paint(`<p class="pair-msg"><b>${esc(wkL('Abgebrochen', 'U ndërpre', 'Cancelled'))}</b></p><p class="pair-msg">${esc(wkL('Es wurde nichts gesendet.', 'Nuk u dërgua asgjë.', 'Nothing was sent.'))}</p><button type="button" class="btn primary" data-act="tvl-home">${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); }
+    else if (a === 'tvl-next') send({ t: 'cmd', c: 'next' });
+    else if (a === 'tvl-prev') send({ t: 'cmd', c: 'prev' });
+    else if (a === 'tvl-pp') { st.playing = !st.playing; send({ t: 'cmd', c: st.playing ? 'play' : 'pause' }); paintNow(); }
+    else if (a === 'tvl-mus') { st.music = !st.music; send({ t: 'cmd', c: 'music', on: st.music }); paintNow(); }
+    else if (a === 'tvl-theme') act(async () => { const sh = await openAbend({}, { pick: true }); if (sh && st.live) sendShow(sh, 0); });
+    else if (a === 'tvl-end') { send({ t: 'end' }); setTimeout(() => closeLayer(L), 300); }
+  });
+  L.el.addEventListener('submit', e => { if (!e.target.closest('[data-tvlform]')) return; e.preventDefault(); byCode(L.el.querySelector('#tvl-code').value); });
+  L.el.addEventListener('input', e => {
+    if (e.target.id !== 'tvl-code') return;
+    const el = e.target, v = FSC.normCode(el.value).slice(0, 8);
+    el.value = v.length > 4 ? v.slice(0, 4) + '-' + v.slice(4) : v;
+    const err = L.el.querySelector('.pair-err'); if (err) err.hidden = true;
+    if (v.length === 8) byCode(v);
+  });
+  pushLayer(L);
+  L.onClose = () => {
+    if (st.live) { try { send({ t: 'end' }); } catch (e) {} }
+    st.gen++; clearTimeout(st.t); stopCam(); setTimeout(hangup, 200);
+    if (st.wake) st.wake.release().catch(() => {});
+    try { if (NATIVE && NATIVE.keepAwake) NATIVE.keepAwake(false); } catch (e) {}
+  };
+  if (pubIn && /^[A-Za-z0-9_-]{80,100}$/.test(pubIn)) connect(pubIn, ''); else home();
+}
+/* Link mit #tv= (Code des Fernsehers mit der Kamera-App gescannt) in einem schon offenen Stammbaum */
+window.addEventListener('hashchange', () => {
+  const h = hashParams(location.hash);
+  if (!h.tv) return;
+  try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
+  if (S.loaded && S.auth) tvlPhoneStart(null, h.tv); else S.tvOnLoad = h.tv;
+});
 
 /* ---------- Android-App: Hinweis auf eine neue Version ----------
    Erscheint nur in der Android-App. Auf dem iPhone, am Computer und im Browser nie:
@@ -26932,10 +27904,10 @@ function renderMain() {
   if (S.denied) {
     if (main.dataset.v === 'denied') return;
     return setMain('denied', stateHtml('Kein Zugriff', S.denyMsg || (STANDALONE ? 'Kopiere den Einladungslink aus WhatsApp und tippe auf «Einladungslink einfügen». Er funktioniert nur einmal, danach öffnet sich der Stammbaum hier direkt.' : 'Öffne den Einladungslink, den du bekommen hast. Er funktioniert nur einmal, danach öffnet sich der Stammbaum auf diesem Gerät direkt.'),
-      `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0">${IN_APP || IS_WEB ? `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>` : ''}${IS_WEB || IN_APP ? lostAccessBtn() : ''}${pairPcBtn()}<button type="button" class="btn" data-act="recover">${I.target} Notfall-Schlüssel eingeben</button></div>`));
+      `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0">${IN_APP || IS_WEB ? `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>` : ''}${IS_WEB || IN_APP ? lostAccessBtn() : ''}${pairPcBtn()}${tvlTvBtn()}<button type="button" class="btn" data-act="recover">${I.target} Notfall-Schlüssel eingeben</button></div>`));
   }
   if (S.noGoogle && IS_WEB && S.pairStray) return setMain('pairstray', stateHtml(wkL('Im Stammbaum scannen', 'Skanoje në trung', 'Scan inside the family tree'), wkL('Du hast den Code des Computers mit der Kamera-App gescannt. Dieser Browser hat aber keinen Zugang zum Stammbaum. Öffne den Stammbaum (App oder Symbol auf dem Home-Bildschirm) → Menü → Einstellungen und Sicherheit → «Computer verbinden» und scanne den Code dort.', 'E ke skanu kodin e kompjuterit me aplikacionin e kamerës. Por ky shfletues nuk ka qasje në trung. Hape trungun (aplikacionin ose simbolin në ekranin kryesor) → Menyja → Cilësimet dhe siguria → «Lidh kompjuterin» dhe skanoje kodin aty.', 'You scanned the computer’s code with the camera app, but this browser has no access to the family tree. Open the family tree (app or home screen icon) → Menu → Settings and security → “Connect a computer” and scan the code there.')));
-  if (S.noGoogle && IS_WEB) return setMain('na', stateHtml('Einladungslink öffnen', 'Öffne den Einladungslink, den du per WhatsApp oder E-Mail bekommen hast. Danach öffnet sich der Stammbaum hier direkt.', `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="paste-link">${I.copy} Link einfügen</button>${pairPcBtn()}${lostAccessBtn()}</div>`));
+  if (S.noGoogle && IS_WEB) return setMain('na', stateHtml('Einladungslink öffnen', 'Öffne den Einladungslink, den du per WhatsApp oder E-Mail bekommen hast. Danach öffnet sich der Stammbaum hier direkt.', `${plinkHintHtml()}<div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="paste-link">${I.copy} Link einfügen</button>${pairPcBtn()}${tvlTvBtn()}${lostAccessBtn()}</div>`));
   if (S.iosHint) return setMain('ios', stateHtml('Zum Home-Bildschirm hinzufügen', 'So wird der Stammbaum eine App auf deinem iPhone. Die Einladung wird erst dort eingelöst.', `<ol class="ios-steps"><li>«Link kopieren» antippen.</li><li>Unten das Teilen-Symbol (Quadrat mit Pfeil nach oben, bei neuem iOS unter «…») → «Zum Home-Bildschirm» → «Hinzufügen».</li><li>Das neue Symbol öffnen. Fragt es nach dem Link: «Einladungslink einfügen» antippen und den Link einfügen.</li></ol><div class="foot-acts" style="max-width:320px;margin:20px auto 0"><button type="button" class="btn primary" data-act="ios-copy">${I.copy} Link kopieren</button><button type="button" class="btn" data-act="ios-browser">Doch hier im Browser öffnen</button></div>`));
   if (S.noGoogle) return setMain('na', IN_APP ? stateHtml('Kein Stammbaum verbunden', 'Füge den Einladungslink ein, den du bekommen hast.', `<button type="button" class="btn primary" data-act="paste-link">${I.copy} Einladungslink einfügen</button>`) : stateHtml('Als Google-Web-App öffnen', 'Diese Datei läuft als Google-Apps-Script-Web-App oder in der Familienstammbaum-App.'));
   if (!S.loaded && S.loadError) return setMain('err', stateHtml('Daten nicht erreichbar', 'Die Verbindung zu deinem Google-Konto hat nicht geklappt. Prüfe die Internetverbindung.', `<button type="button" class="btn primary" data-act="retry-load">${I.refresh} Erneut versuchen</button>`));
@@ -26980,7 +27952,7 @@ function onMainClick(e) {
   if (t.dataset.phsort) { LS.set('phSort', t.dataset.phsort); return renderMain(); }
   if (t.dataset.z) return zoomBtn(t.dataset.z);
   switch (t.dataset.act) {
-    case 'slides': return slideshow(photosByDate(filteredPhotos()), S.photoFilter.startsWith('album:') ? S.photoFilter.slice(6) : 'Alle Fotos');
+    case 'slides': return act(() => openAbend(S.photoFilter.startsWith('album:') ? { t: 'album', a: S.photoFilter.slice(6) } : { t: 'all' }));
     case 'news': return openNews();
     case 'story': return storyOrNews();
     case 'push-on': return act(() => pushCardAct(true));
@@ -27029,6 +28001,7 @@ function onMainClick(e) {
     });
     case 'recover': return act(enterRecoveryCode);
     case 'pair-pc': return openPairPc();
+    case 'tv-recv': return tvlTvOpen();
     case 'paste-link': if (IS_WEB) return act(pasteLinkWeb); if (NATIVE && NATIVE.openSetup) NATIVE.openSetup(); return;
     case 'restore': return act(pickBackupFile);
     case 'ios-copy': return copyText(location.href);
@@ -28286,6 +29259,7 @@ async function openTreeMenu() {
       <div class="dlg-sec">Familienleben</div>
       ${S.canWrite ? `<button type="button" class="opt" data-v="baby">${ICN7.baby}<span>Neues Baby<small>Mit Uhrzeit, Gewicht, Grösse und Geburtskarte</small></span></button>` : ''}
       <button type="button" class="opt" data-v="ask">${I.mic}<span>Erzählen lassen<small>Fragen an die Grosseltern, Antworten als Sprachaufnahme</small></span></button>
+      ${abMenuRow()}${tvlMenuRow()}
       ${faceMenuRow()}${camMenuRows()}${lkMenuRow()}
       <button type="button" class="opt" data-v="flink">${I.link}<span>Familienlink<small>Euren Stammbaum mit dem einer anderen Familie verbinden</small></span></button>
       <button type="button" class="opt" data-v="fest">${I.qr}<span>Fotowand am Fest<small>QR-Code für die Gäste, Diashow auf dem Fernseher</small></span></button>
@@ -28397,6 +29371,8 @@ async function openTreeMenu() {
   if (v === 'calls') return openCalls();
   if (v === 'chores') return openChores();
   if (v === 'nightstand') return openNightstand(false);
+  if (v === 'abend') return act(() => openAbend());
+  if (v === 'tvlink') return act(() => tvlPhoneStart());
   if (v === 'round') return openRoundFeasts();
   if (v === 'year') return openYear();
   if (v === 'namelex') return openNameLex('');
@@ -29709,41 +30685,7 @@ async function openSnapshots() {
   try { await refresh(); } catch (e) { closeLayer(L); throw e; }
 }
 
-/* ---------- Diashow (z.B. am Fernseher an einem Familienfest) ---------- */
-function slideshow(list, title) {
-  if (!list.length) { toast('Keine Fotos für die Diashow.'); return; }
-  const L = mkLayer('layer slides', 'slides');
-  let i = 0, playing = true, timer = 0, showUi = true, wake = null;
-  const step = () => { clearTimeout(timer); if (playing) timer = setTimeout(() => { i = (i + 1) % list.length; draw(); }, 6000); };
-  const draw = () => {
-    const ph = list[i]; const ppl = (ph.personIds || []).map(P).filter(Boolean);
-    const tu = IMG.get(ph.thumb);
-    const old = L.el.querySelector('.sl-img.cur'); if (old) { old.classList.remove('cur'); old.classList.add('out'); setTimeout(() => old.remove(), 1200); }
-    const box = document.createElement('div'); box.className = 'sl-img'; if (tu) box.style.backgroundImage = `url('${tu}')`;
-    box.innerHTML = imgTag(ph.full, { big: true, alt: ph.caption || 'Foto', lazy: false });
-    L.el.querySelector('.sl-stage').appendChild(box); requestAnimationFrame(() => box.classList.add('cur'));
-    L.el.querySelector('.sl-cap').innerHTML = `${ph.caption ? `<div class="t">${esc(ph.caption)}</div>` : ''}<div class="s">${esc([ppl.map(callName).join(', '), ph.date ? fmtDate(ph.date, true) : '', ph.place].filter(Boolean).join(' · '))}</div>`;
-    L.el.querySelector('.sl-count').textContent = `${i + 1} / ${list.length}`;
-    L.el.querySelector('[data-act="pp"]').innerHTML = playing ? I.pause : I.play;
-    hydrateSoon();
-    const nx = list[(i + 1) % list.length]; if (nx && nx.full && !IMG.get(nx.full)) setTimeout(() => { const pre = document.createElement('div'); pre.hidden = true; pre.innerHTML = imgTag(nx.full, { big: true }); L.el.appendChild(pre); hydrateSoon(); setTimeout(() => pre.remove(), 8000); }, 1500);
-    step();
-  };
-  L.el.innerHTML = `<div class="sl-stage"></div><div class="sl-ui"><div class="sl-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="sl-title">${esc(title || 'Diashow')}</span><span class="sl-count"></span></div>
-    <div class="sl-cap"></div><div class="sl-ctl"><button type="button" class="icon-btn" data-act="prev" aria-label="Zurück">${I.prev}</button><button type="button" class="icon-btn big" data-act="pp" aria-label="Pause"></button><button type="button" class="icon-btn" data-act="next" aria-label="Weiter">${I.chevR}</button><button type="button" class="icon-btn" data-act="fs" aria-label="Vollbild">${I.fit}</button></div></div>`;
-  L.onClose = () => { clearTimeout(timer); try { if (document.fullscreenElement) document.exitFullscreen(); } catch (e) {} if (wake) wake.release().catch(() => {}); };
-  L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-act]');
-    if (!b) { showUi = !showUi; L.el.classList.toggle('hide-ui', !showUi); return; }
-    if (b.dataset.act === 'close') return closeLayer(L);
-    if (b.dataset.act === 'pp') { playing = !playing; b.innerHTML = playing ? I.pause : I.play; return step(); }
-    if (b.dataset.act === 'next') { i = (i + 1) % list.length; return draw(); }
-    if (b.dataset.act === 'prev') { i = (i - 1 + list.length) % list.length; return draw(); }
-    if (b.dataset.act === 'fs') { try { if (document.fullscreenElement) document.exitFullscreen(); else L.el.requestFullscreen(); } catch (e2) {} }
-  });
-  pushLayer(L); draw();
-  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(w => { wake = w; }).catch(() => {}); } catch (e) {}
-}
+/* Diashow: siehe f9_abend.js (Familienabend-Diashow) */
 
 /* ---------- Wandkalender (PDF): 12 Monate mit Familienfotos und allen Geburtstagen ---------- */
 const WD_DE = ['Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa', 'So'], WD_SQ = ['Hë', 'Ma', 'Më', 'En', 'Pr', 'Sh', 'Di'], WD_EN = ['Mo', 'Tu', 'We', 'Th', 'Fr', 'Sa', 'Su'];
@@ -31456,6 +32398,7 @@ async function load(initial) {
     if (!cached) setTimeout(() => zipAfterLoad().catch(e => console.warn(e)), 6000);
     nsWatch();
     if (S.pairOnLoad) { const pc = S.pairOnLoad; S.pairOnLoad = null; setTimeout(() => openPairPhone(pc), 500); }
+    if (S.tvOnLoad) { const tv = S.tvOnLoad; S.tvOnLoad = null; setTimeout(() => tvlPhoneStart(null, tv), 500); }
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
     appNewsInit();
     setTimeout(() => { photoWidgetSync().catch(e => console.warn(e)); }, 5000);
@@ -31558,6 +32501,12 @@ async function boot() {
   } else if (IS_WEB) {
     new URLSearchParams(location.search).forEach((v, k) => { params[k] = v; });
     hash = hashParams(location.hash);
+    if (params.tv !== undefined && !S.tvBoot) { S.tvBoot = true; setTimeout(() => { try { tvlTvOpen({ ready: true }); } catch (e) { console.warn(e); } }, 400); }   /* «…/?tv»: dieser Browser zeigt als Fernseher die Diashow eines Handys */
+    if (hash.tv) {                                       /* Code eines Fernsehers mit der Kamera gescannt */
+      const tv = hash.tv; hash = {};
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+      if (LS.get('exec') || params.g) S.tvOnLoad = tv;
+    }
     if (hash.pc) {                                       /* Code eines Computers mit der Kamera gescannt */
       const pc = hash.pc; hash = {};
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
