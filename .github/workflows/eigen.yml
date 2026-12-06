@@ -32,6 +32,9 @@ jobs:
           grep -E "^e: |: error:|What went wrong|Execution failed|BUILD (SUCCESSFUL|FAILED)" build.log | head -40 > /tmp/out/build-kurz.log || true
           cp app/build/outputs/apk/release/app-release-unsigned.apk /tmp/out/Familienstammbaum-unsigniert.apk 2>/dev/null || true
           echo "${{ github.run_number }}" > /tmp/out/build-nummer.txt
+          # offizielles apksigner aus dem Android-SDK des GitHub-Rechners, zum Signieren auf dem eigenen Rechner
+          BT=$(ls -d "$ANDROID_HOME"/build-tools/* | sort -V | tail -1)
+          cp "$BT/lib/apksigner.jar" /tmp/out/ && basename "$BT" > /tmp/out/apksigner-version.txt && sha256sum /tmp/out/apksigner.jar >> /tmp/out/apksigner-version.txt
           cd /tmp/out && git init -q && git checkout -q -b eigen-apk && git add -A
           git -c user.name=ci -c user.email=ci@localhost commit -qm "Ergebnis ${{ github.run_number }}"
           git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" eigen-apk
