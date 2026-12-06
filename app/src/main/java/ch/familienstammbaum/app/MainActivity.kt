@@ -629,6 +629,14 @@ class MainActivity : AppCompatActivity() {
         @JavascriptInterface fun openNotifySettings() { if (!ours()) return; runOnUiThread { allowNotifications() } }
         @JavascriptInterface fun clearSession() { if (!ours()) return; Prefs.clearSession(this@MainActivity); PhotoWidget.clear(this@MainActivity); Chores.clear(this@MainActivity) }
         @JavascriptInterface fun saveChores(json: String) { if (!ours()) return; Chores.save(this@MainActivity, json) }
+        /* 287 · Auf dem Fernseher zeigen: öffnet «Bildschirm übertragen» (Chromecast, Smart-TV). false = gibt es auf diesem Handy nicht */
+        @JavascriptInterface fun openCast(): Boolean {
+            if (!ours()) return false
+            for (action in listOf("android.settings.CAST_SETTINGS", "android.settings.WIFI_DISPLAY_SETTINGS")) {
+                try { startActivity(Intent(action).addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)); return true } catch (e: Exception) { }
+            }
+            return false
+        }
         /* Nachttisch-Modus: lädt das Handy? Bildschirm an lassen, Leisten ausblenden, nachts abdunkeln */
         @JavascriptInterface fun charging(): Boolean {
             if (!ours()) return false
