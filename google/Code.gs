@@ -46,10 +46,13 @@ const API_ = {
   apiLinkPut: apiLinkPut, apiLinkGet: apiLinkGet, apiLinkDel: apiLinkDel,
   apiPushSub: apiPushSub, apiPush: apiPush,
   apiRemindSet: apiRemindSet,
+  apiUpgradeCred: apiUpgradeCred,
 };
-const VERSION = 9;
+const VERSION = 10;           // 10: quantensichere Schlüssel (grössere Felder für ML-KEM-768, apiUpgradeCred)
 const SNAP_DAYS = 7;      // automatische Sicherung höchstens einmal pro Woche (beim Öffnen durch ein Mitglied)
 const SNAP_KEEP = 12;     // so viele automatische Sicherungen bleiben erhalten (etwa drei Monate)
+const PUB_MAX = 2400;      // öffentlicher Schlüssel: P-256 und ML-KEM-768 (ab Version 10)
+const KW_MAX = 2600;       // verpackter Datenschlüssel: hybrid P-256 + ML-KEM-768 (ab Version 10)
 const TRUSTED_RE = /^vt/; // Notfall-Schlüssel von Vertrauenspersonen (es kann mehrere geben)
 const MEM_RE = /^m[A-Za-z0-9_-]{20,40}$/; // Gedenkseiten
 const MEM_MAX = 8 * 1024 * 1024;
@@ -221,7 +224,7 @@ function credRow_(c, role, state) {
   if (!ID_RE.test(String(c.id || ''))) throw new Error('Ungültige Zugangs-ID.');
   if (String(c.a || '').length < 32) throw new Error('Ungültiger Zugang.');
   if (!RANK[role]) throw new Error('Ungültige Rechte.');
-  return { id: c.id, h: hash_(c.a), r: role, s: state, pub: str_(c.pub, 600), pk: str_(c.pk, 1200), kw: str_(c.kw, 1200), m: str_(c.m, 4000), c: now_(), l: '' };
+  return { id: c.id, h: hash_(c.a), r: role, s: state, pub: str_(c.pub, PUB_MAX), pk: str_(c.pk, 1200), kw: str_(c.kw, KW_MAX), m: str_(c.m, 4000), c: now_(), l: '' };
 }
 
 /* ---------- Einrichten ---------- */
@@ -466,6 +469,36 @@ function apiDelCred(a, id) {
   return { ok: true };
 }
 
+/**
+ * Quantensicher umstellen (ab Version 10): Ein Zugang bekommt zusätzlich ein ML-KEM-768-Schlüsselpaar.
+ * Der P-256-Schlüssel bleibt gleich (x, y), dazu kommen der ML-KEM-Schlüssel (q), der neu verpackte private
+ * Schlüssel (pk) und der hybrid verpackte Datenschlüssel (kw). Umstellen darf nur, wer das Geheimnis des Zugangs kennt:
+ * das eigene Gerät, oder ein Admin, der den Notfall-Schlüssel eingibt (Prüfwert ca).
+ */
+function apiUpgradeCred(a, id, ca, pub, pk, kw) {
+  const me = me_(a);
+  if (!me || me.s !== 'dev') throw new Error('Kein Zugriff.');
+  const l = lock_();
+  try {
+    const z = rows_('Z').filter(function (x) { return x.id === id; })[0];
+    if (!z) throw new Error('Zugang nicht gefunden.');
+    if (z.id !== me.id) {
+      if (RANK[me.r] < RANK.admin) throw new Error('Kein Zugriff für diese Aktion.');
+      if (String(ca || '').length < 32 || hash_(String(ca)) !== z.h) throw new Error('Der Schlüssel passt nicht.');
+    }
+    let o, n;
+    try { o = JSON.parse(z.pub); n = JSON.parse(String(pub || '')); } catch (e) { throw new Error('Ungültiger Schlüssel.'); }
+    if (!n || n.x !== o.x || n.y !== o.y || !/^[A-Za-z0-9_-]{1500,1700}$/.test(String(n.q || ''))) throw new Error('Ungültiger Schlüssel.');
+    if (!/^q:[A-Za-z0-9_-]{200,1100}$/.test(String(pk || ''))) throw new Error('Ungültiger Schlüssel.');
+    let w; try { w = JSON.parse(String(kw || '')); } catch (e) { throw new Error('Ungültiger Schlüssel.'); }
+    if (!w || !w.k) throw new Error('Ungültiger Schlüssel.');
+    if (z.r !== 'friend' && Number(w.v) !== Number(props_().getProperty('FS_KV') || 0)) throw new Error('Der Schlüssel wurde inzwischen geändert. Bitte neu laden.');
+    z.pub = str_(pub, PUB_MAX); z.pk = str_(pk, 1200); z.kw = str_(kw, KW_MAX);
+    save_('Z', [z]);
+  } finally { l.releaseLock(); }
+  return { ok: true };
+}
+
 /** Eigene Angaben (verschlüsselt): Name und eigene Person im Stammbaum, damit alle Bezeichnungen aus der eigenen Sicht stimmen */
 function apiSetMyMeta(a, m) {
   const me = need_(a, 'view');
@@ -496,7 +529,7 @@ function apiRotate(a, x) {
     const chain = JSON.parse(P.getProperty('FS_CHAIN') || '{}');
     chain[kv] = String(x.chain);
     P.setProperty('FS_CHAIN', JSON.stringify(chain));
-    all.forEach(function (z) { if (z.r !== 'friend') z.kw = str_(kws[z.id], 1200); if (ms[z.id] !== undefined) z.m = str_(ms[z.id], 4000); });
+    all.forEach(function (z) { if (z.r !== 'friend') z.kw = str_(kws[z.id], KW_MAX); if (ms[z.id] !== undefined) z.m = str_(ms[z.id], 4000); });
     save_('Z', all);
     P.setProperty('FS_KV', String(kv + 1));
     save_('E', put);

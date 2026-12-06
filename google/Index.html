@@ -632,6 +632,12 @@ html.fs-2 .row{min-height:66px}
 .tvl .sl-ctl.tvl-ctl .icon-btn.big{background:var(--accent);color:#fff;border-color:var(--accent)}
 .tvl-row{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
 .tvl-end{margin-bottom:10px}
+.pq-state{display:flex;gap:8px;align-items:flex-start;font-weight:600;margin:6px 0 8px;color:var(--ink)}
+.pq-state svg{width:20px;height:20px;flex:none;color:var(--muted)}
+.pq-state.ok svg{color:#2E8B57}.pq-state.warn svg{color:#C07A12}
+.pq-list .pq-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid var(--line)}
+.pq-list .pq-row .meta{flex:1;min-width:0}
+.pq-list .pq-row .s{white-space:normal}
 
 .quiz-menu{display:flex;flex-direction:column;gap:12px}
 .quiz-card{display:flex;align-items:center;gap:14px;text-align:left;padding:18px;border-radius:18px;background:var(--surface);border:1px solid var(--line)}
@@ -2799,6 +2805,17 @@ button.bv-banner{padding:12px 14px}
 .lang-grid.dia{grid-template-columns:1fr}
 .lang-quick{flex:none;display:inline-flex;align-items:center;gap:6px;height:40px;padding:0 11px;margin-right:8px;border-radius:20px;background:color-mix(in srgb,var(--surface) 75%,transparent);border:1px solid var(--line);font-weight:800;font-size:.8rem;letter-spacing:.03em;color:var(--ink)}
 .lang-quick .flag svg{width:18px;height:auto;display:block;border-radius:2px}
+.lf-pick{display:flex;align-items:center;gap:10px;width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;font-size:1.05rem;padding:0 12px;margin:4px 0 12px;text-align:left;cursor:pointer}
+.lf-pick .flag{height:1.25em;margin:0}
+.lf-pick .lf-nm{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.lf-pick svg.ic{width:18px;height:18px;color:var(--muted);flex:none}
+.lf-pick:active{background:var(--accent-soft)}
+.lf-pick .lf-dash{width:1.6em;text-align:center;color:var(--muted)}
+.lf-grid .lang-opt[disabled]{opacity:.35}
+.lf-grid .lang-opt.on{border-color:var(--accent);box-shadow:0 0 0 2px var(--accent) inset}
+.lf-none{justify-content:center;margin-bottom:8px}
+.lf-first{margin:8px 0 4px}
+.lang-grid .lang-opt .flag{height:1.1em;margin-right:.5em}
 .lf-two select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px;margin:4px 0 12px}
 .lf-ex{margin:0 2px 10px;font-size:.92rem}.lf-ex span{color:var(--muted)}.lf-ex b{color:var(--accent)}
 .lf-pair{display:flex;align-items:center;gap:8px;margin:4px 0 8px}
@@ -3425,9 +3442,45 @@ body.th-on main>.view{padding-bottom:80px}
 <script>
 (() => {
 'use strict';
+/* ML-KEM-768 (FIPS 203) aus @noble/post-quantum 0.7.1, https://github.com/paulmillr/noble-post-quantum
+ * Gebündelt mit esbuild; nur keygen, encapsulate, decapsulate. Lizenz:
+ * The MIT License (MIT)
+ *
+ * Copyright (c) 2024 Paul Miller (https://paulmillr.com)
+ *
+ * Permission is hereby granted, free of charge, to any person obtaining a copy
+ * of this software and associated documentation files (the “Software”), to deal
+ * in the Software without restriction, including without limitation the rights
+ * to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+ * copies of the Software, and to permit persons to whom the Software is
+ * furnished to do so, subject to the following conditions:
+ *
+ * The above copyright notice and this permission notice shall be included in
+ * all copies or substantial portions of the Software.
+ *
+ * THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+ * IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+ * FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+ * AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+ * LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+ * OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN
+ * THE SOFTWARE.
+ */
+var PQLIB=(()=>{var q=Object.defineProperty;var Mt=Object.getOwnPropertyDescriptor;var zt=Object.getOwnPropertyNames;var Dt=Object.prototype.hasOwnProperty;var Xt=(t,e,n)=>e in t?q(t,e,{enumerable:!0,configurable:!0,writable:!0,value:n}):t[e]=n;var vt=(t,e)=>{for(var n in e)q(t,n,{get:e[n],enumerable:!0})},Vt=(t,e,n,s)=>{if(e&&typeof e=="object"||typeof e=="function")for(let o of zt(e))!Dt.call(t,o)&&o!==n&&q(t,o,{get:()=>e[o],enumerable:!(s=Mt(e,o))||s.enumerable});return t};var Zt=t=>Vt(q({},"__esModule",{value:!0}),t);var S=(t,e,n)=>Xt(t,typeof e!="symbol"?e+"":e,n);var ke={};vt(ke,{MLKEM:()=>Be});var Q=BigInt(4294967295),gt=BigInt(32);function Gt(t,e=!1){return e?{h:Number(t&Q),l:Number(t>>gt&Q)}:{h:Number(t>>gt&Q)|0,l:Number(t&Q)|0}}function xt(t,e=!1){let n=t.length,s=new Uint32Array(n),o=new Uint32Array(n);for(let r=0;r<n;r++){let{h:c,l:f}=Gt(t[r],e);[s[r],o[r]]=[c,f]}return[s,o]}function ct(t){return t instanceof Uint8Array||ArrayBuffer.isView(t)&&t.constructor.name==="Uint8Array"&&"BYTES_PER_ELEMENT"in t&&t.BYTES_PER_ELEMENT===1}var J=t=>t?`"${t}" `:"";function R(t,e=""){if(typeof t!="number")throw new TypeError(J(e)+"expected number, got "+typeof t);if(!Number.isSafeInteger(t)||t<0)throw new RangeError(J(e)+"expected integer >= 0, got "+t);return t}function bt(t,e=""){if(typeof t!="boolean")throw new TypeError(J(e)+"expected boolean, got type="+typeof t);return t}function H(t,e,n=""){if(ct(t)&&(e===void 0||t.length===e))return t;e!==void 0&&R(e,"length");let s=ct(t),o=e!==void 0?` of length ${e}`:"",r=s?`length=${t.length}`:`type=${typeof t}`,c=J(n)+"expected Uint8Array"+o+", got "+r;throw s?new RangeError(c):new TypeError(c)}var Yt=(t,e)=>{if(t===null||typeof t!="object"||Array.isArray(t))throw new TypeError((e==="object"?"":`"${e}" `)+"expected object, got type="+typeof t)},wt=(t,e)=>{Yt(t,e);let n=Object.getPrototypeOf(t);if(n!==Object.prototype&&n!==null)throw new TypeError(`"${e}" expected plain object`);if(Object.hasOwn(t,"__proto__"))throw new TypeError(`"${e}.__proto__" is not allowed`)};function it(t,e=!0){if(t.destroyed)throw new Error("hash was destroyed");if(e&&t.finished)throw new Error("digest() was already called")}function mt(t,e){H(t,void 0,"output");let n=e.outputLen;if(!(t.length>=n))throw new RangeError('"output" expected length >= '+n)}function D(t){return new Uint32Array(t.buffer,t.byteOffset,Math.floor(t.byteLength/4))}function ft(...t){for(let e=0;e<t.length;e++)t[e].fill(0)}var Et=new Uint8Array(new Uint32Array([287454020]).buffer)[0]===68;function qt(t){return t<<24&4278190080|t<<8&16711680|t>>>8&65280|t>>>24&255}function Qt(t){for(let e=0;e<t.length;e++)t[e]=qt(t[e]);return t}var M=Et?t=>t:Qt;function ut(t,e,n="opts"){return wt(t,"defaults"),e!==void 0&&wt(e,n),Object.assign(Object.create(null),t,e)}function pt(t,e={}){if(typeof t!="function")throw new TypeError('"hashCons" expected function, got type='+typeof t);e=ut({},e,"info");let n=(o,r)=>t(r).update(o).digest(),s=t(void 0);return n.outputLen=s.outputLen,n.blockLen=s.blockLen,n.canXOF=s.canXOF,n.create=o=>t(o),Object.assign(n,e),Object.freeze(n)}function Tt(t=32){R(t,"bytesLength");let e=typeof globalThis=="object"?globalThis.crypto:null;if(typeof(e==null?void 0:e.getRandomValues)!="function")throw new Error("crypto.getRandomValues must be defined");if(t>65536)throw new RangeError(`"bytesLength" expected <= 65536, got ${t}`);return e.getRandomValues(new Uint8Array(t))}var X=t=>({oid:Uint8Array.from([6,9,96,134,72,1,101,3,4,2,t])});var Jt=BigInt(0),v=BigInt(1),Wt=BigInt(2),te=BigInt(7),ee=BigInt(256),ne=BigInt(113),Bt=[],kt=[],_t=[];for(let t=0,e=v,n=1,s=0;t<24;t++){[n,s]=[s,(2*n+3*s)%5],Bt.push(2*(5*s+n)),kt.push((t+1)*(t+2)/2%64);let o=Jt;for(let r=0;r<7;r++)e=(e<<v^(e>>te)*ne)%ee,e&Wt&&(o^=v<<(v<<BigInt(r))-v);_t.push(o)}var Lt=xt(_t,!0),re=Lt[0],oe=Lt[1],se=(t,e,n)=>t<<n|e>>>32-n,ce=(t,e,n)=>e<<n|t>>>32-n,ie=(t,e,n)=>e<<n-32|t>>>64-n,fe=(t,e,n)=>t<<n-32|e>>>64-n,Ot=(t,e,n)=>n>32?ie(t,e,n):se(t,e,n),At=(t,e,n)=>n>32?fe(t,e,n):ce(t,e,n),z=new Uint32Array(10);function ue(t,e=24){if(!(t instanceof Uint32Array))throw new TypeError('"s" expected Uint32Array(50), got type='+typeof t);if(t.length!==50)throw new RangeError('"s" expected Uint32Array(50), got length='+t.length);if(R(e,"rounds"),e<1||e>24)throw new Error('"rounds" expected integer 1..24');for(let n=24-e;n<24;n++){for(let r=0;r<10;r++)z[r]=t[r]^t[r+10]^t[r+20]^t[r+30]^t[r+40];for(let r=0;r<10;r+=2){let c=(r+8)%10,f=(r+2)%10,p=z[f],a=z[f+1],k=Ot(p,a,1)^z[c],x=At(p,a,1)^z[c+1];for(let _=0;_<50;_+=10)t[r+_]^=k,t[r+_+1]^=x}let s=t[2],o=t[3];for(let r=0;r<24;r++){let c=kt[r],f=Ot(s,o,c),p=At(s,o,c),a=Bt[r];s=t[a],o=t[a+1],t[a]=f,t[a+1]=p}for(let r=0;r<50;r+=10){let c=t[r],f=t[r+1],p=t[r+2],a=t[r+3];t[r]^=~t[r+2]&t[r+4],t[r+1]^=~t[r+3]&t[r+5],t[r+2]^=~t[r+4]&t[r+6],t[r+3]^=~t[r+5]&t[r+7],t[r+4]^=~t[r+6]&t[r+8],t[r+5]^=~t[r+7]&t[r+9],t[r+6]^=~t[r+8]&c,t[r+7]^=~t[r+9]&f,t[r+8]^=~c&p,t[r+9]^=~f&a}t[0]^=re[n],t[1]^=oe[n]}ft(z)}var W=class t{constructor(e,n,s,o=!1,r=24){S(this,"state");S(this,"pos",0);S(this,"posOut",0);S(this,"finished",!1);S(this,"state32");S(this,"destroyed",!1);S(this,"blockLen");S(this,"suffix");S(this,"outputLen");S(this,"canXOF");S(this,"enableXOF",!1);S(this,"rounds");if(R(e,"blockLen"),R(n,"suffix"),R(r,"rounds"),bt(o,"enableXOF"),this.blockLen=e,this.suffix=n,this.outputLen=s,this.enableXOF=o,this.canXOF=o,this.rounds=r,R(s,"outputLen"),!(0<e&&e<200))throw new Error('"blockLen" must be 1..199');this.state=new Uint8Array(200),this.state32=D(this.state)}clone(){return this._cloneInto()}keccak(){M(this.state32),ue(this.state32,this.rounds),M(this.state32),this.posOut=0,this.pos=0}update(e){it(this),H(e);let{blockLen:n,state:s,state32:o}=this,r=e.length,c=n%4===0&&e.byteOffset%4===0,f=n/4,p=c&&r>=n?D(e):void 0;for(let a=0;a<r;){if(p!==void 0&&this.pos===0&&a%4===0&&r-a>=n){for(let x=0,_=a/4;x<f;x++)o[x]^=p[_+x];a+=n,this.pos=n,this.keccak();continue}let k=Math.min(n-this.pos,r-a);for(let x=0;x<k;x++)s[this.pos++]^=e[a++];this.pos===n&&this.keccak()}return this}finish(){if(this.finished)return;this.finished=!0;let{state:e,suffix:n,pos:s,blockLen:o}=this;e[s]^=n,(n&128)!==0&&s===o-1&&this.keccak(),e[o-1]^=128,this.keccak()}writeInto(e){it(this,!1),H(e),this.finish();let n=this.state,{blockLen:s}=this;for(let o=0,r=e.length;o<r;){this.posOut>=s&&this.keccak();let c=Math.min(s-this.posOut,r-o);e.set(n.subarray(this.posOut,this.posOut+c),o),this.posOut+=c,o+=c}return e}xofInto(e){if(!this.enableXOF)throw new Error("XOF is not enabled");return this.writeInto(e)}xof(e){return R(e),this.xofInto(new Uint8Array(e))}digestInto(e){if(mt(e,this),this.finished)throw new Error("digest() was already called");this.writeInto(e.length===this.outputLen?e:e.subarray(0,this.outputLen)),this.destroy()}digest(){let e=new Uint8Array(this.outputLen);return this.digestInto(e),e}destroy(){this.destroyed=!0,ft(this.state)}_cloneInto(e){let{blockLen:n,suffix:s,outputLen:o,rounds:r,enableXOF:c}=this;return e||(e=new t(n,s,o,c,r)),e.blockLen=n,e.state32.set(this.state32),e.pos=this.pos,e.posOut=this.posOut,e.finished=this.finished,e.rounds=r,e.suffix=s,e.outputLen=o,e.enableXOF=c,e.canXOF=this.canXOF,e.destroyed=this.destroyed,e}},Ut=(t,e,n,s={})=>pt(()=>new W(e,t,n),s);var $t=Ut(6,136,32,X(8));var jt=Ut(6,72,64,X(10));var It=(t,e,n,s={})=>pt((o={})=>(o=ut({},o),new W(e,t,o.dkLen===void 0?n:o.dkLen,!0)),s),St=It(31,168,16,X(11)),tt=It(31,136,32,X(12));function at(t,e="object"){if(t===null||typeof t!="object"||Array.isArray(t))throw new TypeError(e==="object"?"expected valid options object":`"${e}" expected object, got type=${typeof t}`);return t}function Ht(t,e={},n={},s="object"){at(t,s),at(e,"fields"),at(n,"optFields");function o(c,f,p){let a=s==="object"?`param "${String(c)}"`:`"${s}.${String(c)}"`,k=t[c];if(!Object.hasOwn(t,c)&&(p?k!==void 0:f!=="function"))throw new TypeError(`${a} is invalid: expected own property`);if(p&&k===void 0)return;let x=typeof k;if(x!==f||k===null)throw new TypeError(`${a} is invalid: expected ${f}, got ${x}`)}let r=(c,f)=>Object.entries(c).forEach(([p,a])=>o(p,a,f));r(e,!1),r(n,!0)}function V(t,e="n"){if(typeof t!="number")throw new TypeError(`wrong u32 integer "${e}": expected number, got type=${typeof t}`);if(!Number.isSafeInteger(t)||t<0||t>4294967295)throw new RangeError(`wrong u32 integer "${e}": expected 0..4294967295, got ${t}`);return t}function Kt(t){return V(t,"x"),(t&t-1)===0&&t!==0}function dt(t,e){if(V(t),typeof e!="number")throw new TypeError('"bits" expected number, got type='+typeof e);if(!Number.isSafeInteger(e)||e<0||e>32)throw new Error(`expected integer 0 <= bits <= 32, got ${e}`);let n=0;for(let s=0;s<e;s++,t>>>=1)n=n<<1|t&1;return n>>>0}function Nt(t){return V(t),31-Math.clz32(t)}function Rt(t){if(!t||typeof t!="object"||typeof t.length!="number")throw new TypeError('"values" expected array-like, got type='+typeof t);let e=t.length;if(!Kt(e))throw new Error("expected positive power-of-two length, got "+e);let n=Nt(e);for(let s=0;s<e;s++){let o=dt(s,n);if(s<o){let r=t[s];t[s]=t[o],t[o]=r}}return t}var lt=(t,e)=>{Ht(e,{N:"number",roots:"object",dit:"boolean"},{invertButterflies:"boolean",skipStages:"number",brp:"boolean"},"coreOpts");let{N:n,roots:s,dit:o,invertButterflies:r=!1,skipStages:c=0,brp:f=!0}=e;V(n,"coreOpts.N");let p=Nt(n);if(!Kt(n))throw new Error("FFT: Polynomial size should be power of two");V(c,"coreOpts.skipStages");let a=p===0?0:p-1;if(c>a)throw new Error(`FFT: wrong skipStages: expected 0 <= skipStages <= ${a}`);if(s.length!==n)throw new Error(`FFT: wrong roots length: expected ${n}, got ${s.length}`);let k=o!==r;return x=>{if(x.length!==n)throw new Error("FFT: wrong Polynomial length");o&&f&&Rt(x);for(let _=0,m=1;_<p-c;_++){let E=o?_+1+c:p-_,A=1<<E,B=A>>1,b=n>>E;for(let T=0;T<n;T+=A)for(let i=0,u=m++;i<B;i++){let d=r?o?n-u:u:i*b,w=T+i,l=T+i+B,y=s[d],g=x[l],O=x[w];if(k){let h=t.mul(g,y);x[w]=t.add(O,h),x[l]=t.sub(O,h)}else r?(x[w]=t.add(g,O),x[l]=t.mul(t.sub(g,O),y)):(x[w]=t.add(O,g),x[l]=t.mul(t.sub(O,g),y))}}return!o&&f&&Rt(x),x}};var K=H;var et=Tt;function pe(t,e,n=()=>{}){if(!Array.isArray(t))throw new TypeError(`"${e}" expected array, got type=${typeof t}`);for(let s=0;s<t.length;s++)n(t[s],`${e}[${s}]`);return t}function F(t,e){if(t=H(t),e=H(e),t.length!==e.length)return!1;let n=0;for(let s=0;s<t.length;s++)n|=t[s]^e[s];return n===0}function yt(t){return new Uint8Array(H(t))}function Z(t,...e){let n=o=>typeof o=="number"?o:o.bytesLen,s=e.reduce((o,r)=>o+n(r),0);return{bytesLen:s,encode:o=>{let r=new Uint8Array(s);for(let c=0,f=0;c<e.length;c++){let p=e[c],a=n(p),k=typeof p=="number"?o[c]:p.encode(o[c]);H(k,a,t),r.set(k,f),typeof p!="number"&&k.fill(0),f+=a}return r},decode:o=>{H(o,s,t);let r=[];for(let c of e){let f=n(c),p=o.subarray(0,f);r.push(typeof c=="number"?p:c.decode(p)),o=o.subarray(f)}return r}}}function nt(t,e){let n=t,s=e*n.bytesLen;return{bytesLen:s,encode:o=>{let r=pe(o,"u");if(r.length!==e)throw new RangeError(`vecCoder.encode: wrong length=${r.length}. Expected: ${e}`);let c=new Uint8Array(s);for(let f=0,p=0;f<r.length;f++){let a=n.encode(r[f]);c.set(a,p),a.fill(0),p+=a.length}return c},decode:o=>{H(o,s);let r=[];for(let c=0;c<o.length;c+=n.bytesLen)r.push(n.decode(o.subarray(c,c+n.bytesLen)));return r}}}function L(...t){for(let e of t)if(Array.isArray(e))for(let n of e)n.fill(0);else e.fill(0)}function rt(t){if(R(t,"bits"),t>32)throw new RangeError('"bits" expected <= 32, got '+t);return t===32?4294967295:~(-1<<t)>>>0}var Ft=t=>{let{newPoly:e,N:n,Q:s,F:o,ROOT_OF_UNITY:r,brvBits:c,isKyber:f}=t,p=(i,u=s)=>{let d=i%u|0;return(d>=0?d|0:u+d|0)|0},a=(i,u=s)=>{let d=p(i,u)|0;return(d>u>>1?d-u|0:d)|0};function k(){let i=e(n);for(let u=0;u<n;u++){let d=dt(u,c),w=BigInt(r)**BigInt(d)%BigInt(s);i[u]=Number(w)|0}return i}let x=k(),_=i=>{throw new Error("not implemented")},m=f?{add:(i,u)=>{let d=i+u|0;return d>=s?d-s|0:d},sub:(i,u)=>{let d=i-u|0;return d<0?d+s|0:d},mul:(i,u)=>p((i|0)*(u|0))|0,inv:_}:{add:(i,u)=>p((i|0)+(u|0))|0,sub:(i,u)=>p((i|0)-(u|0))|0,mul:(i,u)=>p((i|0)*(u|0))|0,inv:_},E={N:n,roots:x,invertButterflies:!0,skipStages:f?1:0,brp:!1},A=lt(m,{dit:!1,...E}),B=lt(m,{dit:!0,...E}),b={encode:i=>A(i),decode:i=>{B(i);for(let u=0;u<i.length;u++)i[u]=p(o*i[u]);return i}};return{mod:p,smod:a,nttZetas:x,NTT:{encode:i=>b.encode(i),decode:i=>b.decode(i)},bitsCoder:(i,u)=>{for(let l=0,y=0;l<n;l++)y+=i,y>32&&rt(y),y%=8;let d=rt(i),w=i*(n/8);return{bytesLen:w,encode:l=>{let y=l,g=new Uint8Array(w);for(let O=0,h=0,j=0,N=0;O<y.length;O++)for(h|=(u.encode(y[O])&d)<<j,j+=i;j>=8;j-=8,h>>=8)g[N++]=h&255;return g},decode:l=>{let y=e(n);for(let g=0,O=0,h=0,j=0;g<l.length;g++)for(O|=l[g]<<h,h+=8;h>=i;h-=i,O>>=i)y[j++]=u.decode(O&d);return y}}}}},ae=t=>(e,n)=>{n||(n=t.blockLen);let s=new Uint8Array(e.length+2);s.set(e);let o=e.length,r=new Uint8Array(n),c=t.create({}),f=0,p=0;return{stats:()=>({calls:f,xofs:p}),get:(a,k)=>(s[o+0]=a,s[o+1]=k,c.destroy(),c=t.create({}).update(s),f++,()=>(p++,c.xofInto(r))),clean:()=>{c.destroy(),L(r,s)}}},Pt=ae(St);var $=256,U=3329,de=3303,le=17,I=Ft({N:$,Q:U,F:de,ROOT_OF_UNITY:le,newPoly:t=>new Uint16Array(t),brvBits:7,isKyber:!0}),ye=Object.freeze({512:Object.freeze({N:$,Q:U,K:2,ETA1:3,ETA2:2,du:10,dv:4,RBGstrength:128}),768:Object.freeze({N:$,Q:U,K:3,ETA1:2,ETA2:2,du:10,dv:4,RBGstrength:192}),1024:Object.freeze({N:$,Q:U,K:4,ETA1:2,ETA2:2,du:11,dv:5,RBGstrength:256})}),he=t=>{if(t>=12)return{encode:n=>n,decode:n=>n>=U?n-U:n};let e=2**(t-1);return{encode:n=>((n<<t)+U/2)/U,decode:n=>n*U+e>>>t}},ge=t=>I.bitsCoder(t,t===12?{encode:e=>e,decode:e=>e>=U?e-U:e}:{encode:e=>e,decode:e=>e}),G=t=>t===12?ge(12):I.bitsCoder(t,he(t));function P(t,e){let n=t,s=e;for(let o=0;o<$;o++){let r=n[o]+s[o];n[o]=r>=U?r-U:r}}function xe(t,e){let n=t,s=e;for(let o=0;o<$;o++){let r=n[o]-s[o];n[o]=r<0?r+U:r}}function we(t,e,n,s,o){let r=I.mod(I.mod(e*s)*o+t*n),c=I.mod(t*s+e*n);return{c0:r,c1:c}}function ot(t,e){let n=t,s=e;for(let o=0;o<$/2;o++){let r=I.nttZetas[64+(o>>1)];o&1&&(r=-r);let{c0:c,c1:f}=we(n[2*o+0],n[2*o+1],s[2*o+0],s[2*o+1],r);n[2*o+0]=c,n[2*o+1]=f}return n}function ht(t){let e=t,n=new Uint16Array($);for(let s=0;s<$;){let o=e();if(o.length%3)throw new Error("SampleNTT: unaligned block");for(let r=0;s<$&&r+3<=o.length;r+=3){let c=(o[r+0]>>0|o[r+1]<<8)&4095,f=(o[r+1]>>4|o[r+2]<<4)&4095;c<U&&(n[s++]=c),s<$&&f<U&&(n[s++]=f)}}return n}var be=(t,e)=>{let n=new Uint16Array($),s=D(t);M(s);let o=0;for(let r=0,c=0,f=0,p=0;r<s.length;r++){let a=s[r];for(let k=0;k<32;k++)f+=a&1,a>>=1,o+=1,o===e?(p=f,f=0):o===2*e&&(n[c++]=I.mod(p-f),f=0,o=0)}if(M(s),o)throw new Error(`sampleCBD: leftover bits: ${o}`);return n};function Y(t,e,n,s){return be(t(s*$/4,e,n),s)}var me=t=>{let e=t,{K:n,PRF:s,XOF:o,HASH512:r,ETA1:c,ETA2:f,du:p,dv:a}=e,k=G(1),x=G(a),_=G(p),m=Z("publicKey",nt(G(12),n),32),E=nt(G(12),n),A=Z("ciphertext",nt(_,n),x),B=Z("seed",32,32),b=(T,i,u,d)=>{let w=[];for(let h=0;h<n;h++)w.push(I.NTT.encode(Y(s,d,h,c)));let l=new Uint16Array($),y=[];for(let h=0;h<n;h++){let j=Y(s,d,n+h,f),N=new Uint16Array($);for(let C=0;C<n;C++){let Ct=i(h,C);P(N,ot(Ct,w[C]))}P(j,I.NTT.decode(N)),y.push(j),P(l,ot(T[h],w[h])),L(N)}let g=Y(s,d,2*n,f);P(g,I.NTT.decode(l));let O=k.decode(u);return P(O,g),L(T,w,l,g),A.encode([y,O])};return{secretCoder:E,lengths:{secretKey:E.bytesLen,publicKey:m.bytesLen,cipherText:A.bytesLen},keygen:T=>{K(T,32,"seed");let i=new Uint8Array(33);i.set(T),i[32]=n;let u=r(i),[d,w]=B.decode(u),l=[],y=[];for(let h=0;h<n;h++)l.push(I.NTT.encode(Y(s,w,h,c)));let g=o(d);for(let h=0;h<n;h++){let j=I.NTT.encode(Y(s,w,n+h,c));for(let N=0;N<n;N++){let C=ht(g.get(N,h));P(j,ot(C,l[N]))}y.push(j)}g.clean();let O={publicKey:m.encode([y,d]),secretKey:E.encode(l)};return L(d,w,l,y,i,u),O},encrypt:(T,i,u)=>{let[d,w]=m.decode(T),l=o(w),y=b(d,(g,O)=>ht(l.get(g,O)),i,u);return l.clean(),y},prepare:T=>{let[i,u]=m.decode(T),d=o(u),w=[];for(let l=0;l<n;l++)for(let y=0;y<n;y++)w.push(ht(d.get(l,y)));return d.clean(),{encrypt:(l,y)=>b(i.map(g=>g.slice()),(g,O)=>w[g*n+O].slice(),l,y),clean:()=>L(i,w)}},decrypt:(T,i)=>{let[u,d]=A.decode(T),w=E.decode(i),l=new Uint16Array($);for(let g=0;g<n;g++)P(l,ot(w[g],I.NTT.encode(u[g])));xe(d,I.NTT.decode(l));let y=k.encode(d);return L(l,w,u,d),y}}};function Ee(t){let e=t,n=me(e),{HASH256:s,HASH512:o,KDF:r}=e,{secretCoder:c,lengths:f}=n,p=Z("secretKey",f.secretKey,f.publicKey,32,32),a=32,k=64,x=(m,E)=>{let A=m.subarray(0,384*e.K),B=c.encode(c.decode(yt(A))),b=F(B,A);if(L(B),!b)throw new Error(`ML-KEM.${E}: wrong publicKey modulus`)},_=Object.freeze({...f,seed:64,msg:a,msgRand:a,secretKey:p.bytesLen});return Object.freeze({info:Object.freeze({type:"ml-kem"}),lengths:_,keygen:m=>{let E=m===void 0,A=E?et(k):m,B,b;try{K(A,k,"seed");let T=n.keygen(A.subarray(0,32)),i=T.publicKey;B=T.secretKey,b=s(i);let u=p.encode([B,i,b,A.subarray(32)]);return{publicKey:i,secretKey:u}}finally{B!==void 0&&L(B),b!==void 0&&L(b),E&&L(A)}},getPublicKey:m=>{let[E,A,B,b]=p.decode(m);return Uint8Array.from(A)},encapsulate:(m,E)=>{let A=E===void 0,B=A?et(a):E,b;try{return K(m,f.publicKey,"publicKey"),K(B,a,"message"),x(m,"encapsulate"),b=o.create().update(B).update(s(m)).digest(),{cipherText:n.encrypt(m,B,b.subarray(32,64)),sharedSecret:b.subarray(0,32)}}finally{b!==void 0&&L(b.subarray(32)),A&&L(B)}},decapsulate:(m,E)=>{K(E,p.bytesLen,"secretKey"),K(m,f.cipherText,"cipherText");let A=p.bytesLen-96,B=A+32,b=s(E.subarray(A/2,B));if(!F(b,E.subarray(B,B+32)))throw new Error("invalid secretKey: hash check failed");let[T,i,u,d]=p.decode(E),w=n.decrypt(m,T),l=o.create().update(w).update(u).digest(),y=l.subarray(0,32),g=n.encrypt(i,w,l.subarray(32,64)),O=F(m,g),h=r.create({dkLen:32}).update(d).update(m).digest();return L(w,g,l.subarray(32),O?h:y),O?y:h},prepare:m=>{K(m,f.publicKey,"publicKey"),x(m,"prepare");let E=yt(m),A=s(E),B=n.prepare(E);return Object.freeze({publicKey:E,encapsulate:b=>{let T=b===void 0,i=T?et(a):b,u;try{return K(i,a,"message"),u=o.create().update(i).update(A).digest(),{cipherText:B.encrypt(i,u.subarray(32,64)),sharedSecret:u.subarray(0,32)}}finally{u!==void 0&&L(u.subarray(32)),T&&L(i)}},decapsulate:(b,T)=>{K(T,p.bytesLen,"secretKey"),K(b,f.cipherText,"cipherText");let[i,u,d,w]=p.decode(T);if(!F(u,E)||!F(d,A))throw new Error("ML-KEM.decapsulate: secretKey does not match prepared publicKey");let l=n.decrypt(b,i),y=o.create().update(l).update(A).digest(),g=y.subarray(0,32),O=B.encrypt(l,y.subarray(32,64)),h=F(b,O),j=r.create({dkLen:32}).update(w).update(b).digest();return L(l,O,y.subarray(32),h?j:g),h?g:j},clean:B.clean})}})}function Te(t,e,n){return tt.create({dkLen:t}).update(e).update(new Uint8Array([n])).digest()}var Oe={HASH256:$t,HASH512:jt,KDF:tt,XOF:Pt,PRF:Te},Ae=t=>Ee({...Oe,...t});var st=Ae(ye[768]);var Be={keygen:t=>st.keygen(t),encapsulate:t=>st.encapsulate(t),decapsulate:(t,e)=>st.decapsulate(t,e)};return Zt(ke);})();
+/*! Bundled license information:
+
+@noble/curves/utils.js:
+  (*! noble-curves - MIT License (c) 2022 Paul Miller (paulmillr.com) *)
+
+@noble/post-quantum/utils.js:
+@noble/post-quantum/_crystals.js:
+@noble/post-quantum/ml-kem.js:
+  (*! noble-post-quantum - MIT License (c) 2024 Paul Miller (paulmillr.com) *)
+*/
+
 /* ---------- Ende-zu-Ende-Verschlüsselung ----------
  * Datenschlüssel K (AES-256-GCM) verschlüsselt alle Einträge. Jeder Zugang (Gerät, Einladung, Notfall-Schlüssel)
- * hat ein Schlüsselpaar (ECDH P-256). Sein privater Schlüssel liegt verschlüsselt bei Google, entschlüsselbar nur
+ * hat ein Schlüsselpaar (ECDH P-256, ab Google-Code Version 10 zusätzlich ML-KEM-768: quantensicher). Sein privater Schlüssel liegt verschlüsselt bei Google, entschlüsselbar nur
  * mit dem Geheimnis aus dem Link bzw. auf dem Gerät. K liegt für jeden Zugang verschlüsselt bei Google (kw).
  * Fotos haben je einen eigenen Schlüssel, der im (verschlüsselten) Foto-Eintrag steht.
  */
@@ -3472,33 +3525,73 @@ const FSC = (() => {
     return u8(await CS.decrypt(p, key, data.subarray(12)));
   }
   async function importPub(pub) { const j = typeof pub === 'string' ? JSON.parse(pub) : pub; return CS.importKey('jwk', { kty: 'EC', crv: 'P-256', x: j.x, y: j.y, ext: true }, ECDH, true, []); }
+  /* ---------- 289 · Quantensicher: hybride Verpackung (P-256 + ML-KEM-768, FIPS 203) ----------
+   * Hat ein Zugang «q» im öffentlichen Schlüssel, verpackt sealTo mit beidem: Schlüssel = HKDF(ECDH-Geheimnis ‖ ML-KEM-Geheimnis),
+   * gebunden an den flüchtigen P-256-Schlüssel und das ML-KEM-Chiffrat. Öffnen braucht beide privaten Schlüssel; wer künftig
+   * P-256 mit einem Quantencomputer bricht, hat damit noch nichts. Neue Zugänge bekommen «q» erst mit Google-Code Version 10. */
+  let PQ = false;
+  const setPQ = on => { PQ = !!on && typeof PQLIB !== 'undefined'; };
+  const pqOn = () => PQ;
+  function pubJ(pub) { try { return typeof pub === 'string' ? JSON.parse(pub) : pub; } catch (e) { return null; } }
+  const isPQPub = pub => { const j = pubJ(pub); return !!(j && j.q); };
+  /* Nur der P-256-Teil, für innere Schichten (private Einträge in schon verschlüsselten Einträgen): klein bleiben */
+  const classicPub = pub => { const j = pubJ(pub); return j && j.x ? JSON.stringify({ x: j.x, y: j.y }) : (pub || ''); };
+  async function hyKey(bits, ss, ct, ex) {
+    const ikm = new Uint8Array(bits.length + ss.length); ikm.set(bits); ikm.set(u8(ss), bits.length);
+    return hkdf(ikm, 'fs2|wrap|' + ex + '|' + b64u(u8(await CS.digest('SHA-256', u8(ct)))));
+  }
   /* Bytes so verschlüsseln, dass nur der Besitzer des privaten Schlüssels zu «pub» sie lesen kann */
   async function sealTo(pub, bytes, aad) {
     const eph = await CS.generateKey(ECDH, true, ['deriveBits']);
     const bits = u8(await CS.deriveBits({ name: 'ECDH', public: await importPub(pub) }, eph.privateKey, 256));
     const e = await CS.exportKey('jwk', eph.publicKey);
+    const j = pubJ(pub);
+    if (j && j.q && typeof PQLIB !== 'undefined') {
+      const r = PQLIB.MLKEM.encapsulate(unb64u(j.q));
+      return { e: { x: e.x, y: e.y }, k: b64u(r.cipherText), c: b64u(await seal(await hyKey(bits, r.sharedSecret, r.cipherText, e.x), bytes, aad)) };
+    }
     return { e: { x: e.x, y: e.y }, c: b64u(await seal(await hkdf(bits, 'fs1|wrap'), bytes, aad)) };
   }
+  /* priv: CryptoKey (nur P-256) oder { ec, q, sk } (hybrid) */
   async function openFrom(priv, box, aad) {
-    const bits = u8(await CS.deriveBits({ name: 'ECDH', public: await importPub(box.e) }, priv, 256));
+    const ec = priv && priv.ec ? priv.ec : priv;
+    const bits = u8(await CS.deriveBits({ name: 'ECDH', public: await importPub(box.e) }, ec, 256));
+    if (box.k) {
+      if (!priv || !priv.sk) throw new Error('pq');
+      const ct = unb64u(box.k);
+      return unseal(await hyKey(bits, PQLIB.MLKEM.decapsulate(ct, priv.sk), ct, box.e.x), unb64u(box.c), aad);
+    }
     return unseal(await hkdf(bits, 'fs1|wrap'), unb64u(box.c), aad);
   }
   const wrapKey = async (pub, K) => JSON.stringify(Object.assign({ v: K.v }, await sealTo(pub, K.raw, 'k' + K.v)));
+  /* Privater Schlüssel: P-256 (PKCS#8) und ML-KEM-Startwert (64 Byte), zusammen mit dem Geheimnis verschlüsselt */
+  function packPriv(pkcs8, seed) { const out = new Uint8Array(2 + pkcs8.length + seed.length); out[0] = pkcs8.length >> 8; out[1] = pkcs8.length & 255; out.set(pkcs8, 2); out.set(seed, 2 + pkcs8.length); return out; }
+  async function hybridOf(secret, pkcs8, j) {
+    const seed = rnd(64), qk = PQLIB.MLKEM.keygen(seed);
+    const pub = JSON.stringify({ x: j.x, y: j.y, q: b64u(qk.publicKey) });
+    const pk = 'q:' + b64u(await seal(await hkdf(secret, 'fs1|priv'), packPriv(pkcs8, seed), 'pk2'));
+    return { pub, pk };
+  }
   const authOf = secret => sha256hex('fs1|auth|' + secret);
 
   /* Neuer Zugang: Schlüsselpaar, privater Schlüssel mit dem Geheimnis verschlüsselt, K für diesen Zugang verpackt */
   async function makeCred(secret, K, credId) {
     const kp = await CS.generateKey(ECDH, true, ['deriveBits']);
     const pj = await CS.exportKey('jwk', kp.publicKey);
-    const pub = JSON.stringify({ x: pj.x, y: pj.y });
     const pkcs8 = u8(await CS.exportKey('pkcs8', kp.privateKey));
-    return {
-      id: credId || id(12), a: await authOf(secret), pub,
-      pk: b64u(await seal(await hkdf(secret, 'fs1|priv'), pkcs8, 'pk')),
-      kw: await wrapKey(pub, K), secret,
-    };
+    let pub = JSON.stringify({ x: pj.x, y: pj.y }), pk;
+    if (PQ) ({ pub, pk } = await hybridOf(secret, pkcs8, pj));
+    else pk = b64u(await seal(await hkdf(secret, 'fs1|priv'), pkcs8, 'pk'));
+    return { id: credId || id(12), a: await authOf(secret), pub, pk, kw: await wrapKey(pub, K), secret };
   }
   async function privOf(secret, pk) {
+    pk = String(pk || '');
+    if (pk.startsWith('q:')) {
+      const b = await unseal(await hkdf(secret, 'fs1|priv'), unb64u(pk.slice(2)), 'pk2');
+      const n = (b[0] << 8) | b[1], seed = b.slice(2 + n);
+      const ec = await CS.importKey('pkcs8', b.slice(2, 2 + n), ECDH, false, ['deriveBits']);
+      return { ec, q: seed, sk: PQLIB.MLKEM.keygen(seed).secretKey };
+    }
     const pkcs8 = await unseal(await hkdf(secret, 'fs1|priv'), unb64u(pk), 'pk');
     return CS.importKey('pkcs8', pkcs8, ECDH, false, ['deriveBits']);
   }
@@ -3507,6 +3600,13 @@ const FSC = (() => {
     const priv = await privOf(secret, cred.pk);
     const kw = JSON.parse(cred.kw);
     return { v: kw.v, raw: await openFrom(priv, kw, 'k' + kw.v) };
+  }
+  /* Bestehenden Zugang quantensicher machen (wer das Geheimnis kennt): gleicher P-256-Schlüssel, dazu ML-KEM, K neu verpackt */
+  async function upgradeCred(secret, cred, K) {
+    const j = pubJ(cred.pub); if (!j || j.q || typeof PQLIB === 'undefined') return null;
+    const pkcs8 = await unseal(await hkdf(secret, 'fs1|priv'), unb64u(cred.pk), 'pk');
+    const h = await hybridOf(secret, pkcs8, j);
+    return { pub: h.pub, pk: h.pk, kw: await wrapKey(h.pub, K) };
   }
 
   /* Schlüsselbund: aktueller Schlüssel und über die Kette alle früheren (nach «Schlüssel erneuern») */
@@ -3671,7 +3771,7 @@ const FSC = (() => {
   }
 
   return {
-    b64u, unb64u, b64, unb64, rnd, id, sha256hex, authOf, makeCred, openCred, privOf, sealTo, openFrom, wrapKey,
+    b64u, unb64u, b64, unb64, rnd, id, sha256hex, authOf, makeCred, openCred, privOf, sealTo, openFrom, wrapKey, setPQ, pqOn, isPQPub, classicPub, upgradeCred, hkdf,
     KR, setKeyring, curKey, enc, encZ, isZ, packZ, unpackZ, inflateRaw, padme, dec, ringFrom, decWith, encMeta, decMeta, encBlob, decBlob, newRecoveryCode, normCode, fmtCode, nextKey,
     newDataKey: () => ({ v: 1, raw: rnd(32) }), TE, TD, seal, unseal, aesKey,
   };
@@ -7868,6 +7968,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'quanten', d: '2026-12-06', ok: () => S.isAdmin && !S.friendMode, ic: () => I.shield,
+    t: ['Quantensichere Schlüssel', 'Çelësa të sigurt kundër kompjuterëve kuantikë', 'Quantum-safe keys'],
+    x: ['Die Schlüssel werden zusätzlich mit ML-KEM-768 verpackt, damit auch ein künftiger Quantencomputer nichts öffnet. Unter Mitglieder & Zugriff steht, was schon umgestellt ist (braucht Google-Code Version 10).', 'Çelësat paketohen edhe me ML-KEM-768, që as një kompjuter kuantik i ardhshëm të mos hapë asgjë. Te Anëtarët & qasja shihet çka është ndërruar (duhet kodi i Google versioni 10).', 'Keys are additionally wrapped with ML-KEM-768 so even a future quantum computer can\'t open anything. Members & access shows what has been switched (needs Google code version 10).'] },
   { id: 'abend', d: '2026-12-06', ok: () => S.photos.size >= 3, ic: () => ICN_TV,
     t: ['Familienabend-Diashow', 'Diashow për mbrëmjen familjare', 'Family evening slideshow'],
     x: ['Fotos mit Namen und Verwandtschaft, leiser Musik, Video-Grüssen und Sprachnotizen, nach Thema: ein Jahr, eine Person, eine Familie oder ein Album. «Auf Fernseher» zeigt sie gross: spiegeln oder den Fernseher direkt verbinden.', 'Foto me emra dhe farefisni, muzikë të butë, urime me video dhe shënime zanore, sipas temës: një vit, një person, një familje ose një album. «Në televizor» e tregon të madhe.', 'Photos with names and relationships, soft music, video greetings and voice notes, by theme: a year, a person, a family or an album. “On TV” shows it big.'] },
@@ -8015,6 +8118,7 @@ async function appNewsGo(id) {
     case 'sagen': return openSay();
     case 'zweisprachen': return openGlossary();
     case 'abend': return openAbend();
+    case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
     case 'albumscan': return openAlbumScan();
     case 'besprechen': return setView('fotos');
@@ -12617,7 +12721,7 @@ function frMarkLinks(creds) {
   for (const c of creds || []) {
     if (c.r !== 'friend') continue;
     const me = (c.meta && c.meta.me) || {};
-    Object.values(me).forEach(fid => { if (G.friends.has(fid)) { if (!map.has(fid)) map.set(fid, []); map.get(fid).push(c.id); if (c.s === 'dev' && c.pub) pubs[c.id] = c.pub; } });
+    Object.values(me).forEach(fid => { if (G.friends.has(fid)) { if (!map.has(fid)) map.set(fid, []); map.get(fid).push(c.id); if (c.s === 'dev' && c.pub) pubs[c.id] = FSC.classicPub(c.pub); } });
   }
   const ser = o => JSON.stringify(Object.keys(o || {}).sort().map(k => [k, o[k]]));
   let n = 0;
@@ -12651,7 +12755,10 @@ async function frCredClick(c) {
 /* ---------- Ansicht für Freunde (nur Freigegebenes, keine Menüs) ---------- */
 async function frFriendLoad(d, sess) {
   const fk = await FSC.openCred(sess.secret, d.cred);
-  S.priv = await FSC.privOf(sess.secret, d.cred.pk).catch(() => null); S.myPub = d.cred.pub || '';
+  if (d.v) serverV = d.v; FSC.setPQ(serverV >= 10);
+  S.priv = await FSC.privOf(sess.secret, d.cred.pk).catch(() => null); S.myPub = FSC.classicPub(d.cred.pub || '');
+  S.pqSelf = { secret: sess.secret, cred: d.cred, K: fk };
+  setTimeout(() => pqSelfUpgrade().catch(e => console.warn(e)), 2500);
   S.me = { id: d.me.id, role: 'friend', name: '', meta: {} };
   S.role = 'friend'; S.canWrite = false; S.isAdmin = false; S.friendMode = true;
   const items = [];
@@ -15313,34 +15420,88 @@ async function tPackLoad(l, strict) {
 function wDiaLoad() { const t = tLang(); if (t) tPackLoad(t, false).then(ok => { if (ok) scheduleRender(); }); }
 /* Beispiel: «Grossvater» in beiden Sprachen */
 function lfExample(l) { return l === 'de' ? 'Grossvater' : l === 'sq' ? 'Gjyshi' : l === 'en' ? 'Grandfather' : (TR_TAB[l] && trText('Grossvater', l)) || ''; }
+function lfName(c) { const x = allUiLangs().find(y => y[0] === c); return x ? x[1] : c; }
+/* Sprache wählen: eigene Liste mit Flaggen (statt Auswahlfeld, das sich in manchen Handys nicht öffnete) */
+async function lfPickLang(which, cur, other) {
+  const opt = ([c, n]) => `<button type="button" class="opt lang-opt${c === cur ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}${c === other ? ' disabled' : ''}>${flagHtml(c)}<span>${esc(n)}</span></button>`;
+  const base = [['de', 'Deutsch'], ['sq', 'Kosovarisht'], ['en', 'English']];
+  const v = await dialog(`<div class="dlg-title">${esc(which === 'a' ? wkL('1. Sprache: alles in dieser Sprache', 'Gjuha 1: gjithçka në këtë gjuhë', '1st language: everything in it') : wkL('2. Sprache: als Übersetzung daneben', 'Gjuha 2: si përkthim pranë', '2nd language: as translation alongside'))}</div>
+    ${which === 'b' ? `<button type="button" class="opt lang-opt lf-none${!cur ? ' on' : ''}" data-v="__none"><span>${esc(wkL('Keine 2. Sprache', 'Pa gjuhë të dytë', 'No 2nd language'))}</span></button>` : ''}
+    <div class="lang-grid lf-grid" translate="no">${base.map(opt).join('')}</div>
+    <div class="lang-sub" translate="no">Schwiizerdütsch</div><div class="lang-grid dia lf-grid" translate="no">${UI_MORE.filter(([c]) => isDia(c)).map(opt).join('')}</div>
+    <div class="lang-sub" translate="no">${esc(wkL('Weitere Sprachen', 'Gjuhë të tjera', 'More languages'))}</div><div class="lang-grid lf-grid" translate="no">${UI_MORE.filter(([c]) => !isDia(c)).map(opt).join('')}</div>
+    <button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
+  if (v === '__none') return '';
+  return v && lqValid(v) ? v : null;
+}
+function lfPickBtn(which, c) {
+  return `<button type="button" class="lf-pick" data-lfp="${which}" data-code="${esc(c || '')}" aria-haspopup="dialog">${c ? flagHtml(c) : '<span class="lf-dash">–</span>'}<span class="lf-nm" translate="no">${esc(c ? lfName(c) : wkL('Keine', 'Asnjë', 'None'))}</span>${I.chevR}</button>`;
+}
 /* Einstellungen unter Sprache & Darstellung */
 function lfavSetMount(el, onChange) {
   if (!el) return;
   const draw = () => {
     const a = uiLang(), b = secondLang();
-    const opts = (sel, skip) => allUiLangs().filter(([c]) => c !== skip).map(([c, n]) => `<option value="${c}"${c === sel ? ' selected' : ''}>${esc(n)}</option>`).join('');
     const ex = b ? [lfExample(a), lfExample(b)].filter(Boolean).join(' · ') : lfExample(a);
     el.innerHTML = `<h3 class="section-h">${esc(wkL('Zwei Sprachen', 'Dy gjuhë', 'Two languages'))}</h3>
       <div class="field lf-two" style="margin-top:4px">
-        <label class="lbl" for="lf-a">${esc(wkL('1. Sprache: alles in dieser Sprache', 'Gjuha 1: gjithçka në këtë gjuhë', '1st language: everything in it'))}</label>
-        <select id="lf-a" data-lf="a" translate="no">${opts(a)}</select>
-        <label class="lbl" for="lf-b">${esc(wkL('2. Sprache: als Übersetzung daneben', 'Gjuha 2: si përkthim pranë', '2nd language: as translation alongside'))}</label>
-        <select id="lf-b" data-lf="b" translate="no"><option value="">${esc(wkL('– keine –', '– asnjë –', '– none –'))}</option>${opts(b, a)}</select>
+        <span class="lbl">${esc(wkL('1. Sprache: alles in dieser Sprache', 'Gjuha 1: gjithçka në këtë gjuhë', '1st language: everything in it'))}</span>
+        ${lfPickBtn('a', a)}
+        <span class="lbl">${esc(wkL('2. Sprache: als Übersetzung daneben', 'Gjuha 2: si përkthim pranë', '2nd language: as translation alongside'))}</span>
+        ${lfPickBtn('b', b)}
         ${ex ? `<p class="lf-ex" translate="no"><span>${esc(wkL('So sieht es aus:', 'Kështu duket:', 'Looks like:'))}</span> <b>${esc(ex)}</b></p>` : ''}
         <p class="gl-note">${esc(wkL('Die 1. Sprache gilt für Menüs, Knöpfe und Texte. Die 2. Sprache steht als Übersetzung bei den Verwandtschaftswörtern, auf Glückwunsch-, Geburts- und Feiertagskarten und im Kinderbuch, so wie Kosovarisch neben Deutsch.', 'Gjuha 1 vlen për menytë, butonat dhe tekstet. Gjuha 2 shfaqet si përkthim te fjalët e farefisnisë, kartat dhe libri i fëmijëve.', 'The 1st language is used for menus, buttons and texts. The 2nd appears as a translation next to relationship words, on cards and in the children\'s book.'))}</p>
         <label class="check big-check"><input type="checkbox" data-lfq${lqOn() ? ' checked' : ''}> <span>${esc(wkL('Knopf oben zum Tauschen', 'Buton lart për ndërrim', 'Swap button at the top'))}</span><small>${esc(wkL('Ein Tipp macht die 2. Sprache zur 1., z. B. für die Grosseltern.', 'Një prekje e bën gjuhën 2 të parën.', 'One tap makes the 2nd language the 1st.'))}</small></label>
       </div>`;
   };
   draw(); el._lfDraw = draw;
-  el.addEventListener('change', e => {
-    const s = e.target.closest('[data-lf]');
-    if (s) {
-      const a = el.querySelector('[data-lf="a"]').value, b = el.querySelector('[data-lf="b"]').value;
-      act(async () => { await setTwoLangs(a, b === a ? '' : b); draw(); if (onChange) onChange(); });
-      return;
-    }
-    if (e.target.matches('[data-lfq]')) { LS.set('uiQuick', e.target.checked ? '1' : '0'); lqPaint(); }
+  el.addEventListener('click', e => {
+    const p = e.target.closest('[data-lfp]'); if (!p) return;
+    act(async () => {
+      const which = p.dataset.lfp, a = uiLang(), b = secondLang();
+      const v = await lfPickLang(which, which === 'a' ? a : b, which === 'a' ? '' : a);
+      if (v === null) return;
+      if (which === 'a') await setTwoLangs(v, v === b ? (a !== v ? a : '') : b);
+      else await setTwoLangs(a, v);
+      LS.set('langsChosen', '1');
+      draw(); if (onChange) onChange();
+    });
   });
+  el.addEventListener('change', e => { if (e.target.matches('[data-lfq]')) { LS.set('uiQuick', e.target.checked ? '1' : '0'); lqPaint(); } });
+}
+/* Einmal ganz am Anfang: zwei Sprachen wählen (danach jederzeit unter Sprache & Darstellung) */
+async function lfFirstRun() {
+  if (LS.get('langsChosen') || !S.loaded || S.friendMode || (typeof simpleOn === 'function' && simpleOn())) return;
+  let a = uiLang(), b = secondLang();
+  const L = { el: null };
+  const body = () => `<div class="dlg-title" translate="no">${flagHtml('de')}${flagHtml('sq')}${flagHtml('en')} ${esc(wkL('Deine zwei Sprachen', 'Dy gjuhët e tua', 'Your two languages'))}</div>
+    <div class="dlg-text">${esc(wkL('Die 1. Sprache gilt für die ganze App. Die 2. steht als Übersetzung daneben, z. B. «Grossvater · Gjyshi».', 'Gjuha 1 vlen për krejt aplikacionin. E dyta shfaqet si përkthim pranë, p.sh. «Gjyshi · Grossvater».', 'The 1st language is used for the whole app. The 2nd appears as a translation alongside, e.g. “Grandfather · Gjyshi”.'))}</div>
+    <div class="field lf-two lf-first">
+      <span class="lbl">${esc(wkL('1. Sprache', 'Gjuha 1', '1st language'))}</span>${lfPickBtn('a', a)}
+      <span class="lbl">${esc(wkL('2. Sprache (Übersetzung)', 'Gjuha 2 (përkthim)', '2nd language (translation)'))}</span>${lfPickBtn('b', b)}
+    </div>
+    <p class="gl-note">${esc(wkL('Du kannst die Sprachen jederzeit ändern: Menü → Einstellungen → Sprache & Darstellung.', 'Gjuhët mund t\'i ndërrosh kurdo: Menyja → Cilësimet → Gjuha & pamja.', 'You can change the languages at any time: Menu → Settings → Language & display.'))}</p>
+    <div class="dlg-btns"><button type="button" class="btn primary" data-v="ok">${I.check} ${esc(wkL('Weiter', 'Vazhdo', 'Continue'))}</button></div>`;
+  const r = await dialog(body(), {
+    sticky: true,
+    onOpen: el => {
+      L.el = el;
+      el.addEventListener('click', e => {
+        const p = e.target.closest('[data-lfp]'); if (!p) return;
+        e.stopPropagation();
+        act(async () => {
+          const which = p.dataset.lfp;
+          const v = await lfPickLang(which, which === 'a' ? a : b, which === 'a' ? '' : a);
+          if (v === null) return;
+          if (which === 'a') { if (v === b) b = a !== v ? a : ''; a = v; } else b = v;
+          const panel = el.querySelector('.dlg-panel'); if (panel) panel.innerHTML = '<div class="grab"></div>' + body();
+        });
+      }, true);
+    },
+    map: v => v === 'ok' ? 'ok' : undefined
+  });
+  LS.set('langsChosen', '1');
+  if (r === 'ok' && (a !== uiLang() || b !== secondLang())) await setTwoLangs(a, b);
 }
 
 /* ---------- Familienlink: zwei Stammbäume verbinden ----------
@@ -18973,18 +19134,32 @@ function pairB32(bytes, n) {
 const pairSha = async s => new Uint8Array(await crypto.subtle.digest('SHA-256', FSC.TE.encode(s)));
 async function pairCodeOf(pub) { return pairB32(await pairSha('fs-pc|' + pub), 8); }
 async function pairSid(code) { return (await FSC.sha256hex('fs-sid|' + code)).slice(0, 32); }
+/* 289 · quantensicher verbinden: Feld «a» = P-256 ~ ML-KEM-768 (Computer bzw. Fernseher), Feld «b» = P-256 ~ ML-KEM-Chiffrat (Handy).
+   Der gemeinsame Schlüssel kommt aus beiden Geheimnissen. Die 4 Bilder hängen auch vom ML-KEM-Teil ab: Tauscht jemand ihn aus, fällt es auf. */
+const pairPQ = () => typeof PQLIB !== 'undefined';
 async function pairKeys() {
   const kp = await crypto.subtle.generateKey({ name: 'ECDH', namedCurve: 'P-256' }, false, ['deriveBits']);
-  return { priv: kp.privateKey, pub: FSC.b64u(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))) };
+  const out = { priv: kp.privateKey, pub: FSC.b64u(new Uint8Array(await crypto.subtle.exportKey('raw', kp.publicKey))) };
+  if (pairPQ()) { const q = PQLIB.MLKEM.keygen(FSC.rnd(64)); out.qpub = FSC.b64u(q.publicKey); out.qsk = q.secretKey; }
+  return out;
 }
-async function pairKey(priv, other, sid, pcPub, phPub) {
+const pairA = kp => kp.qpub ? kp.pub + '~' + kp.qpub : kp.pub;
+function pairSplit(v) { const s = String(v || ''), i = s.indexOf('~'); return i < 0 ? { p: s, x: '' } : { p: s.slice(0, i), x: s.slice(i + 1) }; }
+async function pairTag(q, ct) { return q && ct ? FSC.b64u(await pairSha('fs-pq|' + q + '|' + ct)) : ''; }
+/* Handy: zum ML-KEM-Schlüssel des Gegenübers verkapseln */
+async function pairEncap(q) { if (!q || !pairPQ()) return null; const r = PQLIB.MLKEM.encapsulate(FSC.unb64u(q)); const ct = FSC.b64u(r.cipherText); return { ct, ss: r.sharedSecret, tag: await pairTag(q, ct) }; }
+/* Computer/Fernseher: Chiffrat des Handys öffnen */
+async function pairDecap(kp, ct) { if (!ct || !kp.qsk) return null; return { ss: PQLIB.MLKEM.decapsulate(FSC.unb64u(ct), kp.qsk), tag: await pairTag(kp.qpub, ct) }; }
+async function pairKey(priv, other, sid, pcPub, phPub, pq, label) {
   const CS = crypto.subtle;
   const ok = await CS.importKey('raw', FSC.unb64u(other), { name: 'ECDH', namedCurve: 'P-256' }, false, []);
-  const bits = await CS.deriveBits({ name: 'ECDH', public: ok }, priv, 256);
+  let bits = new Uint8Array(await CS.deriveBits({ name: 'ECDH', public: ok }, priv, 256));
+  let info = (label || 'fs-pair') + '|' + pcPub + '|' + phPub;
+  if (pq && pq.ss) { const m = new Uint8Array(bits.length + pq.ss.length); m.set(bits); m.set(pq.ss, bits.length); bits = m; info += '|pq|' + pq.tag; }
   const hk = await CS.importKey('raw', bits, 'HKDF', false, ['deriveKey']);
-  return CS.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: FSC.TE.encode(sid), info: FSC.TE.encode('fs-pair|' + pcPub + '|' + phPub) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
+  return CS.deriveKey({ name: 'HKDF', hash: 'SHA-256', salt: FSC.TE.encode(sid), info: FSC.TE.encode(info) }, hk, { name: 'AES-GCM', length: 256 }, false, ['encrypt', 'decrypt']);
 }
-async function pairWords(pcPub, phPub) { const h = await pairSha('fs-words|' + pcPub + '|' + phPub); return [0, 1, 2, 3].map(i => PAIR_WORDS[h[i] % PAIR_WORDS.length]); }
+async function pairWords(pcPub, phPub, tag) { const h = await pairSha('fs-words|' + pcPub + '|' + phPub + (tag ? '|' + tag : '')); return [0, 1, 2, 3].map(i => PAIR_WORDS[h[i] % PAIR_WORDS.length]); }
 async function pairSeal(key, sid, obj) {
   const iv = FSC.rnd(12);
   const ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: FSC.TE.encode(sid) }, key, FSC.TE.encode(JSON.stringify(obj))));
@@ -19021,7 +19196,7 @@ function openPairPc() {
     let kp, code, sid;
     try {
       kp = await pairKeys(); code = await pairCodeOf(kp.pub); sid = await pairSid(code);
-      await relayApi('pairPut', [sid + '.a', kp.pub]);
+      await relayApi('pairPut', [sid + '.a', pairA(kp)]);
     } catch (e) { if (my === st.gen) fail(e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Die Vermittlung antwortet nicht. Bitte später nochmals versuchen.', 'Ndërmjetësimi nuk po përgjigjet. Provo prapë ma vonë.', 'The relay is not responding. Please try again later.')); return; }
     if (my !== st.gen) return;
     const until = Date.now() + PAIR_TTL;
@@ -19042,9 +19217,10 @@ function openPairPc() {
         const r = await relayApi('pairGet', [[sid + '.b', sid + '.c']]);
         if (my !== st.gen) return;
         const net = L.el.querySelector('.pair-net'); if (net) net.hidden = true;
-        const ph = r[sid + '.b'];
+        const B = pairSplit(r[sid + '.b']), ph = B.p;
         if (ph && !key) {
-          key = await pairKey(kp.priv, ph, sid, kp.pub, ph); words = await pairWords(kp.pub, ph);
+          const pq = await pairDecap(kp, B.x);
+          key = await pairKey(kp.priv, ph, sid, kp.pub, ph, pq); words = await pairWords(kp.pub, ph, pq && pq.tag);
           paint(`<p class="pair-msg">${esc(wkL('Vergleiche mit dem Handy:', 'Krahasoji me celularin:', 'Compare with your phone:'))}</p>${pairWordsHtml(words)}
             <p class="pair-msg">${wkL('Zeigt das Handy dieselben 4 Bilder? Dann dort <b>«Ja, gleich»</b> antippen.', 'A i tregon celulari të njëjtat 4 fotografi? Atëherë prek atje <b>«Po, njësoj»</b>.', 'Does your phone show the same 4 pictures? Then tap <b>“Yes, same”</b> there.')}</p>
             <div class="spinner" style="margin:18px auto"></div>
@@ -19124,12 +19300,12 @@ async function openPairPhone(pubIn) {
       const code = await pairCodeOf(pcPub);
       if (typed && code !== typed) { fail(wkL('Der Code passt nicht zum Computer. Wähle am Computer «Neuer Code» und versuche es nochmals.', 'Kodi nuk i përshtatet kompjuterit. Zgjedh në kompjuter «Kod i ri» dhe provo prapë.', 'The code does not match the computer. Choose “New code” on the computer and try again.')); return; }
       const sid = await pairSid(code);
-      const r0 = await relayApi('pairGet', [[sid + '.a']]);
-      if (r0[sid + '.a'] !== pcPub) { fail(wkL('Dieser Code ist abgelaufen. Wähle am Computer «Neuer Code».', 'Ky kod ka skadu. Zgjedh në kompjuter «Kod i ri».', 'This code has expired. Choose “New code” on the computer.')); return; }
-      const kp = await pairKeys();
-      const put = await relayApi('pairPut', [sid + '.b', kp.pub]);
+      const r0 = await relayApi('pairGet', [[sid + '.a']]), A = pairSplit(r0[sid + '.a']);
+      if (A.p !== pcPub) { fail(wkL('Dieser Code ist abgelaufen. Wähle am Computer «Neuer Code».', 'Ky kod ka skadu. Zgjedh në kompjuter «Kod i ri».', 'This code has expired. Choose “New code” on the computer.')); return; }
+      const kp = await pairKeys(), pq = await pairEncap(A.x);
+      const put = await relayApi('pairPut', [sid + '.b', kp.pub + (pq ? '~' + pq.ct : '')]);
       if (!put || !put.stored) { fail(wkL('Dieser Code wurde schon verwendet. Wähle am Computer «Neuer Code».', 'Ky kod është përdorë tashmë. Zgjedh në kompjuter «Kod i ri».', 'This code has already been used. Choose “New code” on the computer.')); return; }
-      const key = await pairKey(kp.priv, pcPub, sid, pcPub, kp.pub), words = await pairWords(pcPub, kp.pub);
+      const key = await pairKey(kp.priv, pcPub, sid, pcPub, kp.pub, pq), words = await pairWords(pcPub, kp.pub, pq && pq.tag);
       if (my !== st.gen) return;
       paint(`<p class="pair-msg">${esc(wkL('Zeigt der Computer dieselben 4 Bilder?', 'A i tregon kompjuteri të njëjtat 4 fotografi?', 'Does the computer show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
         <div class="dlg-btns pair-btns"><button type="button" class="btn" data-act="pair-no">${esc(wkL('Nein', 'Jo', 'No'))}</button><button type="button" class="btn primary" data-act="pair-yes">${I.check} ${esc(wkL('Ja, gleich', 'Po, njësoj', 'Yes, same'))}</button></div>
@@ -19168,7 +19344,7 @@ async function openPairPhone(pubIn) {
       const sid = await pairSid(code);
       const r = await relayApi('pairGet', [[sid + '.a']]);
       if (my !== st.gen) return;
-      const pub = r[sid + '.a'];
+      const pub = pairSplit(r[sid + '.a']).p;
       if (!pub) { fail(wkL('Diesen Code gibt es nicht (mehr). Stimmt er? Ein Code gilt 10 Minuten.', 'Ky kod nuk ekziston (ma). A është i saktë? Një kod vlen 10 minuta.', 'This code does not exist (any more). Is it correct? A code is valid for 10 minutes.')); return; }
       await connect(pub, code);
     } catch (e) { if (my === st.gen) fail(e && e.code === 'net' ? wkL('Keine Verbindung zum Internet.', 'Nuk ka lidhje me internet.', 'No internet connection.') : wkL('Das hat nicht geklappt. Bitte nochmals versuchen.', 'Nuk funksionoi. Provo prapë.', 'That did not work. Please try again.')); }
@@ -20709,6 +20885,82 @@ function plinkHintHtml() {
   return `<div class="plink-hint"><p>${esc(wkL('Dieser Link öffnet eine Person im Familienstammbaum. Öffne ihn dort, wo du den Stammbaum sonst benutzt: in der Stammbaum-App oder über das Symbol auf dem Home-Bildschirm.', 'Kjo lidhje hap një person në trungun familjar. Hape aty ku e përdor zakonisht trungun: në aplikacion ose përmes ikonës në ekranin kryesor.', 'This link opens a person in the family tree. Open it where you usually use the family tree: in the family tree app or via the icon on your home screen.'))}</p>${intent ? `<a class="btn primary" href="${esc(intent)}">${I.tree}<span>${wkL('In der Stammbaum-App öffnen', 'Hape në aplikacion', 'Open in the family tree app')}</span></a>` : ''}</div>`;
 }
 
+/* ---------- 289 · Quantensichere Schlüssel ----------
+ * Ab Google-Code Version 10 bekommt jeder Zugang zusätzlich ein ML-KEM-768-Schlüsselpaar, und der Datenschlüssel K
+ * wird für ihn hybrid verpackt (P-256 + ML-KEM, siehe crypto.js). Umstellen kann nur, wer das Geheimnis kennt:
+ *   - jedes Gerät sich selbst, automatisch beim Öffnen (auch Freunde mit Zugang)
+ *   - Notfall-Schlüssel und Notfallbriefe: ein Admin gibt den Schlüssel einmal ein (oder erstellt einen neuen)
+ *   - offene Einladungen: neu erstellen
+ * Wenn alle umgestellt sind: «Schlüssel jetzt erneuern». Dann öffnen frühere, nur mit P-256 verpackte Kopien den
+ * heutigen Schlüssel nicht mehr. Innen (private Einträge in schon verschlüsselten Einträgen) bleibt P-256, damit die
+ * Einträge klein bleiben: Wer dort hinein will, braucht zuerst K.
+ */
+async function pqSelfUpgrade() {
+  const x = S.pqSelf; S.pqSelf = null;
+  if (!x || !x.cred || !FSC.pqOn() || FSC.isPQPub(x.cred.pub) || S.offline || !S.me) return false;
+  const up = await FSC.upgradeCred(x.secret, x.cred, x.K || FSC.curKey());
+  if (!up) return false;
+  await api('apiUpgradeCred', S.me.id, '', up.pub, up.pk, up.kw);
+  Object.assign(x.cred, up);
+  const pv = await FSC.privOf(x.secret, up.pk).catch(() => null); if (pv) S.priv = pv;
+  try { if (!S.friendMode) { const c = await idb.get(cacheKey('load')); if (c && c.cred) { Object.assign(c.cred, up); idb.put(cacheKey('load'), c); } } } catch (e) {}
+  return true;
+}
+function pqKind(c) {
+  if (c.s === 'rec') return /^vt/.test(c.id) ? 'trust' : 'rec';
+  if (c.r === 'friend') return 'friend';
+  return c.s === 'inv' ? 'inv' : 'dev';
+}
+function pqDoneKey() { return 'pqKv:' + (S.treeId || ''); }
+function pqCardHtml(all) {
+  const lock = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.6-3 8.4-7 10-4-1.6-7-5.4-7-10V6z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><path d="M9 12l2 2 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const head = `<h3 class="section-h">${esc(wkL('Quantensichere Schlüssel', 'Çelësat kundër kompjuterëve kuantikë', 'Quantum-safe keys'))}</h3>`;
+  const intro = esc(wkL('Die Schlüssel werden zusätzlich mit ML-KEM-768 verpackt (NIST-Standard). So nützt auch ein künftiger Quantencomputer nichts, der die heutigen Verfahren bricht.', 'Çelësat paketohen edhe me ML-KEM-768 (standard NIST). Kështu nuk ndihmon as një kompjuter kuantik i ardhshëm.', 'Keys are additionally wrapped with ML-KEM-768 (NIST standard), so even a future quantum computer that breaks today\'s methods won\'t help.'));
+  if (serverV < 10) {
+    return `${head}<div class="card pq-card" style="padding:14px 16px"><p class="gl-note" style="margin-top:0">${intro}</p>
+      <p class="pq-state warn">${lock} ${esc(wkL('Dafür braucht es Google-Code Version 10. Bis dahin läuft alles wie bisher.', 'Për këtë duhet kodi i Google versioni 10. Deri atëherë gjithçka si më parë.', 'This needs Google code version 10. Until then everything works as before.'))}</p>
+      <div class="kv-acts"><button type="button" class="mini-btn" data-act="pq-srv">${I.refresh} ${esc(wkL('Anleitung zum Aktualisieren', 'Udhëzimi', 'How to update'))}</button></div></div>`;
+  }
+  const list = (all || []).filter(c => c.pub), ok = list.filter(c => FSC.isPQPub(c.pub)), miss = list.filter(c => !FSC.isPQPub(c.pub));
+  const done = !miss.length, rotated = done && +LS.get(pqDoneKey()) === FSC.curKey().v;
+  const nm = c => (c.meta && (c.meta.for || c.meta.name)) || c.name || '';
+  const row = c => {
+    const k = pqKind(c);
+    const t = k === 'rec' ? wkL('Notfall-Schlüssel', 'Çelësi i emergjencës', 'Emergency key') : k === 'trust' ? wkL(`Notfallbrief für ${nm(c) || 'Vertrauensperson'}`, `Letra e emergjencës për ${nm(c) || 'personin e besuar'}`, `Emergency letter for ${nm(c) || 'trusted person'}`) : (nm(c) || wkL('Ohne Namen', 'Pa emër', 'No name'));
+    const s = k === 'dev' ? wkL('stellt sich beim nächsten Öffnen der App selbst um', 'ndërrohet vetë kur ta hapë aplikacionin', 'switches itself the next time the app is opened')
+      : k === 'friend' ? wkL('Freund/in · stellt sich beim nächsten Öffnen selbst um', 'Mik/e · ndërrohet vetë kur ta hapë', 'Friend · switches itself on next opening')
+      : k === 'inv' ? wkL('Einladung, noch nicht angenommen · neu erstellen', 'Ftesë e papranuar · krijoje prapë', 'Invitation not yet accepted · create a new one')
+      : wkL('einmal eingeben, dann ist er umgestellt (oder einen neuen erstellen)', 'shkruaje një herë, pastaj ndërrohet (ose krijo të ri)', 'enter it once to switch it (or create a new one)');
+    const btn = k === 'rec' || k === 'trust' ? `<button type="button" class="mini-btn" data-pqrec="${esc(c.id)}">${esc(wkL('Eingeben', 'Shkruaj', 'Enter'))}</button>`
+      : k === 'inv' ? `<button type="button" class="mini-btn" data-pqmem="${esc(c.id)}">${esc(wkL('Öffnen', 'Hape', 'Open'))}</button>` : '';
+    return `<div class="row pq-row"><span class="meta"><span class="t">${esc(t)}</span><span class="s">${esc(s)}</span></span>${btn}</div>`;
+  };
+  return `${head}<div class="card pq-card" style="padding:14px 16px"><p class="gl-note" style="margin-top:0">${intro}</p>
+    <p class="pq-state${done ? ' ok' : ''}" data-pqstate>${lock} ${esc(done ? wkL(`Alle ${ok.length} Zugänge sind quantensicher.`, `Të gjitha ${ok.length} qasjet janë të sigurta.`, `All ${ok.length} accesses are quantum-safe.`) : wkL(`${ok.length} von ${list.length} Zugängen sind quantensicher.`, `${ok.length} nga ${list.length} qasje janë të sigurta.`, `${ok.length} of ${list.length} accesses are quantum-safe.`))}</p>
+    ${miss.length ? `<div class="list pq-list">${miss.map(row).join('')}</div>` : ''}
+    ${done && !rotated ? `<p class="gl-note">${esc(wkL('Letzter Schritt: Schlüssel erneuern. Dann öffnen frühere Kopien, die nur mit dem alten Verfahren verpackt waren, die heutigen Daten nicht mehr.', 'Hapi i fundit: rinovo çelësin. Pastaj kopjet e vjetra nuk i hapin më të dhënat e sotme.', 'Last step: renew the key, so earlier copies wrapped only the old way can\'t open today\'s data.'))}</p>
+      <div class="kv-acts"><button type="button" class="mini-btn" data-act="rotate">${I.refresh} ${esc(wkL('Schlüssel jetzt erneuern', 'Rinovo çelësin tani', 'Renew key now'))}</button></div>` : ''}
+    ${!done && ok.length ? `<p class="gl-note">${esc(wkL('Sind alle umgestellt, erscheint hier der letzte Schritt.', 'Kur të ndërrohen të gjitha, këtu shfaqet hapi i fundit.', 'Once all are switched, the last step appears here.'))}</p>` : ''}</div>`;
+}
+/* Nach «Schlüssel erneuern»: Waren dabei alle Zugänge quantensicher, ist der heutige Schlüssel nur hybrid verpackt */
+function pqAfterRotate(all) {
+  if (serverV >= 10 && (all || []).filter(c => c.pub).every(c => FSC.isPQPub(c.pub))) LS.set(pqDoneKey(), String(FSC.curKey().v));
+}
+async function pqRecUpgrade(c) {
+  if (!await needServer(10, wkL('quantensichere Schlüssel', 'çelësat e sigurt', 'quantum-safe keys'))) return false;
+  const kind = pqKind(c);
+  const code = await textPrompt({ title: kind === 'trust' ? wkL('Schlüssel aus dem Notfallbrief', 'Çelësi nga letra', 'Key from the letter') : wkL('Notfall-Schlüssel eingeben', 'Shkruaj çelësin e emergjencës', 'Enter emergency key'), label: wkL('32 Zeichen, z. B. ABCD-EFGH-…', '32 shenja, p.sh. ABCD-EFGH-…', '32 characters, e.g. ABCD-EFGH-…'), ok: wkL('Umstellen', 'Ndërro', 'Switch') });
+  if (!code) return false;
+  const secret = FSC.normCode(code);
+  if (secret.length !== 32) throw { code: 'user', message: wkL('Der Notfall-Schlüssel hat 32 Zeichen.', 'Çelësi ka 32 shenja.', 'The emergency key has 32 characters.') };
+  let up;
+  try { up = await FSC.upgradeCred(secret, c, FSC.curKey()); } catch (e) { up = null; }
+  if (!up) throw { code: 'user', message: wkL('Dieser Schlüssel passt nicht. Bitte genau abschreiben.', 'Ky çelës nuk përshtatet. Shkruaje saktë.', 'This key does not match. Please copy it exactly.') };
+  await api('apiUpgradeCred', c.id, await FSC.authOf(secret), up.pub, up.pk, up.kw);
+  toast(wkL('Jetzt quantensicher', 'Tani i sigurt', 'Now quantum-safe'));
+  return true;
+}
+
 /* ---------- Meine Privatsphäre: jede Person entscheidet, wer was sieht ----------
  * Pro Bereich (Kontakt, genaues Geburtsdatum, Beruf/Schule/Notizen, Fotos mit mir, Fotos von mir) gilt:
  *   alle Mitglieder · Auswahl (engste Familie, ganze Familien, einzelne Personen, ausser …) · niemand (anonym).
@@ -20869,7 +21121,7 @@ function pvPhotoTargets(ph) {
 function pvRecPubs(tid) { const t = G.trees.get(tid) || G.trees.get(S.treeId); return Object.entries((t && t.recPubs) || {}); }
 function pvSyncRecPubs(creds) {
   if (!S.isAdmin || !S.canWrite || !creds) return;
-  const rp = {}; creds.filter(c => c.s === 'rec' && c.pub).forEach(c => { rp[c.id] = c.pub; });
+  const rp = {}; creds.filter(c => c.s === 'rec' && c.pub).forEach(c => { rp[c.id] = FSC.classicPub(c.pub); });
   const ser = JSON.stringify(rp);
   quietPut = true;
   try { for (const t of [...G.trees.values()]) if (JSON.stringify(t.recPubs || {}) !== ser) put('trees', Object.assign({}, t, { recPubs: rp })); } finally { quietPut = false; }
@@ -23339,6 +23591,52 @@ function flagHtml(code) { if (/^gsw/.test(code || '')) code = 'de'; return FLAG_
 /* ui: Sprache der Oberfläche (Deutsch bleibt Schweizer Fahne); sonst Inhalts-Sprache, wo «de» in der englischen Oberfläche Englisch bedeutet */
 function langLbl(v, t, ui) { const d = !ui && isEn() ? 'en' : 'de'; return v === 'both' ? `<span class="flag-pair">${flagHtml(d)}${flagHtml('sq')}</span>${t}` : `${flagHtml(v === 'de' ? d : v)}${t}`; }
 
+/* ---------- Flaggen für alle Sprachen (einfache Zeichnungen, 3:2) ----------
+ * Deutsch und Schwiizerdütsch: Schweizer Fahne, Kosovarisht: Kosovo, English: Grossbritannien (aus f9_sil.js).
+ * Arabisch: Saudi-Arabien (vereinfacht), Chinesisch: China, Japanisch: Japan.
+ */
+(() => {
+  const svg = body => {
+    const id = 'fc' + Math.random().toString(36).slice(2, 8);
+    return `<svg viewBox="0 0 60 40" aria-hidden="true"><defs><clipPath id="${id}"><rect width="60" height="40" rx="4"/></clipPath></defs><g clip-path="url(#${id})">${body}</g></svg>`;
+  };
+  const v3 = (a, b, c) => svg(`<rect width="20" height="40" fill="${a}"/><rect x="20" width="20" height="40" fill="${b}"/><rect x="40" width="20" height="40" fill="${c}"/>`);
+  const h3 = (a, b, c) => svg(`<rect width="60" height="14" fill="${a}"/><rect y="13.3" width="60" height="13.4" fill="${b}"/><rect y="26.6" width="60" height="13.4" fill="${c}"/>`);
+  const nord = (bg, cross, inner) => svg(`<rect width="60" height="40" fill="${bg}"/><path d="M0 20h60M21 0v40" stroke="${cross}" stroke-width="${inner ? 10 : 8}"/>${inner ? `<path d="M0 20h60M21 0v40" stroke="${inner}" stroke-width="5"/>` : ''}`);
+  const star = (cx, cy, r, rot = -90) => { let d = ''; for (let i = 0; i < 10; i++) { const a = (rot + i * 36) * Math.PI / 180, rr = i % 2 ? r * 0.382 : r; d += (i ? 'L' : 'M') + (cx + rr * Math.cos(a)).toFixed(2) + ' ' + (cy + rr * Math.sin(a)).toFixed(2); } return d + 'Z'; };
+  const F = {
+    fr: v3('#0055A4', '#FFFFFF', '#EF4135'),
+    it: v3('#009246', '#FFFFFF', '#CE2B37'),
+    ga: v3('#169B62', '#FFFFFF', '#FF883E'),
+    ro: v3('#002B7F', '#FCD116', '#CE1126'),
+    es: svg('<rect width="60" height="40" fill="#AA151B"/><rect y="10" width="60" height="20" fill="#F1BF00"/><rect x="13" y="14" width="7" height="12" rx="1.5" fill="#AD1519" opacity=".85"/>'),
+    pt: svg('<rect width="60" height="40" fill="#FF0000"/><rect width="24" height="40" fill="#006600"/><circle cx="24" cy="20" r="7.5" fill="none" stroke="#FFE000" stroke-width="2.4"/><rect x="21" y="16" width="6" height="8" rx="1.5" fill="#fff" stroke="#D52B1E" stroke-width="1.2"/>'),
+    nl: h3('#AE1C28', '#FFFFFF', '#21468B'),
+    hu: h3('#CE2939', '#FFFFFF', '#477050'),
+    bg: h3('#FFFFFF', '#00966E', '#D62612'),
+    ru: h3('#FFFFFF', '#0039A6', '#D52B1E'),
+    et: h3('#0072CE', '#000000', '#FFFFFF'),
+    lt: h3('#FDB913', '#006A44', '#C1272D'),
+    lv: svg('<rect width="60" height="40" fill="#9E3039"/><rect y="16" width="60" height="8" fill="#FFFFFF"/>'),
+    pl: svg('<rect width="60" height="40" fill="#DC143C"/><rect width="60" height="20" fill="#FFFFFF"/>'),
+    uk: svg('<rect width="60" height="40" fill="#FFD700"/><rect width="60" height="20" fill="#0057B7"/>'),
+    cs: svg('<rect width="60" height="40" fill="#D7141A"/><rect width="60" height="20" fill="#FFFFFF"/><path d="M0 0l30 20L0 40z" fill="#11457E"/>'),
+    sk: svg('<rect width="60" height="40" fill="#EE1C25"/><rect width="60" height="26.7" fill="#0B4EA2"/><rect width="60" height="13.3" fill="#FFFFFF"/><path d="M13 9h14v12c0 6-7 9-7 9s-7-3-7-9z" fill="#EE1C25" stroke="#fff" stroke-width="1.4"/><path d="M20 12v14M16 16h8M17 20h6" stroke="#fff" stroke-width="1.8"/><path d="M14 26c2-3 4-3 6-1 2-2 4-2 6 1" fill="#0B4EA2"/>'),
+    sl: svg('<rect width="60" height="40" fill="#ED1C24"/><rect width="60" height="26.7" fill="#005DA4"/><rect width="60" height="13.3" fill="#FFFFFF"/><path d="M12 7h11v9c0 5-5.5 7-5.5 7S12 21 12 16z" fill="#005DA4" stroke="#ED1C24" stroke-width="1.2"/><path d="M13 18l2.5-4 2 3 2-3 2.5 4" fill="#fff"/>'),
+    hr: svg('<rect width="60" height="40" fill="#171796"/><rect width="60" height="26.7" fill="#FFFFFF"/><rect width="60" height="13.3" fill="#FF0000"/><path d="M24 11h12v11c0 5-6 8-6 8s-6-3-6-8z" fill="#fff" stroke="#171796" stroke-width=".8"/><path d="M24 11h4v4h-4zM32 11h4v4h-4zM28 15h4v4h-4zM24 19h4v4h-4zM32 19h4v4h-4zM28 23h4v4.4h-4z" fill="#FF0000"/>'),
+    da: nord('#C8102E', '#FFFFFF'),
+    sv: nord('#006AA7', '#FECC00'),
+    nb: nord('#BA0C2F', '#FFFFFF', '#00205B'),
+    fi: nord('#FFFFFF', '#002F6C'),
+    el: svg(`<rect width="60" height="40" fill="#0D5EAF"/>${[1, 3, 5, 7].map(i => `<rect y="${(i * 40 / 9).toFixed(2)}" width="60" height="${(40 / 9).toFixed(2)}" fill="#fff"/>`).join('')}<rect width="22.2" height="22.2" fill="#0D5EAF"/><path d="M11.1 0v22.2M0 11.1h22.2" stroke="#fff" stroke-width="4.4"/>`),
+    mt: svg('<rect width="60" height="40" fill="#CF142B"/><rect width="30" height="40" fill="#FFFFFF"/><path d="M7 5h3v4h4v3h-4v4H7v-4H3V9h4z" fill="#A0A0A0" stroke="#CF142B" stroke-width=".6"/>'),
+    ar: svg('<rect width="60" height="40" fill="#006C35"/><path d="M14 15c3-2 4 2 7 0s4 2 7 0 4 2 7 0 4 2 7 0" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"/><path d="M16 27h27" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/><path d="M43 25.5l4 1.5-4 1.5z" fill="#fff"/>'),
+    zh: svg(`<rect width="60" height="40" fill="#DE2910"/><path d="${star(10, 10, 6)}" fill="#FFDE00"/>${[[20, 4, 40], [24, 8, 20], [24, 14, 0], [20, 18, -20]].map(([x, y, r]) => `<path d="${star(x, y, 2, r - 90)}" fill="#FFDE00"/>`).join('')}`),
+    ja: svg('<rect width="60" height="40" fill="#FFFFFF"/><circle cx="30" cy="20" r="12" fill="#BC002D"/>'),
+  };
+  Object.assign(FLAG_SVG, F);
+})();
+
 /* ---------- Einfacher Modus für die Grosseltern ---------- */
 function simpleOn() { return LS.get('simple') === '1'; }
 function applySimple() { document.documentElement.classList.toggle('simple', simpleOn()); }
@@ -25057,12 +25355,22 @@ function tvlSdp(sdp) {
   let n = 0;
   return String(sdp || '').split('\r\n').filter(l => { if (!/^a=candidate:/.test(l)) return true; if (/ tcp /i.test(l)) return false; return ++n <= 6; }).join('\r\n');
 }
+/* 289: Alles auf der Direktverbindung zusätzlich mit dem quantensicheren Schlüssel aus dem Verbinden (AES-GCM).
+   Art 0 = Nachricht (JSON), 1 = Datenstück. AAD «p» vom Handy, «f» vom Fernseher. */
+async function tvlSeal(key, dir, type, bytes) {
+  const iv = FSC.rnd(12), ct = new Uint8Array(await crypto.subtle.encrypt({ name: 'AES-GCM', iv, additionalData: FSC.TE.encode(dir) }, key, bytes));
+  const out = new Uint8Array(13 + ct.length); out[0] = type; out.set(iv, 1); out.set(ct, 13); return out.buffer;
+}
+async function tvlOpen(key, dir, buf) {
+  const u = new Uint8Array(buf);
+  return { type: u[0], pt: new Uint8Array(await crypto.subtle.decrypt({ name: 'AES-GCM', iv: u.subarray(1, 13), additionalData: FSC.TE.encode(dir) }, key, u.subarray(13))) };
+}
 function tvlFrame(head, bytes) {
   const h = FSC.TE.encode(JSON.stringify(head)), out = new Uint8Array(4 + h.length + bytes.length);
   new DataView(out.buffer).setUint32(0, h.length); out.set(h, 4); out.set(bytes, 4 + h.length); return out.buffer;
 }
 function tvlUnframe(buf) {
-  const u = new Uint8Array(buf), n = new DataView(buf).getUint32(0);
+  const u = new Uint8Array(buf), n = new DataView(u.buffer, u.byteOffset, u.byteLength).getUint32(0);
   return { head: JSON.parse(FSC.TD.decode(u.subarray(4, 4 + n))), bytes: u.subarray(4 + n) };
 }
 
@@ -25125,15 +25433,15 @@ function tvlTvOpen(o = {}) {
   if (!tvlOn()) { toast(wkL('Auf diesem Gerät geht das nicht.', 'Në këtë pajisje nuk funksionon.', 'This does not work on this device.')); return; }
   if (S.tvRecvL && layers.includes(S.tvRecvL)) return;
   const L = mkLayer('layer tvr', 'tvr'); S.tvRecvL = L;
-  const st = { gen: 0, t: 0, pc: null, dc: null, pl: null, show: null, blobs: new Map(), order: [], waits: new Map(), parts: new Map(), name: '' };
+  const st = { gen: 0, t: 0, pc: null, dc: null, pl: null, show: null, blobs: new Map(), order: [], waits: new Map(), parts: new Map(), name: '', skey: null, tx: Promise.resolve(), rx: Promise.resolve() };
   const title = `<div class="tvr-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><span>${esc(wkL('Familienstammbaum · Fernseher', 'Trungu familjar · Televizor', 'Family tree · TV'))}</span></div>`;
   const paint = body => { if (st.pl) { st.pl.stop(); st.pl = null; } L.el.innerHTML = title + `<div class="tvr-body">${body}</div>`; const f = L.el.querySelector('[autofocus]'); if (f) setTimeout(() => f.focus(), 50); };
-  const send = o => { try { if (st.dc && st.dc.readyState === 'open') st.dc.send(JSON.stringify(o)); } catch (e) {} };
+  const send = o => { const dc = st.dc, k = st.skey; if (!dc || !k) return; st.tx = st.tx.then(async () => { if (dc.readyState === 'open') dc.send(await tvlSeal(k, 'f', 0, FSC.TE.encode(JSON.stringify(o)))); }).catch(() => {}); };
   const freeAll = () => { st.blobs.forEach(u => URL.revokeObjectURL(u)); st.blobs.clear(); st.order = []; st.waits.forEach(w => w.res('')); st.waits.clear(); st.parts.clear(); };
   const hangup = () => {
     if (st.pl) { st.pl.stop(); st.pl = null; }
     try { if (st.dc) st.dc.close(); } catch (e) {} try { if (st.pc) st.pc.close(); } catch (e) {}
-    st.dc = null; st.pc = null; st.show = null; freeAll();
+    st.dc = null; st.pc = null; st.show = null; st.skey = null; freeAll();
   };
   const later = (msg, ms) => { hangup(); st.gen++; paint(`<p class="tvr-msg">${esc(msg)}</p><p class="tvr-small">${esc(wkL('Auf diesem Fernseher wurde nichts gespeichert.', 'Në këtë televizor nuk u ruajt asgjë.', 'Nothing was stored on this TV.'))}</p>`); const g = st.gen; st.t = setTimeout(() => { if (g === st.gen) start(); }, ms || 6000); };
   /* Bilder, Töne, Videos vom Handy: nur im Speicher, die letzten paar */
@@ -25163,9 +25471,12 @@ function tvlTvOpen(o = {}) {
     if (show.at) st.pl.go(show.at);
     report();
   };
-  const onMsg = e => {
-    if (typeof e.data === 'string') {
-      let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+  const onMsg = e => { const k = st.skey, data = e.data; st.rx = st.rx.then(() => onRaw(k, data)).catch(() => {}); };
+  const onRaw = async (k, data) => {
+    if (!k || typeof data === 'string') return;
+    let msg; try { msg = await tvlOpen(k, 'p', data); } catch (x) { return; }
+    if (msg.type === 0) {
+      let m; try { m = JSON.parse(FSC.TD.decode(msg.pt)); } catch (x) { return; }
       if (m.t === 'hello') { st.name = String(m.name || '').slice(0, 40); paint(`<div class="pair-ok">${I.check}</div><p class="tvr-msg"><b>${esc(wkL('Verbunden', 'U lidh', 'Connected'))}</b>${st.name ? ' · ' + esc(st.name) : ''}</p><p class="tvr-small">${esc(wkL('Die Diashow startet am Handy.', 'Diashow niset prej celularit.', 'Start the slideshow on the phone.'))}</p>`); }
       else if (m.t === 'show' && m.show && Array.isArray(m.show.items)) play(m.show);
       else if (m.t === 'miss') { const w = st.waits.get(m.id); if (w) { st.waits.delete(m.id); w.res(''); } }
@@ -25177,7 +25488,7 @@ function tvlTvOpen(o = {}) {
       return;
     }
     try {
-      const { head, bytes } = tvlUnframe(e.data);
+      const { head, bytes } = tvlUnframe(msg.pt);
       let pt = st.parts.get(head.id);
       if (!pt) { pt = { buf: new Uint8Array(head.n), got: 0 }; st.parts.set(head.id, pt); }
       pt.buf.set(bytes, head.o); pt.got += bytes.length;
@@ -25188,7 +25499,7 @@ function tvlTvOpen(o = {}) {
     hangup(); const my = ++st.gen; clearTimeout(st.t);
     paint(`<div class="spinner" style="margin:60px auto"></div>`);
     let kp, code, sid;
-    try { kp = await pairKeys(); code = await pairCodeOf(kp.pub); sid = await tvlSid(code); await relayApi('pairPut', [sid + '.a', kp.pub]); }
+    try { kp = await pairKeys(); code = await pairCodeOf(kp.pub); sid = await tvlSid(code); await relayApi('pairPut', [sid + '.a', pairA(kp)]); }
     catch (e) { if (my === st.gen) { paint(`<p class="tvr-msg">${esc(tvlErr(e))}</p><button type="button" class="btn primary" data-act="tvr-new" autofocus>${I.refresh} ${esc(wkL('Nochmals', 'Prapë', 'Try again'))}</button>`); } return; }
     if (my !== st.gen) return;
     const until = Date.now() + PAIR_TTL;
@@ -25208,9 +25519,11 @@ function tvlTvOpen(o = {}) {
         if (my !== st.gen) return;
         const net = L.el.querySelector('.tvr-net'); if (net) net.hidden = true;
         if (r[sid + '.b'] && !key) {
-          php = r[sid + '.b'];
-          key = await pairKey(kp.priv, php, sid, kp.pub, php);
-          const words = await pairWords(kp.pub, php);
+          const B = pairSplit(r[sid + '.b']); php = B.p;
+          const pq = await pairDecap(kp, B.x);
+          key = await pairKey(kp.priv, php, sid, kp.pub, php, pq);
+          st.skey = await pairKey(kp.priv, php, sid, kp.pub, php, pq, 'fs-tvs');
+          const words = await pairWords(kp.pub, php, pq && pq.tag);
           paint(`<p class="tvr-msg">${esc(wkL('Zeigt das Handy dieselben 4 Bilder?', 'A i tregon celulari të njëjtat 4 fotografi?', 'Does the phone show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
             <p class="tvr-msg">${wkL('Dann am Handy <b>«Ja, gleich»</b> antippen.', 'Atëherë prek në celular <b>«Po, njësoj»</b>.', 'Then tap <b>“Yes, same”</b> on the phone.')}</p><div class="spinner" style="margin:14px auto"></div>`);
         }
@@ -25276,7 +25589,7 @@ async function tvlPhoneStart(show, pubIn) {
   if (!tvlOn()) return;
   if (!show) { const c = abCfg(); show = abBuild(Object.assign({ t: 'all' }, c)); }
   const L = mkLayer('layer pair tvl', 'tvl');
-  const st = { gen: 0, t: 0, stop: null, pc: null, dc: null, io: null, show, at: 0, playing: true, music: !!show.music, q: Promise.resolve(), wake: null, live: false };
+  const st = { gen: 0, t: 0, stop: null, pc: null, dc: null, io: null, show, at: 0, playing: true, music: !!show.music, q: Promise.resolve(), tx: Promise.resolve(), rx: Promise.resolve(), skey: null, wake: null, live: false };
   const head = t => pairHead(t);
   const stopCam = () => { if (st.stop) { try { st.stop(); } catch (e) {} st.stop = null; } };
   const paint = (body, t) => { stopCam(); L.el.innerHTML = head(t || wkL('Fernseher verbinden', 'Lidh televizorin', 'Connect the TV')) + `<div class="layer-body narrow pair-body">${body}</div>`; };
@@ -25292,7 +25605,7 @@ async function tvlPhoneStart(show, pubIn) {
       <p class="pair-small pair-err" hidden></p>
       <p class="gl-note">${I.lock} ${esc(wkL('Handy und Fernseher müssen im gleichen WLAN sein. Die Fotos gehen verschlüsselt direkt zum Fernseher; er bekommt keinen Zugang zum Stammbaum und speichert nichts.', 'Celulari dhe televizori duhet të jenë në të njëjtin WLAN. Fotot shkojnë të shifruara direkt te televizori; ai nuk merr qasje në trung dhe nuk ruan asgjë.', 'Phone and TV must be on the same Wi-Fi. Photos go encrypted straight to the TV; it gets no access to the family tree and stores nothing.'))}</p>`);
   };
-  const send = o => { if (st.dc && st.dc.readyState === 'open') st.dc.send(JSON.stringify(o)); };
+  const send = o => { const dc = st.dc, k = st.skey; if (!dc || !k) return; st.tx = st.tx.then(async () => { if (dc.readyState === 'open') dc.send(await tvlSeal(k, 'p', 0, FSC.TE.encode(JSON.stringify(o)))); }).catch(() => {}); };
   const drain = async () => { const dc = st.dc; while (dc && dc.readyState === 'open' && dc.bufferedAmount > (1 << 20)) await new Promise(r => { const t = setTimeout(r, 250); dc.onbufferedamountlow = () => { clearTimeout(t); r(); }; }); };
   /* Der Fernseher fragt nach einem Bild, einer Sprachnotiz oder einem Video */
   const serve = id => {
@@ -25308,7 +25621,7 @@ async function tvlPhoneStart(show, pubIn) {
       if (!bytes || !st.dc || st.dc.readyState !== 'open') { send({ t: 'miss', id }); return; }
       for (let o = 0; o < bytes.length; o += TVL_CHUNK) {
         await drain(); if (!st.dc || st.dc.readyState !== 'open') return;
-        st.dc.send(tvlFrame({ id, o, n: bytes.length, m: mime }, bytes.subarray(o, o + TVL_CHUNK)));
+        st.dc.send(await tvlSeal(st.skey, 'p', 1, new Uint8Array(tvlFrame({ id, o, n: bytes.length, m: mime }, bytes.subarray(o, o + TVL_CHUNK)))));
       }
     }).catch(() => {});
   };
@@ -25346,12 +25659,13 @@ async function tvlPhoneStart(show, pubIn) {
       const code = await pairCodeOf(tvPub);
       if (typed && code !== typed) { fail(wkL('Der Code passt nicht. Bitte am Fernseher den neuen Code verwenden.', 'Kodi nuk përshtatet. Përdor kodin e ri në televizor.', 'The code does not match. Please use the new code on the TV.')); return; }
       const sid = await tvlSid(code);
-      const r0 = await relayApi('pairGet', [[sid + '.a']]);
-      if (r0[sid + '.a'] !== tvPub) { fail(wkL('Dieser Code ist abgelaufen. Der Fernseher zeigt gleich einen neuen.', 'Ky kod ka skadu. Televizori tregon së shpejti një të ri.', 'This code has expired. The TV will show a new one shortly.')); return; }
-      const kp = await pairKeys();
-      const put = await relayApi('pairPut', [sid + '.b', kp.pub]);
+      const r0 = await relayApi('pairGet', [[sid + '.a']]), A = pairSplit(r0[sid + '.a']);
+      if (A.p !== tvPub) { fail(wkL('Dieser Code ist abgelaufen. Der Fernseher zeigt gleich einen neuen.', 'Ky kod ka skadu. Televizori tregon së shpejti një të ri.', 'This code has expired. The TV will show a new one shortly.')); return; }
+      const kp = await pairKeys(), pq = await pairEncap(A.x);
+      const put = await relayApi('pairPut', [sid + '.b', kp.pub + (pq ? '~' + pq.ct : '')]);
       if (!put || !put.stored) { fail(wkL('Dieser Code wurde schon verwendet.', 'Ky kod është përdorë tashmë.', 'This code has already been used.')); return; }
-      const key = await pairKey(kp.priv, tvPub, sid, tvPub, kp.pub), words = await pairWords(tvPub, kp.pub);
+      const key = await pairKey(kp.priv, tvPub, sid, tvPub, kp.pub, pq), words = await pairWords(tvPub, kp.pub, pq && pq.tag);
+      st.skey = await pairKey(kp.priv, tvPub, sid, tvPub, kp.pub, pq, 'fs-tvs');
       if (my !== st.gen) return;
       paint(`<p class="pair-msg">${esc(wkL('Zeigt der Fernseher dieselben 4 Bilder?', 'A i tregon televizori të njëjtat 4 fotografi?', 'Does the TV show the same 4 pictures?'))}</p>${pairWordsHtml(words)}
         <div class="dlg-btns pair-btns"><button type="button" class="btn" data-act="tvl-no">${esc(wkL('Nein', 'Jo', 'No'))}</button><button type="button" class="btn primary" data-act="tvl-yes">${I.check} ${esc(wkL('Ja, gleich', 'Po, njësoj', 'Yes, same'))}</button></div>
@@ -25381,9 +25695,12 @@ async function tvlPhoneStart(show, pubIn) {
         catch (e) { if (my === st.gen) fail(wkL('Keine Direktverbindung. Sind Handy und Fernseher im gleichen WLAN?', 'S\'ka lidhje direkte. A janë celulari dhe televizori në të njëjtin WLAN?', 'No direct connection. Are phone and TV on the same Wi-Fi?')); return; }
         if (my !== st.gen) return;
         st.live = true; st.io = abLocalIO();
-        dc.onmessage = e => {
-          if (typeof e.data !== 'string') return;
-          let m; try { m = JSON.parse(e.data); } catch (x) { return; }
+        dc.onmessage = e => { const data = e.data; st.rx = st.rx.then(() => onRaw(data)).catch(() => {}); };
+        const onRaw = async data => {
+          if (typeof data === 'string' || !st.skey) return;
+          let msg; try { msg = await tvlOpen(st.skey, 'f', data); } catch (x) { return; }
+          if (msg.type !== 0) return;
+          let m; try { m = JSON.parse(FSC.TD.decode(msg.pt)); } catch (x) { return; }
           if (m.t === 'want' && typeof m.id === 'string') serve(m.id);
           else if (m.t === 'at') { st.at = +m.i || 0; st.playing = !!m.playing; st.music = !!m.music; paintNow(); }
         };
@@ -25405,7 +25722,7 @@ async function tvlPhoneStart(show, pubIn) {
     try {
       const sid = await tvlSid(code), r = await relayApi('pairGet', [[sid + '.a']]);
       if (my !== st.gen) return;
-      const pub = r[sid + '.a'];
+      const pub = pairSplit(r[sid + '.a']).p;
       if (!pub) { fail(wkL('Diesen Code gibt es nicht (mehr). Stimmt er?', 'Ky kod nuk ekziston (ma). A është i saktë?', 'This code does not exist (any more). Is it correct?')); return; }
       await connect(pub, code);
     } catch (e) { if (my === st.gen) fail(tvlErr(e)); }
@@ -27298,9 +27615,6 @@ function openGlossary() {
   FONT_FAMS.forEach(f => loadFontFam(f[0]));
   const paint = () => {
     { const lf = L.el.querySelector('[data-lfset]'); if (lf && lf._lfDraw) lf._lfDraw(); }
-    L.el.querySelector('[data-langs]').innerHTML = langChipsHtml(wordLangs());
-    L.el.querySelector('[data-wl-lbl]').textContent = wkL('Sprachen für Wörter und Karten (auch mehr als zwei)', 'Gjuhët për fjalët dhe kartat (edhe më shumë se dy)', 'Languages for words and cards (also more than two)');
-    L.el.querySelector('[data-wl-note]').textContent = wkL('Einzeln oder kombiniert: Verwandtschaftswörter (z. B. Vater · Baba · Father), Glückwunsch-, Geburts- und Feiertagskarten, Kinderbuch und Fragen zum Erzählen. Menüs und Knöpfe bleiben in der Sprache der App.', 'Veç e veç ose bashkë: fjalët e farefisnisë (p.sh. Baba · Vater · Father), kartat e urimit, të lindjes dhe të festave, libri i fëmijëve dhe pyetjet për rrëfim. Menytë dhe butonat mbesin në gjuhën e aplikacionit.', 'Alone or combined: relationship words (e.g. Father · Baba · Vater), birthday, birth and holiday cards, the children’s book and storytelling questions. Menus and buttons stay in the app language.');
     /* Übersicht der Begriffe: gewählte Sprachen, Kosovarisch immer dabei */
     const gl = langsOrder([...wordLangs(), 'sq']);
     L.el.querySelector('[data-gloss]').innerHTML = GLOSSARY.map(([h, rows]) => `<h3 class="section-h">${esc(h)}</h3><div class="card gl">${rows.map(([de, sq]) => `<div class="gl-row c${gl.length}">${gl.map(l => `<span class="gl-${l}" lang="${l}" translate="no">${esc(txIn(l, de, sq))}</span>`).join('')}</div>`).join('')}</div>`).join('');
@@ -27329,7 +27643,6 @@ function openGlossary() {
       <div data-perfset></div>
       <div data-nsset></div>
       <div data-thset></div>
-      <div class="field" style="margin-top:4px"><span class="lbl" data-wl-lbl translate="no"></span><div data-langs></div><p class="gl-note" data-wl-note translate="no"></p></div>
       <p class="gl-note">Die albanischen Bezeichnungen sind in kosovarischer Alltagsform, zum Beispiel <span lang="sq">Axha</span> <span>statt</span> <span lang="sq">Xhaxhai</span>, <span lang="sq">Nana</span> <span>statt</span> <span lang="sq">Nëna</span> <span>und</span> <span lang="sq">Çika</span> <span>statt</span> <span lang="sq">Vajza</span>. <span>Je nach Region im Kosovo kann es abweichen.</span></p>
       <div data-gloss></div>
     </div>`;
@@ -27404,7 +27717,7 @@ function lpWk(de, en) {
 }
 async function pickMoreLang() {
   const ul = uiLang();
-  const btn = ([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}>${isDia(c) ? flagHtml('de') : ''}<span>${n}</span></button>`;
+  const btn = ([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}>${flagHtml(c)}<span>${n}</span></button>`;
   const v = await dialog(`<div class="dlg-title" translate="no">🌐 Sprache · Gjuha · Language</div><div class="lang-sub" translate="no">Schwiizerdütsch</div><div class="lang-grid dia" translate="no">${UI_MORE.filter(([c]) => isDia(c)).map(btn).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Mundart: was noch fehlt, steht auf Hochdeutsch. Vorlesen geht auf Hochdeutsch.', 'Dialekti zviceran: çka mungon, shfaqet në gjermanisht standarde.', 'Swiss German: anything missing appears in standard German.'))}</p><div class="lang-sub" translate="no">${esc(wkL('Weitere Sprachen', 'Gjuhë të tjera', 'More languages'))}</div><div class="lang-grid" translate="no">${UI_MORE.filter(([c]) => !isDia(c)).map(([c, n]) => `<button type="button" class="opt lang-opt${ul === c ? ' on' : ''}" data-v="${c}" lang="${c}"${c === 'ar' ? ' dir="rtl"' : ''}><span>${n}</span></button>`).join('')}</div><p class="dlg-text lang-note">${esc(wkL('Diese Sprachen werden in Etappen übersetzt. Was noch fehlt, erscheint auf Englisch.', 'Këto gjuhë përkthehen me radhë. Çka mungon ende, shfaqet në anglisht.', 'These languages are being translated in stages. Anything missing appears in English.'))}</p><button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
   if (v && LANG_X.has(v)) return setUiLang(v);
 }
@@ -29508,6 +29821,7 @@ async function openMembers() {
         ${rows.map(m => `<button type="button" class="row" data-member="${esc(m.id)}"><span class="av" style="--size:44px;--h:${hue({ id: m.id })}">${m.id === S.me.id ? I.star : esc(memberInitials(m.name))}</span><span class="meta"><span class="t">${esc(m.id === S.me.id ? `${m.name || 'Du'} (du, dieses Gerät)` : m.name || 'Ohne Namen')}</span><span class="s">${esc([linkedName(m.meta), m.s === 'inv' ? 'Einladung noch nicht geöffnet' : m.l ? 'zuletzt ' + fmtSeen(m.l) : 'aktiv'].filter(Boolean).join(' · '))}</span></span><span class="role-pill r-${esc(m.r)}">${esc(ROLE_DE[m.r] || m.r)}</span></button>`).join('')}
       </div>
       ${frCredRows(all)}
+      ${pqCardHtml(all)}
       <h3 class="section-h">Notfall-Schlüssel</h3>
       <div class="card" style="padding:14px 16px">
         <p class="gl-note" style="margin-top:0">${rec ? `Erstellt am ${esc(fmtSeen(rec.c))}. ` : 'Noch keiner vorhanden. '}Damit kommst du als Admin an den Stammbaum und an Sicherungsdateien, auch wenn alle Geräte weg sind.</p>
@@ -29525,10 +29839,13 @@ async function openMembers() {
   };
   const refresh = async () => { L.data = await loadCreds(); draw(); syncMemberLinks(L.data).catch(() => {}); };
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-act],[data-member],[data-untrust],[data-frcred]'); if (!b) return;
+    const b = e.target.closest('[data-act],[data-member],[data-untrust],[data-frcred],[data-pqrec],[data-pqmem]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
     act(async () => {
       if (b.dataset.frcred) { const c = L.data.find(x => x.id === b.dataset.frcred); if (c && await frCredClick(c)) await refresh(); return; }
+      if (b.dataset.pqrec) { const c = L.data.find(x => x.id === b.dataset.pqrec); if (c && await pqRecUpgrade(c)) await refresh(); return; }
+      if (b.dataset.pqmem) { const m = L.data.find(x => x.id === b.dataset.pqmem); if (m && await memberDialog(m)) await refresh(); return; }
+      if (b.dataset.act === 'pq-srv') { await needServer(10, wkL('quantensichere Schlüssel', 'çelësat e sigurt kundër kompjuterëve kuantikë', 'quantum-safe keys')); return; }
       if (b.dataset.act === 'trusted') { if (await addTrusted()) await refresh(); return; }
       if (b.dataset.act === 'second-admin') { if (await pickSecondAdmin(L.data)) await refresh(); return; }
       if (b.dataset.untrust) {
@@ -29549,7 +29866,7 @@ async function openMembers() {
       }
       if (b.dataset.act === 'rotate') {
         if (!await confirmDialog({ title: 'Schlüssel erneuern?', text: 'Alle Angaben werden mit einem neuen Schlüssel verschlüsselt. Alle Mitglieder behalten ihren Zugang.', ok: 'Erneuern' })) return;
-        await rotateKeys(); return;
+        await rotateKeys(); await refresh(); return;
       }
       if (b.dataset.member) { const m = L.data.find(x => x.id === b.dataset.member); if (m && await memberDialog(m)) await refresh(); }
     });
@@ -29676,6 +29993,7 @@ async function rotateKeys() {
       for (const [, e] of TRASH) putArr.push(await encryptEntry(e.kind, e.o));
       await api('apiRotate', { from: old.v, to: nk.v, chain, kws, ms, put: putArr });
       S.chain = newChain;
+      pqAfterRotate(r.creds);
     } catch (e) { await FSC.setKeyring(old, oldChain); throw e; }
     syncNative();
     toast('Schlüssel erneuert');
@@ -31295,7 +31613,7 @@ async function syncMemberLinks(creds) {
   const map = new Map(), pubs = {};
   for (const c of creds) {
     if (c.s !== 'dev') continue;
-    if (c.pub) pubs[c.id] = c.pub;
+    if (c.pub) pubs[c.id] = FSC.classicPub(c.pub);   /* innen genügt P-256: der Eintrag selbst ist schon mit K verschlüsselt */
     const me = (c.meta && c.meta.me) || {};
     Object.values(me).forEach(pid => { if (G.people.has(pid)) { if (!map.has(pid)) map.set(pid, []); map.get(pid).push(c.id); } });
   }
@@ -31456,6 +31774,7 @@ async function enterRecoveryCode() {
 
 /* ---------- Einrichten, Einladung einlösen ---------- */
 async function setupTree(name) {
+  FSC.setPQ(await serverVersion().catch(() => 0) >= 10);
   const K = FSC.newDataKey();
   await FSC.setKeyring(K, {});
   const secret = FSC.b64u(FSC.rnd(32));
@@ -31494,6 +31813,7 @@ async function redeem(kind, raw) {
   }
   const K = await FSC.openCred(secret, d.cred);
   await FSC.setKeyring(K, d.chain || {});
+  FSC.setPQ((d.v || await serverVersion().catch(() => 0)) >= 10);
   if (kind === 'r') { S.recId = d.me.id; S.recPriv = d.cred && d.cred.pk ? await FSC.privOf(secret, d.cred.pk).catch(() => null) : null; }
   const devSecret = FSC.b64u(FSC.rnd(32));
   const dev = await FSC.makeCred(devSecret, K);
@@ -32344,7 +32664,9 @@ async function load(initial) {
     const K = await FSC.openCred(sess.secret, d.cred);
     await FSC.setKeyring(K, d.chain || {});
     S.chain = d.chain || {};
-    S.priv = await FSC.privOf(sess.secret, d.cred.pk).catch(() => null); S.myPub = d.cred.pub || '';
+    if (d.v) serverV = d.v; FSC.setPQ(serverV >= 10);
+    S.priv = await FSC.privOf(sess.secret, d.cred.pk).catch(() => null); S.myPub = FSC.classicPub(d.cred.pub || '');
+    S.pqSelf = S.offline || cached ? null : { secret: sess.secret, cred: d.cred, K };
     const myMeta = await FSC.decMeta(d.me.id, d.cred.m);
     S.me = { id: d.me.id, role: d.me.r, name: myMeta.name || '', meta: myMeta };
     if (S.me.name) LS.set('meName', S.me.name);
@@ -32389,6 +32711,7 @@ async function load(initial) {
     if (!cached) setTimeout(() => zipAfterLoad().catch(e => console.warn(e)), 6000);
     nsWatch();
     if (S.pairOnLoad) { const pc = S.pairOnLoad; S.pairOnLoad = null; setTimeout(() => openPairPhone(pc), 500); }
+    setTimeout(() => pqSelfUpgrade().catch(e => console.warn(e)), 2500);
     if (S.tvOnLoad) { const tv = S.tvOnLoad; S.tvOnLoad = null; setTimeout(() => tvlPhoneStart(null, tv), 500); }
     if (S.photoOnLoad) { const pid = S.photoOnLoad; S.photoOnLoad = null; const ph = G.photos.get(pid); if (ph) { if (ph.treeId !== S.treeId) switchTree(ph.treeId); setTimeout(() => openLightbox([pid], 0), 300); } }
     appNewsInit();
@@ -32399,7 +32722,7 @@ async function load(initial) {
     if (!S.offline && hasPending()) flushSoon();
     setTimeout(() => { maybeRemindBackup().catch(() => {}); }, 2500);
     if (S.legacyLeft && S.isAdmin && !S.migrating && !S.claimFlow) setTimeout(offerMigration, 500);
-    else if (!S.claimFlow && !S.migrating) setTimeout(() => { maybeTour().then(() => maybeAskMe()).then(() => maybeAskBdn()).then(birthdayGreeting).then(() => sndStart()).then(() => S.goOnLoad || S.newsOnLoad ? null : maybeStory()).then(() => maybeApkUpd().catch(() => {})).then(() => maybeNewsIntro()).then(() => flPendingRun()).then(() => flSoon()).catch(() => {}); }, 700);
+    else if (!S.claimFlow && !S.migrating) setTimeout(() => { lfFirstRun().catch(() => {}).then(() => maybeTour()).then(() => maybeAskMe()).then(() => maybeAskBdn()).then(birthdayGreeting).then(() => sndStart()).then(() => S.goOnLoad || S.newsOnLoad ? null : maybeStory()).then(() => maybeApkUpd().catch(() => {})).then(() => maybeNewsIntro()).then(() => flPendingRun()).then(() => flSoon()).catch(() => {}); }, 700);
     if (!S.claimFlow && !S.migrating) setTimeout(() => { maybeSplash().catch(() => {}); }, 150);
   } catch (e) {
     console.warn(e);
