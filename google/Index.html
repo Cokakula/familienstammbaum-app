@@ -102,6 +102,41 @@ main.no-scroll{overflow:hidden}
 .tabs .pill{width:60px;height:32px;border-radius:16px;display:grid;place-items:center;transition:background .15s}
 .tabs button[aria-current="page"]{color:var(--ink)}
 .tabs button[aria-current="page"] .pill{background:var(--accent-soft);color:var(--accent)}
+.tabs.has-new{grid-template-columns:1fr 1fr 76px 1fr 1fr}
+.tab-new{display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:3px;padding:0 0 12px;font-size:.76rem;font-weight:600;color:var(--ink);position:relative}
+.tab-new .tn-c{width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;margin-top:-24px;box-shadow:0 4px 14px rgba(0,0,0,.22),0 0 0 4px var(--surface);transition:transform .12s}
+.tab-new .tn-c svg{width:28px;height:28px}
+.tab-new:active .tn-c{transform:scale(.93)}
+.nw-ov{position:fixed;inset:0;z-index:950}
+.nw-bg{position:absolute;inset:0;background:rgba(0,0,0,.5);opacity:0;transition:opacity .18s}
+.nw-ov.on .nw-bg{opacity:1}
+.nw-it{position:fixed;width:84px;display:flex;flex-direction:column;align-items:center;gap:6px;color:#fff;font-weight:600;font-size:.86rem;text-shadow:0 1px 3px rgba(0,0,0,.5);transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.3);opacity:0;transition:transform .26s cubic-bezier(.2,.9,.3,1.2) var(--d),opacity .18s var(--d)}
+.nw-ov.on .nw-it{transform:translate(-50%,-50%);opacity:1}
+.nw-ic{width:58px;height:58px;border-radius:50%;background:var(--surface);color:var(--accent);display:grid;place-items:center;box-shadow:0 4px 14px rgba(0,0,0,.25)}
+.nw-ic svg{width:26px;height:26px}
+.nw-x{position:fixed;width:56px;height:56px;border-radius:50%;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;transform:translate(-50%,-50%) rotate(-90deg);transition:transform .22s}
+.nw-ov.on .nw-x{transform:translate(-50%,-50%) rotate(0)}
+.nw-x svg{width:26px;height:26px}
+@media (prefers-reduced-motion:reduce){.nw-it,.nw-x,.nw-bg{transition:none}}
+html.lite .nw-it,html.lite .nw-x,html.lite .nw-bg{transition:none}
+.np-field{position:relative}
+.np-field .search-ic{position:absolute;left:14px;top:50%;transform:translateY(-50%);color:var(--muted);display:flex}
+.dlg-form .np-field input{padding-left:46px!important;font-size:1.05rem}
+.np-field .search-ic svg{width:20px;height:20px}
+.np-list{padding:4px 0 6px}
+.np-hint{margin:2px 20px 6px;color:var(--muted);font-size:.9rem;line-height:1.45}
+.np-sec{display:flex;align-items:center;gap:8px;margin:12px 20px 6px;font-size:.78rem;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+.np-sec.np-new{text-transform:none;letter-spacing:0;font-size:1rem;color:var(--ink)}
+.np-sec svg{width:20px;height:20px;color:var(--accent);flex:none}
+.np-hits{margin:0 14px}
+.np-sub{margin:-2px 20px 8px 48px;color:var(--muted);font-size:.86rem}
+.np-chips{display:flex;flex-wrap:wrap;gap:8px;padding:0 20px 4px}
+.np-chips.np-more{padding-top:6px}
+.np-chip{min-height:40px;padding:0 16px;border-radius:20px;background:var(--accent-soft);color:var(--accent);font-weight:600;font-size:.95rem}
+.np-chip.ghost{background:transparent;box-shadow:inset 0 0 0 1px var(--line);color:var(--ink);font-weight:500}
+.np-srch{margin:10px 0;padding:4px 0 10px}
+.np-srch .np-sec{margin:10px 16px 8px}
+.np-srch .np-chips{padding:0 16px}
 
 .view{padding:4px 16px 28px;max-width:760px;margin:0 auto}
 .section-h{font-size:.76rem;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted);margin:22px 0 10px}
@@ -18339,6 +18374,157 @@ function openNewsFromNative(tree) {
   setTimeout(() => openNews(), 80);
 }
 
+/* ---------- 307 + 308 · Knopf «Neu» in der Mitte der Navigation und «Suchen oder hinzufügen» ----------
+ * Ersetzt das Plus oben rechts (legte immer eine lose Person an, egal wo).
+ * «Neu» öffnet einen Bogen: Person · Fotos · Beitrag · Erzählen.
+ * «Person» und die Personensuche zeigen zuerst, ob es die Person schon gibt, dann «neu hinzufügen als …»
+ * mit der Verwandtschaft zu dir. Die neue Person ist sofort verbunden.
+ */
+const NW_UP = '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="4"/><path d="M2.5 21v-1a6.5 6.5 0 0 1 13 0v1M19 8v6M16 11h6"/></svg>';
+function nwPaint(on) {
+  const b = $('#tabNew'), nav = $('#tabs'); if (!b || !nav) return;
+  on = !!on && !simpleOn();
+  b.hidden = !on; nav.classList.toggle('has-new', on);
+  b.innerHTML = `<span class="tn-c">${I.plus}</span><span class="tn-l">${esc(wkL('Neu', 'E re', 'New'))}</span>`;
+  b.setAttribute('aria-label', wkL('Neu hinzufügen: Person, Fotos, Beitrag, Erzählen', 'Shto: person, foto, postim, tregim', 'Add: person, photos, post, story'));
+}
+function nwInit() {
+  const nav = $('#tabs'); if (!nav || $('#tabNew')) return;
+  const b = document.createElement('button');
+  b.type = 'button'; b.id = 'tabNew'; b.className = 'tab-new'; b.hidden = true; b.setAttribute('aria-haspopup', 'dialog');
+  nav.insertBefore(b, nav.querySelector('[data-tab="fotos"]'));
+  b.addEventListener('click', e => { e.stopPropagation(); nwOpen(); });
+}
+function nwOpen() {
+  if ($('.nw-ov')) return nwClose();
+  try { $('#toast').classList.remove('show'); } catch (e) {}
+  const c = $('#tabNew .tn-c'); if (!c) return;
+  const r = c.getBoundingClientRect(), cx = r.left + r.width / 2, cy = r.top + r.height / 2;
+  const items = [
+    ['person', NW_UP, wkL('Person', 'Person', 'Person')],
+    ['photo', I.camera, wkL('Fotos', 'Foto', 'Photos')],
+    ['post', I.edit, wkL('Beitrag', 'Postim', 'Post')],
+    ['story', I.mic, wkL('Erzählen', 'Trego', 'Tell')],
+  ];
+  const ang = [160, 112, 68, 20], R = Math.max(96, Math.min(140, innerWidth / 2 - 52));
+  const ov = document.createElement('div');
+  ov.className = 'nw-ov'; ov.setAttribute('role', 'dialog'); ov.setAttribute('aria-label', wkL('Neu hinzufügen', 'Shto të re', 'Add new'));
+  ov.innerHTML = '<div class="nw-bg" data-nwx></div>' + items.map(([k, ic, l], i) => {
+    const a = ang[i] * Math.PI / 180, x = cx + R * Math.cos(a), y = cy - R * Math.sin(a);
+    return `<button type="button" class="nw-it" data-new="${k}" style="left:${x.toFixed(1)}px;top:${y.toFixed(1)}px;--dx:${(cx - x).toFixed(1)}px;--dy:${(cy - y).toFixed(1)}px;--d:${i * 35}ms"><span class="nw-ic">${ic}</span><span class="nw-l">${esc(l)}</span></button>`;
+  }).join('') + `<button type="button" class="nw-x" data-nwx style="left:${cx.toFixed(1)}px;top:${cy.toFixed(1)}px" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button>`;
+  document.body.appendChild(ov);
+  requestAnimationFrame(() => requestAnimationFrame(() => ov.classList.add('on')));
+  ov.addEventListener('click', e => {
+    const t = e.target.closest('[data-new],[data-nwx]'); if (!t) return;
+    const k = t.dataset.new; nwClose(); if (k) nwDo(k);
+  });
+  document.addEventListener('keydown', nwKey);
+  try { ov.querySelector('.nw-it').focus({ preventScroll: true }); } catch (e) {}
+}
+function nwKey(e) { if (e.key === 'Escape') nwClose(); }
+function nwClose() { const ov = $('.nw-ov'); if (ov) ov.remove(); document.removeEventListener('keydown', nwKey); }
+function nwDo(k) {
+  if (k === 'person') return act(() => addPersonSheet(''));
+  if (k === 'photo') { if (S.view !== 'fotos') setView('fotos'); return startUpload(null); }
+  if (k === 'post') return act(() => postForm({}));
+  if (k === 'story') { const me = myPersonId(); return act(() => storyForm({ personIds: me ? [me] : [] })); }
+}
+
+/* Eingetippten Namen aufteilen: erstes Wort = Vorname, Rest = Nachname; kleingeschrieben → gross */
+function npSplit(name) {
+  const cap = w => w && w === w.toLowerCase() ? w.charAt(0).toUpperCase() + w.slice(1) : w;
+  const ws = String(name || '').trim().split(/\s+/).filter(Boolean).map(cap);
+  const o = {}; if (ws[0]) o.firstName = ws[0]; if (ws.length > 1) o.lastName = ws.slice(1).join(' ');
+  return o;
+}
+/* Mögliche Verbindungen zu einer Person (nur, was dort Platz hat) */
+function npKinds(pid) {
+  const p = P(pid); if (!p) return [];
+  const par = (p.parentIds || []).filter(x => S.people.has(x)), pg = par.map(x => (P(x) || {}).gender);
+  const k = [['child', 'w', wkL('Tochter', 'Çikë', 'Daughter')], ['child', 'm', wkL('Sohn', 'Djalë', 'Son')], ['partner', '', wkL('Partner/in', 'Partner/e', 'Partner')]];
+  if (par.length < 2 && !pg.includes('w')) k.push(['parent', 'w', wkL('Mutter', 'Nanë', 'Mother')]);
+  if (par.length < 2 && !pg.includes('m')) k.push(['parent', 'm', wkL('Vater', 'Babë', 'Father')]);
+  if (par.length) k.push(['sibling', 'w', wkL('Schwester', 'Motër', 'Sister')], ['sibling', 'm', wkL('Bruder', 'Vëlla', 'Brother')]);
+  return k;
+}
+function npAnchor() { return myPersonId() || homeId() || null; }
+/* Liste unter dem Namen: zuerst, wer schon da ist, dann «neu hinzufügen als …» */
+function npListHtml(name) {
+  const q = norm(name), a = npAnchor(), me = myPersonId();
+  if (!q) return `<p class="np-hint">${esc(wkL('Tippe den Namen. Gibt es die Person schon, siehst du sie hier, so entstehen keine doppelten Einträge.', 'Shkruaj emrin. Nëse personi ekziston, e sheh këtu, që të mos ketë dyfishime.', 'Type the name. If the person already exists, you will see them here, so nothing is added twice.'))}</p>
+    <button type="button" class="opt" data-v="plain">${I.plus}<span>${esc(wkL('Formular ohne Verbindung', 'Formular pa lidhje', 'Form without a connection'))}<small>${esc(wkL('Person, die (noch) zu niemandem gehört', 'Person që (ende) s’lidhet me askënd', 'Someone not linked to anyone (yet)'))}</small></span></button>
+    <button type="button" class="opt" data-v="say">${I.mic}<span>${esc(wkL('Mit einem Satz sagen', 'Thuaje me një fjali', 'Say it in one sentence'))}<small>${esc(wkL('«Liri ist die Tochter von Arta, geboren 2024»', '«Liri është çika e Artës, lindi më 2024»', '“Liri is Arta’s daughter, born 2024”'))}</small></span></button>`;
+  const hits = fzFilter(sortedPeople(), q, p => norm(searchText(p)).includes(q)).slice(0, 4);
+  const ref = refId();
+  let h = '';
+  if (hits.length) h += `<div class="np-sec">${esc(wkL('Gibt es schon?', 'Ekziston tashmë?', 'Already there?'))}</div><div class="card list np-hits">${hits.map(p => `<button type="button" class="row" data-v="open:${p.id}">${avatar(p, 40)}<span class="meta"><span class="t">${esc(fullName(p))}</span><span class="s">${esc([p.id === ref ? wkL('Du', 'Ti', 'You') : relLine(relation(ref, p.id)), p.birthDate ? lifeShort(p) : ''].filter(Boolean).join(' · '))}</span></span></button>`).join('')}</div>`;
+  const sp = npSplit(name), nm = [sp.firstName, sp.lastName].filter(Boolean).join(' ');
+  h += `<div class="np-sec np-new">${NW_UP}<span>${esc(wkL(`«${nm}» neu hinzufügen als …`, `Shto «${nm}» si …`, `Add “${nm}” as …`))}</span></div>`;
+  if (a) {
+    const an = a === me ? wkL('von dir', 'jote', 'of you') : wkL(`von ${callName(P(a))}`, `e/i ${callName(P(a))}`, `of ${callName(P(a))}`);
+    h += `<div class="np-sub">${esc(an)}</div><div class="np-chips">${npKinds(a).map(([k, g, l], i) => `<button type="button" class="np-chip"${i === 0 ? ' data-np-first' : ''} data-v="rel:${a}:${k}:${g}">${esc(l)}</button>`).join('')}</div>`;
+  }
+  h += `<div class="np-chips np-more">${a ? `<button type="button" class="np-chip ghost" data-v="other">${esc(wkL('Andere Verbindung …', 'Lidhje tjetër …', 'Other connection …'))}</button>` : ''}<button type="button" class="np-chip ghost"${a ? '' : ' data-np-first'} data-v="plain">${esc(wkL('Ohne Verbindung', 'Pa lidhje', 'No connection'))}</button></div>`;
+  return h;
+}
+/* 308 · Blatt «Person hinzufügen»: suchen oder neu anlegen */
+async function addPersonSheet(name = '') {
+  const r = await dialog(`<div class="dlg-title">${esc(wkL('Person hinzufügen', 'Shto person', 'Add person'))}</div>
+    <div class="dlg-form"><div class="field np-field"><span class="search-ic">${I.search}</span><input id="np-name" type="search" autocomplete="off" autocapitalize="words" enterkeyhint="go" placeholder="${esc(wkL('Name, z. B. Drita Krasniqi', 'Emri, p.sh. Drita Krasniqi', 'Name, e.g. Drita Krasniqi'))}" aria-label="${esc(wkL('Name', 'Emri', 'Name'))}"></div></div>
+    <div class="np-list" data-np-list></div>`, {
+    onOpen: el => {
+      const inp = el.querySelector('#np-name'), list = el.querySelector('[data-np-list]');
+      const draw = () => { list.innerHTML = npListHtml(inp.value); };
+      inp.value = name; draw();
+      inp.addEventListener('input', draw);
+      inp.addEventListener('keydown', e => { if (e.key === 'Enter') { e.preventDefault(); const f = el.querySelector('[data-np-first]'); if (f && inp.value.trim()) f.click(); } });
+      setTimeout(() => { try { inp.focus(); } catch (e) {} }, 60);
+    },
+    map: (v, el) => v === '__cancel' ? null : { v, name: el.querySelector('#np-name').value.trim() },
+  });
+  if (!r) return;
+  return npRun(r.v, r.name);
+}
+async function npRun(v, name) {
+  const pre = npSplit(name);
+  let rid = null;
+  if (v.startsWith('open:')) return openPerson(v.slice(5));
+  if (v === 'say') return openSay();
+  if (v === 'plain') rid = await personForm({ preset: pre });
+  else if (v.startsWith('rel:')) { const [, pid, kind, g] = v.split(':'); rid = await addRelNew(pid, kind, g || '', pre); }
+  else if (v === 'other') {
+    const pid = await pickPerson({ title: wkL(`Zu wem gehört «${name}»?`, `Me kë lidhet «${name}»?`, `Who is “${name}” related to?`) });
+    if (!pid) return;
+    const p = P(pid), nm = callName(p);
+    const opts = npKinds(pid).map(([k, g, l]) => ({ label: wkL(`${l} von ${nm}`, `${l} e/i ${nm}`, `${l} of ${nm}`), value: `${k}:${g}`, icon: NW_UP }));
+    const ch = await actionSheet(wkL(`«${name}» ist für ${nm} …`, `«${name}» për ${nm} është …`, `To ${nm}, “${name}” is …`), opts);
+    if (!ch) return;
+    const [kind, g] = ch.split(':');
+    rid = await addRelNew(pid, kind, g || '', pre);
+  }
+  if (rid) { if (S.q) { S.q = ''; const q = $('#q'); if (q) q.value = ''; } openPerson(rid); }
+  return rid;
+}
+/* 308 · in der Personensuche: Zeile «neu hinzufügen als …» */
+function npSearchRow(q, list, home) {
+  if (!S.canWrite || !q || q.length < 2 || /[?\d@]/.test(q)) return '';
+  const st = q.replace(/(en|n|s)$/, '');
+  if (REL_GROUPS[q] || Object.entries(REL_GROUPS).some(([k, v]) => k === st || v.some(w => w === q || w === st))) return '';
+  if (sortedPeople().some(p => relMatch(home, p, q) && !norm(searchText(p)).includes(q))) return '';
+  const sp = npSplit(S.q), raw = [sp.firstName, sp.lastName].filter(Boolean).join(' ');
+  const a = npAnchor(), kinds = a ? npKinds(a).slice(0, 4) : [];
+  return `<div class="card np-srch"><div class="np-sec np-new">${NW_UP}<span>${esc(wkL(`«${raw}» neu hinzufügen als …`, `Shto «${raw}» si …`, `Add “${raw}” as …`))}</span></div>
+    <div class="np-chips">${kinds.map(([k, g, l]) => `<button type="button" class="np-chip" data-npq="rel:${a}:${k}:${g}">${esc(l)}</button>`).join('')}<button type="button" class="np-chip ghost" data-npq="more">${esc(wkL('Mehr …', 'Më shumë …', 'More …'))}</button></div></div>`;
+}
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-npq]'); if (!b) return;
+  e.stopPropagation();
+  const v = b.dataset.npq, name = (S.q || '').trim();
+  if (v === 'more') return act(() => addPersonSheet(name));
+  return act(() => npRun(v, name));
+}, true);
+
 /* ---------- 115 · Nachttisch-Modus ----------
  * Lädt das Handy und liegt es quer, zeigt die App nach kurzer Ruhe eine grosse Uhr, wechselnde Familienfotos und
  * was heute und morgen ist (Abfuhr, Geburtstage, Treffen, Gartenwetter). Nachts (22–7 Uhr) abgedunkelt: rote Uhr,
@@ -24592,14 +24778,14 @@ function thUpdate() {
       const v = b.dataset.th;
       if (v === 'menu') { const t = $('#treeBtn'); if (t) t.click(); }
       if (v === 'search') { const tb = document.querySelector('#tabs [data-tab="personen"]'); if (tb && S.view !== 'personen') tb.click(); setTimeout(() => { const q = $('#q'); if (q) { q.focus(); q.select && q.select(); } }, 120); }
-      if (v === 'add') { const a = $('#addBtn'); if (a) a.click(); }
+      if (v === 'add') return act(() => addPersonSheet(''));
     });
   }
   const h = thHand();
   TH.el.hidden = false;
   TH.el.dataset.hand = h;
   const btns = [['menu', I.menu, wkL('Menü', 'Menyja', 'Menu')], ['search', I.search, wkL('Suchen', 'Kërko', 'Search')]];
-  if (S.canWrite) btns.push(['add', I.plus, wkL('Person hinzufügen', 'Shto person', 'Add person')]);
+  if (S.canWrite && !($('#tabNew') && !$('#tabNew').hidden)) btns.push(['add', I.plus, wkL('Person hinzufügen', 'Shto person', 'Add person')]);
   const order = h === 'l' ? btns : btns.slice().reverse();
   const html = order.map(([v, ic, l]) => `<button type="button" data-th="${v}"${v === 'add' ? ' class="th-add"' : ''} aria-label="${esc(l)}">${ic}</button>`).join('');
   if (TH.el.innerHTML !== html) TH.el.innerHTML = html;
@@ -28196,7 +28382,8 @@ function bindShell() {
   $('#addBtn').innerHTML = I.plus;
   $('#treeBtn').insertAdjacentHTML('beforeend', I.chevD);
   $('#tabs').addEventListener('click', e => { const b = e.target.closest('[data-tab]'); if (b) setView(b.dataset.tab); });
-  $('#addBtn').addEventListener('click', () => act(async () => { const id = await personForm({}); if (id) openPerson(id); }));
+  $('#addBtn').addEventListener('click', () => act(() => addPersonSheet('')));
+  nwInit();
   $('#treeBtn').addEventListener('click', () => { menuSeen(); act(openTreeMenu); });
   $('#menuBtn .mb-ic').innerHTML = I.menu;
   $('#menuBtn').addEventListener('click', () => { menuSeen(); act(openTreeMenu); });
@@ -28227,7 +28414,8 @@ function renderTop() {
   $('#treeBtn').disabled = !S.loaded;
   $('#menuBtn').hidden = !S.loaded;
   $('#menuBtn').classList.toggle('nudge', !!S.loaded && !LS.get('menuSeen') && !simpleOn());
-  $('#addBtn').hidden = !(t && S.loaded && S.canWrite);
+  $('#addBtn').hidden = true;
+  try { nwPaint(t && S.loaded && S.canWrite); } catch (e) {}
   try { lqPaint(); } catch (e) {}
   try { viewAsBar(); } catch (e) {}
   const ban = $('#banner');
@@ -28751,6 +28939,7 @@ function renderPeopleList() {
   const list = q ? fzFilter(all, q, p => norm(searchText(p)).includes(q) || relMatch(home, p, q)) : all;
   html += `<h2 class="section-h">${q ? `${list.length} Treffer${list.similar ? ` · ${wkL(`${list.similar} ähnlich geschrieben`, `${list.similar} të shkruar ngjashëm`, `${list.similar} with similar spelling`)}` : ''}` : `${all.length} ${all.length === 1 ? 'Person' : 'Personen'}`}</h2>`;
   html += list.length ? `<div class="card list">${list.map(p => q && p.phone ? `<div class="rw">${rowHtml(p, home)}<a class="rw-call" href="tel:${esc(telHref(p.phone))}" data-callp="${esc(p.id)}" target="_blank" rel="noopener" aria-label="Anrufen">${I.phone}</a></div>` : rowHtml(p, home)).join('')}</div>` : frHtml ? '' : '<p class="empty-note">Niemand gefunden.</p>';
+  if (q) html += npSearchRow(q, list, home);
   html += frHtml;
   el.innerHTML = html;
   hstackRestore(el);
@@ -29267,17 +29456,26 @@ async function addRelative(pid, kind) {
     linkRelative(pid, kind, rid);
     return;
   }
-  const g = choice.split(':')[1] || '';
+  return addRelNew(pid, kind, choice.split(':')[1] || '');
+}
+/* Neue verbundene Person anlegen (auch aus «Person hinzufügen» mit eingetipptem Namen, 308) */
+async function addRelNew(pid, kind, g, named = {}) {
+  const p = P(pid); if (!p) return null;
+  const nm = callName(p);
+  const titles = { partner: `Partner/in von ${nm}`, child: `Kind von ${nm}`, sibling: `Geschwister von ${nm}` };
   const preset = { gender: g };
   if (kind === 'parent' && g === 'm') preset.lastName = p.lastName || '';
   if (kind === 'child') { const parts = (p.partnerIds || []).filter(x => S.people.has(x)); preset.parentIds = [pid, ...(parts.length === 1 ? parts : [])]; preset.lastName = p.lastName || ''; }
   if (kind === 'sibling') { preset.parentIds = [...(p.parentIds || [])]; preset.lastName = p.lastName || ''; }
   if (kind === 'partner') preset.partnerIds = [pid];
   const note = smartPreset(p, kind, g, preset);
+  if (named.firstName) preset.firstName = named.firstName;
+  if (named.lastName) preset.lastName = named.lastName;
   const ft = { parent: g === 'm' ? `Vater von ${nm}` : g === 'w' ? `Mutter von ${nm}` : `Elternteil von ${nm}`, partner: titles.partner, child: titles.child, sibling: titles.sibling }[kind];
   const rid = await personForm({ preset, title: ft, rel: { pid, kind }, note });
   if (rid && kind === 'parent') linkRelative(pid, 'parent', rid, true);
   if (rid && kind === 'partner') await offerSharedChildren(pid, rid);
+  return rid;
 }
 function linkRelative(pid, kind, rid, quiet) {
   const p = G.people.get(pid), r = G.people.get(rid); if (!p || !r) return;
