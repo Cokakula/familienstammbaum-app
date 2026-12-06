@@ -1059,6 +1059,23 @@ a.opt{color:var(--ink);text-decoration:none}
 .code-box{margin:2px 20px 14px;padding:16px 12px;border-radius:14px;background:var(--surface-2);border:1.5px dashed var(--accent);font:600 1.08rem/1.55 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;letter-spacing:.05em;text-align:center;word-break:break-word;user-select:all;-webkit-user-select:all;color:var(--ink)}
 .lb-place{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;color:#CFE3D9;font-size:.9rem;text-decoration:none;min-height:34px}
 .lb-place .ic{width:18px;height:18px;flex:none}
+/* 331–333 Angaben aus der Datei, Echtheit */
+.lb-mdi{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;color:#A3B2AB;font-size:.82rem}
+.lb-md-cam{display:inline-flex;align-items:center;gap:5px}
+.lb-md-cam .ic,.lb-md .ic{width:15px;height:15px;flex:none}
+.lb-kw{display:inline-flex;flex-wrap:wrap;gap:4px}
+.lb-kw span{background:rgba(255,255,255,.09);border-radius:999px;padding:2px 9px;color:#CFE3D9}
+.lb-md{display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:#CFE3D9;font-size:.85rem;background:rgba(255,255,255,.06);border-radius:12px;padding:6px 8px 6px 10px}
+.lb-md>span{flex:1 1 160px;min-width:0}
+.lb-md-go{min-height:34px;border-radius:999px;border:0;padding:0 14px;background:var(--brand,#2E7D5B);color:#fff;font:inherit;font-weight:600;cursor:pointer}
+.lb-c2{display:inline-flex;align-items:center;gap:6px;align-self:flex-start;min-height:34px;border-radius:999px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:#E6F2EC;font:inherit;font-size:.85rem;padding:2px 12px 2px 9px;cursor:pointer;text-align:left}
+.lb-c2 .ic{width:16px;height:16px;flex:none}
+.lb-c2 small{opacity:.7;font-size:.78rem}
+.lb-c2.ok{border-color:rgba(98,201,150,.55)}.lb-c2.ok .ic{color:#62C996}
+.lb-c2.ai{border-color:rgba(176,140,255,.6)}.lb-c2.ai .ic{color:#B08CFF}
+.lb-c2.bad{border-color:rgba(255,120,110,.6)}.lb-c2.bad .ic{color:#FF786E}
+.wo-md{display:flex;align-items:flex-start;gap:6px;font-size:.85rem;color:var(--muted);margin:2px 0 8px}
+.wo-md .ic{width:15px;height:15px;flex:none;margin-top:2px}
 .busy{position:fixed;inset:0;z-index:500;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;padding:32px;text-align:center;background:color-mix(in srgb,var(--bg) 94%,transparent);color:var(--ink);font-weight:500}
 .busy[hidden]{display:none}
 .storage .ic{width:15px;height:15px;vertical-align:-2px;color:var(--accent)}
@@ -8026,6 +8043,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'fotoinfo', d: '2026-12-06', ok: () => S.canWrite && !S.friendMode, ic: () => I.tag,
+    t: ['Fotos bringen ihre Angaben mit', 'Fotot sjellin të dhënat e tyre', 'Photos bring their details along'],
+    x: ['Beim Hochladen übernimmt die App Beschreibung, Ort, Stichworte, Kamera und in Lightroom, digiKam oder Windows markierte Personen. WhatsApp-Fotos bekommen das Datum aus dem Dateinamen. Signierte Fotos zeigen, ob sie mit der Kamera aufgenommen oder mit KI erzeugt wurden.', 'Gjatë ngarkimit aplikacioni merr përshkrimin, vendin, fjalët kyçe, kamerën dhe personat e shënuar në Lightroom, digiKam ose Windows. Fotot e WhatsApp marrin datën nga emri i skedarit. Fotot e nënshkruara tregojnë nëse janë bërë me kamerë apo krijuar me IA.', 'On upload the app takes over caption, place, keywords, camera and people tagged in Lightroom, digiKam or Windows. WhatsApp photos get the date from the file name. Signed photos show whether they were taken with a camera or generated with AI.'] },
   { id: 'quanten', d: '2026-12-06', ok: () => S.isAdmin && !S.friendMode, ic: () => I.shield,
     t: ['Quantensichere Schlüssel', 'Çelësa të sigurt kundër kompjuterëve kuantikë', 'Quantum-safe keys'],
     x: ['Die Schlüssel werden zusätzlich mit ML-KEM-768 verpackt, damit auch ein künftiger Quantencomputer nichts öffnet. Unter Mitglieder & Zugriff steht, was schon umgestellt ist (braucht Google-Code Version 10).', 'Çelësat paketohen edhe me ML-KEM-768, që as një kompjuter kuantik i ardhshëm të mos hapë asgjë. Te Anëtarët & qasja shihet çka është ndërruar (duhet kodi i Google versioni 10).', 'Keys are additionally wrapped with ML-KEM-768 so even a future quantum computer can\'t open anything. Members & access shows what has been switched (needs Google code version 10).'] },
@@ -8179,6 +8199,7 @@ async function appNewsGo(id) {
     case 'sagen': return openSay();
     case 'zweisprachen': return openGlossary();
     case 'klein': return setView('fotos');
+    case 'fotoinfo': return setView('fotos');
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -9049,6 +9070,78 @@ async function openBvFilm(pid, day) {
   if (vb) { const nb = vb.cloneNode(true); vb.replaceWith(nb); nb.addEventListener('click', e => { e.stopPropagation(); if (!L.rec) act(record); }); }
   pushLayer(L); metaMusic(); frame(0.5); play();
   if (pid === me) setTimeout(() => { try { fireworks(null); } catch (e) {} }, 400);
+}
+
+/* ---------- 333 · Echtheit prüfen: digitale Signatur (C2PA «Content Credentials») ----------
+ * Neuere Handys (z. B. Pixel 10) signieren Fotos; KI-Werkzeuge kennzeichnen erzeugte oder bearbeitete Bilder.
+ * Gelesen wird beim Hochladen aus der Originaldatei mit der offiziellen Bibliothek c2pa-web (codec/c2pa/, etwa 9 MB,
+ * wird nur bei signierten Fotos geladen). Gespeichert wird nur das Ergebnis, verschlüsselt im Foto-Eintrag.
+ * Eine gültige Signatur ist ein Hinweis, kein Beweis.
+ */
+const C2_SRC = {
+  ai: ['trainedalgorithmicmedia', 'algorithmicmedia'],
+  aiedit: ['compositewithtrainedalgorithmicmedia', 'compositesynthetic', 'algorithmicallyenhanced'],
+  cam: ['digitalcapture', 'computationalcapture', 'negativefilm', 'positivefilm', 'print', 'minorhumanedits'],
+};
+let c2P = null;
+async function c2Lib() {
+  return (c2P ??= (async () => {
+    const M = await import(new URL('codec/c2pa/c2pa.mjs', location.href).href);
+    const c = await M.createC2pa({ wasmSrc: new URL('codec/c2pa/c2pa_bg.wasm', location.href).href });
+    return { M, c };
+  })().catch(e => { c2P = null; throw e; }));
+}
+function c2Kind(acts) {
+  let k = '';
+  for (const a of acts) {
+    const st = String(a.digitalSourceType || (a.parameters && a.parameters.digitalSourceType) || '').toLowerCase().split('/').pop();
+    if (C2_SRC.ai.includes(st)) return 'ai';
+    if (C2_SRC.aiedit.includes(st)) k = 'aiedit';
+    else if (C2_SRC.cam.includes(st) && !k) k = 'cam';
+    if (/c2pa\.(edited|color_adjustments|cropped|filtered|resized|drawing|orientation)/.test(a.action || '') && (!k || k === 'cam')) k = k === 'cam' ? 'camedit' : 'edit';
+  }
+  return k || 'unknown';
+}
+/* Ergebnis: { k: 'cam'|'camedit'|'edit'|'ai'|'aiedit'|'unknown', by, iss, t, ok } */
+async function c2Check(file) {
+  const { M, c } = await c2Lib();
+  const blob = file instanceof Blob ? file : new Blob([file]);
+  const r = await M.Reader.fromBlob(c, blob.type || 'image/jpeg', blob);
+  if (!r) return null;
+  try {
+    const st = await r.manifestStore(), m = await r.activeManifest();
+    if (!m) return null;
+    const acts = [];
+    (m.assertions || []).forEach(a => { if (/^c2pa\.actions/.test(a.label || '')) (a.data && a.data.actions || []).forEach(x => acts.push(x)); });
+    const gen = (m.claim_generator_info && m.claim_generator_info[0] && m.claim_generator_info[0].name) || String(m.claim_generator || '').split(/[\/ ]/)[0] || '';
+    const si = m.signature_info || {};
+    const bad = (st.validation_status || []).some(s => /mismatch|invalid|malformed|missing|untrusted\.signature|signature\.mismatch/i.test(s.code || '') && !/untrusted$/i.test(s.code || '')) || String(st.validation_state || '').toLowerCase() === 'invalid';
+    return { k: c2Kind(acts), by: mdClean(gen, 40), iss: mdClean(si.issuer || si.common_name || '', 60), t: String(si.time || '').slice(0, 10), ok: !bad };
+  } finally { try { await r.free(); } catch (e) {} }
+}
+function c2Text(c) {
+  if (!c.ok) return wkL('Signatur passt nicht zum Bild (verändert)', 'Nënshkrimi nuk përputhet me foton (e ndryshuar)', 'Signature does not match the picture (altered)');
+  return {
+    cam: wkL('Mit Kamera aufgenommen', 'Bërë me kamerë', 'Captured with a camera'),
+    camedit: wkL('Mit Kamera aufgenommen, bearbeitet', 'Bërë me kamerë, e përpunuar', 'Captured with a camera, edited'),
+    edit: wkL('Bearbeitet', 'E përpunuar', 'Edited'),
+    ai: wkL('Mit KI erzeugt', 'Krijuar me IA', 'Generated with AI'),
+    aiedit: wkL('Mit KI bearbeitet', 'Përpunuar me IA', 'Edited with AI'),
+    unknown: wkL('Digital signiert', 'E nënshkruar digjitalisht', 'Digitally signed'),
+  }[c.k] || wkL('Digital signiert', 'E nënshkruar digjitalisht', 'Digitally signed');
+}
+function c2Badge(ph) {
+  const c = ph && ph.c2; if (!c) return '';
+  const cls = !c.ok ? 'bad' : (c.k === 'ai' || c.k === 'aiedit') ? 'ai' : 'ok';
+  const who = [c.by, c.iss && c.iss !== c.by ? c.iss : ''].filter(Boolean).join(' · ');
+  return `<button type="button" class="lb-c2 ${cls}" data-act="c2info">${cls === 'ok' ? I.shield : cls === 'ai' ? I.spark : I.close}<span>${esc(c2Text(c))}${who ? ` <small translate="no">${esc(who)}</small>` : ''}</span></button>`;
+}
+async function c2Info(ph) {
+  const c = ph && ph.c2; if (!c) return;
+  await dialog(`<div class="dlg-title">${esc(wkL('Digitale Signatur (C2PA)', 'Nënshkrimi digjital (C2PA)', 'Digital signature (C2PA)'))}</div>
+    <div class="dlg-text"><b>${esc(c2Text(c))}</b>${c.by ? `<br>${esc(wkL('Programm: ', 'Programi: ', 'Software: '))}<span translate="no">${esc(c.by)}</span>` : ''}${c.iss ? `<br>${esc(wkL('Signiert von: ', 'Nënshkruar nga: ', 'Signed by: '))}<span translate="no">${esc(c.iss)}</span>` : ''}${c.t ? `<br>${esc(wkL('Datum der Signatur: ', 'Data e nënshkrimit: ', 'Signed on: '))}${esc(fmtDate(c.t, true))}` : ''}</div>
+    <div class="dlg-text">${esc(wkL('Die Angaben stammen aus der digitalen Signatur der Originaldatei, geprüft beim Hochladen. Handys wie das Pixel 10 signieren Fotos, KI-Werkzeuge kennzeichnen erzeugte Bilder. Eine Signatur ist ein Hinweis, kein Beweis: Fehlt sie, heisst das nichts, und auch Signaturen lassen sich fälschen.', 'Të dhënat vijnë nga nënshkrimi digjital i skedarit origjinal, i kontrolluar gjatë ngarkimit. Telefonat si Pixel 10 i nënshkruajnë fotot, mjetet e IA shënojnë fotot e krijuara. Nënshkrimi është shenjë, jo provë.', 'This comes from the digital signature of the original file, checked on upload. Phones like the Pixel 10 sign photos, AI tools label generated images. A signature is a hint, not proof: no signature means nothing, and signatures can be forged.'))}</div>
+    <div class="dlg-btns"><button type="button" class="btn primary" data-v="ok">OK</button></div>`);
 }
 
 /* ---------- Familienkalender in der App: Monatsraster mit Profilbildern ---------- */
@@ -17847,6 +17940,243 @@ function menuBackupSheet() {
   ]);
 }
 
+/* ---------- 331 · 332 · 334 · Angaben aus der Foto-Datei ----------
+ * Gelesen wird die Originaldatei beim Hochladen (das verkleinerte Foto enthält keine Angaben mehr):
+ * EXIF (Kamera, Objektiv, Titel), XMP (Titel, Beschreibung, Stichworte, Ort, Datum, markierte Personen nach MWG,
+ * Microsoft und IPTC), IPTC-IIM (Bildtext, Stichworte, Ort, Datum), sonst das Datum aus dem Dateinamen (WhatsApp, Screenshots).
+ * Alles bleibt im Gerät und kommt verschlüsselt in den Foto-Eintrag. Vorhandene Angaben werden nie überschrieben.
+ */
+const MD_MAX_KW = 20;
+function mdClean(s, n = 200) { return String(s == null ? '' : s).replace(/[\u0000-\u001f\u007f]+/g, ' ').replace(/\s+/g, ' ').trim().slice(0, n); }
+function mdDec(bytes) {
+  try { return new TextDecoder('utf-8', { fatal: true }).decode(bytes); }
+  catch (e) { let s = ''; for (const b of bytes) s += String.fromCharCode(b); return s; }
+}
+/* Datum aus dem Dateinamen: IMG-20230812-WA0014, PXL_20230812_141233, Screenshot_20240305-1412, WhatsApp Image 2023-08-12 at … */
+function nameDate(name) {
+  const m = /(?:^|[^0-9])((?:19|20)\d{2})[-_.]?(0[1-9]|1[0-2])[-_.]?(0[1-9]|[12]\d|3[01])(?=[^0-9]|$)/.exec(String(name || ''));
+  if (!m) return '';
+  const y = +m[1], d = new Date(y, +m[2] - 1, +m[3]);
+  if (y < 1990 || d.getMonth() !== +m[2] - 1 || d > new Date(Date.now() + 86400000)) return '';
+  return `${m[1]}-${m[2]}-${m[3]}`;
+}
+function isoDate(s) {
+  const m = /^((?:18|19|20)\d{2})[-:]?(0[1-9]|1[0-2])?[-:]?(0[1-9]|[12]\d|3[01])?/.exec(String(s || '').trim());
+  if (!m) return '';
+  return m[3] ? `${m[1]}-${m[2]}-${m[3]}` : m[2] ? `${m[1]}-${m[2]}` : m[1];
+}
+/* XMP: Werte als Element oder Attribut, Alt/Bag/Seq-Listen */
+function xmpParse(xml) {
+  const out = {};
+  let doc;
+  try { doc = new DOMParser().parseFromString(xml, 'application/xml'); if (doc.getElementsByTagName('parsererror').length) return out; } catch (e) { return out; }
+  const all = doc.getElementsByTagName('*');
+  const els = ln => [...all].filter(e => e.localName === ln);
+  const attr = ln => { for (const e of all) for (const a of e.attributes) if (a.localName === ln) return a.value; return ''; };
+  const items = e => { const li = [...e.getElementsByTagName('*')].filter(x => x.localName === 'li'); return li.length ? li.map(x => x.textContent) : [e.textContent]; };
+  const one = ln => { const e = els(ln)[0]; return e ? (items(e)[0] || '') : attr(ln); };
+  const many = ln => els(ln).flatMap(items);
+  out.title = mdClean(one('title') || one('Headline'), 120);
+  out.caption = mdClean(one('description'), 400);
+  const hs = many('hierarchicalSubject').map(s => String(s).split('|'));
+  out.kw = [...new Set([...many('subject'), ...hs.map(p => p[p.length - 1])].map(s => mdClean(s, 40)).filter(Boolean))];
+  out.ppl = hs.filter(p => p.length > 1 && /^(personen|people|persons|person|names|familie|family)$/i.test(p[0].trim())).map(p => mdClean(p[p.length - 1], 60));
+  const ls = els('LocationShown')[0] || els('LocationCreated')[0];
+  const sub = (ln, root) => { if (!root) return ''; const e = [...root.getElementsByTagName('*')].find(x => x.localName === ln); if (e) return e.textContent; for (const x of [root, ...root.getElementsByTagName('*')]) for (const a of x.attributes) if (a.localName === ln) return a.value; return ''; };
+  out.sub = mdClean(one('Location') || sub('Sublocation', ls), 80);
+  out.city = mdClean(attr('City') || one('City') || sub('City', ls), 80);
+  out.country = mdClean(attr('Country') || one('Country') || sub('CountryName', ls), 80);
+  out.date = isoDate(attr('DateCreated') || one('DateCreated') || attr('DateTimeOriginal') || attr('CreateDate') || one('CreateDate'));
+  /* Personen mit Rahmen: MWG (Lightroom, digiKam, Picasa) und Microsoft (Windows-Fotos) */
+  const regs = [];
+  els('RegionList').forEach(rl => [...rl.getElementsByTagName('*')].filter(x => x.localName === 'li').forEach(li => {
+    const get = ln => { for (const x of [li, ...li.getElementsByTagName('*')]) { for (const a of x.attributes) if (a.localName === ln) return a.value; if (x !== li && x.localName === ln && !x.children.length) return x.textContent; } return ''; };
+    const name = mdClean(get('Name'), 60), type = get('Type');
+    if (!name || (type && !/face/i.test(type))) return;
+    const n = k => parseFloat(get(k));
+    const x = n('x'), y = n('y'), w = n('w'), h = n('h');
+    regs.push({ n: name, b: [x, y, w, h].every(isFinite) && w > 0 && h > 0 ? [x - w / 2, y - h / 2, w, h] : null });
+  }));
+  els('Regions').forEach(rg => [...rg.getElementsByTagName('*')].filter(x => x.localName === 'li').forEach(li => {
+    const get = ln => { for (const x of [li, ...li.getElementsByTagName('*')]) { for (const a of x.attributes) if (a.localName === ln) return a.value; if (x !== li && x.localName === ln && !x.children.length) return x.textContent; } return ''; };
+    const name = mdClean(get('PersonDisplayName'), 60); if (!name) return;
+    const r = String(get('Rectangle')).split(',').map(parseFloat);
+    regs.push({ n: name, b: r.length === 4 && r.every(isFinite) && r[2] > 0 ? r : null });
+  }));
+  many('PersonInImage').forEach(s => { const n = mdClean(s, 60); if (n) regs.push({ n, b: null }); });
+  out.ppl.forEach(n => regs.push({ n, b: null }));
+  out.regs = regs;
+  return out;
+}
+/* IPTC-IIM aus dem Photoshop-Block (8BIM 0x0404) */
+function iptcParse(bytes) {
+  const out = { kw: [] }; let utf8 = false;
+  for (let i = 0; i + 5 <= bytes.length;) {
+    if (bytes[i] !== 0x1C) { i++; continue; }
+    const rec = bytes[i + 1], ds = bytes[i + 2], len = (bytes[i + 3] << 8) | bytes[i + 4];
+    if (len & 0x8000) break;
+    const v = bytes.subarray(i + 5, i + 5 + len); i += 5 + len;
+    if (rec === 1 && ds === 90) { utf8 = v[0] === 0x1B && v[1] === 0x25 && v[2] === 0x47; continue; }
+    if (rec !== 2) continue;
+    const s = utf8 ? new TextDecoder().decode(v) : mdDec(v);
+    if (ds === 5) out.title = mdClean(s, 120);
+    else if (ds === 120) out.caption = mdClean(s, 400);
+    else if (ds === 25) out.kw.push(mdClean(s, 40));
+    else if (ds === 90) out.city = mdClean(s, 80);
+    else if (ds === 92) out.sub = mdClean(s, 80);
+    else if (ds === 101) out.country = mdClean(s, 80);
+    else if (ds === 55) out.date = isoDate(s);
+  }
+  return out;
+}
+/* EXIF: Kamera, Objektiv, Titel/Kommentar (Windows) und Ausrichtung */
+function exifMore(v, t, le) {
+  const out = {};
+  const u16 = p => v.getUint16(p, le), u32 = p => v.getUint32(p, le);
+  const ifd = p => { const tags = {}; const n = u16(p); if (n > 500) return tags; for (let i = 0; i < n; i++) { const e = p + 2 + i * 12; tags[u16(e)] = { type: u16(e + 2), count: u32(e + 4), off: e + 8 }; } return tags; };
+  const size = tg => tg.count * ({ 1: 1, 2: 1, 3: 2, 4: 4, 7: 1 }[tg.type] || 1);
+  const at = tg => (size(tg) > 4 ? t + u32(tg.off) : tg.off);
+  const str = tg => { if (!tg) return ''; const p = at(tg), n = Math.min(tg.count, 200); const b = new Uint8Array(v.buffer, v.byteOffset + p, n); return mdClean(mdDec(b.subarray(0, b.indexOf(0) >= 0 ? b.indexOf(0) : n)), 120); };
+  const ucs = tg => { if (!tg) return ''; const p = at(tg), n = Math.min(tg.count, 400); let s = ''; for (let i = 0; i + 1 < n; i += 2) { const c = v.getUint16(p + i, true); if (!c) break; s += String.fromCharCode(c); } return mdClean(s, 200); };
+  const i0 = ifd(t + u32(t + 4));
+  const make = str(i0[0x010F]), model = str(i0[0x0110]);
+  out.cam = mdClean(model && make && !model.toLowerCase().startsWith(make.toLowerCase().split(' ')[0]) ? `${make} ${model}` : model || make, 60);
+  out.desc = str(i0[0x010E]);
+  out.xpTitle = ucs(i0[0x9C9B]); out.xpCmt = ucs(i0[0x9C9C]);
+  out.xpKw = ucs(i0[0x9C9E]).split(';').map(s => mdClean(s, 40)).filter(Boolean);
+  if (i0[0x0112]) out.orient = u16(i0[0x0112].off);
+  if (i0[0x8769]) { const ex = ifd(t + u32(i0[0x8769].off)); out.lens = str(ex[0xA434]); }
+  return out;
+}
+/* Alle Angaben einer Bilddatei (JPEG, PNG) */
+function photoMeta(buf, name) {
+  const out = { kw: [], regs: [] };
+  const u8 = new Uint8Array(buf), v = new DataView(buf);
+  const add = o => {
+    if (!o) return;
+    ['title', 'caption', 'city', 'country', 'sub', 'cam', 'lens'].forEach(k => { if (o[k] && !out[k]) out[k] = o[k]; });
+    if (o.date && !out.xdate) out.xdate = o.date;
+    (o.kw || []).forEach(k => { if (k && !out.kw.includes(k)) out.kw.push(k); });
+    (o.regs || []).forEach(r => { const k = norm(r.n), i = out.regs.findIndex(x => norm(x.n) === k); if (i < 0) out.regs.push(r); else if (!out.regs[i].b && r.b) out.regs[i] = r; });
+  };
+  try {
+    if (v.byteLength > 4 && v.getUint16(0) === 0xFFD8) {
+      let o = 2;
+      while (o + 4 < v.byteLength) {
+        const mk = v.getUint16(o), len = v.getUint16(o + 2);
+        if ((mk & 0xFF00) !== 0xFF00 || mk === 0xFFDA || len < 2) break;
+        const p = o + 4, end = Math.min(v.byteLength, o + 2 + len);
+        if (mk === 0xFFE1 && v.getUint32(p) === 0x45786966) {
+          const t = p + 6, le = v.getUint16(t) === 0x4949;
+          const e = exifMore(v, t, le);
+          add({ cam: e.cam, lens: e.lens, title: e.xpTitle, caption: e.desc && !/^(default|OLYMPUS DIGITAL CAMERA|SONY DSC|DCIM)/i.test(e.desc) ? e.desc : e.xpCmt, kw: e.xpKw });
+          if (e.orient) out.orient = e.orient;
+        } else if (mk === 0xFFE1) {
+          const head = 'http://ns.adobe.com/xap/1.0/\0';
+          if (end - p > head.length && mdDec(u8.subarray(p, p + head.length)) === head) add(xmpParse(new TextDecoder().decode(u8.subarray(p + head.length, end))));
+        } else if (mk === 0xFFED) {
+          const b = u8.subarray(p, end); let i = 14;
+          while (i + 12 < b.length) {
+            if (b[i] !== 0x38 || b[i + 1] !== 0x42 || b[i + 2] !== 0x49 || b[i + 3] !== 0x4D) break;
+            const id = (b[i + 4] << 8) | b[i + 5], nl = b[i + 6], q = i + 6 + ((nl + 2) & ~1);
+            const sz = ((b[q] << 24) | (b[q + 1] << 16) | (b[q + 2] << 8) | b[q + 3]) >>> 0, d = q + 4;
+            if (id === 0x0404) add(iptcParse(b.subarray(d, d + sz)));
+            i = d + sz + (sz & 1);
+          }
+        } else if (mk === 0xFFEB && end - p > 16) {
+          const s = mdDec(u8.subarray(p, Math.min(end, p + 64)));
+          if (/jumb|c2pa/.test(s) || mdDec(u8.subarray(p, end)).includes('c2pa')) out.c2pa = true;
+        }
+        o += 2 + len;
+      }
+    } else if (u8[0] === 0x89 && u8[1] === 0x50 && u8[2] === 0x4E && u8[3] === 0x47) {
+      let o = 8;
+      while (o + 12 <= u8.length) {
+        const len = v.getUint32(o), type = mdDec(u8.subarray(o + 4, o + 8)), d = o + 8;
+        if (type === 'iTXt' && mdDec(u8.subarray(d, d + 17)) === 'XML:com.adobe.xmp') { let i = d + 17 + 1 + 2; while (u8[i]) i++; i++; while (u8[i]) i++; i++; add(xmpParse(new TextDecoder().decode(u8.subarray(i, d + len)))); }
+        if (type === 'caBX') out.c2pa = true;
+        if (type === 'IEND') break;
+        o = d + len + 4;
+      }
+    }
+  } catch (e) { /* fehlerhafte Angaben ignorieren */ }
+  /* Rahmen an die Ausrichtung anpassen (Regionen gelten für das gespeicherte, nicht gedrehte Bild) */
+  if (out.orient && out.orient !== 1) out.regs.forEach(r => {
+    if (!r.b) return; const [x, y, w, h] = r.b;
+    if (out.orient === 3) r.b = [1 - x - w, 1 - y - h, w, h];
+    else if (out.orient === 6) r.b = [1 - y - h, x, h, w];
+    else if (out.orient === 8) r.b = [y, 1 - x - w, h, w];
+  });
+  out.regs = out.regs.slice(0, 20).map(r => r.b ? { n: r.n, b: r.b.map(z => +Math.min(1, Math.max(0, z)).toFixed(4)) } : { n: r.n });
+  const skip = new Set([...out.regs.map(r => norm(r.n)), norm(out.city), norm(out.country), norm(out.sub)]);
+  out.kw = out.kw.filter(k => !skip.has(norm(k))).slice(0, MD_MAX_KW);
+  const nd = nameDate(name);
+  if (out.xdate) out.date = out.xdate; else if (nd) { out.date = nd; out.dateFrom = 'name'; }
+  delete out.xdate;
+  return out;
+}
+/* Felder für den Foto-Eintrag (nur, was leer ist) */
+function metaToPhoto(md, ph) {
+  if (!md) return ph;
+  if (!ph.date && md.date) { ph.date = md.date; if (md.dateFrom) ph.dateFrom = md.dateFrom; }
+  if (!ph.caption) { const c = md.caption && md.title && !md.caption.includes(md.title) ? `${md.title} – ${md.caption}` : md.caption || md.title; if (c) ph.caption = c.slice(0, 400); }
+  if (!ph.place) { const pl = [md.sub, md.city, md.country].filter(Boolean).filter((x, i, a) => a.indexOf(x) === i).join(', '); if (pl) ph.place = pl; }
+  if (md.kw && md.kw.length) ph.kw = md.kw;
+  const cam = [md.cam, md.lens].filter(Boolean).join(' · '); if (cam) ph.cam = cam.slice(0, 90);
+  if (md.regs && md.regs.length) ph.mdp = md.regs;
+  return ph;
+}
+/* 332 · Namen aus der Datei im Stammbaum finden (eindeutig, auch bei anderer Schreibweise) */
+function mdMatchName(n) {
+  const q = norm(String(n || '').replace(/[.,]/g, ' ')).replace(/\s+/g, ' ').trim(); if (!q) return null;
+  const all = sortedPeople().filter(p => isPerson(p.id));
+  let hit = all.filter(p => norm(fullName(p)) === q || norm(`${p.lastName || ''} ${p.firstName || ''}`).trim() === q);
+  if (hit.length === 1) return hit[0].id;
+  const toks = q.split(' ').filter(Boolean);
+  const parts = p => [p.firstName, p.lastName, p.birthName, p.nickname].filter(Boolean).flatMap(x => norm(x).split(/\s+/));
+  hit = all.filter(p => { const ps = parts(p); return toks.every(t => ps.some(x => x === t || (t.length <= 2 ? x.startsWith(t) : x.startsWith(t) && t.length >= 3))); });
+  if (hit.length === 1) return hit[0].id;
+  if (toks.length >= 2) { const fz = fzFilter(all, q, () => false); if (fz.length === 1) return fz[0].id; }
+  return null;
+}
+function mdFor(ids) {
+  const items = [], miss = [], pids = [];
+  ids.forEach(id => {
+    const ph = G.photos.get(id); if (!ph || !ph.mdp) return;
+    ph.mdp.forEach(r => {
+      const pid = mdMatchName(r.n);
+      if (!pid) { if (!miss.includes(r.n)) miss.push(r.n); return; }
+      if (!pids.includes(pid)) pids.push(pid);
+      items.push({ phId: id, pid, b: r.b || null, n: r.n });
+    });
+  });
+  return { items, miss, pids };
+}
+/* Übernehmen: Rahmen als Markierung, sonst nur zugeordnet */
+function mdApply(md, sel) {
+  const ok = md.items.filter(x => !sel || sel.has(x.pid));
+  const withBox = ok.filter(x => x.b), noBox = ok.filter(x => !x.b);
+  const byPh = new Map(); withBox.forEach(x => { if (!byPh.has(x.phId)) byPh.set(x.phId, []); byPh.get(x.phId).push({ pid: x.pid, b: x.b, on: true }); });
+  let n = typeof faceApply === 'function' ? faceApply([...byPh.entries()].map(([phId, faces]) => ({ phId, faces }))) : 0;
+  const rest = new Map(); noBox.forEach(x => { if (!rest.has(x.phId)) rest.set(x.phId, []); rest.get(x.phId).push(x.pid); });
+  rest.forEach((pids, phId) => { n += whoOnApply([phId], pids); });
+  return n;
+}
+function mdPeopleHtml(ph) {
+  if (!ph || !ph.mdp || !ph.mdp.length) return '';
+  const ids = new Set(ph.personIds || []), tg = new Set((ph.tags || []).map(t => t && t.pid));
+  const md = mdFor([ph.id]);
+  const open = md.items.filter(x => x.b ? !tg.has(x.pid) : !ids.has(x.pid));
+  const names = ph.mdp.map(r => r.n);
+  return `<div class="lb-md">${I.tag}<span>${esc(wkL('In der Datei markiert: ', 'Të shënuar në skedar: ', 'Tagged in the file: '))}<span translate="no">${esc(names.join(', '))}</span></span>${open.length && S.canWrite ? `<button type="button" class="lb-md-go" data-act="md-ppl">${esc(wkL('Übernehmen', 'Merri', 'Apply'))}</button>` : ''}</div>`;
+}
+function mdInfoHtml(ph) {
+  const bits = [];
+  if (ph.cam) bits.push(`<span class="lb-md-cam">${I.camera}<span translate="no">${esc(ph.cam)}</span></span>`);
+  if (ph.kw && ph.kw.length) bits.push(`<span class="lb-kw" translate="no">${ph.kw.slice(0, 12).map(k => `<span>${esc(k)}</span>`).join('')}</span>`);
+  return (bits.length ? `<div class="lb-mdi">${bits.join('')}</div>` : '') + mdPeopleHtml(ph) + (typeof c2Badge === 'function' ? c2Badge(ph) : '');
+}
+
 /* ---------- Meilensteine der Kinder: erster Zahn, erste Schritte, erstes Wort … ---------- */
 const MILES = [
   ['smile', '😊', 'Erstes Lächeln', 'Buzëqeshja e parë'],
@@ -19023,7 +19353,7 @@ function objHit(c, e, ph) {
 }
 function phText(ph) {
   const names = (ph.personIds || []).map(P).filter(Boolean).map(p => [p.firstName, p.lastName, p.nickname].join(' '));
-  return askNorm([ph.caption, ph.album, ph.place, ph.date ? String(ph.date).slice(0, 4) : '', ...names, ...phNotes(ph).map(n => n.text)].filter(Boolean).join(' '));
+  return askNorm([ph.caption, ph.album, ph.place, ph.date ? String(ph.date).slice(0, 4) : '', ...names, ...phNotes(ph).map(n => n.text), ...(ph.kw || []), ph.cam || '', ph.c2 && typeof c2Text === 'function' ? c2Text(ph.c2) : ''].filter(Boolean).join(' '));
 }
 function objWordHit(w, ph) {
   const nw = askNorm(w); if (!nw) return true;
@@ -27086,6 +27416,9 @@ async function whoOnSheet() {
   if (!ids.length || !S.canWrite) { UPQ.whoOn = null; return; }
   const pre = (w.pids || []).filter(id => isPerson(id));
   const sel = new Set(), sugg = whoOnSuggest(ids, pre), n = ids.length;
+  /* 332: in der Datei markierte Personen (Lightroom, digiKam, Picasa, Windows) */
+  const md = typeof mdFor === 'function' ? mdFor(ids) : { items: [], miss: [], pids: [] };
+  md.pids.filter(p => !pre.includes(p)).reverse().forEach(p => { const i = sugg.indexOf(p); if (i >= 0) sugg.splice(i, 1); sugg.unshift(p); sel.add(p); });
   /* 246: Gesichter erkennen (wenn eingeschaltet) */
   let fr = null, frBusy = typeof faceOn === 'function' && faceOn() && S.canWrite;
   const L = mkLayer('layer', 'whoon');
@@ -27097,6 +27430,7 @@ async function whoOnSheet() {
         <p class="wo-q">${esc(n === 1 ? wkL('Wer ist auf dem Foto?', 'Kush është në foto?', 'Who is in the photo?') : wkL(`Wer ist auf den ${n} Fotos? Tippe alle an, die drauf sind.`, `Kush është në ${n} fotot? Prek të gjithë që janë në to.`, `Who is in the ${n} photos? Tap everyone who's in them.`))}</p>
         ${pre.length ? `<p class="gl-note">${esc(wkL('Schon zugeordnet: ', 'Tashmë të caktuar: ', 'Already assigned: '))}<span translate="no">${esc(pre.map(id => callName(P(id))).join(', '))}</span></p>` : ''}
         ${frBusy ? `<p class="wo-face busy"><span class="spinner sm"></span><span>${esc(wkL('Gesichter werden erkannt …', 'Fytyrat po njihen …', 'Recognising faces …'))}</span></p>` : fr && fr.pids.length ? `<div class="wo-face">${ICN_FACE}<span>${esc(wkL('Erkannt: ', 'U njohën: ', 'Recognised: '))}<b translate="no">${esc(fr.pids.map(id => callName(P(id))).join(', '))}</b><small>${esc(wkL('Markiert genau die Gesichter, auf jedem Foto einzeln', 'Shënon pikërisht fytyrat, në çdo foto veç e veç', 'Tags exactly those faces, photo by photo'))}</small></span><button type="button" class="btn sm primary" data-act="face-all">${I.check}<span>${esc(wkL('Alle bestätigen', 'Konfirmo të gjitha', 'Confirm all'))}</span></button></div>` : ''}
+        ${md.pids.length || md.miss.length ? `<p class="wo-md">${I.tag}<span>${esc(md.pids.length ? wkL('In der Datei markiert und schon ausgewählt', 'Të shënuar në skedar dhe të zgjedhur', 'Tagged in the file and preselected') : '')}${md.miss.length ? `${md.pids.length ? ' · ' : ''}${esc(wkL('Nicht im Stammbaum: ', 'Nuk janë në trung: ', 'Not in the tree: '))}<span translate="no">${esc(md.miss.join(', '))}</span>` : ''}</span></p>` : ''}
         <div class="wo-chips">${sugg.map(chip).join('')}<button type="button" class="wo-chip wo-add" data-wadd>${I.plus}<span>${esc(wkL('Andere Person', 'Person tjetër', 'Someone else'))}</span></button></div>
         <p class="gl-note">${esc(n > 1 ? wkL(`Gilt für alle ${n} Fotos. Einzelne Gesichter markierst du später im Foto mit «Markieren».`, `Vlen për të gjitha ${n} fotot. Fytyrat veç e veç i shënon më vonë në foto me «Shëno».`, `Applies to all ${n} photos. You can tag single faces later in the photo with «Tag».`) : wkL('Gesichter markierst du später im Foto mit «Markieren».', 'Fytyrat i shënon më vonë në foto me «Shëno».', 'You can tag faces later in the photo with «Tag».'))} ${esc(wkL('Wer drauf ist und die App hat, sieht es unter «Neu» und bekommt eine Mitteilung, falls eingeschaltet.', 'Kush është në to dhe e ka aplikacionin, e sheh te «E re» dhe merr njoftim, nëse e ka ndezur.', 'Anyone in them who has the app sees it under «New» and gets a notification if switched on.'))}</p>
       </div>
@@ -27123,6 +27457,7 @@ async function whoOnSheet() {
       const pids = [...sel];
       if (fr && fr.pids.length) { faceApply(fr.items.map(x => ({ phId: x.phId, faces: x.faces.filter(f => f.on && sel.has(f.pid)) }))); whoOnApply(ids, pids.filter(p => !fr.pids.includes(p))); }
       else whoOnApply(ids, pids);
+      if (md.items.length) mdApply(md, sel);
       done(); closeLayer(L);
       const withApp = new Set((S.pushSubs || []).map(x => x.rec && x.rec.me && x.rec.me[S.treeId]).filter(Boolean));
       const mem = pids.map(P).filter(p => p && (isMember(p) || withApp.has(p.id)) && p.id !== myPersonId()).map(p => callName(p));
@@ -29766,7 +30101,12 @@ async function uploadFiles(files, personIds) {
 /* Ein Foto verschlüsseln und speichern (läuft in der Warteschlange im Hintergrund) */
 async function uploadOne(f, personIds, tid, picked) {
   const nat = (picked || []).find(x => x.name === f.name && (!x.size || x.size === f.size)) || {};
-  const ex = Object.assign({}, nat, exifInfo(await f.arrayBuffer()));
+  const buf = await f.arrayBuffer();
+  const ex = Object.assign({}, nat, exifInfo(buf));
+  /* 331–334: Angaben und Signatur aus der Originaldatei (das verkleinerte Foto enthält sie nicht mehr) */
+  let md = null, c2 = null;
+  try { md = photoMeta(buf, f.name); } catch (e) { md = null; }
+  if (md && md.c2pa) { try { c2 = await Promise.race([c2Check(f), new Promise(r => setTimeout(() => r(null), 45000))]); } catch (e) { c2 = null; } }
   if (ex.lat == null && nat.lat != null) { ex.lat = nat.lat; ex.lon = nat.lon; }
   const img = await loadImg(f);
   const full = await encodeImg(img, recPhotoMax(1800), recPhotoQ(0.85), 'photo');
@@ -29777,6 +30117,7 @@ async function uploadOne(f, personIds, tid, picked) {
   const id = newId();
   const ph = { id, treeId: tid, full: F.id, fk: F.key, thumb: T.id, tk: T.key, w: full.w, h: full.h, caption: '', date: ex.date || '', place: '', personIds: [...personIds], createdAt: Date.now() };
   if (ex.lat != null) { ph.lat = ex.lat; ph.lon = ex.lon; }
+  metaToPhoto(md, ph); if (c2) ph.c2 = c2;
   put('photos', ph);
   changed();
   return id;
@@ -29824,10 +30165,11 @@ function renderLightbox(L) {
     <div class="lb-info">
       ${ph.caption ? `<div class="lb-cap">${esc(ph.caption)}</div>` : ''}
       ${ph.fr && S.canWrite ? `<div class="lb-fr">${frShareBadge(ph)}</div>` : ''}
-      ${ph.date || ph.album ? `<div class="lb-date">${esc([ph.date ? fmtDate(ph.date, true) : '', ph.album ? 'Album: ' + ph.album : ''].filter(Boolean).join(' · '))}</div>` : ''}
+      ${ph.date || ph.album ? `<div class="lb-date">${esc([ph.date ? fmtDate(ph.date, true) + (ph.dateFrom === 'name' ? ' ' + wkL('(ungefähr, aus dem Dateinamen)', '(përafërsisht, nga emri i skedarit)', '(approximately, from the file name)') : '') : '', ph.album ? 'Album: ' + ph.album : ''].filter(Boolean).join(' · '))}</div>` : ''}
       ${L.tagMode ? '' : phNotesHtml(ph)}
       ${L.tagMode ? '' : reactBar(ph.id, true)}
       ${(() => { const pl = placeOf(ph); return pl ? `<a class="lb-place" href="${esc(pl.url)}" target="_blank" rel="noopener">${I.map}<span>${esc(pl.label)}</span></a>` : ''; })()}
+      ${L.tagMode ? '' : mdInfoHtml(ph)}
       <div class="lb-chips">${ppl.length ? ppl.map(p => `<button type="button" class="lb-chip" data-open="${p.id}">${avatar(p, 30)}${esc(fullName(p))}${L.relTags && lbRelText(p.id) ? `<small class="lb-chip-r" translate="no">${esc(lbRelText(p.id))}</small>` : ''}</button>`).join('') : '<span class="lb-none">Noch keiner Person zugeordnet</span>'}</div>
       ${tags.length && !L.tagMode ? `<div class="lb-toggles"><button type="button" class="lb-toggle" data-act="showtags">${I.tag}<span>${L.showTags ? 'Namen ausblenden' : `Namen anzeigen (${tags.length})`}</span></button>${lbRelBtn(L, tags)}</div>` : ''}
       ${S.canWrite && L.tagMode ? `<div class="lb-acts"><button type="button" data-act="facerec"><span class="qi">${ICN_FACE}</span>Erkennen</button><button type="button" data-act="tagdone"><span class="qi">${I.check}</span>Fertig</button></div>` : S.canWrite ? `<div class="lb-acts">
@@ -29900,6 +30242,8 @@ function onLbClick(e, L) {
     case 'phn-del': return act(async () => { if (await phnDelete(ph, t.dataset.id) && layers.includes(L)) L.render(); });
     case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', friends: true, multi: true, selected: (ph.personIds || []).filter(x => isPerson(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
     case 'avatar': return act(() => setAvatarFromPhoto(ph));
+    case 'md-ppl': return act(async () => { const n = mdApply(mdFor([ph.id])); L.render(); toast(n ? wkL('Übernommen', 'U mor', 'Applied') : wkL('Niemand gefunden', 'S\'u gjet askush', 'Nobody found')); });
+    case 'c2info': return act(() => c2Info(ph));
     case 'frshare': return act(() => frShareDialog('photos', ph.id));
     case 'edit': return act(() => editPhoto(ph));
     case 'del': return act(() => deletePhoto(ph));
@@ -29929,6 +30273,7 @@ async function editPhoto(ph) {
       const d = parseDateInput(el.querySelector('#d-date').value);
       if (d === null) { toast('Datum bitte als TT.MM.JJJJ oder nur Jahr eingeben.'); return undefined; }
       const out = { caption: el.querySelector('#d-cap').value.trim(), date: d, place: el.querySelector('#d-place').value.trim(), album: el.querySelector('#d-album').value.trim().slice(0, 60) };
+      if (d !== (ph.date || '')) out.dateFrom = undefined;
       const keep = el.querySelector('#d-gps'); if (keep && !keep.checked) { out.lat = undefined; out.lon = undefined; }
       return out;
     },
