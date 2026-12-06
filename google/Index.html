@@ -3992,7 +3992,7 @@ async function cardPhotoImg(p) {
   try {
     const m = await thumbBytes([ph.full]); hideBusy();
     const b = m.get(ph.full); if (!b) return null;
-    return await loadImg(new Blob([b], { type: 'image/jpeg' }));
+    return await loadImg(new Blob([b], { type: imgType(b) }));
   } catch (e) { hideBusy(); return null; }
 }
 function wrapCanvas(ctx, text, maxW) {
@@ -4428,8 +4428,8 @@ function memFamily(p) {
 async function memPhotoData(ph) {
   const m = await thumbBytes([ph.full]);
   const b = m.get(ph.full); if (!b) return null;
-  const img = await loadImg(new Blob([b], { type: 'image/jpeg' }));
-  const sc = await scaleTo(img, 1280, 0.82);
+  const img = await loadImg(new Blob([b], { type: imgType(b) }));
+  const sc = await encodeImg(img, 1280, 0.82, 'jpeg');
   return { d: FSC.b64(await blobBytes(sc.blob)), w: sc.w, h: sc.h, c: ph.caption || '', t: ph.date || '' };
 }
 async function openMemorial(pid) {
@@ -5484,7 +5484,7 @@ async function findDupPhotos(onProgress) {
     const m = await thumbBytes(part.map(ph => ph.thumb)).catch(() => new Map());
     for (const ph of part) {
       const b = m.get(ph.thumb); if (!b) continue;
-      try { PHASH.set(ph.id, await dHash(new Blob([b], { type: 'image/jpeg' }))); } catch (e) {}
+      try { PHASH.set(ph.id, await dHash(new Blob([b], { type: imgType(b) }))); } catch (e) {}
     }
     if (onProgress) onProgress(Math.min(todo.length, i + 12), todo.length);
   }
@@ -6441,7 +6441,7 @@ function openThenNow() {
   pushLayer(L); L.render();
 }
 async function loadFullImg(ph) {
-  try { const m = await thumbBytes([ph.full || ph.thumb]); hideBusy(); const b = m.get(ph.full || ph.thumb); if (!b) return null; return await loadImg(new Blob([b], { type: 'image/jpeg' })); } catch (e) { hideBusy(); return null; }
+  try { const m = await thumbBytes([ph.full || ph.thumb]); hideBusy(); const b = m.get(ph.full || ph.thumb); if (!b) return null; return await loadImg(new Blob([b], { type: imgType(b) })); } catch (e) { hideBusy(); return null; }
 }
 function drawCover(x, img, bx, by, bw, bh, ox, oy) {
   const s = Math.max(bw / img.naturalWidth, bh / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
@@ -6525,7 +6525,7 @@ async function smallPhotoB64(p) {
   const ph = avatarPhoto(p); if (!ph) return '';
   try {
     const m = await thumbBytes([ph.thumb]); const b = m.get(ph.thumb); if (!b) return '';
-    const img = await loadImg(new Blob([b], { type: 'image/jpeg' }));
+    const img = await loadImg(new Blob([b], { type: imgType(b) }));
     const s = 240, c = document.createElement('canvas'); c.width = s; c.height = s;
     const x = c.getContext('2d'); const k = Math.max(s / img.naturalWidth, s / img.naturalHeight);
     x.drawImage(img, (s - img.naturalWidth * k) / 2, (s - img.naturalHeight * k) / 2, img.naturalWidth * k, img.naturalHeight * k);
@@ -6697,7 +6697,7 @@ async function yearPdf(d) {
   showBusy('Jahresrückblick wird erstellt …');
   try {
     const ids = [...new Set([cover, ...grid].filter(Boolean).map(ph => ph.full))];
-    const bytes = await thumbBytes(ids);
+    const bytes = await thumbBytes(ids, true);
     const imgs = new Map(); let n = 0;
     for (const id of ids) { const b = bytes.get(id); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) imgs.set(id, { name: 'Im' + (++n), b, inf }); }
     const pages = []; let c = null, yy = 0;
@@ -7635,12 +7635,12 @@ function abLocalIO() {
   const bytes = async id => {
     let c = await idb.get(id);
     if (!c) { const r = await api('apiGetBlobs', [id]); c = r && r[id] ? FSC.unb64(r[id]) : null; }
-    return c ? FSC.decBlob(id, BK.get(id), c) : null;
+    return c ? FSC.decBlob(id, BK.get(id), c).then(plainForView) : null;
   };
   const img = it => {
     const u0 = IMG.get(it.key); if (u0) return Promise.resolve(u0);
     if (urls.has(it.key)) return urls.get(it.key);
-    return keep(it.key, bytes(it.key).then(b => b ? URL.createObjectURL(new Blob([b], { type: 'image/jpeg' })) : '').catch(() => ''));
+    return keep(it.key, bytes(it.key).then(b => b ? URL.createObjectURL(new Blob([b], { type: imgType(b) })) : '').catch(() => ''));
   };
   const clipUrl = it => {
     const c = S.clips && S.clips.get(it.cid); if (!c) return Promise.resolve('');
@@ -8029,6 +8029,9 @@ const APP_FEATS = [
   { id: 'quanten', d: '2026-12-06', ok: () => S.isAdmin && !S.friendMode, ic: () => I.shield,
     t: ['Quantensichere Schlüssel', 'Çelësa të sigurt kundër kompjuterëve kuantikë', 'Quantum-safe keys'],
     x: ['Die Schlüssel werden zusätzlich mit ML-KEM-768 verpackt, damit auch ein künftiger Quantencomputer nichts öffnet. Unter Mitglieder & Zugriff steht, was schon umgestellt ist (braucht Google-Code Version 10).', 'Çelësat paketohen edhe me ML-KEM-768, që as një kompjuter kuantik i ardhshëm të mos hapë asgjë. Te Anëtarët & qasja shihet çka është ndërruar (duhet kodi i Google versioni 10).', 'Keys are additionally wrapped with ML-KEM-768 so even a future quantum computer can\'t open anything. Members & access shows what has been switched (needs Google code version 10).'] },
+  { id: 'klein', d: '2026-12-06', ok: () => S.canWrite && !S.friendMode, ic: () => I.photos,
+    t: ['Fotos und Videos brauchen halb so viel Platz', 'Fotot dhe videot zënë gjysmën e vendit', 'Photos and videos take half the space'],
+    x: ['Neue Fotos werden als AVIF gespeichert: Die App misst jedes Bild und wählt die kleinste Datei, die beim normalen Ansehen gleich aussieht. Video-Grüsse werden nach der Aufnahme neu kodiert. Alles im Gerät, vor dem Verschlüsseln.', 'Fotot e reja ruhen si AVIF: aplikacioni mat çdo foto dhe zgjedh skedarin më të vogël që duket njësoj kur e shikon normalisht. Urimet me video rikodohen pas regjistrimit. Gjithçka në pajisje, para kodimit.', 'New photos are saved as AVIF: the app measures each picture and picks the smallest file that looks the same in normal viewing. Video greetings are re-encoded after recording. All on the device, before encryption.'] },
   { id: 'abend', d: '2026-12-06', ok: () => S.photos.size >= 3, ic: () => ICN_TV,
     t: ['Familienabend-Diashow', 'Diashow për mbrëmjen familjare', 'Family evening slideshow'],
     x: ['Fotos mit Namen und Verwandtschaft, leiser Musik, Video-Grüssen und Sprachnotizen, nach Thema: ein Jahr, eine Person, eine Familie oder ein Album. «Auf Fernseher» zeigt sie gross: spiegeln oder den Fernseher direkt verbinden.', 'Foto me emra dhe farefisni, muzikë të butë, urime me video dhe shënime zanore, sipas temës: një vit, një person, një familje ose një album. «Në televizor» e tregon të madhe.', 'Photos with names and relationships, soft music, video greetings and voice notes, by theme: a year, a person, a family or an album. “On TV” shows it big.'] },
@@ -8175,6 +8178,7 @@ async function appNewsGo(id) {
     case 'freunde': return openFriends();
     case 'sagen': return openSay();
     case 'zweisprachen': return openGlossary();
+    case 'klein': return setView('fotos');
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -8826,7 +8830,7 @@ function bvRecord(pid, onDone) {
   const day = nextBdayIso(p); if (!day) return;
   const old = bvMine(pid, day);
   const L = mkLayer('layer bv-rec', 'bvrec');
-  let stream = null, rec = null, chunks = [], blob = null, url = '', t0 = 0, raf = 0, tick = 0, state = 'start', err = '', saved = false;
+  let stream = null, rec = null, chunks = [], blob = null, url = '', t0 = 0, raf = 0, tick = 0, state = 'start', err = '', saved = false, shrunk = false;
   const her = p.gender === 'w';
   const stopCam = () => { if (stream) stream.getTracks().forEach(t => t.stop()); stream = null; };
   const draw = () => {
@@ -8877,8 +8881,10 @@ function bvRecord(pid, onDone) {
   };
   const save = async () => {
     if (!blob) return;
-    showBusy(wkL('Video wird verschlüsselt …', 'Videoja po kodohet …', 'Encrypting video …'));
+    showBusy(wkL('Video wird verkleinert …', 'Videoja po zvogëlohet …', 'Making the video smaller …'));
     try {
+      if (!shrunk) { const sh = await vidShrink(blob, { maxSide: recVideoMax(), onPct: p => showBusy(wkL(`Video wird verkleinert … ${p} %`, `Videoja po zvogëlohet … ${p} %`, `Making the video smaller … ${p} %`)) }); if (sh.done) { blob = sh.blob; shrunk = true; } }
+      showBusy(wkL('Video wird verschlüsselt …', 'Videoja po kodohet …', 'Encrypting video …'));
       const po = await bvPoster(url);
       const V = await encryptAndUpload(blob), T = await encryptAndUpload(po.blob);
       setImg(T.id, po.blob); idb.put(T.id, T.data);
@@ -8897,13 +8903,13 @@ function bvRecord(pid, onDone) {
     if (a === 'close') return closeLayer(L);
     if (a === 'bv-go') return act(go);
     if (a === 'bv-stop') { if (rec && rec.state === 'recording' && (performance.now() - t0) > 1500) rec.stop(); return; }
-    if (a === 'bv-again') { blob = null; state = 'start'; draw(); return act(startCam); }
+    if (a === 'bv-again') { blob = null; shrunk = false; state = 'start'; draw(); return act(startCam); }
     if (a === 'bv-save') return act(save);
     if (a === 'bv-file') return act(async () => {
       const file = await new Promise(res => { const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'video/*'; inp.hidden = true; inp.addEventListener('change', () => { res(inp.files && inp.files[0]); inp.remove(); }); document.body.appendChild(inp); inp.click(); });
       if (!file) return;
       stopCam(); state = 'conv'; draw();
-      try { const out = await bvTranscode(file, pct => { const el = L.el.querySelector('.bv-pct'); if (el) el.textContent = pct + ' %'; }); await finish(out); }
+      try { const pc = pct => { const el = L.el.querySelector('.bv-pct'); if (el) el.textContent = pct + ' %'; }; const sh = await vidShrink(file, { maxSide: recVideoMax(), trim: BV_MAX, onPct: pc }); if (sh.done) { shrunk = true; await finish(sh.blob); } else { const out = await bvTranscode(file, pc); await finish(out); } }
       catch (e2) { state = 'start'; draw(); throw e2; }
     });
   });
@@ -9240,7 +9246,7 @@ async function personPhotoImgs(p, max) {
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)).slice(0, max);
   if (!list.length) return [];
   const m = await thumbBytes(list.map(ph => ph.full)); hideBusy();
-  const out = []; for (const ph of list) { const b = m.get(ph.full); if (b) { try { out.push(await loadImg(new Blob([b], { type: 'image/jpeg' }))); } catch (e) {} } }
+  const out = []; for (const ph of list) { const b = m.get(ph.full); if (b) { try { out.push(await loadImg(new Blob([b], { type: imgType(b) }))); } catch (e) {} } }
   return out;
 }
 
@@ -9924,6 +9930,121 @@ async function choresSync() {
     await api('apiRemindSet', s.id, s.rec.e, { d: s.rec.vk.d, x: s.rec.vk.x, y: s.rec.vk.y, s: pushSub() }, rows);
   }
   LS.set(mk, JSON.stringify({ sig, at: Date.now(), devs: devs.map(s => s.id) }));
+}
+
+/* ---------- 327 · 328 · Fotos kleiner: AVIF (Tune IQ, SSIMULACRA 2) und jpegli ----------
+ * Alles im Gerät, vor dem Verschlüsseln, in einem Hintergrund-Worker (codec/cw.js, lädt nur eigene .wasm-Dateien).
+ * Standard: AVIF mit der kleinsten Qualität, die SSIMULACRA 2 ≥ 80 erreicht («hohe Qualität, beim normalen Ansehen nicht zu unterscheiden»).
+ * Hoch: jpegli (Abstand 1,0, sehr hohe Qualität, überall lesbar). Vorschaubilder: AVIF. Dokumente, Gedenkseite, Familienlink: jpegli.
+ * Rückfall: AVIF → jpegli → JPEG des Browsers. Geräte ohne AVIF-Anzeige bekommen beim Öffnen ein JPEG (dav1d im Worker).
+ */
+const CD_URL = 'codec/cw.js';
+const CD_TARGET = 80;
+let cdW = null, cdN = 0, cdBroken = false;
+const cdP = new Map();
+function cdWorker() {
+  if (cdBroken || typeof Worker === 'undefined') return null;
+  if (cdW) return cdW;
+  try {
+    cdW = new Worker(new URL(CD_URL, location.href), { type: 'module' });
+    cdW.onmessage = e => { const p = cdP.get(e.data.id); if (!p) return; cdP.delete(e.data.id); clearTimeout(p.t); e.data.ok ? p.res(e.data.r) : p.rej(new Error(e.data.err)); };
+    cdW.onerror = () => { cdBroken = true; for (const p of cdP.values()) { clearTimeout(p.t); p.rej(new Error('codec')); } cdP.clear(); try { cdW.terminate(); } catch (e) {} cdW = null; };
+  } catch (e) { cdBroken = true; return null; }
+  return cdW;
+}
+function cdCall(msg, tr = [], ms = 60000) {
+  const w = cdWorker(); if (!w) return Promise.reject(new Error('codec'));
+  return new Promise((res, rej) => {
+    const id = ++cdN;
+    const t = setTimeout(() => { cdP.delete(id); rej(new Error('codec timeout')); }, ms);
+    cdP.set(id, { res, rej, t });
+    w.postMessage(Object.assign({}, msg, { id }), tr);
+  });
+}
+function isAvif(b) {
+  if (!b || b.length < 12 || b[4] !== 0x66 || b[5] !== 0x74 || b[6] !== 0x79 || b[7] !== 0x70) return false;
+  const brand = String.fromCharCode(b[8], b[9], b[10], b[11]);
+  return brand === 'avif' || brand === 'avis';
+}
+const imgType = b => isAvif(b) ? 'image/avif' : 'image/jpeg';
+/* Kann dieses Gerät AVIF anzeigen? (Safari ab iOS 16, Chrome, Firefox: ja) */
+let AVIF_OK = null;
+const AVIF_PX = 'data:image/avif;base64,AAAAIGZ0eXBhdmlmAAAAAGF2aWZtaWYxbWlhZk1BMUIAAADrbWV0YQAAAAAAAAAhaGRscgAAAAAAAAAAcGljdAAAAAAAAAAAAAAAAAAAAAAOcGl0bQAAAAAAAQAAAB5pbG9jAAAAAEQAAAEAAQAAAAEAAAETAAAARgAAAChpaW5mAAAAAAABAAAAGmluZmUCAAAAAAEAAGF2MDFDb2xvcgAAAABqaXBycAAAAEtpcGNvAAAAFGlzcGUAAAAAAAAAAgAAAAIAAAAQcGl4aQAAAAADCAgIAAAADGF2MUOBAAwAAAAAE2NvbHJuY2x4AAEADQAGgAAAABdpcG1hAAAAAAAAAAEAAQQBAoMEAAAATm1kYXQSAAoIGAA2iAhoNCAyOBlHh4Yhh5555oJAAJBBGgzgT2PMMGzbBF5D519pM9pOPn50UMEbGLr7rwryOGeiKYPxJv1AAgBA';
+const avifReady = new Promise(r => { try { const i = new Image(); i.onload = () => r(AVIF_OK = i.naturalWidth === 2); i.onerror = () => r(AVIF_OK = false); i.src = AVIF_PX; } catch (e) { r(AVIF_OK = false); } });
+/* AVIF → JPEG (für Geräte ohne AVIF, PDF, Fernseher) */
+async function avifToJpeg(b, q = 0.9) {
+  let cv = null;
+  if (await avifReady) {
+    try { const bm = await createImageBitmap(new Blob([b], { type: 'image/avif' })); cv = document.createElement('canvas'); cv.width = bm.width; cv.height = bm.height; cv.getContext('2d').drawImage(bm, 0, 0); } catch (e) { cv = null; }
+  }
+  if (!cv) {
+    const r = await cdCall({ op: 'avifdec', bytes: b.slice().buffer }, [], 30000);
+    cv = document.createElement('canvas'); cv.width = r.w; cv.height = r.h;
+    cv.getContext('2d').putImageData(new ImageData(new Uint8ClampedArray(r.px), r.w, r.h), 0, 0);
+  }
+  const bl = await new Promise(res => cv.toBlob(res, 'image/jpeg', q));
+  return new Uint8Array(await bl.arrayBuffer());
+}
+/* Entschlüsselte Bilddaten zum Anzeigen: AVIF nur umwandeln, wenn das Gerät es nicht kann */
+async function plainForView(b) {
+  if (!isAvif(b)) return b;
+  if (await avifReady) return b;
+  try { return await avifToJpeg(b); } catch (e) { return b; }
+}
+/* Ein Bild skalieren und kodieren. mode: 'photo' (AVIF bzw. jpegli bei «Hoch»), 'thumb' (AVIF), 'jpeg' (jpegli) */
+async function encodeImg(img, max, q, mode = 'photo') {
+  const s = Math.min(1, max / Math.max(img.naturalWidth, img.naturalHeight));
+  const w = Math.max(1, Math.round(img.naturalWidth * s)), h = Math.max(1, Math.round(img.naturalHeight * s));
+  const c = document.createElement('canvas'); c.width = w; c.height = h;
+  const ctx = c.getContext('2d', { willReadFrequently: true }); ctx.fillStyle = '#fff'; ctx.fillRect(0, 0, w, h); ctx.imageSmoothingQuality = 'high'; ctx.drawImage(img, 0, 0, w, h);
+  const px = () => ctx.getImageData(0, 0, w, h).data.buffer;
+  const canvasJpeg = () => new Promise((res, rej) => c.toBlob(b => (b ? res({ blob: b, w, h, fmt: 'jpeg' }) : rej({ code: 'encode' })), 'image/jpeg', q));
+  if (w < 16 || h < 16 || LS.get('codecOff') === '1') return canvasJpeg();
+  const jl = async d => { const p = px(); const r = await cdCall({ op: 'jpegli', px: p, w, h, distance: d }, [p], 30000); return { blob: new Blob([r.bytes], { type: 'image/jpeg' }), w, h, fmt: 'jpegli' }; };
+  try {
+    if (mode === 'thumb') { const p = px(); const r = await cdCall({ op: 'avif', px: p, w, h, fixed: 58 }, [p], 30000); return { blob: new Blob([r.bytes], { type: 'image/avif' }), w, h, fmt: 'avif', q: 58 }; }
+    if (mode === 'photo' && !recHi()) { const p = px(); const r = await cdCall({ op: 'avif', px: p, w, h, target: CD_TARGET }, [p], 90000); return { blob: new Blob([r.bytes], { type: 'image/avif' }), w, h, fmt: 'avif', q: r.q }; }
+    return await jl(mode === 'photo' ? 1.0 : 1.3);
+  } catch (e) {
+    if (mode !== 'jpeg') { try { return await jl(recHi() ? 1.0 : 1.5); } catch (e2) {} }
+    return canvasJpeg();
+  }
+}
+
+/* ---------- 329 · Videos mit Mediabunny neu kodieren (H.264 in MP4, auf allen Geräten abspielbar) ----------
+ * Nutzt den Video-Chip über WebCodecs, schneller als Echtzeit. Behalten wird das Ergebnis nur, wenn es kleiner ist.
+ * Datenrate nach Grösse: Full HD 2,5 Mbit/s, 640 Pixel etwa 0,5 Mbit/s (vorher 5 bzw. 1,2 Mbit/s). AV1 wäre noch kleiner,
+ * lässt sich aber auf älteren iPhones nicht abspielen.
+ */
+let mbP = null;
+const mbLoad = () => (mbP ??= import(new URL('codec/mb/mediabunny.min.mjs', location.href).href).catch(e => { mbP = null; throw e; }));
+function vidBps(w, h) { return Math.max(450000, Math.round(2500000 * Math.pow((w * h) / (1920 * 1080), 0.95))); }
+async function vidShrink(blob, o = {}) {
+  if (!blob || LS.get('codecOff') === '1' || typeof VideoEncoder === 'undefined' || typeof AudioEncoder === 'undefined') return { blob, done: false };
+  try {
+    const M = await mbLoad();
+    const input = new M.Input({ source: new M.BlobSource(blob), formats: M.ALL_FORMATS });
+    const vt = await input.getPrimaryVideoTrack(); if (!vt) return { blob, done: false };
+    const w0 = vt.displayWidth, h0 = vt.displayHeight, k = Math.min(1, (o.maxSide || 1920) / Math.max(w0, h0));
+    const w = Math.max(2, Math.round(w0 * k / 2) * 2), h = Math.max(2, Math.round(h0 * k / 2) * 2), bps = vidBps(w, h);
+    if (!(await M.canEncodeVideo('avc', { width: w, height: h, bitrate: bps }))) return { blob, done: false };
+    const at = await input.getPrimaryAudioTrack();
+    let ac = null;
+    if (at) { ac = await M.getFirstEncodableAudioCodec(['aac', 'opus'], { numberOfChannels: Math.min(2, at.numberOfChannels || 1), sampleRate: at.sampleRate || 48000 }); if (!ac) return { blob, done: false }; }
+    const output = new M.Output({ format: new M.Mp4OutputFormat({ fastStart: 'in-memory' }), target: new M.BufferTarget() });
+    const conv = await M.Conversion.init({
+      input, output, tracks: 'primary',
+      video: { width: w, height: h, fit: 'contain', codec: 'avc', bitrate: bps, forceTranscode: true },
+      audio: at ? { codec: ac, bitrate: ac === 'aac' ? 96000 : 64000, numberOfChannels: Math.min(2, at.numberOfChannels || 1) } : undefined,
+      trim: o.trim ? { start: 0, end: o.trim } : undefined,
+    });
+    if (!conv.isValid) return { blob, done: false };
+    if (o.onPct) conv.onProgress = p => { try { o.onPct(Math.min(100, Math.round(p * 100))); } catch (e) {} };
+    await conv.execute();
+    const out = new Blob([output.target.buffer], { type: 'video/mp4' });
+    if (o.trim) return { blob: out, done: true, w, h };
+    return out.size < blob.size * 0.95 ? { blob: out, done: true, w, h } : { blob, done: false };
+  } catch (e) { return { blob, done: false, err: String(e && e.message || e) }; }
 }
 
 /* ---------- 91 · Aus den Kontakten übernehmen ----------
@@ -11311,7 +11432,7 @@ function faceSaveSoon() {
 async function faceCanvas(ph, small) {
   const id = small ? ph.thumb : ph.full, key = small ? ph.tk : ph.fk;
   let url = IMG.get(id), own = false;
-  if (!url) { const bytes = await blobPlain(id, key); url = URL.createObjectURL(new Blob([bytes], { type: 'image/jpeg' })); own = true; }
+  if (!url) { const bytes = await blobPlain(id, key); url = URL.createObjectURL(new Blob([bytes], { type: imgType(bytes) })); own = true; }
   try {
     const im = new Image(); im.src = url; await im.decode();
     const k = Math.min(1, 1280 / Math.max(im.naturalWidth, im.naturalHeight));
@@ -11888,7 +12009,7 @@ async function buildFilm(pid) {
   const imgs = new Map();
   if (ids.length) {
     const m = await thumbBytes(ids); hideBusy();
-    for (const ph of photos) { const b = m.get(ph.full || ph.thumb); if (!b) continue; try { const img = await loadImg(new Blob([b], { type: 'image/jpeg' })); imgs.set(ph.id, img); } catch (e) {} }
+    for (const ph of photos) { const b = m.get(ph.full || ph.thumb); if (!b) continue; try { const img = await loadImg(new Blob([b], { type: imgType(b) })); imgs.set(ph.id, img); } catch (e) {} }
   }
   const voices = [];
   for (const st of filmVoices(pid)) {
@@ -15147,7 +15268,7 @@ async function kidBookPdf(cid, langs) {
   const thumbs = new Map(); all.forEach(id => { const ph = avatarPhoto(P(id)); if (ph && BK.has(ph.thumb)) thumbs.set(id, ph.thumb); });
   showBusy(wkL('Kinderbuch wird erstellt …', 'Po krijohet libri …', 'Creating the picture book …'));
   try {
-    const bytes = await thumbBytes([...new Set(thumbs.values())]);
+    const bytes = await thumbBytes([...new Set(thumbs.values())], true);
     const imgs = new Map(); let n = 0;
     for (const [pid, fid] of thumbs) { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { if (!imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); } else thumbs.delete(pid); }
     const pages = []; let c = null;
@@ -15644,8 +15765,8 @@ async function flThumbs(photoIds) {
   }
   for (const [id, c] of enc) {
     try {
-      const plain = await FSC.decBlob(id, BK.get(id), c);
-      const sc = await scaleTo(await loadImg(new Blob([plain], { type: 'image/jpeg' })), 180, 0.78);
+      const plain = await plainForView(await FSC.decBlob(id, BK.get(id), c));
+      const sc = await encodeImg(await loadImg(new Blob([plain], { type: imgType(plain) })), 180, 0.78, 'jpeg');
       const b = FSC.b64(await blobBytes(sc.blob)); flThumbCache.set(id, b); out.set(id, b);
     } catch (e) {}
   }
@@ -18858,7 +18979,7 @@ async function objDetect(img) {
   return { o: [...best.keys()].sort((a, b) => a - b), n: pn, big: +big.toFixed(2) };
 }
 async function objScanOne(ph, bytes) {
-  const img = await loadImg(new Blob([bytes], { type: 'image/jpeg' }));
+  const img = await loadImg(new Blob([bytes], { type: imgType(bytes) }));
   const sc = objScenes(img);
   let r = { o: [], n: 0 };
   try { r = await objDetect(img); } catch (e) { if (e && e.code === 'user') throw e; OBJ.fail = String(e && e.message || e); }
@@ -20841,7 +20962,7 @@ async function stackPrep() {
       const m = await thumbBytes(part.map(ph => ph.thumb)).catch(() => new Map());
       for (const ph of part) {
         const b = m.get(ph.thumb); if (!b) continue;
-        const bl = new Blob([b], { type: 'image/jpeg' });
+        const bl = new Blob([b], { type: imgType(b) });
         try { if (!PHASH.has(ph.id)) PHASH.set(ph.id, await dHash(bl)); if (!PHSHARP.has(ph.id)) PHSHARP.set(ph.id, await photoSharp(bl)); } catch (e) {}
       }
       await new Promise(r => setTimeout(r, 30));
@@ -21004,7 +21125,7 @@ function postForm({ id = null } = {}) {
       if (v.file) {
         showBusy('Foto wird verschlüsselt …');
         try {
-          const img = await loadImg(v.file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
+          const img = await loadImg(v.file); const full = await encodeImg(img, recPhotoMax(1600), recPhotoQ(0.85), 'photo'), thumb = await encodeImg(img, 480, 0.8, 'thumb');
           const F = await encryptAndUpload(full.blob), Tm = await encryptAndUpload(thumb.blob);
           setImg(Tm.id, thumb.blob); idb.put(Tm.id, Tm.data); setImg(F.id, full.blob);
           if (prev && prev.photo) dropPhotoFiles(prev.photo);
@@ -25344,7 +25465,7 @@ function openTreasureForm(id, onDone, presetPid) {
         try {
           for (const file of list) {
             showBusy(wkL(`Foto wird verschlüsselt … ${++n} von ${list.length}`, `Fotoja po kodohet … ${n} nga ${list.length}`, `Encrypting photo … ${n} of ${list.length}`));
-            const img = await loadImg(file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
+            const img = await loadImg(file); const full = await encodeImg(img, recPhotoMax(1600), recPhotoQ(0.85), 'photo'), thumb = await encodeImg(img, 480, 0.8, 'thumb');
             const F = await encryptAndUpload(full.blob), T = await encryptAndUpload(thumb.blob);
             setImg(T.id, thumb.blob); idb.put(T.id, T.data); setImg(F.id, full.blob);
             const ph = { full: F.id, fk: F.key, thumb: T.id, tk: T.key, w: full.w, h: full.h };
@@ -25909,7 +26030,7 @@ async function tvlPhoneStart(show, pubIn) {
       if (!it || !st.io) return;
       let bytes = null, mime = 'application/octet-stream';
       try {
-        if (id[0] === 'i' && it.k === 'ph') { bytes = await st.io.raw(it); mime = 'image/jpeg'; }
+        if (id[0] === 'i' && it.k === 'ph') { bytes = await st.io.raw(it); mime = 'image/jpeg'; if (bytes && isAvif(bytes)) bytes = await avifToJpeg(bytes, 0.88); }
         else if (id[0] === 'n' && it.note) { const ph = S.photos.get(it.phid), nt = phNotes(ph).find(x => x.id === it.note.id); bytes = await st.io.raw({ k: 'note', phid: it.phid, note: it.note }); mime = (nt && nt.mime) || 'audio/mp4'; }
         else if (id[0] === 'c' && it.k === 'clip') { bytes = await st.io.raw(it); mime = it.mime || 'video/webm'; }
       } catch (e) { bytes = null; }
@@ -26092,7 +26213,7 @@ async function tvlPhoneStart(show, pubIn) {
 /* Link mit #tv= (Code des Fernsehers mit der Kamera-App gescannt) in einem schon offenen Stammbaum */
 window.addEventListener('hashchange', () => {
   const h = hashParams(location.hash);
-  if (!h.tv) return;
+  if (!h.tv || h.fw || h.tv === '1') return;
   try { history.replaceState(history.state, '', location.pathname + location.search); } catch (e) {}
   if (S.loaded && S.auth) tvlPhoneStart(null, h.tv); else S.tvOnLoad = h.tv;
 });
@@ -27469,7 +27590,7 @@ const idb = (() => {
 })();
 function noteBlobKeys(ph) { if (!ph) return; if (ph.full && ph.fk) BK.set(ph.full, ph.fk); if (ph.thumb && ph.tk) BK.set(ph.thumb, ph.tk); }
 function noteAnyKeys(kind, o) { if (kind === 'photos') noteBlobKeys(o); else if (kind === 'docs' && o.thumb && o.tk) BK.set(o.thumb, o.tk); else if ((kind === 'recipes' || kind === 'posts') && o.photo) noteBlobKeys(o.photo); else if (kind === 'treasures') (o.photos || []).forEach(noteBlobKeys); else if (kind === 'clips' && o.thumb && o.tk) BK.set(o.thumb, o.tk); }
-const jpeg = bytes => new Blob([bytes], { type: 'image/jpeg' });
+const jpeg = bytes => new Blob([bytes], { type: imgType(bytes) });
 async function blobBytes(blob) { return new Uint8Array(await blob.arrayBuffer()); }
 function setImg(id, blob) { if (IMG.get(id)) return; IMG.set(id, blob ? URL.createObjectURL(blob) : ''); }
 function imgTag(fid, { big = false, alt = '', lazy = true } = {}) {
@@ -27496,7 +27617,7 @@ function hydrate() {
 }
 async function openImg(id, bytes) {
   const key = BK.get(id); if (!key) return null;
-  try { return jpeg(await FSC.decBlob(id, key, bytes)); } catch (e) { return null; }
+  try { return jpeg(await plainForView(await FSC.decBlob(id, key, bytes))); } catch (e) { return null; }
 }
 async function pumpImgs() {
   if (imgBusy) return; imgBusy = true;
@@ -29648,8 +29769,8 @@ async function uploadOne(f, personIds, tid, picked) {
   const ex = Object.assign({}, nat, exifInfo(await f.arrayBuffer()));
   if (ex.lat == null && nat.lat != null) { ex.lat = nat.lat; ex.lon = nat.lon; }
   const img = await loadImg(f);
-  const full = await scaleTo(img, recPhotoMax(1800), recPhotoQ(0.85));
-  const thumb = await scaleTo(img, 480, 0.8);
+  const full = await encodeImg(img, recPhotoMax(1800), recPhotoQ(0.85), 'photo');
+  const thumb = await encodeImg(img, 480, 0.8, 'thumb');
   const F = await encryptAndUpload(full.blob);
   const T = await encryptAndUpload(thumb.blob);
   setImg(T.id, thumb.blob); idb.put(T.id, T.data); setImg(F.id, full.blob);
@@ -31074,7 +31195,7 @@ async function docForm({ id = null, personIds = [], file = null } = {}) {
   try {
     if (/^image\//.test(mime)) {
       const img = await loadImg(file);
-      if (file.size > 3 * 1024 * 1024 || !/jpe?g|png|webp/.test(mime)) { const sc = await scaleTo(img, 2600, 0.88); blob = sc.blob; mime = 'image/jpeg'; }
+      if (file.size > 3 * 1024 * 1024 || !/jpe?g|png|webp/.test(mime)) { const sc = await encodeImg(img, 2600, 0.88, 'jpeg'); blob = sc.blob; mime = 'image/jpeg'; }
       thumbBlob = (await scaleTo(img, 480, 0.8)).blob;
     }
     if (blob.size > DOC_MAX) throw { code: 'user', message: `Das Dokument ist zu gross (höchstens ${fmtBytes(DOC_MAX)}).` };
@@ -31090,7 +31211,7 @@ async function blobPlain(id, key) {
   let bytes = await idb.get(id);
   if (!bytes) { const r = await api('apiGetBlobs', [id]); bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (bytes) idb.put(id, bytes); }
   if (!bytes) throw { code: 'user', message: 'Die Datei wurde nicht gefunden.' };
-  return FSC.decBlob(id, key, bytes);
+  return plainForView(await FSC.decBlob(id, key, bytes));
 }
 async function openDoc(id) {
   const d = S.docs.get(id); if (!d) return;
@@ -31366,7 +31487,7 @@ async function buildWallCalendar(opt) {
   const entries = calendarEntries(opt);
   const photos = pickCalendarPhotos(opt);
   const ids = [...new Set(photos.filter(Boolean).map(ph => ph.full))];
-  const bytes = await thumbBytes(ids);
+  const bytes = await thumbBytes(ids, true);
   const imgs = new Map(); let n = 0;
   for (const id of ids) { const b = bytes.get(id); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) imgs.set(id, { name: 'Im' + (++n), b, inf }); }
   const pages = [];
@@ -31667,7 +31788,7 @@ function recipeForm({ id = null, fromId = null } = {}) {
       if (v.file) {
         showBusy('Foto wird verschlüsselt …');
         try {
-          const img = await loadImg(v.file); const full = await scaleTo(img, recPhotoMax(1600), recPhotoQ(0.85)), thumb = await scaleTo(img, 480, 0.8);
+          const img = await loadImg(v.file); const full = await encodeImg(img, recPhotoMax(1600), recPhotoQ(0.85), 'photo'), thumb = await encodeImg(img, 480, 0.8, 'thumb');
           const F = await encryptAndUpload(full.blob), Tm = await encryptAndUpload(thumb.blob);
           setImg(Tm.id, thumb.blob); idb.put(Tm.id, Tm.data); setImg(F.id, full.blob);
           if (prev && prev.photo) dropPhotoFiles(prev.photo);
@@ -32340,7 +32461,7 @@ function jpegInfo(b) {
   }
   return null;
 }
-async function thumbBytes(ids) {
+async function thumbBytes(ids, asJpeg = false) {
   const out = new Map(), miss = [];
   for (const id of ids) { const c = await idb.get(id); if (c) out.set(id, c); else miss.push(id); }
   for (let i = 0; i < miss.length; i += 10) {
@@ -32348,7 +32469,7 @@ async function thumbBytes(ids) {
     try { const r = await api('apiGetBlobs', miss.slice(i, i + 10)); for (const id of miss.slice(i, i + 10)) if (r && r[id]) { const b = FSC.unb64(r[id]); out.set(id, b); idb.put(id, b); } } catch (e) {}
   }
   const plain = new Map();
-  for (const [id, c] of out) { try { plain.set(id, await FSC.decBlob(id, BK.get(id), c)); } catch (e) {} }
+  for (const [id, c] of out) { try { let b = await FSC.decBlob(id, BK.get(id), c); if (isAvif(b)) b = asJpeg ? await avifToJpeg(b) : await plainForView(b); plain.set(id, b); } catch (e) {} }
   return plain;
 }
 async function deflate(bytes) {
@@ -32363,7 +32484,7 @@ async function buildPosterPdf(lay, title, sub) {
   const keys = [...lay.nodes.keys()];
   const thumbs = new Map();
   keys.forEach(k => { const p = P(String(k).split('#')[0]); const ph = avatarPhoto(p); if (ph && BK.has(ph.thumb)) thumbs.set(p.id, ph.thumb); });
-  const bytes = await thumbBytes([...new Set(thumbs.values())]);
+  const bytes = await thumbBytes([...new Set(thumbs.values())], true);
   const imgs = new Map(); let n = 0;
   for (const [pid, fid] of thumbs) { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { if (!imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); } else thumbs.delete(pid); }
   const c = [];
@@ -32479,7 +32600,7 @@ async function buildBook(title, opt) {
   const pageOf = new Map();
   /* Fotos */
   const thumbs = new Map(); order.forEach(p => { const ph = avatarPhoto(p); if (ph && BK.has(ph.thumb)) thumbs.set(p.id, ph.thumb); });
-  const bytes = await thumbBytes([...new Set(thumbs.values())]);
+  const bytes = await thumbBytes([...new Set(thumbs.values())], true);
   const imgs = new Map(); let n = 0;
   for (const [pid, fid] of thumbs) { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { if (!imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); } else thumbs.delete(pid); }
   const pages = [];
@@ -33127,7 +33248,7 @@ async function boot() {
     new URLSearchParams(location.search).forEach((v, k) => { params[k] = v; });
     hash = hashParams(location.hash);
     if (params.tv !== undefined && !S.tvBoot) { S.tvBoot = true; setTimeout(() => { try { tvlTvOpen({ ready: true }); } catch (e) { console.warn(e); } }, 400); }   /* «…/?tv»: dieser Browser zeigt als Fernseher die Diashow eines Handys */
-    if (hash.tv) {                                       /* Code eines Fernsehers mit der Kamera gescannt */
+    if (hash.tv && !hash.fw && hash.tv !== '1') {        /* Code eines Fernsehers mit der Kamera gescannt (nicht «Fotowand am Fest» mit tv=1) */
       const tv = hash.tv; hash = {};
       try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
       if (LS.get('exec') || params.g) S.tvOnLoad = tv;
