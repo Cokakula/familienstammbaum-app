@@ -48,7 +48,8 @@ const API_ = {
   apiRemindSet: apiRemindSet,
   apiUpgradeCred: apiUpgradeCred,
 };
-const VERSION = 10;           // 10: quantensichere Schlüssel (grössere Felder für ML-KEM-768, apiUpgradeCred)
+const VERSION = 11;           // 11: grosse Dateien in Teilen («<id>-p0» …): beim endgültigen Löschen auch die Teile löschen
+                              // 10: quantensichere Schlüssel (grössere Felder für ML-KEM-768, apiUpgradeCred)
 const SNAP_DAYS = 7;      // automatische Sicherung höchstens einmal pro Woche (beim Öffnen durch ein Mitglied)
 const SNAP_KEEP = 12;     // so viele automatische Sicherungen bleiben erhalten (etwa drei Monate)
 const PUB_MAX = 2400;      // öffentlicher Schlüssel: P-256 und ML-KEM-768 (ab Version 10)
@@ -395,7 +396,11 @@ function apiGetBlobs(a, ids) {
 function apiDelBlobs(a, ids) {
   need_(a, 'edit');
   const m = blobMap_();
-  const gone = (ids || []).map(String).filter(function (id) { return !!m[id]; });
+  const want = {};
+  (ids || []).map(String).forEach(function (id) { want[id] = true; });
+  /* 11: Teile grosser Dateien («<id>-p0», «<id>-p1» …) gehören dazu */
+  Object.keys(m).forEach(function (k) { const p = k.match(/^(.+)-p\d+$/); if (p && want[p[1]]) want[k] = true; });
+  const gone = Object.keys(want).filter(function (id) { return !!m[id]; });
   const l = lock_();
   try { save_('B', [], gone); } finally { l.releaseLock(); }
   gone.forEach(function (id) { try { DriveApp.getFileById(m[id].f).setTrashed(true); } catch (e) { /* schon weg */ } });
