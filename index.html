@@ -350,6 +350,76 @@ body.has-full #app{visibility:hidden}
 .zm-hint{flex:none;margin:0;padding:6px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;color:#A3B2AB;font-size:.8rem}
 .zm .lb-top .count{flex:1;text-align:center}
 .zm .icon-btn[disabled]{opacity:.35}
+/* 341 Hineinziehen */
+#pdOv{position:fixed;inset:0;z-index:9000;background:rgba(43,90,76,.16);border:3px dashed var(--brand,#2E7D5B);display:grid;place-items:center;pointer-events:none}
+.pd-card{background:var(--card,#fff);color:var(--ink,#1B2620);border-radius:18px;padding:22px 28px;display:flex;flex-direction:column;align-items:center;gap:6px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:420px;text-align:center}
+.pd-card .ic{width:40px;height:40px;color:var(--brand,#2E7D5B)}
+.pd-card b{font-size:1.15rem}.pd-card span{color:var(--muted);font-size:.92rem}
+/* 344 Personen als Tabelle */
+.ptab .layer-head h2{font-size:1.1rem;margin:0}
+.pt-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:4px 16px 6px}
+.pt-q{flex:1 1 240px;min-width:0;height:40px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:0 12px;font:inherit;color:inherit}
+.pt-fs{display:flex;flex-wrap:wrap;gap:6px}
+.pt-chip{height:34px;padding:0 12px;border-radius:17px;border:1px solid var(--line);background:var(--surface);font:inherit;font-size:.84rem;color:inherit;cursor:pointer}
+.pt-chip.on{background:var(--brand,#2E7D5B);border-color:var(--brand,#2E7D5B);color:#fff}
+.pt-n{color:var(--muted);font-size:.86rem;margin-left:auto}
+.pt-help{margin:0;padding:0 16px 8px;color:var(--muted);font-size:.84rem}
+.pt-wrap{flex:1;min-height:0;overflow:auto;margin:0 8px 8px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table.pt{border-collapse:separate;border-spacing:0;font-size:.9rem;min-width:100%}
+.pt th,.pt td{border-bottom:1px solid var(--line);padding:0;text-align:left;white-space:nowrap}
+.pt thead th{position:sticky;top:0;z-index:2;background:var(--surface);padding:9px 8px;font-weight:700;font-size:.8rem;color:var(--muted);cursor:pointer;user-select:none}
+.pt thead th[aria-sort="ascending"],.pt thead th[aria-sort="descending"]{color:var(--brand,#2E7D5B)}
+.pt .pt-ar{font-size:.7rem}
+.pt .pt-open{position:sticky;left:0;z-index:1;background:var(--surface);width:40px;padding:2px 4px}
+.pt thead .pt-open{z-index:3}
+.pt-go{border:0;background:none;padding:2px;cursor:pointer;display:grid;place-items:center}
+.pt td input,.pt td select{width:100%;min-width:0;height:36px;border:0;background:transparent;padding:0 8px;font:inherit;color:inherit;border-radius:0}
+.pt td input:focus,.pt td select:focus{outline:2px solid var(--brand,#2E7D5B);outline-offset:-2px;background:var(--bg)}
+.pt td input.bad{outline:2px solid #C8473B;outline-offset:-2px;background:rgba(200,71,59,.08)}
+.pt td input.saved{background:rgba(46,125,91,.12);transition:background .6s}
+.pt td.pt-ro{padding:0 8px;color:var(--muted);max-width:220px;overflow:hidden;text-overflow:ellipsis}
+.pt td.pt-gap{color:#B5602A}
+.pt td.pt-lock{padding:0 8px;color:var(--muted)}.pt td.pt-lock .ic{width:16px;height:16px}
+.pt tbody tr:hover td,.pt tbody tr:hover th{background:rgba(46,125,91,.04)}
+.pt-empty{padding:24px!important;text-align:center!important;color:var(--muted)}
+/* 345 Abtippen: Dokument links, Formular rechts */
+.tx-pane{position:fixed;left:0;top:0;bottom:0;width:var(--tx-w,50vw);z-index:80;display:flex;flex-direction:column;background:#151A17;color:#E6EEE9;border-right:1px solid rgba(255,255,255,.08)}
+body.tx-split{--tx-w:50vw}
+body.tx-split .layer{left:var(--tx-w)!important;right:0;width:auto!important}
+.tx-top{display:flex;align-items:center;gap:8px;padding:8px 12px;flex:none}.tx-top b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tx-zbtn{display:flex;gap:4px}.tx-zbtn .icon-btn{color:#E6EEE9;width:36px;height:36px;font-size:1.1rem}
+.tx-stage{flex:1;min-height:0;overflow:hidden;position:relative;display:grid;place-items:center;touch-action:none;cursor:grab}
+.tx-in{position:relative;max-width:100%;max-height:100%;transform-origin:center center}
+.tx-img{display:block;max-width:100%;max-height:calc(100vh - 110px);user-select:none}
+.tx-boxes{position:absolute;inset:0}
+.tx-w{position:absolute;border:0;padding:0;background:rgba(255,214,102,.12);outline:1px solid rgba(255,214,102,.55);border-radius:2px;cursor:pointer}
+.tx-w.tx-n{background:rgba(110,170,255,.16);outline-color:rgba(110,170,255,.75)}
+.tx-w.tx-d{background:rgba(98,201,150,.18);outline-color:rgba(98,201,150,.85)}
+.tx-w:hover{background:rgba(255,255,255,.35)}.tx-w.used{outline-style:dashed;opacity:.6}
+.tx-st{flex:none;margin:0;padding:6px 12px 10px;font-size:.84rem;color:#A3B2AB}
+.lb-top .tx-go{width:auto;padding:0 10px;gap:4px;display:inline-flex;flex-direction:row;align-items:center;color:#ECF1EE}.lb-top .tx-go small{font-size:.78rem;font-weight:600}
+@media (max-width:899px){body.tx-split{--tx-w:100vw}.tx-pane{bottom:auto;height:42vh;width:100vw}body.tx-split .layer{left:0!important;top:42vh!important}.tx-img{max-height:calc(42vh - 80px)}}
+/* 346 Scanner-Seiten */
+.sc-acts{display:flex;flex-wrap:wrap;gap:8px;margin:6px 0 10px}
+.sc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px;margin:12px 0 20px}
+.sc-it{border:1px solid var(--line);border-radius:14px;padding:8px;background:var(--surface);display:flex;flex-direction:column;gap:6px}
+.sc-it.off{opacity:.45}
+.sc-img{position:relative;border-radius:10px;overflow:hidden;background:#0001;display:grid;place-items:center;aspect-ratio:4/3}
+.sc-img img{max-width:100%;max-height:100%;object-fit:contain;display:block}
+.sc-rot{position:absolute;right:6px;top:6px;background:rgba(0,0,0,.45);color:#fff;font-size:1.1rem}
+.sc-keep{margin:0;font-size:.86rem}
+.sc-back{display:flex;align-items:center;gap:6px;font-size:.78rem;color:var(--muted)}.sc-back img{width:44px;height:32px;object-fit:cover;border-radius:4px}
+.sc-date,.sc-cap{height:36px;border:1px solid var(--line);border-radius:10px;padding:0 10px;font:inherit;font-size:.88rem;background:var(--bg);color:inherit;min-width:0}
+/* 347 Zweiter Bildschirm */
+.ts-now{display:flex;gap:14px;align-items:flex-start;margin:10px 0 14px;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--surface)}
+.ts-img{width:180px;flex:none;border-radius:10px;overflow:hidden;background:#0001;aspect-ratio:4/3;display:grid;place-items:center}.ts-img img{width:100%;height:100%;object-fit:cover}
+.ts-txt{flex:1;min-width:0}.ts-txt p{margin:6px 0 0;white-space:pre-line}.ts-txt blockquote{margin:6px 0 0;padding-left:10px;border-left:3px solid var(--line);color:var(--muted);font-style:italic}
+.ts-ctl{display:flex;justify-content:center;gap:14px;margin:6px 0 14px}.ts-ctl .icon-btn{width:56px;height:56px;border:1px solid var(--line)}.ts-ctl .icon-btn.big{width:68px;height:68px}
+.ts-more{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.ts-body{margin:0;background:#000;overflow:hidden}
+.ts-show{position:fixed;inset:0;animation:none}
+.ts-fs{position:absolute;z-index:20;left:50%;bottom:40px;transform:translateX(-50%);border:0;border-radius:999px;padding:14px 26px;background:rgba(255,255,255,.92);color:#111;font:600 1.1rem system-ui,sans-serif;display:flex;flex-direction:column;align-items:center;gap:2px;cursor:pointer}
+.ts-fs small{font-weight:400;font-size:.8rem;opacity:.7}.ts-fs[hidden]{display:none}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center}
 .lb-nav.prev{left:8px}.lb-nav.next{right:8px}
 .lb-info{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
@@ -5507,8 +5577,8 @@ async function dHash(blob) {
   return bits;
 }
 function hamming(a, b) { let n = 0; for (let i = 0; i < a.length; i++) if (a[i] !== b[i]) n++; return n; }
-function ignoredPairs() { try { return new Set(JSON.parse(LS.get('phNotDup') || '[]')); } catch (e) { return new Set(); } }
-function pairKey(a, b) { return [a, b].sort().join('|'); }
+function ignoredPairs() { try { return new Set(JSON.parse(LS.get('phNotDup') || '[]').filter(x => typeof x === 'string')); } catch (e) { return new Set(); } }
+function dupKey(a, b) { return [a, b].sort().join('|'); }
 async function findDupPhotos(onProgress) {
   phashLoad();
   const list = [...S.photos.values()].filter(ph => ph.thumb);
@@ -5530,7 +5600,7 @@ async function findDupPhotos(onProgress) {
   const hs = list.filter(ph => PHASH.has(ph.id));
   for (let i = 0; i < hs.length; i++) for (let j = i + 1; j < hs.length; j++) {
     const a = hs[i], b = hs[j];
-    if (ign.has(pairKey(a.id, b.id))) continue;
+    if (ign.has(dupKey(a.id, b.id))) continue;
     const ra = a.w && a.h ? a.w / a.h : 0, rb = b.w && b.h ? b.w / b.h : 0;
     if (ra && rb && Math.abs(ra - rb) / Math.max(ra, rb) > 0.08) continue;
     if (hamming(PHASH.get(a.id), PHASH.get(b.id)) <= 5) parent.set(find(a.id), find(b.id));
@@ -5584,7 +5654,7 @@ async function openDupPhotos() {
     if (t.dataset.dkeep) { const [gi, id] = t.dataset.dkeep.split('|'); keepSel.set(+gi, id); return L.render(); }
     if (t.dataset.dnot) {
       const g = groups[+t.dataset.dnot], ign = ignoredPairs();
-      g.forEach((a, i) => g.slice(i + 1).forEach(b => ign.add(pairKey(a.id, b.id))));
+      g.forEach((a, i) => g.slice(i + 1).forEach(b => ign.add(dupKey(a.id, b.id))));
       LS.set('phNotDup', JSON.stringify([...ign])); groups.splice(+t.dataset.dnot, 1); keepSel = new Map(); return L.render();
     }
     if (t.dataset.dmerge) {
@@ -5823,8 +5893,8 @@ function stDate(iso, lang) {
   return d.m && d.d ? `am ${d.d}. ${MON_DE[d.m - 1]} ${d.y}` : d.m ? `im ${MON_DE[d.m - 1]} ${d.y}` : `${d.y}`;
 }
 function stList(xs, lang) { if (xs.length <= 1) return xs.join(''); return xs.slice(0, -1).join(', ') + (lang === 'sq' ? ' dhe ' : lang === 'en' ? ' and ' : ' und ') + xs[xs.length - 1]; }
-function yearOf(p) { const d = parseIso(p.birthDate); return d && d.y ? d.y : 0; }
-function nameY(p) { const y = yearOf(p); return y ? `${callName(p)} (${y})` : callName(p); }
+function stYearOf(p) { const d = parseIso(p.birthDate); return d && d.y ? d.y : 0; }
+function nameY(p) { const y = stYearOf(p); return y ? `${callName(p)} (${y})` : callName(p); }
 function familyStory(fkey, lang) {
   const fm = famMap(), f = fm.byKey.get(fkey); if (!f) return { title: '', pars: [] };
   const M = new Set(f.ids), sq = lang === 'sq', en = lang === 'en';
@@ -5872,7 +5942,7 @@ function familyStory(fkey, lang) {
       const kids = childrenOf(p.id).sort(byBirth);
       if (kids.length) s.push(X(`${kids.length === 1 ? 'Kind' : `${kids.length} Kinder`}`, `${kids.length === 1 ? 'Fëmija' : `${kids.length} fëmijë`}`, `${kids.length === 1 ? 'Child' : `${kids.length} children`}`) + `: ${stList(kids.map(nameY), lang)}.`);
       if (isDead(p)) {
-        const dd = stDate(p.deathDate, lang), dp = p.deathPlace, by = yearOf(p), dy = parseIso(p.deathDate)?.y;
+        const dd = stDate(p.deathDate, lang), dp = p.deathPlace, by = stYearOf(p), dy = parseIso(p.deathDate)?.y;
         const age = by && dy ? dy - by : 0;
         if (dd || dp) s.push(X(`${w ? 'Sie' : 'Er'} starb${dd ? ' ' + dd : ''}${dp ? ' in ' + dp : ''}${age ? `, im Alter von ${age} Jahren` : ''}.`, `Ka vdekur${dd ? ' ' + dd : ''}${dp ? ' në ' + dp : ''}${age ? `, në moshën ${age} vjeç` : ''}.`, `${he} died${dd ? ' ' + dd : ''}${dp ? ' in ' + dp : ''}${age ? `, at the age of ${age}` : ''}.`));
         if (p.grave) s.push(X(`Grab: ${p.grave}.`, `Varri: ${p.grave}.`, `Grave: ${p.grave}.`));
@@ -8060,6 +8130,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'pcarbeit', d: '2026-12-11', ok: () => S.canWrite && !S.friendMode && !IN_APP && tsDesk(), ic: () => I.inst,
+    t: ['Am PC arbeiten: Tabelle, Abtippen, Scanner', 'Në kompjuter: tabelë, shkrim, skaner', 'Working on the PC: table, transcribe, scanner'],
+    x: ['Auf dem Computer: Personen als Tabelle bearbeiten, Urkunden neben dem Formular abtippen, Scanner-Seiten mit mehreren Fotos aufteilen, Fotos und ganze Ordner ins Fenster ziehen, die Diashow auf dem zweiten Bildschirm zeigen und den Stammbaum als eigenes Programm installieren.', 'Në kompjuter: ndrysho personat si tabelë, shkruaj dokumentet pranë formularit, ndaj faqet e skanerit me disa foto, tërhiqi fotot dhe dosjet në dritare, shfaq diashow në ekranin e dytë dhe instalo trungun si program më vete.', 'On the computer: edit people as a table, transcribe certificates next to the form, split scanner pages with several photos, drag photos and whole folders into the window, show the slideshow on a second screen and install the family tree as its own program.'] },
   { id: 'zoom4k', d: '2026-12-11', ok: () => true, ic: () => I.photos,
     t: ['4K-Fotos: schnell angesehen, gross gezoomt', 'Foto 4K: shihen shpejt, zmadhohen shumë', '4K photos: quick to view, zoom in close'],
     x: ['Mit Aufnahmequalität «Hoch» speichert die App Fotos in 4K und zeigt zum Anschauen eine kleinere Fassung. Oben im Foto «4K» oder doppelt tippen lädt das grosse Bild zum Zoomen und Herunterladen. Grosse Dateien laden in Teilen hoch und machen nach einem Verbindungsabbruch weiter.', 'Me cilësinë «E lartë» aplikacioni i ruan fotot në 4K dhe për t\'i parë tregon një version më të vogël. «4K» lart në foto ose prekja dy herë e ngarkon foton e madhe për zmadhim dhe shkarkim. Skedarët e mëdhenj ngarkohen në pjesë dhe vazhdojnë pas ndërprerjes së lidhjes.', 'With recording quality «High» the app stores photos in 4K and shows a smaller version for viewing. «4K» at the top of a photo or a double-tap loads the large picture to zoom and download. Large files upload in parts and continue after a lost connection.'] },
@@ -8221,6 +8294,7 @@ async function appNewsGo(id) {
     case 'klein': return setView('fotos');
     case 'fotoinfo': return setView('fotos');
     case 'zoom4k': return setView('fotos');
+    case 'pcarbeit': return openPeopleTable();
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -17927,21 +18001,22 @@ const MENU_GROUPS = [
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
     items: ['askq', 'say', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
-    items: ['abend', 'tvlink', 'ask', 'mg', 'faces', 'livenames', 'albscan', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
+    items: ['abend', 'tvlink', 'ask', 'mg', 'faces', 'livenames', 'albscan', 'scsplit', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
     items: ['mcal', 'events', 'bvideo', 'chores', 'calls', 'bdn', 'round', 'fest', 'hol', 'wichtel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'parcels', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'gaps', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'ptable', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'quiz', 'lookalike', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
-    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
+    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
 const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+Object.assign(MENU_KEYS, { ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -20632,6 +20707,65 @@ function stFieldHtml(m, pid) {
   return `<div class="st-row"><select data-st="${esc(pid)}" aria-label="${esc(wkL('Beziehung', 'Lidhja', 'Relationship'))}">${o('', wkL('verheiratet', 'të martuar', 'married'))}${o('lp', wkL('Partnerschaft (nicht verheiratet)', 'partneritet (pa martesë)', 'partnership (not married)'))}${o('div', wkL('geschieden', 'të ndarë (divorc)', 'divorced'))}${o('sep', wkL('getrennt', 'të ndarë', 'separated'))}</select><input data-sty="${esc(pid)}" inputmode="numeric" maxlength="4" placeholder="${esc(wkL('seit Jahr', 'që nga viti', 'since year'))}" value="${esc(yrOf(m.end))}"${st === 'div' || st === 'sep' ? '' : ' hidden'} aria-label="${esc(wkL('Jahr der Trennung', 'Viti i ndarjes', 'Year of separation'))}"></div>`;
 }
 
+/* ---------- 348 · Als Programm auf dem PC ----------
+ * Installieren (Chrome, Edge): eigenes Fenster und Symbol in der Taskleiste bzw. im Dock.
+ * Die Zahl der Neuigkeiten seit dem letzten Besuch steht am Symbol (Badging API).
+ * GEDCOM-Dateien (.ged) und Sicherungen (.zip) öffnen sich per Doppelklick in der App (file_handlers im Manifest).
+ */
+function paInstalled() { return STANDALONE || (window.matchMedia && matchMedia('(display-mode: window-controls-overlay)').matches); }
+function paMenuRow() {
+  if (!IS_WEB || IN_APP || paInstalled() || !tsDesk()) return '';
+  return `<button type="button" class="opt" data-v="pcinst">${I.inst}<span>${esc(wkL('Als Programm auf dem PC', 'Si program në kompjuter', 'As a program on the computer'))}<small>${esc(wkL('Eigenes Fenster, Neuigkeiten am Symbol, .ged und Sicherungen per Doppelklick', 'Dritare e vet, të rejat te ikona, .ged dhe kopjet me klikim të dyfishtë', 'Own window, news count on the icon, .ged and backups by double-click'))}</small></span></button>`;
+}
+async function paInstall() {
+  if (instEvt) {
+    const e = instEvt; instEvt = null;
+    try { e.prompt(); const r = await e.userChoice; if (r && r.outcome === 'accepted') { LS.set('instDone', '1'); toast(wkL('Wird installiert', 'Po instalohet', 'Installing')); } } catch (x) {}
+    return;
+  }
+  const edge = /Edg\//.test(navigator.userAgent), chrome = /Chrome\//.test(navigator.userAgent) && !edge;
+  const steps = edge
+    ? [wkL('Oben rechts auf «…» klicken.', 'Kliko «…» lart djathtas.', 'Click «…» at the top right.'), wkL('«Apps» → «Diese Website als App installieren».', '«Aplikacionet» → «Instalo këtë faqe si aplikacion».', '«Apps» → «Install this site as an app».')]
+    : chrome
+      ? [wkL('Rechts in der Adressleiste auf das Symbol «Installieren» klicken (Bildschirm mit Pfeil).', 'Kliko ikonën «Instalo» djathtas në shiritin e adresës.', 'Click the «Install» icon at the right of the address bar.'), wkL('Oder oben rechts ⋮ → «Streamen, speichern und teilen» → «Seite als App installieren».', 'Ose ⋮ → «Instalo faqen si aplikacion».', 'Or ⋮ → «Cast, save and share» → «Install page as app».')]
+      : [wkL('Installieren geht in Chrome und Edge. In Safari am Mac: Ablage → «Zum Dock hinzufügen».', 'Instalimi bëhet në Chrome dhe Edge. Në Safari në Mac: File → «Add to Dock».', 'Installing works in Chrome and Edge. In Safari on a Mac: File → «Add to Dock».')];
+  await dialog(`<div class="dlg-title">${esc(wkL('Als Programm auf dem PC', 'Si program në kompjuter', 'As a program on the computer'))}</div>
+    <ol class="dlg-steps">${steps.map(s => `<li>${esc(s)}</li>`).join('')}</ol>
+    <div class="dlg-text">${esc(wkL('Danach öffnet sich der Stammbaum in einem eigenen Fenster mit Symbol in der Taskleiste. Am Symbol steht, wie viel Neues seit deinem letzten Besuch dazugekommen ist. GEDCOM-Dateien (.ged) und Sicherungen (.zip) lassen sich per Doppelklick (oder «Öffnen mit») direkt in der App öffnen. Der Zugang bleibt derselbe wie im Browser.', 'Pastaj trungu hapet në dritaren e vet me ikonë. Te ikona shihet sa të reja ka. Skedarët GEDCOM (.ged) dhe kopjet (.zip) hapen me klikim të dyfishtë.', 'Afterwards the tree opens in its own window with an icon in the taskbar. The icon shows how much is new since your last visit. GEDCOM files (.ged) and backups (.zip) open in the app with a double-click (or «Open with»). Access stays the same as in the browser.'))}</div>
+    <div class="dlg-btns"><button type="button" class="btn primary" data-v="ok">${esc(wkL('Verstanden', 'Në rregull', 'Got it'))}</button></div>`);
+}
+/* Zahl der Neuigkeiten am Programmsymbol */
+let paBadgeN = -1;
+function paBadge() {
+  if (!('setAppBadge' in navigator) || !S.loaded) return;
+  let n = 0; try { n = S.newsHidden && S.newsHidden.has(S.treeId) ? 0 : newsItems().length; } catch (e) { n = 0; }
+  if (n === paBadgeN) return; paBadgeN = n;
+  try { (n ? navigator.setAppBadge(n) : navigator.clearAppBadge()).catch(() => {}); } catch (e) {}
+}
+/* Dateien, die per Doppelklick geöffnet wurden */
+const PA_LAUNCH = [];
+async function paLaunchRun() {
+  if (!S.loaded || !PA_LAUNCH.length) return;
+  const f = PA_LAUNCH.shift();
+  if (/\.(ged|gedcom)$/i.test(f.name)) {
+    if (!S.canWrite) return toast(wkL('Zum Importieren braucht es das Recht «Bearbeiten».', 'Për import duhet e drejta «Redakto».', 'Importing needs the «Edit» right.'));
+    return act(() => importGedcom(f));
+  }
+  if (/\.zip$/i.test(f.name)) {
+    if (!S.isAdmin) return toast(wkL('Sicherungen einspielen dürfen nur Admins.', 'Kopjet rezervë i rikthejnë vetëm adminët.', 'Only admins can restore backups.'));
+    return act(() => restoreBackup(f));
+  }
+  toast(wkL(`«${f.name}» lässt sich hier nicht öffnen.`, `«${f.name}» nuk hapet këtu.`, `«${f.name}» cannot be opened here.`));
+}
+if ('launchQueue' in window && window.launchQueue && typeof window.launchQueue.setConsumer === 'function') {
+  window.launchQueue.setConsumer(async p => {
+    if (!p || !p.files || !p.files.length) return;
+    for (const h of p.files) { try { PA_LAUNCH.push(await h.getFile()); } catch (e) {} }
+    const wait = () => { if (S.loaded) paLaunchRun(); else setTimeout(wait, 700); };
+    wait();
+  });
+}
+
 /* ---------- Personenkarte fürs Handy: feste Aktionsleiste, Sprungmarken, wischen zur nächsten Person ---------- */
 /* Reihenfolge fürs Wischen: Geschwister (mit der Person) nach Alter, sonst alle wie in der Personenliste */
 function pcardSeq(p) {
@@ -20722,6 +20856,99 @@ function pcardBind(L) {
     if (dx < 0 && n.next) pcardGo(L, n.next, 'r');
     else if (dx > 0 && n.prev) pcardGo(L, n.prev, 'l');
   }, { passive: true });
+}
+
+/* ---------- 341 · Am PC: Fotos und Ordner hineinziehen, Bilder einfügen ----------
+ * Fotos oder ganze Ordner ins Fenster ziehen: Unterordner werden Alben (der Ordner, in dem das Foto liegt).
+ * Ist gerade das Profil einer Person offen, gehören die Fotos zu ihr. Ctrl+V fügt kopierte Bilder und Screenshots ein.
+ * «Ordner hochladen» (Fotos, auf grossen Bildschirmen) macht dasselbe über die Dateiauswahl.
+ */
+const PD = { depth: 0 };
+function pdOn() { return !!(S.loaded && S.canWrite && !S.friendMode && !simpleOn() && S.auth); }
+function pdHasFiles(e) { const t = e.dataTransfer && e.dataTransfer.types; return !!t && [...t].includes('Files'); }
+const pdImg = f => /^image\//.test(f.type || '') || /\.(jpe?g|png|webp|gif|heic|heif|avif)$/i.test(f.name || '');
+function pdTarget() {
+  const L = layers[layers.length - 1];
+  if (L && L.kind === 'person' && L.id && (S.people.has(L.id) || (S.friends && S.friends.has(L.id)))) return L.id;
+  return null;
+}
+function pdOverlay(on) {
+  let el = document.getElementById('pdOv');
+  if (!on) { if (el) el.remove(); return; }
+  if (!el) {
+    el = document.createElement('div'); el.id = 'pdOv'; el.setAttribute('aria-hidden', 'true');
+    document.body.appendChild(el);
+  }
+  const pid = pdTarget(), p = pid ? P(pid) : null;
+  el.innerHTML = `<div class="pd-card">${I.photos}<b>${esc(wkL('Fotos hier loslassen', 'Lëshoji fotot këtu', 'Drop photos here'))}</b><span>${esc(p ? wkL(`Sie kommen zu ${callName(p)}.`, `Shkojnë te ${callName(p)}.`, `They go to ${callName(p)}.`) : wkL('Ganze Ordner gehen auch: Unterordner werden Alben.', 'Edhe dosje të tëra: nëndosjet bëhen albume.', 'Whole folders work too: subfolders become albums.'))}</span></div>`;
+}
+async function pdWalk(entry, dir, out) {
+  if (out.length > 2000) return;
+  if (entry.isFile) { try { const f = await new Promise((res, rej) => entry.file(res, rej)); out.push({ f, dir }); } catch (e) {} return; }
+  if (!entry.isDirectory) return;
+  const rd = entry.createReader(), sub = dir.concat(entry.name);
+  for (;;) {
+    let batch = []; try { batch = await new Promise((res, rej) => rd.readEntries(res, rej)); } catch (e) { batch = []; }
+    if (!batch.length) break;
+    for (const e of batch) await pdWalk(e, sub, out);
+  }
+}
+/* Album: der Ordner, in dem das Foto liegt */
+const pdAlbum = dir => (dir.length ? String(dir[dir.length - 1]).trim().slice(0, 60) : '');
+async function pdUpload(list, pid) {
+  const imgs = list.filter(x => pdImg(x.f)), skip = list.length - imgs.length;
+  if (!imgs.length) { toast(wkL('Keine Fotos gefunden (JPG, PNG, HEIC, WebP).', 'Nuk u gjetën foto (JPG, PNG, HEIC, WebP).', 'No photos found (JPG, PNG, HEIC, WebP).')); return; }
+  if (S.offline) { toast(wkL('Ohne Internet können keine Fotos hochgeladen werden.', 'Pa internet nuk ngarkohen foto.', 'Photos cannot be uploaded without internet.')); return; }
+  const meta = new Map(), albums = new Set();
+  imgs.forEach(x => { const a = pdAlbum(x.dir); if (a) { meta.set(x.f, { album: a }); albums.add(a); } });
+  const parts = [wkL(`${imgs.length} ${imgs.length === 1 ? 'Foto wird' : 'Fotos werden'} hochgeladen`, `${imgs.length} foto po ngarkohen`, `Uploading ${imgs.length} ${imgs.length === 1 ? 'photo' : 'photos'}`)];
+  if (albums.size) parts.push(wkL(`Alben: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`, `Albume: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`, `Albums: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`));
+  if (skip) parts.push(wkL(`${skip} andere Dateien übersprungen`, `${skip} skedarë të tjerë u anashkaluan`, `${skip} other files skipped`));
+  toast(parts.join(' · '));
+  return upqAdd(imgs.map(x => x.f), pid ? [pid] : [], { meta });
+}
+document.addEventListener('dragenter', e => { if (!pdOn() || !pdHasFiles(e)) return; e.preventDefault(); PD.depth++; pdOverlay(true); });
+document.addEventListener('dragover', e => { if (!pdOn() || !pdHasFiles(e)) return; e.preventDefault(); try { e.dataTransfer.dropEffect = 'copy'; } catch (x) {} });
+document.addEventListener('dragleave', e => { if (!pdHasFiles(e)) return; PD.depth = Math.max(0, PD.depth - 1); if (!PD.depth) pdOverlay(false); });
+document.addEventListener('drop', e => {
+  if (!pdHasFiles(e)) return;
+  e.preventDefault(); PD.depth = 0; pdOverlay(false);
+  if (!pdOn()) return;
+  const pid = pdTarget(), dt = e.dataTransfer;
+  /* Einträge sofort holen: nach dem ersten await sind sie nicht mehr lesbar */
+  const ents = [...(dt.items || [])].filter(i => i.kind === 'file').map(i => (i.webkitGetAsEntry ? i.webkitGetAsEntry() : null));
+  const loose = [...(dt.files || [])];
+  act(async () => {
+    let list = [];
+    if (ents.some(Boolean)) { for (const en of ents) if (en) await pdWalk(en, [], list); }
+    if (!list.length) list = loose.map(f => ({ f, dir: [] }));
+    await pdUpload(list, pid);
+  });
+});
+/* Ctrl+V: kopierte Bilder und Screenshots */
+document.addEventListener('paste', e => {
+  if (!pdOn()) return;
+  const t = e.target; if (t && (t.closest && t.closest('input,textarea,[contenteditable="true"],[contenteditable=""]'))) return;
+  const fs = [...((e.clipboardData && e.clipboardData.files) || [])].filter(pdImg);
+  if (!fs.length) return;
+  e.preventDefault();
+  const stamp = isoOf(new Date());
+  const named = fs.map((f, i) => (f.name && !/^image\.(png|jpe?g)$/i.test(f.name)) ? f : new File([f], `Eingefuegt-${stamp}-${i + 1}.${(f.type.split('/')[1] || 'png').replace('jpeg', 'jpg')}`, { type: f.type || 'image/png' }));
+  act(() => pdUpload(named.map(f => ({ f, dir: [] })), pdTarget()));
+});
+/* Ordner über die Dateiauswahl (Chrome, Edge, Firefox, Safari am Computer) */
+function pdPickFolder(pid) {
+  const inp = document.createElement('input'); inp.type = 'file'; inp.multiple = true; inp.hidden = true;
+  inp.setAttribute('webkitdirectory', ''); inp.setAttribute('directory', ''); inp.id = 'pdFolderInput';
+  inp.addEventListener('change', () => {
+    const fs = [...(inp.files || [])]; inp.remove();
+    const list = fs.map(f => { const parts = String(f.webkitRelativePath || '').split('/').filter(Boolean); return { f, dir: parts.slice(0, -1) }; });
+    if (list.length) act(() => pdUpload(list, pid || null));
+  });
+  document.body.appendChild(inp); inp.click();
+}
+function pdFolderBtn() {
+  return WIDE.matches && !IN_APP && 'webkitdirectory' in document.createElement('input') ? `<button type="button" class="btn sm" data-act="pd-folder">${I.photos} ${esc(wkL('Ordner hochladen', 'Ngarko dosje', 'Upload folder'))}</button>` : '';
 }
 
 /* ---------- Text aus einer PDF-Datei lesen, ganz auf dem Gerät (ohne fremden Dienst) ----------
@@ -22210,6 +22437,152 @@ function pvEditCat(p, cat, a0) {
   });
 }
 
+/* ---------- 344 · Personen als Tabelle (vor allem am PC) ----------
+ * Alle Personen in einer Tabelle: sortieren, filtern und direkt in der Zelle ändern. Tab springt zur nächsten Zelle,
+ * Enter eine Zeile tiefer, Escape nimmt die Änderung zurück. Gespeichert wird wie im Formular (upd), verschlüsselt.
+ * Durch «Meine Privatsphäre» geschützte Werte, die man nicht sehen darf, bleiben gesperrt.
+ */
+const PT_COLS = [
+  { k: 'firstName', n: ['Vorname', 'Emri', 'First name'], t: 'text', w: 120 },
+  { k: 'lastName', n: ['Nachname', 'Mbiemri', 'Last name'], t: 'text', w: 120 },
+  { k: 'gender', n: ['Geschl.', 'Gjinia', 'Sex'], t: 'sex', w: 76 },
+  { k: 'birthDate', n: ['Geboren', 'Lindur', 'Born'], t: 'date', w: 112, cat: 'geburt' },
+  { k: 'birthPlace', n: ['Geburtsort', 'Vendlindja', 'Birthplace'], t: 'text', w: 130 },
+  { k: 'deathDate', n: ['Gestorben', 'Vdekur', 'Died'], t: 'date', w: 112 },
+  { k: 'livePlace', n: ['Lebt in', 'Jeton në', 'Lives in'], t: 'text', w: 130 },
+  { k: 'phone', n: ['Telefon', 'Telefoni', 'Phone'], t: 'tel', w: 140, cat: 'kontakt' },
+  { k: 'email', n: ['E-Mail', 'E-mail', 'Email'], t: 'text', w: 160, cat: 'kontakt' },
+  { k: '_par', n: ['Eltern', 'Prindërit', 'Parents'], t: 'ro', w: 140 },
+  { k: '_gap', n: ['Fehlt', 'Mungon', 'Missing'], t: 'ro', w: 130 },
+];
+const PT_FILTERS = [
+  ['all', ['Alle', 'Të gjithë', 'All']], ['alive', ['Lebende', 'Të gjallët', 'Living']], ['dead', ['Verstorbene', 'Të vdekurit', 'Deceased']],
+  ['nobd', ['Ohne Geburtstag', 'Pa ditëlindje', 'No birthday']], ['nopar', ['Ohne Eltern', 'Pa prindër', 'No parents']], ['notel', ['Lebend ohne Telefon', 'Gjallë pa telefon', 'Living, no phone']],
+];
+function ptVal(p, k) {
+  if (k === '_par') return parentsOf(p).filter(Boolean).map(callName).join(', ');
+  if (k === '_gap') return ptGaps(p).join(', ');
+  return p[k] || '';
+}
+function ptGaps(p) {
+  const g = [];
+  if (!p.birthDate) g.push(wkL('Geburtstag', 'Ditëlindja', 'Birthday'));
+  if (!(p.parentIds || []).length) g.push(wkL('Eltern', 'Prindërit', 'Parents'));
+  if (!p.gender) g.push(wkL('Geschlecht', 'Gjinia', 'Sex'));
+  if (!avatarPhoto(p)) g.push(wkL('Foto', 'Foto', 'Photo'));
+  return g;
+}
+function ptLocked(p, c) { return !!(c.cat && pvRestricted(p, c.cat) && !pvCanSee(p, c.cat)); }
+function ptShow(p, c) {
+  const v = ptVal(p, c.k);
+  if (c.t === 'date') return v ? toInput(v) : (c.k === 'deathDate' && isDead(p) ? '†' : '');
+  if (c.t === 'sex') return v === 'm' ? wkL('Mann', 'Burrë', 'Male') : v === 'w' ? wkL('Frau', 'Grua', 'Female') : '';
+  return v;
+}
+function ptCell(p, c, edit) {
+  if (ptLocked(p, c)) return `<td class="pt-lock" title="${esc(wkL('Durch «Meine Privatsphäre» geschützt', 'E mbrojtur nga «Privatësia ime»', 'Protected by «My privacy»'))}">${I.lock || '🔒'}</td>`;
+  const v = ptShow(p, c);
+  if (!edit || c.t === 'ro') return `<td class="pt-ro${c.k === '_gap' && v ? ' pt-gap' : ''}">${esc(v)}</td>`;
+  if (c.t === 'sex') return `<td><select data-k="${c.k}" aria-label="${esc(ml(c.n))}"><option value=""${!p.gender ? ' selected' : ''}>–</option><option value="m"${p.gender === 'm' ? ' selected' : ''}>${esc(wkL('Mann', 'Burrë', 'Male'))}</option><option value="w"${p.gender === 'w' ? ' selected' : ''}>${esc(wkL('Frau', 'Grua', 'Female'))}</option></select></td>`;
+  const ph = c.k === 'livePlace' && !p.livePlace ? (() => { try { const w = liveWhere(p); return w && w.label ? w.label : ''; } catch (e) { return ''; } })() : '';
+  return `<td><input data-k="${c.k}" value="${esc(v)}" data-orig="${esc(v)}" aria-label="${esc(ml(c.n))}"${c.t === 'date' ? ` inputmode="decimal" placeholder="${esc(wkL('TT.MM.JJJJ', 'DD.MM.VVVV', 'DD.MM.YYYY'))}"` : c.t === 'tel' ? ' inputmode="tel"' : ''}${ph ? ` placeholder="${esc(ph)}"` : ''} autocomplete="off" spellcheck="false"></td>`;
+}
+function ptRow(p, edit) {
+  return `<tr data-pid="${esc(p.id)}"><th scope="row" class="pt-open"><button type="button" class="pt-go" data-open-p="${esc(p.id)}" aria-label="${esc(wkL('Profil öffnen', 'Hap profilin', 'Open profile'))}">${avatar(p, 28)}</button></th>${PT_COLS.map(c => ptCell(p, c, edit)).join('')}</tr>`;
+}
+async function ptCommit(inp, pid) {
+  const p = S.people.get(pid); if (!p) return;
+  const c = PT_COLS.find(x => x.k === inp.dataset.k); if (!c) return;
+  let raw = inp.value.trim(), patch = {};
+  inp.classList.remove('bad'); inp.removeAttribute('title');
+  if (c.t === 'sex') patch.gender = raw;
+  else if (c.t === 'date') {
+    if (c.k === 'deathDate' && (raw === '†' || raw === '+')) patch = { deceased: true };
+    else {
+      const iso = raw ? parseDateInput(raw) : '';
+      if (iso == null) { inp.classList.add('bad'); inp.title = wkL('Datum als TT.MM.JJJJ, MM.JJJJ oder Jahr', 'Data si DD.MM.VVVV, MM.VVVV ose vit', 'Date as DD.MM.YYYY, MM.YYYY or year'); return; }
+      patch[c.k] = iso; if (c.k === 'deathDate' && iso) patch.deceased = true;
+      inp.value = iso ? toInput(iso) : '';
+    }
+  } else if (c.t === 'tel') {
+    let iso = 'CHE'; try { const w = liveWhere(p) || liveWhere(P(myPersonId())); if (w && w.iso) iso = w.iso; } catch (e) {}
+    patch.phone = raw ? telIntl(raw, iso) : ''; inp.value = patch.phone;
+  } else {
+    if (['firstName', 'lastName', 'birthPlace', 'livePlace'].includes(c.k) && raw) raw = raw.charAt(0).toUpperCase() + raw.slice(1);
+    patch[c.k] = raw; inp.value = raw;
+  }
+  if (Object.keys(patch).every(k => (p[k] || '') === (patch[k] || '') || (k === 'deceased' && !!p[k] === !!patch[k]))) return;
+  await upd(pid, patch);
+  inp.dataset.orig = inp.value;
+  const tr = inp.closest('tr'); const np = S.people.get(pid);
+  if (tr && np) { const gi = PT_COLS.findIndex(x => x.k === '_gap'), pi = PT_COLS.findIndex(x => x.k === '_par'); const tds = tr.querySelectorAll('td'); if (tds[gi]) { tds[gi].textContent = ptVal(np, '_gap'); tds[gi].classList.toggle('pt-gap', !!ptVal(np, '_gap')); } if (tds[pi]) tds[pi].textContent = ptVal(np, '_par'); }
+  inp.classList.add('saved'); setTimeout(() => inp.classList.remove('saved'), 900);
+}
+function openPeopleTable() {
+  const L = mkLayer('layer ptab', 'ptable');
+  const st = { sort: 'lastName', dir: 1, f: 'all', q: '' };
+  const edit = !!S.canWrite;
+  const pass = p => {
+    if (st.f === 'alive' && isDead(p)) return false;
+    if (st.f === 'dead' && !isDead(p)) return false;
+    if (st.f === 'nobd' && p.birthDate) return false;
+    if (st.f === 'nopar' && (p.parentIds || []).length) return false;
+    if (st.f === 'notel' && (isDead(p) || p.phone || ptLocked(p, PT_COLS.find(c => c.k === 'phone')))) return false;
+    if (st.q) { const s = norm([p.firstName, p.lastName, p.birthName, p.nickname, p.birthPlace, p.livePlace, p.phone, p.email].filter(Boolean).join(' ')); if (!st.q.split(/\s+/).every(t => s.includes(t))) return false; }
+    return true;
+  };
+  const cmp = (a, b) => {
+    const c = PT_COLS.find(x => x.k === st.sort) || PT_COLS[1];
+    const va = String(ptVal(a, c.k) || ''), vb = String(ptVal(b, c.k) || '');
+    if (!va !== !vb) return va ? -1 : 1;   /* leere immer unten */
+    const r = c.t === 'date' ? va.localeCompare(vb) : va.localeCompare(vb, undefined, { sensitivity: 'base' });
+    return (r || byName(a, b)) * st.dir;
+  };
+  const body = () => {
+    const all = [...S.people.values()].filter(p => !p._del);
+    const rows = all.filter(pass).sort(cmp);
+    return { all, rows };
+  };
+  const paintRows = () => {
+    const { all, rows } = body();
+    L.el.querySelector('.pt-tb').innerHTML = rows.map(p => ptRow(p, edit)).join('') || `<tr><td colspan="${PT_COLS.length + 1}" class="pt-empty">${esc(wkL('Niemand passt zum Filter.', 'Askush nuk përputhet me filtrin.', 'Nobody matches the filter.'))}</td></tr>`;
+    L.el.querySelector('.pt-n').textContent = wkL(`${rows.length} von ${all.length} Personen`, `${rows.length} nga ${all.length} persona`, `${rows.length} of ${all.length} people`);
+    L.el.querySelectorAll('.pt-th').forEach(th => { const on = th.dataset.sort === st.sort; th.setAttribute('aria-sort', on ? (st.dir > 0 ? 'ascending' : 'descending') : 'none'); th.querySelector('.pt-ar').textContent = on ? (st.dir > 0 ? '▲' : '▼') : ''; });
+  };
+  L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Personen als Tabelle', 'Personat si tabelë', 'People as a table'))}</h2></div>
+    <div class="pt-bar"><input type="search" class="pt-q" placeholder="${esc(wkL('Suchen: Name, Ort, Telefon …', 'Kërko: emër, vend, telefon …', 'Search: name, place, phone …'))}" aria-label="${esc(wkL('Suchen', 'Kërko', 'Search'))}">
+      <div class="pt-fs" role="group">${PT_FILTERS.map(([k, n]) => `<button type="button" class="pt-chip${k === st.f ? ' on' : ''}" data-ptf="${k}">${esc(ml(n))}</button>`).join('')}</div><span class="pt-n"></span></div>
+    <p class="pt-help">${esc(edit ? wkL('In eine Zelle klicken und tippen. Tab: nächste Zelle · Enter: eine Zeile tiefer · Esc: zurücknehmen. Gespeichert wird beim Verlassen der Zelle.', 'Kliko në një qelizë dhe shkruaj. Tab: qeliza tjetër · Enter: një rresht poshtë · Esc: anulo. Ruhet kur del nga qeliza.', 'Click a cell and type. Tab: next cell · Enter: one row down · Esc: undo. Saved when you leave the cell.') : wkL('Nur ansehen: Zum Ändern braucht es das Recht «Bearbeiten».', 'Vetëm shikim: për ndryshime duhet e drejta «Redakto».', 'View only: editing needs the «Edit» right.'))}</p>
+    <div class="pt-wrap"><table class="pt"><thead><tr><th class="pt-open"></th>${PT_COLS.map(c => `<th scope="col" class="pt-th" data-sort="${c.k}" style="min-width:${c.w}px" tabindex="0">${esc(ml(c.n))} <span class="pt-ar"></span></th>`).join('')}</tr></thead><tbody class="pt-tb"></tbody></table></div>`;
+  paintRows();
+  L.el.addEventListener('click', e => {
+    const t = e.target.closest('[data-act],[data-ptf],[data-sort],[data-open-p]'); if (!t) return;
+    if (t.dataset.act === 'close') return closeLayer(L);
+    if (t.dataset.ptf) { st.f = t.dataset.ptf; L.el.querySelectorAll('[data-ptf]').forEach(b => b.classList.toggle('on', b === t)); return paintRows(); }
+    if (t.dataset.sort) { if (st.sort === t.dataset.sort) st.dir = -st.dir; else { st.sort = t.dataset.sort; st.dir = 1; } return paintRows(); }
+    if (t.dataset.openP) return openPerson(t.dataset.openP);
+  });
+  L.el.addEventListener('keydown', e => {
+    const th = e.target.closest('.pt-th'); if (th && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); th.click(); return; }
+    const inp = e.target.closest('.pt-tb input'); if (!inp) return;
+    if (e.key === 'Escape') { e.preventDefault(); e.stopPropagation(); inp.value = inp.dataset.orig || ''; inp.classList.remove('bad'); inp.blur(); return; }
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      const tr = inp.closest('tr'), nx = e.shiftKey ? tr.previousElementSibling : tr.nextElementSibling;
+      const to = nx && nx.querySelector(`input[data-k="${inp.dataset.k}"]`);
+      if (to) { to.focus(); to.select(); } else inp.blur();
+    }
+  });
+  L.el.addEventListener('change', e => { const x = e.target.closest('.pt-tb input, .pt-tb select'); if (!x) return; const tr = x.closest('tr'); act(() => ptCommit(x, tr.dataset.pid)); });
+  let qt = 0;
+  L.el.querySelector('.pt-q').addEventListener('input', e => { clearTimeout(qt); qt = setTimeout(() => { st.q = norm(e.target.value.trim()); paintRows(); }, 160); });
+  pushLayer(L);
+  setTimeout(() => { const q = L.el.querySelector('.pt-q'); if (q && WIDE.matches) q.focus(); }, 60);
+}
+function ptMenuRow() {
+  return `<button type="button" class="opt" data-v="ptable">${I.list || I.people}<span>${esc(wkL('Personen als Tabelle', 'Personat si tabelë', 'People as a table'))}<small>${esc(wkL('Sortieren, filtern, direkt in der Zelle ändern (gut am PC)', 'Rendit, filtro, ndrysho drejt në qelizë (mirë në PC)', 'Sort, filter, edit right in the cell (good on a PC)'))}</small></span></button>`;
+}
+
 /* ---------- 80 · Mitteilungen im Browser und auf dem iPhone (Web Push, Ende-zu-Ende-verschlüsselt) ----------
  * Jedes Gerät meldet sich mit verschlüsselten Angaben beim eigenen Google-Skript an (braucht Google-Code Version 6).
  * Wer etwas Neues hinzufügt, verschlüsselt die Mitteilung schon auf dem eigenen Gerät für jedes Empfängergerät
@@ -23613,6 +23986,192 @@ async function askByVoice() {
   });
   pushLayer(L); draw('');
 }
+
+/* ---------- 346 · Scanner-Seiten aufteilen ----------
+ * Eingescannte Seiten (JPG, PNG oder PDF vom Flachbettscanner) mit mehreren Fotos: Die App findet die Fotos
+ * (wie der Album-Scanner), schneidet sie aus, richtet sie gerade und frischt die Farben auf. Optional ein zweiter Scan
+ * der Rückseiten (Fotos einzeln umgedreht, nicht verschoben): Die App ordnet jede Rückseite ihrem Foto zu (gespiegelt)
+ * und liest Datum und Text. Alles im Gerät; hochgeladen werden nur die Fotos, verschlüsselt wie immer.
+ */
+async function scPdfImages(file) {
+  const doc = await pdfOpen(await file.arrayBuffer());
+  const out = [];
+  for (const pg of doc.pages) {
+    const R = doc.get(pg.res), RD = R && R.d ? R.d : R; if (!RD) continue;
+    const X = doc.get(RD.XObject), XD = X && X.d ? X.d : X; if (!XD) continue;
+    let best = null;
+    for (const k of Object.keys(XD)) {
+      const o = doc.get(XD[k]); if (!o || !o.d || !o.stream) continue;
+      if (!o.d.Subtype || o.d.Subtype.n !== 'Image') continue;
+      let f = o.d.Filter; f = Array.isArray(f) ? f : f ? [f] : [];
+      const last = f[f.length - 1]; if (!last || (last.n !== 'DCTDecode' && last.n !== 'DCT')) continue;
+      const pre = f.slice(0, -1);
+      const bytes = pre.length ? await pdfDecode({ Filter: pre }, o.stream.data) : o.stream.data;
+      if (!bytes) continue;
+      const area = (+o.d.Width || 0) * (+o.d.Height || 0);
+      if (!best || area > best.area) best = { bytes: bytes.slice(), area };
+    }
+    if (best) out.push(new Blob([best.bytes], { type: 'image/jpeg' }));
+  }
+  return out;
+}
+async function scPages(files) {
+  const pages = [];
+  for (const f of files) {
+    if (/pdf$/i.test(f.type || '') || /\.pdf$/i.test(f.name || '')) {
+      const imgs = await scPdfImages(f).catch(() => []);
+      if (!imgs.length) toast(wkL(`«${f.name}»: keine Bilder im PDF gefunden.`, `«${f.name}»: nuk u gjetën foto në PDF.`, `«${f.name}»: no images found in the PDF.`));
+      imgs.forEach((b, i) => pages.push({ blob: b, name: f.name, n: i + 1 }));
+    } else pages.push({ blob: f, name: f.name, n: 1 });
+  }
+  return pages;
+}
+function scCanvas(img, max) {
+  const k = Math.min(1, max / Math.max(img.naturalWidth || img.width, img.naturalHeight || img.height));
+  const c = document.createElement('canvas'); c.width = Math.max(1, Math.round((img.naturalWidth || img.width) * k)); c.height = Math.max(1, Math.round((img.naturalHeight || img.height) * k));
+  c.getContext('2d').drawImage(img, 0, 0, c.width, c.height); return c;
+}
+/* Eine Seite → Ausschnitte (normalisierte Ecken) und die ausgeschnittenen Fotos */
+async function scLoad(blob) { const img = await loadImg(blob); return { full: scCanvas(img, 4000), small: scCanvas(img, 1000) }; }
+function scCut(full, q, whole) {
+  const c = [(q[0][0] + q[2][0]) / 2, (q[0][1] + q[2][1]) / 2];
+  const pts = q.map(([x, y]) => [(x + (c[0] - x) * 0.012) * full.width, (y + (c[1] - y) * 0.012) * full.height]);
+  return whole ? full : warpQuad(full, pts, 3000);
+}
+async function scSplit(blob) {
+  const { full, small } = await scLoad(blob);
+  let rects = []; try { rects = albDetect(small); } catch (e) { rects = []; }
+  const whole = !rects.length;
+  if (whole) rects = [{ pts: [[0, 0], [1, 0], [1, 1], [0, 1]], cx: 0.5, cy: 0.5 }];
+  return rects.map(r => ({ cv: scCut(full, r.pts, whole), pts: r.pts, whole }));
+}
+/* Rückseite: dasselbe Foto, umgedreht (links ↔ rechts gespiegelt), Ecken in derselben Reihenfolge */
+const scMirror = q => [[1 - q[1][0], q[1][1]], [1 - q[0][0], q[0][1]], [1 - q[3][0], q[3][1]], [1 - q[2][0], q[2][1]]];
+function scRot(cv) { const c = document.createElement('canvas'); c.width = cv.height; c.height = cv.width; const x = c.getContext('2d'); x.translate(c.width, 0); x.rotate(Math.PI / 2); x.drawImage(cv, 0, 0); return c; }
+function scThumb(cv, max = 360) { return scCanvas(cv, max).toDataURL('image/jpeg', 0.82); }
+/* Text einer Rückseite → Datum und Bildtext */
+async function scBackText(cv) {
+  const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.92));
+  const prep = await ocrPrep(blob);
+  const wk = await ocrWorker();
+  const r = await wk.recognize(prep.canvas);
+  const text = String((r && r.data && r.data.text) || '').trim();
+  const lines = text.split(/\n+/).map(l => l.replace(/\s+/g, ' ').trim()).filter(l => /[A-Za-zÄÖÜäöüÇçËë]{3,}|\d{4}/.test(l) && l.length <= 120);
+  let date = '';
+  for (const l of lines) { const ds = ocrDatesIn(l); if (ds.length) { date = ds[0].iso; break; } }
+  return { date, caption: lines.join(' · ').slice(0, 300), raw: text };
+}
+async function openScanSplit() {
+  if (!S.canWrite) return;
+  const L = mkLayer('layer', 'scsplit');
+  const st = { items: [], album: '', fresh: true, busy: false, pages: 0 };
+  const pick = (multi = true) => new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = 'image/*,application/pdf,.pdf'; inp.multiple = multi; inp.hidden = true; inp.dataset.sc = '1';
+    inp.addEventListener('change', () => { const fs = [...(inp.files || [])]; inp.remove(); res(fs); });
+    document.body.appendChild(inp); inp.click();
+  });
+  const paint = () => {
+    const n = st.items.filter(x => x.keep).length;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Scanner-Seiten aufteilen', 'Ndaj faqet e skanuara', 'Split scanned pages'))}</h2></div>
+      <div class="layer-body">
+        <p class="dlg-text">${esc(wkL('Eingescannte Seiten mit mehreren Fotos (JPG, PNG oder PDF vom Flachbettscanner). Die App schneidet jedes Foto aus und richtet es gerade. Am besten mit hellem Deckel und etwas Abstand zwischen den Fotos scannen.', 'Faqe të skanuara me disa foto (JPG, PNG ose PDF). Aplikacioni e pret secilën foto dhe e drejton.', 'Scanned pages with several photos (JPG, PNG or PDF from a flatbed scanner). The app cuts out each photo and straightens it.'))}</p>
+        <div class="sc-acts"><button type="button" class="btn${st.items.length ? '' : ' primary'}" data-act="sc-pages">${I.photos} ${esc(st.items.length ? wkL('Weitere Seiten', 'Faqe të tjera', 'More pages') : wkL('Seiten wählen', 'Zgjedh faqet', 'Choose pages'))}</button>${st.items.length ? `<button type="button" class="btn" data-act="sc-backs">${I.text} ${esc(wkL('Rückseiten lesen (optional)', 'Lexo anën e pasme (sipas dëshirës)', 'Read the backs (optional)'))}</button>` : ''}</div>
+        ${st.items.length ? `<p class="gl-note">${esc(wkL('Rückseiten: die Fotos auf dem Scanner einzeln umdrehen, ohne sie zu verschieben, und nochmals scannen (bei mehreren Seiten in derselben Reihenfolge). Die App ordnet sie zu und liest Datum und Text.', 'Ana e pasme: ktheji fotot një nga një pa i lëvizur dhe skano prapë.', 'Backs: turn each photo over on the scanner without moving it and scan again.'))}</p>
+        <div class="field"><label for="sc-alb">${esc(wkL('Album', 'Albumi', 'Album'))}</label><input id="sc-alb" value="${esc(st.album)}" placeholder="${esc(wkL('z. B. Album Nana 1975', 'p.sh. Albumi i nanës 1975', 'e.g. Grandma\'s album 1975'))}" autocomplete="off"></div>
+        <label class="check"><input type="checkbox" data-sc="fresh"${st.fresh ? ' checked' : ''}> ${esc(wkL('Farben auffrischen (verblasste Fotos)', 'Fresko ngjyrat (foto të zbehura)', 'Refresh colours (faded photos)'))}</label>
+        <div class="sc-grid">${st.items.map((x, i) => `<div class="sc-it${x.keep ? '' : ' off'}" data-i="${i}">
+          <div class="sc-img"><img src="${x.thumb}" alt=""><button type="button" class="icon-btn sm sc-rot" data-act="sc-rot" data-i="${i}" aria-label="${esc(wkL('Drehen', 'Rrotullo', 'Rotate'))}">⟳</button></div>
+          <label class="check sc-keep"><input type="checkbox" data-sc-keep="${i}"${x.keep ? ' checked' : ''}> ${esc(wkL('Übernehmen', 'Merre', 'Keep'))}</label>
+          ${x.back ? `<div class="sc-back"><img src="${x.back}" alt="">${esc(wkL('Rückseite', 'Ana e pasme', 'Back'))}</div>` : ''}
+          <input class="sc-date" data-sc-date="${i}" value="${esc(x.date ? toInput(x.date) : '')}" placeholder="${esc(wkL('Datum oder Jahr', 'Data ose viti', 'Date or year'))}" inputmode="decimal" autocomplete="off">
+          <input class="sc-cap" data-sc-cap="${i}" value="${esc(x.caption || '')}" placeholder="${esc(wkL('Was ist zu sehen?', 'Çka shihet?', 'What is shown?'))}" autocomplete="off">
+        </div>`).join('')}</div>` : ''}
+      </div>
+      ${st.items.length ? `<div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="sc-up"${n ? '' : ' disabled'}>${esc(wkL(`${n} ${n === 1 ? 'Foto' : 'Fotos'} hochladen`, `Ngarko ${n} foto`, `Upload ${n} ${n === 1 ? 'photo' : 'photos'}`))}</button></div>` : ''}`;
+  };
+  const sync = () => {
+    const a = L.el.querySelector('#sc-alb'); if (a) st.album = a.value.trim();
+    const fr = L.el.querySelector('[data-sc="fresh"]'); if (fr) st.fresh = fr.checked;
+    L.el.querySelectorAll('[data-sc-date]').forEach(x => { const it = st.items[+x.dataset.scDate]; if (it) it.dateTxt = x.value.trim(); });
+    L.el.querySelectorAll('[data-sc-cap]').forEach(x => { const it = st.items[+x.dataset.scCap]; if (it) it.caption = x.value.trim(); });
+  };
+  const addPages = async () => {
+    const fs = await pick(); if (!fs.length) return;
+    sync();
+    showBusy(wkL('Seiten werden aufgeteilt …', 'Faqet po ndahen …', 'Splitting pages …'));
+    try {
+      const pages = await scPages(fs);
+      if (!st.album && fs[0]) st.album = String(fs[0].name || '').replace(/\.[a-z0-9]+$/i, '').replace(/[_-]+/g, ' ').replace(/\b(scan|img|dsc)\s*\d*\b/ig, '').trim().slice(0, 60);
+      for (const pg of pages) {
+        const parts = await scSplit(pg.blob), page = st.pages++;
+        parts.forEach(p => st.items.push({ cv: p.cv, pts: p.pts, whole: p.whole, page, thumb: scThumb(p.cv), keep: true, date: '', caption: '' }));
+      }
+    } finally { hideBusy(); }
+    paint();
+    toast(wkL(`${st.items.length} ${st.items.length === 1 ? 'Foto' : 'Fotos'} gefunden`, `U gjetën ${st.items.length} foto`, `${st.items.length} ${st.items.length === 1 ? 'photo' : 'photos'} found`));
+  };
+  const addBacks = async () => {
+    const fs = await pick(); if (!fs.length) return;
+    sync();
+    const first = !OCR.worker;
+    showBusy(first ? wkL('Texterkennung wird geladen (einmalig etwa 9 MB) …', 'Njohja e tekstit po ngarkohet …', 'Loading text recognition …') : wkL('Rückseiten werden gelesen …', 'Ana e pasme po lexohet …', 'Reading the backs …'));
+    let found = 0;
+    try {
+      /* Seite k der Rückseiten gehört zur Seite k der Vorderseiten. Die Fotos liegen an derselben Stelle, umgedreht
+       * also gespiegelt; ausgeschnitten wird darum die gespiegelte Stelle (weisse Rückseiten auf weissem Deckel findet
+       * keine Erkennung, die Stelle ist aber bekannt). */
+      const pages = await scPages(fs);
+      for (let k = 0; k < pages.length; k++) {
+        const fronts = st.items.filter(x => x.page === k && !x.back); if (!fronts.length) continue;
+        const { full } = await scLoad(pages[k].blob);
+        for (const it of fronts) {
+          const cv = scCut(full, it.whole ? it.pts : scMirror(it.pts), it.whole);
+          it.back = scThumb(cv, 200);
+          try { const r = await scBackText(cv); if (r.date && !it.dateTxt) it.date = r.date; if (r.caption && !it.caption) it.caption = r.caption; if (r.date || r.caption) found++; } catch (e) { console.warn(e); }
+        }
+      }
+    } finally { hideBusy(); }
+    paint();
+    toast(found ? wkL(`Auf ${found} ${found === 1 ? 'Rückseite' : 'Rückseiten'} Text gefunden. Bitte kurz prüfen.`, `U gjet tekst në ${found} anë të pasme. Kontrollo shkurt.`, `Text found on ${found} ${found === 1 ? 'back' : 'backs'}. Please check.`) : wkL('Auf den Rückseiten wurde kein Text erkannt (Handschrift liest die App schlecht).', 'Nuk u njoh tekst (shkrimin me dorë aplikacioni e lexon keq).', 'No text found on the backs (handwriting is hard to read).'));
+  };
+  const upload = async () => {
+    sync();
+    const keep = st.items.filter(x => x.keep); if (!keep.length) return;
+    showBusy(wkL('Fotos werden vorbereitet …', 'Fotot po përgatiten …', 'Preparing photos …'));
+    const files = [], meta = new Map();
+    try {
+      for (let i = 0; i < keep.length; i++) {
+        const it = keep[i];
+        let cv = it.cv; if (st.fresh) { const c = document.createElement('canvas'); c.width = cv.width; c.height = cv.height; c.getContext('2d').drawImage(cv, 0, 0); cv = autoLevels(c); }
+        const blob = await new Promise(res => cv.toBlob(res, 'image/jpeg', 0.95));
+        const f = new File([blob], `Scan-${slugify(st.album || 'seite')}-${i + 1}.jpg`, { type: 'image/jpeg' });
+        let date = ''; if (it.dateTxt != null && it.dateTxt !== '') date = parseDateInput(it.dateTxt) || ''; else date = it.date || '';
+        meta.set(f, { album: st.album, date, caption: it.caption || '' });
+        files.push(f);
+      }
+    } finally { hideBusy(); }
+    closeLayer(L);
+    upqAdd(files, [], { meta });
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (a === 'sc-pages') return act(addPages);
+    if (a === 'sc-backs') return act(addBacks);
+    if (a === 'sc-up') return act(upload);
+    if (a === 'sc-rot') { sync(); const it = st.items[+b.dataset.i]; if (it) { it.cv = scRot(it.cv); it.thumb = scThumb(it.cv); } return paint(); }
+  });
+  L.el.addEventListener('change', e => {
+    const k = e.target.closest('[data-sc-keep]'); if (k) { sync(); const it = st.items[+k.dataset.scKeep]; if (it) it.keep = k.checked; paint(); }
+  });
+  paint(); pushLayer(L);
+  await addPages();
+}
+function scMenuRow() {
+  return S.canWrite ? `<button type="button" class="opt" data-v="scsplit">${ICN.scan}<span>${esc(wkL('Scanner-Seiten aufteilen', 'Ndaj faqet e skanuara', 'Split scanned pages'))}<small>${esc(wkL('Eingescannte Albumseiten in einzelne Fotos schneiden, Rückseiten lesen', 'Faqet e skanuara në foto të veçanta, lexo anën e pasme', 'Cut scanned album pages into single photos, read the backs'))}</small></span></button>` : '';
+}
+function scMenuBtn() { return WIDE.matches && !IN_APP ? `<button type="button" class="btn sm" data-act="sc-split">${ICN.scan} ${esc(wkL('Scanner-Seiten', 'Faqe të skanuara', 'Scanned pages'))}</button>` : ''; }
 
 /* ---------- Schulferien im Familienkalender (198) ----------
  * Die Ferien sind in der App eingebaut (f9_sfdata.js, erzeugt mit tools/mk_sfdata.py). Welche Regionen gezeigt werden,
@@ -25660,6 +26219,110 @@ function openHomeTour() {
   pushLayer(L); L.render();
 }
 
+/* ---------- 345 · Urkunden abtippen: Dokument links, Formular rechts ----------
+ * Ein Bild-Dokument (Urkunde, Brief, Grabstein) oder ein altes Foto liegt links gross und zoombar, rechts das Formular
+ * der Person. Die Texterkennung (im Gerät, wie bei «Scannen») markiert Wörter im Bild: Namen blau, Daten grün.
+ * Anklicken trägt das Wort in das zuletzt gewählte Feld ein. Das Bild wird dafür weder hochgeladen noch gespeichert.
+ */
+const TX = { last: null, pane: null };
+document.addEventListener('focusin', e => {
+  const t = e.target;
+  if (TX.pane && t && t.matches && t.matches('.layer input:not([type="checkbox"]):not([type="radio"]):not([type="file"]), .layer textarea')) TX.last = t;
+});
+function txWords(data) {
+  const out = [];
+  const push = w => { if (w && w.text && w.bbox && String(w.text).trim()) out.push({ t: String(w.text).trim(), b: w.bbox, c: w.confidence || 0 }); };
+  (data.blocks || []).forEach(b => (b.paragraphs || []).forEach(p => (p.lines || []).forEach(l => (l.words || []).forEach(push))));
+  if (!out.length) (data.words || []).forEach(push);
+  return out;
+}
+const txIsDate = s => /^(\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}|1[6-9]\d\d|20[0-3]\d)[.,;:]?$/.test(s);
+const txIsName = s => /^[A-ZÄÖÜÇË][a-zäöüçëß'-]{1,}[.,;:]?$/.test(s) || /^[A-ZÄÖÜÇË]{2,}[.,;:]?$/.test(s);
+function txInsert(word) {
+  const f = TX.last && document.contains(TX.last) ? TX.last : document.querySelector('.layer:last-of-type #f-first');
+  if (!f) { toast(wkL('Zuerst ein Feld im Formular anklicken.', 'Fillimisht kliko një fushë në formular.', 'Click a field in the form first.')); return; }
+  let w = String(word).replace(/[.,;:]+$/, '');
+  if (f.matches('input[placeholder*="TT.MM"], input[placeholder*="DD.MM"], input[data-dt]') && /^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}$/.test(w)) w = w.replace(/[\/-]/g, '.');
+  if (w === w.toUpperCase() && /[A-ZÄÖÜÇË]{2,}/.test(w)) w = w.charAt(0) + w.slice(1).toLowerCase();
+  f.value = f.value.trim() ? `${f.value.trim()} ${w}` : w;
+  f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true }));
+  f.focus();
+  try { f.setSelectionRange(f.value.length, f.value.length); } catch (e) {}
+}
+async function txOcr(blob, pane) {
+  const st = pane.querySelector('.tx-st'), boxes = pane.querySelector('.tx-boxes');
+  const first = !OCR.worker;
+  st.textContent = first ? wkL('Texterkennung wird geladen (einmalig etwa 9 MB) …', 'Njohja e tekstit po ngarkohet (një herë, rreth 9 MB) …', 'Loading text recognition (once, about 9 MB) …') : wkL('Text wird gelesen …', 'Teksti po lexohet …', 'Reading text …');
+  try {
+    const prep = await ocrPrep(blob);
+    const wk = await ocrWorker(m => { if (/recogniz/.test(m.status || '') && TX.pane === pane) st.textContent = wkL(`Text wird gelesen … ${Math.round((m.progress || 0) * 100)} %`, `Teksti po lexohet … ${Math.round((m.progress || 0) * 100)} %`, `Reading text … ${Math.round((m.progress || 0) * 100)} %`); });
+    const r = await wk.recognize(prep.canvas, {}, { blocks: true, text: true });
+    if (TX.pane !== pane) return;
+    const W = prep.canvas.width, H = prep.canvas.height;
+    const ws = txWords((r && r.data) || {}).filter(w => w.c > 30 && w.t.length > 1);
+    boxes.innerHTML = ws.map((w, i) => {
+      const k = txIsDate(w.t) ? ' tx-d' : txIsName(w.t) ? ' tx-n' : '';
+      return `<button type="button" class="tx-w${k}" data-txw="${i}" style="left:${(w.b.x0 / W * 100).toFixed(2)}%;top:${(w.b.y0 / H * 100).toFixed(2)}%;width:${((w.b.x1 - w.b.x0) / W * 100).toFixed(2)}%;height:${((w.b.y1 - w.b.y0) / H * 100).toFixed(2)}%" title="${esc(w.t)}" aria-label="${esc(w.t)}"></button>`;
+    }).join('');
+    boxes._words = ws;
+    st.textContent = ws.length ? wkL(`${ws.length} Wörter erkannt · anklicken trägt ins gewählte Feld ein`, `${ws.length} fjalë u njohën · kliko për t'i futur në fushën e zgjedhur`, `${ws.length} words found · click to fill the chosen field`) : wkL('Kein Text erkannt. Abtippen geht trotzdem.', 'Nuk u njoh tekst. Mund të shkruash prapë.', 'No text found. You can still type.');
+  } catch (e) { console.warn(e); if (TX.pane === pane) st.textContent = wkL('Texterkennung nicht verfügbar. Abtippen geht trotzdem.', 'Njohja e tekstit nuk është në dispozicion.', 'Text recognition unavailable. You can still type.'); }
+}
+function txPane(blob, title) {
+  const url = URL.createObjectURL(blob);
+  const el = document.createElement('div'); el.id = 'txPane'; el.className = 'tx-pane';
+  el.innerHTML = `<div class="tx-top"><b>${esc(title || wkL('Dokument', 'Dokument', 'Document'))}</b><span class="tx-zbtn"><button type="button" class="icon-btn sm" data-txz="-1" aria-label="${esc(wkL('Verkleinern', 'Zvogëlo', 'Zoom out'))}">−</button><button type="button" class="icon-btn sm" data-txz="0" aria-label="${esc(wkL('Ganz zeigen', 'Shfaq krejt', 'Fit'))}">◻</button><button type="button" class="icon-btn sm" data-txz="1" aria-label="${esc(wkL('Vergrössern', 'Zmadho', 'Zoom in'))}">+</button></span></div>
+    <div class="tx-stage"><div class="tx-in"><img class="tx-img" src="${url}" alt="" draggable="false"><div class="tx-boxes"></div></div></div>
+    <p class="tx-st" aria-live="polite"></p>`;
+  document.body.appendChild(el); document.body.classList.add('tx-split');
+  const stage = el.querySelector('.tx-stage'), inn = el.querySelector('.tx-in');
+  const z = { s: 1, x: 0, y: 0 }; const apply = () => { inn.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; };
+  const zoomBy = (f, cx, cy) => { const r = stage.getBoundingClientRect(); cx = cx == null ? r.left + r.width / 2 : cx; cy = cy == null ? r.top + r.height / 2 : cy; const ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2, ns = Math.min(8, Math.max(1, z.s * f)), k = ns / z.s; z.x = ox - (ox - z.x) * k; z.y = oy - (oy - z.y) * k; z.s = ns; if (ns === 1) { z.x = 0; z.y = 0; } apply(); };
+  el.addEventListener('click', e => {
+    const b = e.target.closest('[data-txz],[data-txw]'); if (!b) return;
+    if (b.dataset.txz) { const v = +b.dataset.txz; if (!v) { z.s = 1; z.x = 0; z.y = 0; apply(); } else zoomBy(v > 0 ? 1.4 : 1 / 1.4); return; }
+    const ws = el.querySelector('.tx-boxes')._words || [], w = ws[+b.dataset.txw]; if (w) { txInsert(w.t); b.classList.add('used'); }
+  });
+  el.addEventListener('mousedown', e => { if (e.target.closest('[data-txw],[data-txz]')) e.preventDefault(); });   /* Fokus bleibt im Feld */
+  stage.addEventListener('wheel', e => { e.preventDefault(); zoomBy(Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  let drag = null;
+  stage.addEventListener('pointerdown', e => { if (e.target.closest('[data-txw]')) return; drag = { x: e.clientX, y: e.clientY, zx: z.x, zy: z.y }; stage.setPointerCapture(e.pointerId); });
+  stage.addEventListener('pointermove', e => { if (!drag) return; z.x = drag.zx + e.clientX - drag.x; z.y = drag.zy + e.clientY - drag.y; apply(); });
+  stage.addEventListener('pointerup', () => { drag = null; }); stage.addEventListener('pointercancel', () => { drag = null; });
+  el._url = url;
+  return el;
+}
+function txClose(pane) {
+  if (!pane) return;
+  try { URL.revokeObjectURL(pane._url); } catch (e) {}
+  pane.remove(); if (TX.pane === pane) { TX.pane = null; TX.last = null; }
+  if (!document.getElementById('txPane')) document.body.classList.remove('tx-split');
+}
+/* Wessen Angaben? Verknüpfte Personen, andere Person oder neue Person */
+async function txWho(pids) {
+  const ppl = (pids || []).filter(id => S.people.has(id));
+  if (ppl.length === 1) return ppl[0];
+  const v = await actionSheet(wkL('Wessen Angaben abtippen?', 'Të dhënat e kujt?', 'Whose details?'), [
+    ...ppl.map(id => ({ value: id, label: fullName(P(id)) })),
+    { value: '__other', label: wkL('Andere Person …', 'Person tjetër …', 'Other person …') },
+    { value: '__new', label: wkL('Neue Person', 'Person i ri', 'New person') }]);
+  if (!v) return undefined;
+  if (v === '__new') return null;
+  if (v === '__other') { const id = await pickPerson({ title: wkL('Person wählen', 'Zgjedh personin', 'Choose person') }); return id || undefined; }
+  return v;
+}
+async function openTranscribe(blob, title, pids) {
+  if (!S.canWrite || !blob) return;
+  const pid = await txWho(pids); if (pid === undefined) return;
+  if (TX.pane) txClose(TX.pane);
+  const pane = txPane(blob, title); TX.pane = pane;
+  txOcr(blob, pane);
+  try {
+    if (pid) await personForm({ id: pid }); else await personForm({ title: wkL('Neue Person', 'Person i ri', 'New person') });
+  } finally { txClose(pane); }
+}
+function txBtn(act) { return S.canWrite ? `<button type="button" class="icon-btn tx-go" data-act="${act}" aria-label="${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}">${I.text}<small>${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}</small></button>` : ''; }
+
 /* ---------- 251 · Familienschätze ----------
  * Erbstücke wie Qilim, Plis, Schmuck, Uhr, Bibel oder Kuran: Fotos, Geschichte, durch wessen Hände es ging,
  * wo es heute ist und wer es einmal bekommen soll. Jeder Schatz ist ein privater Eintrag (Art «treasures») mit eigenem
@@ -26246,11 +26909,13 @@ async function abTvSheet(show, o = {}) {
     : wkL('Mit Chromecast oder Smart-TV: Schnelleinstellungen → Bildschirm übertragen / Smart View', 'Me Chromecast ose Smart-TV: Cilësimet e shpejta → Transmeto ekranin / Smart View', 'With Chromecast or a smart TV: Quick settings → Screen cast / Smart View');
   const v = await dialog(`<div class="dlg-title">${esc(wkL('Auf dem Fernseher zeigen', 'Shfaq në televizor', 'Show on the TV'))}</div>
     ${tvlOn() ? `<button type="button" class="opt" data-v="link">${ICN_TV}<span>${esc(wkL('Fernseher verbinden', 'Lidh televizorin', 'Connect the TV'))}<small>${esc(wkL('Am Fernseher die Seite öffnen und den Code scannen. Das Handy wird zur Fernbedienung.', 'Në televizor hape faqen dhe skanoje kodin. Celulari bëhet telekomandë.', 'Open the page on the TV and scan the code. Your phone becomes the remote.'))}</small></span></button>` : ''}
+    ${tsDesk() ? `<button type="button" class="opt" data-v="second">${ICN_TV}<span>${esc(wkL('Zweiter Bildschirm (HDMI, Beamer)', 'Ekrani i dytë (HDMI, projektor)', 'Second screen (HDMI, projector)'))}<small>${esc(wkL('Diashow im Vollbild auf dem Fernseher, der Laptop bleibt die Fernbedienung', 'Diashow në ekran të plotë në televizor, laptopi mbetet telekomanda', 'Full-screen slideshow on the TV, the laptop stays the remote'))}</small></span></button>` : ''}
     <button type="button" class="opt" data-v="mirror">${ICN_CAST}<span>${esc(wkL('Bildschirm spiegeln', 'Pasqyro ekranin', 'Mirror the screen'))}<small>${esc(mirrorSub)}</small></span></button>
     ${!tvlOn() && S.isAdmin && !HAS_GAS ? `<p class="gl-note">${esc(wkL('«Fernseher verbinden» erscheint hier, sobald die «FS Vermittlung» eingerichtet ist (wie bei «Computer verbinden»).', '«Lidh televizorin» shfaqet këtu, sapo të jetë rregulluar «FS Vermittlung».', '“Connect the TV” appears here once the relay script is set up.'))}</p>` : ''}
     <button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`);
   if (!v) { if (o.resume) o.resume(); return; }
   if (v === 'link') { if (o.from) await closeLayer(o.from); return tvlPhoneStart(show); }
+  if (v === 'second') { const p = abSecondScreen(show); if (o.from) closeLayer(o.from); return p; }
   if (nativeCast) {
     let ok = false; try { ok = !!NATIVE.openCast(); } catch (e) {}
     if (ok) {
@@ -26665,6 +27330,118 @@ window.addEventListener('hashchange', () => {
   if (S.loaded && S.auth) tvlPhoneStart(null, h.tv); else S.tvOnLoad = h.tv;
 });
 
+/* ---------- 347 · Diashow auf dem zweiten Bildschirm (Laptop am Fernseher oder Beamer per HDMI) ----------
+ * Die Diashow läuft in einem eigenen Fenster auf dem zweiten Bildschirm, der Laptop bleibt die Fernbedienung:
+ * aktuelles Bild mit Text, Zurück · Pause · Weiter, Musik, anderes Thema, Beenden.
+ * Mit Chrome oder Edge (Fensterverwaltung erlaubt) legt die App das Fenster selbst auf den anderen Bildschirm;
+ * sonst zieht man es hinüber. Vollbild: im Fenster einmal «Vollbild» anklicken oder F11.
+ * Alles bleibt im Gerät: Das Fenster gehört zur App und bekommt die Bilder direkt, nichts geht übers Netz.
+ */
+const TS = { win: null, pl: null, L: null, poll: 0 };
+function tsDesk() { return !IN_APP && !IS_IOS && !/Android|Mobile/i.test(navigator.userAgent); }
+async function tsMove(w) {
+  if (!('getScreenDetails' in window)) return 'none';
+  try {
+    const d = await window.getScreenDetails();
+    if (!d || !d.screens || d.screens.length < 2) return 'one';
+    const cur = d.currentScreen, tv = d.screens.find(s => s !== cur && !s.isInternal) || d.screens.find(s => s !== cur);
+    if (!tv) return 'one';
+    w.moveTo(tv.availLeft, tv.availTop); w.resizeTo(tv.availWidth, tv.availHeight);
+    return 'moved';
+  } catch (e) { return 'denied'; }
+}
+function tsBuild(w, show) {
+  const d = w.document;
+  d.open(); d.write(`<!DOCTYPE html><html lang="${esc(document.documentElement.lang || 'de')}"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${esc(show.title || 'Diashow')}</title></head><body></body></html>`); d.close();
+  document.querySelectorAll('style, link[rel="stylesheet"]').forEach(s => d.head.appendChild(d.importNode(s, true)));
+  d.documentElement.className = document.documentElement.className;
+  const ds = document.documentElement.getAttribute('style'); if (ds) d.documentElement.setAttribute('style', ds);
+  [...document.documentElement.attributes].filter(a => /^data-/.test(a.name)).forEach(a => d.documentElement.setAttribute(a.name, a.value));
+  d.body.className = document.body.className + ' ts-body';
+  d.body.innerHTML = `<div class="layer slides abend ab-tv ts-show hide-ui"><button type="button" class="ts-fs">${esc(wkL('Vollbild', 'Ekran i plotë', 'Full screen'))}<small>${esc(wkL('oder F11', 'ose F11', 'or F11'))}</small></button></div>`;
+  const host = d.querySelector('.ts-show'), fs = d.querySelector('.ts-fs');
+  fs.addEventListener('click', () => { try { d.documentElement.requestFullscreen().catch(() => {}); } catch (e) {} });
+  d.addEventListener('fullscreenchange', () => { fs.hidden = !!d.fullscreenElement; });
+  d.addEventListener('keydown', e => tsKey(e));
+  return host;
+}
+function tsKey(e) {
+  const pl = TS.pl; if (!pl) return;
+  const k = e.key;
+  if (k === 'ArrowRight' || k === 'PageDown' || k === 'MediaTrackNext') pl.next();
+  else if (k === 'ArrowLeft' || k === 'PageUp' || k === 'MediaTrackPrevious') pl.prev();
+  else if (k === ' ' || k === 'MediaPlayPause') { e.preventDefault(); pl.toggle(); }
+  else return;
+  tsPaint();
+}
+function tsPaint() {
+  const L = TS.L, pl = TS.pl, w = TS.win; if (!L || !pl || !w || w.closed) return;
+  const show = TS.show, it = show.items[pl.i] || {};
+  const ph = it.phid ? S.photos.get(it.phid) : null;
+  const cap = w.document.querySelector('.ab-cap');
+  const txt = (cap && cap.innerText.trim()) || it.big || it.sub || '';
+  L.el.querySelector('.ts-now').innerHTML = `${ph ? `<div class="ts-img">${imgTag(ph.thumb, { lazy: false })}</div>` : ''}<div class="ts-txt"><b>${esc(`${pl.i + 1} / ${pl.n}`)}</b>${txt ? `<p>${esc(txt).replace(/\n/g, '<br>')}</p>` : ''}${it.ntxt ? `<blockquote>${esc(it.ntxt)}</blockquote>` : ''}</div>`;
+  const pp = L.el.querySelector('[data-ts="pp"]'); if (pp) pp.innerHTML = pl.playing ? I.pause : I.play;
+  const mu = L.el.querySelector('[data-ts="mus"]'); if (mu) mu.innerHTML = pl.musicOn ? ICN_MUSIC : ICN_MUTE;
+}
+function tsStart(show) {
+  const w = TS.win; if (!w || w.closed) return;
+  if (TS.pl) { try { TS.pl.stop(); } catch (e) {} }
+  if (TS.io) { try { TS.io.free(); } catch (e) {} }
+  const host = w.document.querySelector('.ts-show');
+  host.querySelectorAll('.ab-stage,.ab-cap,.ab-bar').forEach(x => x.remove());
+  TS.show = show; TS.io = abLocalIO();
+  TS.pl = abPlayer(host, show, TS.io, { onChange: () => setTimeout(tsPaint, 60) });
+  w.document.title = show.title || 'Diashow';
+  setTimeout(tsPaint, 300);
+}
+function tsEnd() {
+  clearInterval(TS.poll); TS.poll = 0;
+  if (TS.pl) { try { TS.pl.stop(); } catch (e) {} TS.pl = null; }
+  if (TS.io) { try { TS.io.free(); } catch (e) {} TS.io = null; }
+  if (TS.wake) { TS.wake.release().catch(() => {}); TS.wake = null; }
+  const w = TS.win; TS.win = null; try { if (w && !w.closed) w.close(); } catch (e) {}
+  const L = TS.L; TS.L = null; if (L && layers.includes(L)) closeLayer(L);
+}
+async function abSecondScreen(show) {
+  if (TS.win && !TS.win.closed) { TS.win.focus(); tsStart(show); return; }
+  const w = window.open('', 'fs-diashow', 'popup=yes,width=1024,height=600');
+  if (!w) { toast(wkL('Das Fenster wurde blockiert. Bitte Pop-ups für diese Seite erlauben.', 'Dritarja u bllokua. Lejo dritaret për këtë faqe.', 'The window was blocked. Please allow pop-ups for this site.')); return; }
+  TS.win = w;
+  tsBuild(w, show);
+  const L = mkLayer('layer ts-remote', 'tsremote'); TS.L = L;
+  L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-ts="end" aria-label="${esc(wkL('Beenden', 'Përfundo', 'End'))}">${I.close}</button><h2>${esc(wkL('Diashow auf dem zweiten Bildschirm', 'Diashow në ekranin e dytë', 'Slideshow on the second screen'))}</h2></div>
+    <div class="layer-body narrow">
+      <p class="gl-note ts-hint">${esc(wkL('Das Diashow-Fenster ist offen. Falls es noch hier ist: auf den Fernseher ziehen. Dort einmal «Vollbild» anklicken oder F11 drücken.', 'Dritarja e diashow është e hapur. Nëse është ende këtu: tërhiqe te televizori. Atje kliko «Ekran i plotë» ose shtyp F11.', 'The slideshow window is open. If it is still here, drag it to the TV. There click «Full screen» or press F11.'))}</p>
+      <div class="ts-now"></div>
+      <div class="ts-ctl"><button type="button" class="icon-btn" data-ts="prev" aria-label="${esc(wkL('Zurück', 'Mbrapa', 'Back'))}">${ICN_PREV}</button><button type="button" class="icon-btn big" data-ts="pp" aria-label="${esc(wkL('Pause oder weiter', 'Pauzë ose vazhdo', 'Pause or play'))}">${I.pause}</button><button type="button" class="icon-btn" data-ts="next" aria-label="${esc(wkL('Weiter', 'Para', 'Next'))}">${ICN_NEXT}</button><button type="button" class="icon-btn" data-ts="mus" aria-label="${esc(wkL('Musik', 'Muzika', 'Music'))}">${show.music ? ICN_MUSIC : ICN_MUTE}</button></div>
+      <div class="ts-more"><button type="button" class="btn" data-ts="theme">${esc(wkL('Anderes Thema', 'Temë tjetër', 'Other theme'))}</button><button type="button" class="btn" data-ts="front">${esc(wkL('Fenster nach vorne', 'Dritarja përpara', 'Bring window to front'))}</button><button type="button" class="btn danger" data-ts="end">${esc(wkL('Diashow beenden', 'Përfundo diashow', 'End slideshow'))}</button></div>
+      <p class="gl-note">${esc(wkL('Pfeiltasten und Leertaste gehen hier und im Diashow-Fenster.', 'Shigjetat dhe hapësira punojnë këtu dhe në dritaren e diashow.', 'Arrow keys and space work here and in the slideshow window.'))}</p>
+    </div>`;
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-ts]'); if (!b) return;
+    const a = b.dataset.ts, pl = TS.pl;
+    if (a === 'end') return tsEnd();
+    if (!pl) return;
+    if (a === 'prev') pl.prev(); else if (a === 'next') pl.next(); else if (a === 'pp') pl.toggle();
+    else if (a === 'mus') pl.music();
+    else if (a === 'front') { try { TS.win.focus(); } catch (x) {} }
+    else if (a === 'theme') return act(async () => { pl.play(false); const sh = await openAbend({}, { pick: true }); if (sh) tsStart(sh); else pl.play(true); tsPaint(); });
+    tsPaint();
+  });
+  const onKey = e => { if (layers[layers.length - 1] === L) tsKey(e); };
+  document.addEventListener('keydown', onKey);
+  L.onClose = () => { document.removeEventListener('keydown', onKey); if (TS.L === L) { TS.L = null; tsEnd(); } };
+  pushLayer(L);
+  try { if (navigator.wakeLock) navigator.wakeLock.request('screen').then(x => { TS.wake = x; }).catch(() => {}); } catch (e) {}
+  tsStart(show);
+  TS.poll = setInterval(() => { if (!TS.win || TS.win.closed) tsEnd(); }, 1000);
+  const r = await tsMove(w);
+  const hint = L.el.querySelector('.ts-hint');
+  if (hint && r === 'moved') hint.textContent = wkL('Das Diashow-Fenster liegt auf dem zweiten Bildschirm. Dort einmal «Vollbild» anklicken oder F11 drücken.', 'Dritarja e diashow është në ekranin e dytë. Atje kliko «Ekran i plotë» ose shtyp F11.', 'The slideshow window is on the second screen. There click «Full screen» or press F11.');
+  if (hint && r === 'one') hint.textContent = wkL('Es ist nur ein Bildschirm angeschlossen. Fernseher oder Beamer per HDMI anschliessen und in den Anzeige-Einstellungen «Erweitern» wählen, dann das Fenster hinüberziehen.', 'Është lidhur vetëm një ekran. Lidhe televizorin me HDMI dhe zgjedh «Zgjero» te cilësimet e ekranit, pastaj tërhiqe dritaren.', 'Only one screen is connected. Connect the TV via HDMI and choose «Extend» in the display settings, then drag the window over.');
+}
+
 /* ---------- Android-App: Hinweis auf eine neue Version ----------
    Erscheint nur in der Android-App. Auf dem iPhone, am Computer und im Browser nie:
    Die Webversion ist dort ohnehin immer auf dem neuesten Stand.
@@ -26781,8 +27558,8 @@ document.addEventListener('visibilitychange', () => {
 
 /* ---------- 78 · Hochladen im Hintergrund: kleine Anzeige statt Warten, mit Liste und «Nochmals» ---------- */
 const UPQ = { items: [], running: false, batches: [] };
-function upqAdd(files, personIds) {
-  const batch = { items: files.map(f => ({ f, personIds: [...personIds], st: 'wait', tries: 0, tid: S.treeId, picked: nativePicked() })), done: null };
+function upqAdd(files, personIds, opts = {}) {
+  const batch = { items: files.map(f => ({ f, personIds: [...personIds], st: 'wait', tries: 0, tid: S.treeId, picked: nativePicked(), extra: opts.meta ? opts.meta.get(f) || null : null })), done: null };
   const pr = new Promise(res => { batch.done = res; });
   batch.items.forEach(it => { it.batch = batch; });
   UPQ.items.push(...batch.items); UPQ.batches.push(batch);
@@ -26796,7 +27573,7 @@ async function upqRun() {
       const it = UPQ.items.find(x => x.st === 'wait'); if (!it) break;
       if (S.offline || navigator.onLine === false) { it.st = 'net'; upqPaint(); await new Promise(res => { const h = () => { window.removeEventListener('online', h); res(); }; window.addEventListener('online', h); setTimeout(h, 20000); }); it.st = 'wait'; continue; }
       it.st = 'run'; upqPaint();
-      try { it.id = await uploadOne(it.f, it.personIds, it.tid, it.picked); it.st = 'ok'; }
+      try { it.id = await uploadOne(it.f, it.personIds, it.tid, it.picked, it.extra); it.st = 'ok'; }
       catch (e) {
         it.err = e; it.tries++;
         const net = e && (e.code === 'net' || e.code === 'no_google');
@@ -29098,6 +29875,7 @@ function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { r
 function render() {
   renderTop(); renderMain(); renderTabs(); paintSave();
   layers.forEach(L => { if (L.live && L.render) L.render(); });
+  try { paBadge(); if (PA_LAUNCH.length) paLaunchRun(); } catch (e) {}
 }
 function renderTop() {
   if (S.friendMode) return frTopFriend();
@@ -29222,6 +30000,9 @@ function onMainClick(e) {
     case 'wichtel': return openWichtel(t.dataset.wr);
     case 'scan': if (S.canWrite) startScan(null); return;
     case 'albscan': if (S.canWrite) openAlbumScan(); return;
+    case 'ptable': return openPeopleTable();
+    case 'pd-folder': if (S.canWrite) pdPickFolder(null); return;
+    case 'sc-split': if (S.canWrite) act(() => openScanSplit()); return;
     case 'backup-now': return act(backupToDevice);
     case 'lost-access': return act(askNewLink);
     case 'ui-de': case 'ui-sq': case 'ui-en': setUiLang(t.dataset.act.slice(3)); $('#main').dataset.v = ''; return render();
@@ -29630,7 +30411,7 @@ function renderPeopleList() {
   if (!q) html += memorialsHtml();
   const frHtml = frListHtml(q);
   const list = q ? fzFilter(all, q, p => norm(searchText(p)).includes(q) || relMatch(home, p, q)) : all;
-  html += `<h2 class="section-h">${q ? `${list.length} Treffer${list.similar ? ` · ${wkL(`${list.similar} ähnlich geschrieben`, `${list.similar} të shkruar ngjashëm`, `${list.similar} with similar spelling`)}` : ''}` : `${all.length} ${all.length === 1 ? 'Person' : 'Personen'}`}</h2>`;
+  html += `${!q && WIDE.matches ? '<div class="sec-row">' : ''}<h2 class="section-h">${q ? `${list.length} Treffer${list.similar ? ` · ${wkL(`${list.similar} ähnlich geschrieben`, `${list.similar} të shkruar ngjashëm`, `${list.similar} with similar spelling`)}` : ''}` : `${all.length} ${all.length === 1 ? 'Person' : 'Personen'}`}</h2>${!q && WIDE.matches ? `<button type="button" class="mini-btn" data-act="ptable">${esc(wkL('Als Tabelle', 'Si tabelë', 'As a table'))}</button></div>` : ''}`;
   html += list.length ? `<div class="card list">${list.map(p => q && p.phone ? `<div class="rw">${rowHtml(p, home)}<a class="rw-call" href="tel:${esc(telHref(p.phone))}" data-callp="${esc(p.id)}" target="_blank" rel="noopener" aria-label="Anrufen">${I.phone}</a></div>` : rowHtml(p, home)).join('')}</div>` : frHtml ? '' : '<p class="empty-note">Niemand gefunden.</p>';
   if (q) html += npSearchRow(q, list, home);
   html += frHtml;
@@ -29664,7 +30445,7 @@ function renderPhotosView(main) {
   $('#phHead').innerHTML = (all.length ? objHeadHtml(list.length) : '') + `<div class="seg" role="group" aria-label="Filter"><button type="button" data-pf="all" aria-pressed="${S.photoFilter === 'all'}">Alle ${all.length}</button><button type="button" data-pf="untagged" aria-pressed="${S.photoFilter === 'untagged'}">Ohne Person ${untagged}</button></div>` +
     (albums.length || nfr ? `<div class="chips-row albums-row">${nfr ? `<button type="button" class="fchip fr-fchip${S.photoFilter === 'friends' ? ' on' : ''}" data-pf="friends">${ICN_FR} ${esc(wkL('Mit Freunden', 'Me miqtë', 'With friends'))} · ${nfr}</button>` : ''}${albums.map(([a, n]) => `<button type="button" class="fchip${S.photoFilter === 'album:' + a ? ' on' : ''}" data-pf="album:${esc(a)}">${I.album} ${esc(a)} · ${n}</button>`).join('')}</div>` : '') +
     (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>` : '') +
-    (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn sm" data-act="albscan">${ICN.scan} ${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}</button><button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
+    (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn sm" data-act="albscan">${ICN.scan} ${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}</button>${scMenuBtn()}${pdFolderBtn()}<button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
   $('#phGrid').innerHTML = list.length
     ? stackGridHtml(list) || `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
     : `<div class="state" style="padding-top:20px"><p>${S.phQ ? esc(wkL(`Keine Fotos für «${S.phQ}» gefunden.${OBJ.busy ? ' Die Fotos werden noch angeschaut.' : ''}`, `Nuk u gjet asnjë foto për «${S.phQ}».`, `No photos found for «${S.phQ}».`)) : S.photoFilter === 'untagged' ? 'Alle Fotos sind mindestens einer Person zugeordnet.' : 'Noch keine Fotos. Lade Familienfotos hoch und ordne sie danach einer oder mehreren Personen zu.'}</p></div>`;
@@ -30291,7 +31072,7 @@ async function uploadFiles(files, personIds) {
   return upqAdd(imgs, personIds);
 }
 /* Ein Foto verschlüsseln und speichern (läuft in der Warteschlange im Hintergrund) */
-async function uploadOne(f, personIds, tid, picked) {
+async function uploadOne(f, personIds, tid, picked, extra) {
   const nat = (picked || []).find(x => x.name === f.name && (!x.size || x.size === f.size)) || {};
   const buf = await f.arrayBuffer();
   const ex = Object.assign({}, nat, exifInfo(buf));
@@ -30315,6 +31096,8 @@ async function uploadOne(f, personIds, tid, picked) {
   if (V) { ph.view = V.id; ph.vk = V.key; }
   if (ex.lat != null) { ph.lat = ex.lat; ph.lon = ex.lon; }
   metaToPhoto(md, ph); if (c2) ph.c2 = c2;
+  /* 341/346: Album aus dem Ordner, Datum und Text von der Rückseite (nur wenn noch leer) */
+  if (extra) { if (extra.album && !ph.album) ph.album = extra.album; if (extra.date && !ph.date) { ph.date = extra.date; if (extra.dateFrom) ph.dateFrom = extra.dateFrom; } if (extra.caption && !ph.caption) ph.caption = String(extra.caption).slice(0, 400); }
   put('photos', ph);
   changed();
   return id;
@@ -30378,6 +31161,7 @@ function renderLightbox(L) {
         <button type="button" data-act="phnote"${phNotes(ph).length ? ' class="on"' : ''}><span class="qi">${I.mic}</span>${esc(wkL('Besprechen', 'Fol', 'Talk'))}</button>
         <button type="button" data-act="frshare"${ph.fr ? ' class="on"' : ''}><span class="qi">${ICN_FR}</span>${esc(wkL('Freunde', 'Miqtë', 'Friends'))}</button>
         <button type="button" data-act="edit"><span class="qi">${I.text}</span>Angaben</button>
+        ${WIDE.matches ? `<button type="button" data-act="txph"><span class="qi">${I.edit}</span>${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}</button>` : ''}
         <button type="button" data-act="del"><span class="qi">${I.trash}</span>Löschen</button>
       </div>` : ''}
     </div>`;
@@ -30442,6 +31226,7 @@ function onLbClick(e, L) {
     case 'phn-del': return act(async () => { if (await phnDelete(ph, t.dataset.id) && layers.includes(L)) L.render(); });
     case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', friends: true, multi: true, selected: (ph.personIds || []).filter(x => isPerson(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
     case 'avatar': return act(() => setAvatarFromPhoto(ph));
+    case 'txph': return act(async () => { showBusy(wkL('Foto wird geöffnet …', 'Fotoja po hapet …', 'Opening photo …')); let bytes; try { bytes = await blobPlain(ph.full, ph.fk); } finally { hideBusy(); } await closeLayer(L); return openTranscribe(new Blob([bytes], { type: imgType(bytes) }), ph.caption || wkL('Foto', 'Foto', 'Photo'), ph.personIds || []); });
     case 'md-ppl': return act(async () => { const n = mdApply(mdFor([ph.id])); L.render(); toast(n ? wkL('Übernommen', 'U mor', 'Applied') : wkL('Niemand gefunden', 'S\'u gjet askush', 'Nobody found')); });
     case 'c2info': return act(() => c2Info(ph));
     case 'frshare': return act(() => frShareDialog('photos', ph.id));
@@ -30564,13 +31349,13 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
       ${dnaMenuRow()}
-      ${ocrMenuRow()}
+      ${ocrMenuRow()}${ptMenuRow()}${scMenuRow()}
       <button type="button" class="opt" data-v="stats">${I.chart}<span>Statistik<small>Generationen, Namen, Geburtstage, wo die Familie lebt</small></span></button>
       <div class="dlg-sec">Einstellungen und Verwaltung</div>` : ''}
     ${t ? `<button type="button" class="opt" data-v="bdn">${BDN_BELL}<span>Geburtstags-Erinnerungen<small>${(() => { const c = bdnCfg(); return c ? (c.circle === 'close' ? 'Engste Familie' : c.circle === 'wide' ? 'Mit Onkel, Tanten und Cousins' : 'Alle') + (c.round !== false ? ' und runde Geburtstage' : '') : 'An alle Geburtstage'; })()}</small></span></button>` : ''}
     ${t ? newsMenuRow() + pushMenuRow() : ''}
     ${t ? `<button type="button" class="opt" data-v="me">${I.userc}<span>Ich im Stammbaum<small>${esc(myPersonId() ? fullName(P(myPersonId())) + ' – alle Bezeichnungen aus deiner Sicht' : 'Noch nicht gewählt – Bezeichnungen gelten für die Hauptperson')}</small></span></button>` : ''}
-    ${pairMenuRow()}
+    ${pairMenuRow()}${paMenuRow()}
     ${t ? pvMenuRow() : ''}
     ${S.isAdmin ? `<button type="button" class="opt" data-v="members">${I.people}<span>Mitglieder &amp; Zugriff<small>Einladen, Rechte vergeben, Notfall-Schlüssel</small></span></button>
       <button type="button" class="opt" data-v="backup">${I.save}<span>Sicherung aufs Gerät<small>${lastBackupAt() ? `Letzte: ${esc(fmtDate(isoOf(new Date(lastBackupAt())), true))}${backupDue() ? ' – fällig' : ''}` : 'Noch keine Sicherung'} · verschlüsselt, mit allen Fotos</small></span></button>
@@ -30636,6 +31421,9 @@ async function openTreeMenu() {
   if (v === 'health') return openHealth();
   if (v === 'dna') return openDna();
   if (v === 'ocr') return act(() => openOcrScan());
+  if (v === 'ptable') return openPeopleTable();
+  if (v === 'scsplit') return act(() => openScanSplit());
+  if (v === 'pcinst') return act(() => paInstall());
   if (v === 'flink') return openFamLinks();
   if (v === 'fest') return act(async () => {
     const evs = eventsSorted().filter(e => e.fest || !e.date || e.date >= isoOf(new Date(Date.now() - 30 * 864e5))).slice(-12).reverse();
@@ -31765,8 +32553,8 @@ async function openDoc(id) {
   if (/^image\//.test(d.mime)) {
     const L = mkLayer('layer lightbox', 'docview'); const u = URL.createObjectURL(blob);
     L.onClose = () => URL.revokeObjectURL(u);
-    L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="lb-count">${esc(d.title || 'Dokument')}</span><button type="button" class="icon-btn" data-act="dl" aria-label="Speichern">${I.save}</button></div><div class="lb-stage doc-stage"><img src="${u}" alt="${esc(d.title || 'Dokument')}"></div>`;
-    L.el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'close') closeLayer(L); if (b.dataset.act === 'dl') act(() => saveFile(d.name || `${slugify(d.title)}.jpg`, blob)); });
+    L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="lb-count">${esc(d.title || 'Dokument')}</span>${/^image\//.test(d.mime) ? txBtn('tx') : ''}<button type="button" class="icon-btn" data-act="dl" aria-label="Speichern">${I.save}</button></div><div class="lb-stage doc-stage"><img src="${u}" alt="${esc(d.title || 'Dokument')}"></div>`;
+    L.el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'close') closeLayer(L); if (b.dataset.act === 'dl') act(() => saveFile(d.name || `${slugify(d.title)}.jpg`, blob)); if (b.dataset.act === 'tx') act(async () => { await closeLayer(L); await openTranscribe(blob, d.title, d.personIds || []); }); });
     pushLayer(L); return;
   }
   return viewFile(d.name || `${slugify(d.title)}.pdf`, blob);
