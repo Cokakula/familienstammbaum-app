@@ -1,5 +1,6 @@
 /* Familienstammbaum · Bild-Encoder im Hintergrund (Modul-Worker)
  * 327 jpegli (JPEG, überall lesbar) · 328 AVIF (libavif 1.4 / libaom 3.15, Tune IQ) mit Qualitätssuche nach SSIMULACRA 2
+ * 335 «Hoch»: jpegli und AVIF bei gleicher Qualität, die kleinere Datei
  * Läuft nur im Gerät, vor dem Verschlüsseln. Keine Netzwerkzugriffe ausser dem Laden der eigenen .wasm-Dateien.
  */
 import { init as avifEncInit, encode as avifEncode } from './avif/encode.js';
@@ -73,11 +74,53 @@ async function avifSmart(px, w, h, target, opt = {}) {
   const out = new Uint8Array(await avifEncode({ data: px, width: w, height: h }, { quality: qf, speed: 8 }));
   return { bytes: out, q: qf, tries, ms: Math.round(performance.now() - t0) };
 }
+/* 335 · «Hoch» (bis 4096 Pixel): jpegli und AVIF bei gleicher Qualität messen, die kleinere Datei behalten.
+ * Beide suchen auf einem Ausschnitt die kleinste Datei, die SSIMULACRA 2 ≥ 85 erreicht (jpegli über den Abstand,
+ * AVIF über die Qualitätsstufe). AVIF gewinnt nur, wenn es das Ziel sicher erreicht und mindestens 3 % kleiner ist. */
+async function decJpeg(bytes) {
+  const bm = await createImageBitmap(new Blob([bytes], { type: 'image/jpeg' }));
+  const oc = new OffscreenCanvas(bm.width, bm.height), cx = oc.getContext('2d');
+  cx.drawImage(bm, 0, 0); const d = cx.getImageData(0, 0, bm.width, bm.height).data;
+  try { bm.close(); } catch (e) {}
+  return d;
+}
+async function bestHi(px, w, h, opt = {}) {
+  const t0 = performance.now(), target = opt.min || 85;
+  let score, cp, cw, ch;
+  try {
+    if (typeof OffscreenCanvas === 'undefined' || typeof createImageBitmap === 'undefined') throw new Error('kein Decoder');
+    await avifE(); await avifD(); score = await ssim();
+    const C = 768; cw = Math.min(w, C); ch = Math.min(h, C);
+    cp = cw === w && ch === h ? px : crop(px, w, h, cw, ch);
+  } catch (e) { const J = await jpegEncode(px, w, h, 1.0); return { bytes: J, fmt: 'jpeg', ms: Math.round(performance.now() - t0), why: String(e && e.message || e) }; }
+  /* jpegli: grösster Abstand (kleinste Datei), der das Ziel noch erreicht; etwa 9 Punkte pro Abstandseinheit */
+  const ref = rgb(cp), jt = [];
+  let d = 1.0;
+  for (let i = 0; i < 3; i++) {
+    const s = Math.round(score(ref, rgb(await decJpeg(await jpegEncode(cp, cw, ch, d))), cw, ch) * 10) / 10;
+    jt.push([d, s]);
+    if (s >= target && s - target < 1.2) break;
+    const nd = Math.round(Math.min(3, Math.max(0.5, d + (s - target - 0.4) / 9)) * 100) / 100;
+    if (jt.some(t => t[0] === nd)) break;
+    d = nd;
+  }
+  const okd = jt.filter(t => t[1] >= target).map(t => t[0]);
+  const dF = okd.length ? Math.max(...okd) : Math.min(1.0, ...jt.map(t => t[0]));
+  const J = await jpegEncode(px, w, h, dF);
+  const sJ = (jt.find(t => t[0] === dF) || [0, null])[1];
+  const A = await avifSmart(px, w, h, target);
+  const reached = (A.tries || []).some(t => t[0] === A.q && t[1] >= target);
+  const ms = Math.round(performance.now() - t0);
+  const info = { sJ, dist: dF, jtries: jt, atries: A.tries, target, reached, q: A.q, jl: J.length, al: A.bytes.length, ms };
+  if (reached && A.bytes.length < J.length * 0.97) return Object.assign({ bytes: A.bytes, fmt: 'avif' }, info);
+  return Object.assign({ bytes: J, fmt: 'jpeg' }, info);
+}
 self.onmessage = async e => {
   const { id, op } = e.data;
   try {
     let r;
-    if (op === 'avif') { const { px, w, h, target, fixed } = e.data; r = await avifSmart(new Uint8ClampedArray(px), w, h, target, { fixed }); }
+    if (op === 'best') { const { px, w, h, distance, min } = e.data; r = await bestHi(new Uint8ClampedArray(px), w, h, { distance, min }); }
+    else if (op === 'avif') { const { px, w, h, target, fixed } = e.data; r = await avifSmart(new Uint8ClampedArray(px), w, h, target, { fixed }); }
     else if (op === 'jpegli') { const { px, w, h, distance } = e.data; const t0 = performance.now(); r = { bytes: await jpegEncode(new Uint8ClampedArray(px), w, h, distance), ms: Math.round(performance.now() - t0) }; }
     else if (op === 'avifdec') { await avifD(); const d = await avifDecode(new Uint8Array(e.data.bytes)); r = { px: d.data.buffer, w: d.width, h: d.height }; self.postMessage({ id, ok: true, r }, [r.px]); return; }
     else if (op === 'score') { const s = await ssim(); r = { score: s(rgb(new Uint8ClampedArray(e.data.a)), rgb(new Uint8ClampedArray(e.data.b)), e.data.w, e.data.h) }; }

@@ -342,6 +342,14 @@ body.has-full #app{visibility:hidden}
 .lb-top .count{flex:1;text-align:center;font-size:.9rem;font-variant-numeric:tabular-nums;color:#AEBBB5}
 .lb-stage{flex:1;min-height:0;position:relative;touch-action:pan-y;background-position:center;background-repeat:no-repeat;background-size:contain;display:grid;place-items:center;overflow:hidden}
 .lb-stage img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none}
+/* 336 4K-Fotos: Zoom */
+.lb-top .lb-zoom{width:auto;min-width:48px;padding:0 10px;gap:4px;color:#ECF1EE;display:inline-flex;flex-direction:row;align-items:center;justify-content:center}
+.lb-zoom small{font-size:.72rem;font-weight:700;letter-spacing:.02em}
+.zm-stage{flex:1;min-height:0;position:relative;overflow:hidden;touch-action:none;display:grid;place-items:center;cursor:grab}
+.zm-img{max-width:100%;max-height:100%;object-fit:contain;display:block;user-select:none;-webkit-user-drag:none;transform-origin:center center;will-change:transform}
+.zm-hint{flex:none;margin:0;padding:6px 12px calc(10px + env(safe-area-inset-bottom));text-align:center;color:#A3B2AB;font-size:.8rem}
+.zm .lb-top .count{flex:1;text-align:center}
+.zm .icon-btn[disabled]{opacity:.35}
 .lb-nav{position:absolute;top:50%;transform:translateY(-50%);width:44px;height:44px;border-radius:50%;background:rgba(0,0,0,.4);color:#fff;display:grid;place-items:center}
 .lb-nav.prev{left:8px}.lb-nav.next{right:8px}
 .lb-info{flex:none;padding:12px 16px calc(12px + env(safe-area-inset-bottom));display:flex;flex-direction:column;gap:10px}
@@ -4016,8 +4024,8 @@ function cardTexts(p, langs, age) {
 async function cardPhotoImg(p) {
   const ph = avatarPhoto(p); if (!ph) return null;
   try {
-    const m = await thumbBytes([ph.full]); hideBusy();
-    const b = m.get(ph.full); if (!b) return null;
+    const m = await thumbBytes([phV(ph)]); hideBusy();
+    const b = m.get(phV(ph)); if (!b) return null;
     return await loadImg(new Blob([b], { type: imgType(b) }));
   } catch (e) { hideBusy(); return null; }
 }
@@ -4452,8 +4460,8 @@ function memFamily(p) {
   return { parents: names(parentsOf(p)), partners: names(partnersOf(p)), kids: names(childrenOf(p.id)) };
 }
 async function memPhotoData(ph) {
-  const m = await thumbBytes([ph.full]);
-  const b = m.get(ph.full); if (!b) return null;
+  const m = await thumbBytes([phV(ph)]);
+  const b = m.get(phV(ph)); if (!b) return null;
   const img = await loadImg(new Blob([b], { type: imgType(b) }));
   const sc = await encodeImg(img, 1280, 0.82, 'jpeg');
   return { d: FSC.b64(await blobBytes(sc.blob)), w: sc.w, h: sc.h, c: ph.caption || '', t: ph.date || '' };
@@ -4711,7 +4719,7 @@ function privTargets(o) {
   if (S.me && S.myPub && out.has(S.me.id) && !out.get(S.me.id)) out.set(S.me.id, S.myPub);
   return out;
 }
-function privBlobs(o) { return [o.audio, o.blob, o.thumb, o.full, ...(Array.isArray(o.docs) ? o.docs.map(d => d && d.id) : []), ...(Array.isArray(o.photos) ? o.photos.flatMap(p => p ? [p.full, p.thumb] : []) : [])].filter(Boolean); }
+function privBlobs(o) { return [o.audio, o.blob, o.thumb, o.full, o.view, ...(Array.isArray(o.docs) ? o.docs.map(d => d && d.id) : []), ...(Array.isArray(o.photos) ? o.photos.flatMap(p => p ? [p.full, p.thumb] : []) : [])].filter(Boolean); }
 async function sealPriv(kind, o) {
   const id = o.id;
   const prev = PRIV.get(id);
@@ -6467,7 +6475,7 @@ function openThenNow() {
   pushLayer(L); L.render();
 }
 async function loadFullImg(ph) {
-  try { const m = await thumbBytes([ph.full || ph.thumb]); hideBusy(); const b = m.get(ph.full || ph.thumb); if (!b) return null; return await loadImg(new Blob([b], { type: imgType(b) })); } catch (e) { hideBusy(); return null; }
+  try { const m = await thumbBytes([phV(ph) || ph.thumb]); hideBusy(); const b = m.get(phV(ph) || ph.thumb); if (!b) return null; return await loadImg(new Blob([b], { type: imgType(b) })); } catch (e) { hideBusy(); return null; }
 }
 function drawCover(x, img, bx, by, bw, bh, ox, oy) {
   const s = Math.max(bw / img.naturalWidth, bh / img.naturalHeight), iw = img.naturalWidth * s, ih = img.naturalHeight * s;
@@ -7403,7 +7411,7 @@ function abCfg() {
 function abCfgSave(c) { LS.set('abCfg', JSON.stringify({ tempo: c.tempo, music: c.music, extras: c.extras, rel: c.rel })); }
 function abNPh(n) { return wkL(`${n} ${n === 1 ? 'Foto' : 'Fotos'}`, `${n} foto`, `${n} ${n === 1 ? 'photo' : 'photos'}`); }
 function abNClip(n) { return wkL(`${n} ${n === 1 ? 'Video-Gruss' : 'Video-Grüsse'}`, `${n} ${n === 1 ? 'urim' : 'urime'} me video`, `${n} video ${n === 1 ? 'greeting' : 'greetings'}`); }
-function abKey(ph) { return ph && (ph.full || ph.thumb) || ''; }
+function abKey(ph) { return ph && (phV(ph) || ph.thumb) || ''; }
 function abOk(ph) { const k = abKey(ph); return !!(ph && !ph._del && k && BK.has(k)); }
 function abPeople(ph) { return [...new Set([...(ph.personIds || []), ...(ph.tags || []).map(t => t && t.pid)].filter(id => id && S.people.has(id)))]; }
 function abYears() { const m = new Map(); S.photos.forEach(ph => { if (!abOk(ph)) return; const y = filmYear(ph.date); if (y) m.set(y, (m.get(y) || 0) + 1); }); return [...m].sort((a, b) => b[0] - a[0]); }
@@ -7660,7 +7668,7 @@ function abLocalIO() {
   const keep = (k, p) => { urls.set(k, p); order.push(k); while (order.length > 12) { const old = order.shift(); const q = urls.get(old); urls.delete(old); if (q) q.then(u => { if (u && u.startsWith('blob:') && ![...urls.values()].includes(q)) setTimeout(() => URL.revokeObjectURL(u), 4000); }).catch(() => {}); } return p; };
   const bytes = async id => {
     let c = await idb.get(id);
-    if (!c) { const r = await api('apiGetBlobs', [id]); c = r && r[id] ? FSC.unb64(r[id]) : null; }
+    if (!c) { const r = await blobsGet([id]); c = r && r[id] ? FSC.unb64(r[id]) : null; }
     return c ? FSC.decBlob(id, BK.get(id), c).then(plainForView) : null;
   };
   const img = it => {
@@ -7888,7 +7896,7 @@ async function checkBackupFile(file, code) {
   }
   const need = new Set();
   objs.forEach(([k, o]) => {
-    if (k === 'photos') { if (o.full) need.add(o.full); if (o.thumb) need.add(o.thumb); }
+    if (k === 'photos') { if (o.full) need.add(o.full); if (o.view) need.add(o.view); if (o.thumb) need.add(o.thumb); }
     if ((k === 'stories' || k === 'words') && o.audio) need.add(o.audio);
     if (k === 'docs') { if (o.blob) need.add(o.blob); if (o.thumb) need.add(o.thumb); }
     if ((k === 'recipes' || k === 'posts') && o.photo) { if (o.photo.full) need.add(o.photo.full); if (o.photo.thumb) need.add(o.photo.thumb); }
@@ -8052,6 +8060,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'zoom4k', d: '2026-12-11', ok: () => true, ic: () => I.photos,
+    t: ['4K-Fotos: schnell angesehen, gross gezoomt', 'Foto 4K: shihen shpejt, zmadhohen shumë', '4K photos: quick to view, zoom in close'],
+    x: ['Mit Aufnahmequalität «Hoch» speichert die App Fotos in 4K und zeigt zum Anschauen eine kleinere Fassung. Oben im Foto «4K» oder doppelt tippen lädt das grosse Bild zum Zoomen und Herunterladen. Grosse Dateien laden in Teilen hoch und machen nach einem Verbindungsabbruch weiter.', 'Me cilësinë «E lartë» aplikacioni i ruan fotot në 4K dhe për t\'i parë tregon një version më të vogël. «4K» lart në foto ose prekja dy herë e ngarkon foton e madhe për zmadhim dhe shkarkim. Skedarët e mëdhenj ngarkohen në pjesë dhe vazhdojnë pas ndërprerjes së lidhjes.', 'With recording quality «High» the app stores photos in 4K and shows a smaller version for viewing. «4K» at the top of a photo or a double-tap loads the large picture to zoom and download. Large files upload in parts and continue after a lost connection.'] },
   { id: 'fotoinfo', d: '2026-12-06', ok: () => S.canWrite && !S.friendMode, ic: () => I.tag,
     t: ['Fotos bringen ihre Angaben mit', 'Fotot sjellin të dhënat e tyre', 'Photos bring their details along'],
     x: ['Beim Hochladen übernimmt die App Beschreibung, Ort, Stichworte, Kamera und in Lightroom, digiKam oder Windows markierte Personen. WhatsApp-Fotos bekommen das Datum aus dem Dateinamen. Signierte Fotos zeigen, ob sie mit der Kamera aufgenommen oder mit KI erzeugt wurden.', 'Gjatë ngarkimit aplikacioni merr përshkrimin, vendin, fjalët kyçe, kamerën dhe personat e shënuar në Lightroom, digiKam ose Windows. Fotot e WhatsApp marrin datën nga emri i skedarit. Fotot e nënshkruara tregojnë nëse janë bërë me kamerë apo krijuar me IA.', 'On upload the app takes over caption, place, keywords, camera and people tagged in Lightroom, digiKam or Windows. WhatsApp photos get the date from the file name. Signed photos show whether they were taken with a camera or generated with AI.'] },
@@ -8209,6 +8220,7 @@ async function appNewsGo(id) {
     case 'zweisprachen': return openGlossary();
     case 'klein': return setView('fotos');
     case 'fotoinfo': return setView('fotos');
+    case 'zoom4k': return setView('fotos');
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -8729,6 +8741,90 @@ async function maybeAskBdn() {
   else if (v === 'all') bdnSave({ circle: 'all', round: true, ids: {} });
 }
 
+/* ---------- 338 · Grosse Dateien in Teilen hochladen, nach einem Abbruch weitermachen ----------
+ * Dateien über 4 MB gehen verschlüsselt in Stücken von 3 MB zu Google (je eine eigene Datei «<id>-p0», «<id>-p1» …).
+ * Unter der eigentlichen Kennung liegt danach nur ein kleines Inhaltsverzeichnis («FSPARTS1», Anzahl, Grösse).
+ * Bricht die Verbindung ab, wartet die App und lädt nur die fehlenden Teile nach. Beim Abrufen setzt sie die Teile
+ * wieder zusammen und entschlüsselt erst dann; der Inhalt bleibt also mit einem einzigen Schlüssel verschlüsselt.
+ * Geht mit jedem Google-Code; ab Version 11 löscht Google beim endgültigen Löschen auch die Teile.
+ */
+const BIG_PART = 3 * 1024 * 1024, BIG_MIN = 4 * 1024 * 1024;
+const BIG_MAGIC = [70, 83, 80, 65, 82, 84, 83, 49];   /* «FSPARTS1» */
+const BIG = { wait: false, onChange: null };
+const bigPid = (id, i) => `${id}-p${i}`;
+function bigManifest(n, size) {
+  const j = FSC.TE.encode(JSON.stringify({ n, size, v: 1 }));
+  const out = new Uint8Array(BIG_MAGIC.length + j.length); out.set(BIG_MAGIC); out.set(j, BIG_MAGIC.length);
+  return out;
+}
+function bigParse(bytes) {
+  if (!bytes || bytes.length < 12 || bytes.length > 400) return null;
+  for (let i = 0; i < BIG_MAGIC.length; i++) if (bytes[i] !== BIG_MAGIC[i]) return null;
+  try { const m = JSON.parse(new TextDecoder().decode(bytes.subarray(BIG_MAGIC.length))); return m && m.n > 0 && m.size > 0 ? m : null; } catch (e) { return null; }
+}
+/* Welche Dateien in Teilen liegen (für das Löschen bei älterem Google-Code), pro Gerät gemerkt */
+function bigNote(id, n) { try { const m = JSON.parse(LS.get('bigParts') || '{}'); m[id] = n; const k = Object.keys(m); if (k.length > 400) delete m[k[0]]; LS.set('bigParts', JSON.stringify(m)); } catch (e) {} }
+function bigExpand(ids) {
+  let m = {}; try { m = JSON.parse(LS.get('bigParts') || '{}'); } catch (e) {}
+  const out = [...ids];
+  ids.forEach(id => { const n = m[id]; if (n) { for (let i = 0; i < n; i++) out.push(bigPid(id, i)); delete m[id]; } });
+  try { LS.set('bigParts', JSON.stringify(m)); } catch (e) {}
+  return out;
+}
+const bigNet = e => !!(e && (e.code === 'net' || e.code === 'no_google' || e.code === 'timeout' || /network|fetch|Failed to fetch|Load failed/i.test(String(e.message || e))));
+function bigSetWait(on) { if (BIG.wait === on) return; BIG.wait = on; try { if (BIG.onChange) BIG.onChange(on); if (typeof upqPaint === 'function') upqPaint(); } catch (e) {} }
+/* Einen Aufruf wiederholen, bis das Netz zurück ist (höchstens 30 Minuten) */
+async function bigTry(fn) {
+  const t0 = Date.now(); let k = 0;
+  for (;;) {
+    try { const r = await fn(); bigSetWait(false); return r; }
+    catch (e) {
+      if (!bigNet(e) || Date.now() - t0 > 30 * 60000) { bigSetWait(false); throw e; }
+      bigSetWait(true); k++;
+      await new Promise(res => {
+        const done = () => { window.removeEventListener('online', done); clearTimeout(t); res(); };
+        const t = setTimeout(done, Math.min(30000, 2000 * k));
+        if (navigator.onLine === false) window.addEventListener('online', done);
+      });
+    }
+  }
+}
+/* Verschlüsselte Bytes hochladen; onPct(0…1) */
+async function bigPut(id, data, onPct) {
+  if (data.length < BIG_MIN) { await bigTry(() => api('apiPutBlob', id, FSC.b64(data))); if (onPct) onPct(1); return { parts: 0 }; }
+  const n = Math.ceil(data.length / BIG_PART), ids = Array.from({ length: n }, (_, i) => bigPid(id, i));
+  let have = new Set();
+  try { have = new Set(await bigTry(() => api('apiHasBlobs', ids))); } catch (e) {}
+  for (let i = 0; i < n; i++) {
+    if (!have.has(ids[i])) await bigTry(() => api('apiPutBlob', ids[i], FSC.b64(data.subarray(i * BIG_PART, Math.min(data.length, (i + 1) * BIG_PART)))));
+    if (onPct) onPct((i + 1) / (n + 1));
+  }
+  await bigTry(() => api('apiPutBlob', id, FSC.b64(bigManifest(n, data.length))));
+  bigNote(id, n);
+  if (onPct) onPct(1);
+  return { parts: n };
+}
+/* Wie apiGetBlobs (Kennung → Base64), setzt Dateien in Teilen wieder zusammen */
+async function blobsGet(ids) {
+  const r = (await api('apiGetBlobs', ids)) || {};
+  for (const id of ids) {
+    const b64 = r[id]; if (!b64 || b64.length > 600) continue;
+    const m = bigParse(FSC.unb64(b64)); if (!m) continue;
+    const out = new Uint8Array(m.size); let off = 0;
+    for (let i = 0; i < m.n; i++) {
+      const pid = bigPid(id, i);
+      const pr = await bigTry(() => api('apiGetBlobs', [pid]));
+      if (!pr || !pr[pid]) { r[id] = null; off = -1; break; }
+      const part = FSC.unb64(pr[pid]);
+      if (off + part.length > m.size) { r[id] = null; off = -1; break; }
+      out.set(part, off); off += part.length;
+    }
+    if (off === m.size) { r[id] = FSC.b64(out); bigNote(id, m.n); }
+    else r[id] = null;
+  }
+  return r;
+}
+
 /* ---------- 248 · Gratulations-Video der Familie ----------
  * Eine Woche vor einem Geburtstag lädt die App die anderen ein, einen kurzen Video-Gruss (etwa 10 Sekunden) aufzunehmen.
  * Jeder Gruss ist ein Eintrag (Art «clips») mit dem verschlüsselten Video und einem Vorschaubild. Das Geburtstagskind
@@ -8916,7 +9012,10 @@ function bvRecord(pid, onDone) {
       if (!shrunk) { const sh = await vidShrink(blob, { maxSide: recVideoMax(), onPct: p => showBusy(wkL(`Video wird verkleinert … ${p} %`, `Videoja po zvogëlohet … ${p} %`, `Making the video smaller … ${p} %`)) }); if (sh.done) { blob = sh.blob; shrunk = true; } }
       showBusy(wkL('Video wird verschlüsselt …', 'Videoja po kodohet …', 'Encrypting video …'));
       const po = await bvPoster(url);
-      const V = await encryptAndUpload(blob), T = await encryptAndUpload(po.blob);
+      const upMsg = pc => showBusy(BIG.wait ? wkL('Warte auf Internet … Das Video lädt danach weiter.', 'Në pritje të internetit … Videoja vazhdon më pas.', 'Waiting for internet … The video continues afterwards.') : wkL(`Video wird hochgeladen … ${pc} %`, `Videoja po ngarkohet … ${pc} %`, `Uploading video … ${pc} %`));
+      let lastPc = 0; BIG.onChange = () => upMsg(lastPc);
+      let V; try { V = await encryptAndUpload(blob, f => { lastPc = Math.round(f * 100); upMsg(lastPc); }); } finally { BIG.onChange = null; }
+      const T = await encryptAndUpload(po.blob);
       setImg(T.id, po.blob); idb.put(T.id, T.data);
       const o = { id: old ? old.id : newId(), treeId: S.treeId, to: pid, day, by: myPersonId() || '', blob: V.id, key: V.key, mime: blob.type || 'video/webm', size: blob.size, dur: Math.round((po.dur || 0) * 10) / 10, w: po.w, h: po.h, thumb: T.id, tk: T.key, createdAt: Date.now() };
       put('clips', o); rebuild(); changed();
@@ -9347,8 +9446,8 @@ async function personPhotoImgs(p, max) {
   const list = [...S.photos.values()].filter(ph => ph.full && BK.has(ph.full) && ((ph.personIds || []).includes(p.id) || (ph.tags || []).some(t => t && t.pid === p.id)))
     .sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.createdAt || 0) - (a.createdAt || 0)).slice(0, max);
   if (!list.length) return [];
-  const m = await thumbBytes(list.map(ph => ph.full)); hideBusy();
-  const out = []; for (const ph of list) { const b = m.get(ph.full); if (b) { try { out.push(await loadImg(new Blob([b], { type: imgType(b) }))); } catch (e) {} } }
+  const m = await thumbBytes(list.map(ph => phV(ph))); hideBusy();
+  const out = []; for (const ph of list) { const b = m.get(phV(ph)); if (b) { try { out.push(await loadImg(new Blob([b], { type: imgType(b) }))); } catch (e) {} } }
   return out;
 }
 
@@ -10042,6 +10141,7 @@ async function choresSync() {
  */
 const CD_URL = 'codec/cw.js';
 const CD_TARGET = 80;
+const CD_TARGET_HI = 85;   /* 335: Mindestqualität bei «Hoch» (SSIMULACRA 2) */
 let cdW = null, cdN = 0, cdBroken = false;
 const cdP = new Map();
 function cdWorker() {
@@ -10105,10 +10205,17 @@ async function encodeImg(img, max, q, mode = 'photo') {
   const jl = async d => { const p = px(); const r = await cdCall({ op: 'jpegli', px: p, w, h, distance: d }, [p], 30000); return { blob: new Blob([r.bytes], { type: 'image/jpeg' }), w, h, fmt: 'jpegli' }; };
   try {
     if (mode === 'thumb') { const p = px(); const r = await cdCall({ op: 'avif', px: p, w, h, fixed: 58 }, [p], 30000); return { blob: new Blob([r.bytes], { type: 'image/avif' }), w, h, fmt: 'avif', q: 58 }; }
-    if (mode === 'photo' && !recHi()) { const p = px(); const r = await cdCall({ op: 'avif', px: p, w, h, target: CD_TARGET }, [p], 90000); return { blob: new Blob([r.bytes], { type: 'image/avif' }), w, h, fmt: 'avif', q: r.q }; }
-    return await jl(mode === 'photo' ? 1.0 : 1.3);
+    /* 336: Ansichtsfassung (1800 Pixel) immer wie «Standard» */
+    if ((mode === 'photo' && !recHi()) || mode === 'view') { const p = px(); const r = await cdCall({ op: 'avif', px: p, w, h, target: CD_TARGET }, [p], 90000); return { blob: new Blob([r.bytes], { type: 'image/avif' }), w, h, fmt: 'avif', q: r.q }; }
+    /* 335: «Hoch»: jpegli und AVIF bei gleicher Qualität, die kleinere Datei */
+    if (mode === 'photo') {
+      const p = px(); const r = await cdCall({ op: 'best', px: p, w, h, min: CD_TARGET_HI }, [p], 180000);
+      const avif = r.fmt === 'avif';
+      return { blob: new Blob([r.bytes], { type: avif ? 'image/avif' : 'image/jpeg' }), w, h, fmt: avif ? 'avif' : 'jpegli', q: r.q, cmp: { sJ: r.sJ, dist: r.dist, jtries: r.jtries, atries: r.atries, target: r.target, reached: r.reached, aq: r.q, jl: r.jl, al: r.al, ms: r.ms, why: r.why } };
+    }
+    return await jl(1.3);
   } catch (e) {
-    if (mode !== 'jpeg') { try { return await jl(recHi() ? 1.0 : 1.5); } catch (e2) {} }
+    if (mode !== 'jpeg') { try { return await jl(recHi() && mode === 'photo' ? 1.0 : 1.5); } catch (e2) {} }
     return canvasJpeg();
   }
 }
@@ -11532,7 +11639,8 @@ function faceSaveSoon() {
 }
 /* Bild eines Fotos (gross genug für Gesichter, höchstens 1280 Pixel) */
 async function faceCanvas(ph, small) {
-  const id = small ? ph.thumb : ph.full, key = small ? ph.tk : ph.fk;
+  const vw = !small && ph.view && ph.vk;   /* 336: bei 4K-Fotos die Ansichtsfassung, reicht für Gesichter */
+  const id = small ? ph.thumb : vw ? ph.view : ph.full, key = small ? ph.tk : vw ? ph.vk : ph.fk;
   let url = IMG.get(id), own = false;
   if (!url) { const bytes = await blobPlain(id, key); url = URL.createObjectURL(new Blob([bytes], { type: imgType(bytes) })); own = true; }
   try {
@@ -12107,11 +12215,11 @@ function filmVoices(pid) { return storiesOf(pid).filter(st => st.audio && !st.op
 async function buildFilm(pid) {
   const p = P(pid); if (!p) return null;
   const photos = filmPhotos(pid);
-  const ids = photos.map(ph => ph.full || ph.thumb);
+  const ids = photos.map(ph => phV(ph) || ph.thumb);
   const imgs = new Map();
   if (ids.length) {
     const m = await thumbBytes(ids); hideBusy();
-    for (const ph of photos) { const b = m.get(ph.full || ph.thumb); if (!b) continue; try { const img = await loadImg(new Blob([b], { type: imgType(b) })); imgs.set(ph.id, img); } catch (e) {} }
+    for (const ph of photos) { const b = m.get(phV(ph) || ph.thumb); if (!b) continue; try { const img = await loadImg(new Blob([b], { type: imgType(b) })); imgs.set(ph.id, img); } catch (e) {} }
   }
   const voices = [];
   for (const st of filmVoices(pid)) {
@@ -12791,7 +12899,7 @@ function frAudience(o) {
   return all;
 }
 function frRecipients(o) { const m = new Map(); frAudience(o).forEach(f => frCredsOf(f).forEach(([c, pub]) => m.set(c, pub))); return m; }
-function frPh(x) { return x && x.full ? { full: x.full, fk: x.fk || '', thumb: x.thumb || '', tk: x.tk || '', w: x.w || 0, h: x.h || 0 } : null; }
+function frPh(x) { return x && x.full ? Object.assign({ full: x.full, fk: x.fk || '', thumb: x.thumb || '', tk: x.tk || '', w: x.w || 0, h: x.h || 0 }, x.view && x.vk ? { view: x.view, vk: x.vk } : {}) : null; }
 /* Was Freunde vom Eintrag sehen (nicht mehr) */
 function frProject(kind, o) {
   const t = G.trees.get(o.treeId), fr = o.fr || {};
@@ -15863,7 +15971,7 @@ async function flThumbs(photoIds) {
   const enc = new Map(), miss = [];
   for (const id of need) { const c = await idb.get(id); if (c) enc.set(id, c); else miss.push(id); }
   for (let i = 0; i < miss.length; i += 10) {
-    try { const r = await api('apiGetBlobs', miss.slice(i, i + 10)); for (const id of miss.slice(i, i + 10)) if (r && r[id]) { const b = FSC.unb64(r[id]); enc.set(id, b); idb.put(id, b); } } catch (e) {}
+    try { const r = await blobsGet(miss.slice(i, i + 10)); for (const id of miss.slice(i, i + 10)) if (r && r[id]) { const b = FSC.unb64(r[id]); enc.set(id, b); idb.put(id, b); } } catch (e) {}
   }
   for (const [id, c] of enc) {
     try {
@@ -18402,9 +18510,9 @@ async function maybeSplash() {
   const score = ph => (ph.personIds || []).length * 3 + ((ph.w || 0) > (ph.h || 0) ? 2 : 0) + (ph.caption ? 1 : 0);
   const top = pool.sort((a, b) => score(b) - score(a)).slice(0, 6);
   const ph = top[seed % top.length];
-  let url = IMG.get(ph.full) || IMG.get(ph.thumb) || '';
+  let url = IMG.get(phV(ph)) || IMG.get(ph.thumb) || '';
   if (!url) {
-    for (const id of [ph.full, ph.thumb].filter(Boolean)) {
+    for (const id of [phV(ph), ph.thumb].filter(Boolean)) {
       try { const c = await idb.get(id); if (!c) continue; const b = await openImg(id, c); if (b) { url = URL.createObjectURL(b); break; } } catch (e) {}
     }
   }
@@ -19080,13 +19188,13 @@ function nsPool() {
   return first.ph ? [{ ph: first.ph, cap: first.cap, sub: first.sub }, ...rest] : rest;
 }
 async function nsUrl(ph) {
-  const known = IMG.get(ph.full) || IMG.get(ph.thumb); if (known) return known;
-  for (const id of [ph.full, ph.thumb].filter(Boolean)) {
+  const known = IMG.get(phV(ph)) || IMG.get(ph.thumb); if (known) return known;
+  for (const id of [phV(ph), ph.thumb].filter(Boolean)) {
     try { const c = await idb.get(id); if (!c) continue; const b = await openImg(id, c); if (b) { const u = URL.createObjectURL(b); NS && NS.urls.push(u); return u; } } catch (e) {}
   }
   if (S.offline) return '';
-  const id = (!netCellular() && ph.full) || ph.thumb;
-  try { const r = await api('apiGetBlobs', [id]); const bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (!bytes) return ''; idb.put(id, bytes); const b = await openImg(id, bytes); if (b) { const u = URL.createObjectURL(b); NS && NS.urls.push(u); return u; } } catch (e) {}
+  const id = (!netCellular() && phV(ph)) || ph.thumb;
+  try { const r = await blobsGet([id]); const bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (!bytes) return ''; idb.put(id, bytes); const b = await openImg(id, bytes); if (b) { const u = URL.createObjectURL(b); NS && NS.urls.push(u); return u; } } catch (e) {}
   return '';
 }
 /* Was heute und morgen ist: höchstens 4 Zeilen */
@@ -21911,7 +22019,7 @@ async function pvPhotoSync(loud) {
       if (loud && todo.length > 1) toast(wkL(`Fotos werden neu verschlüsselt … ${n + 1} von ${todo.length}`, `Fotot po kodohen prapë … ${n + 1} nga ${todo.length}`, `Re-encrypting photos … ${n + 1} of ${todo.length}`), true);
       try {
         const nu = {}, old = [];
-        for (const [idk, kk] of [['full', 'fk'], ['thumb', 'tk']]) {
+        for (const [idk, kk] of [['full', 'fk'], ['view', 'vk'], ['thumb', 'tk']]) {
           if (!ph[idk] || !ph[kk]) continue;
           const bytes = await blobPlain(ph[idk], ph[kk]);
           const r = await encryptAndUpload(new Blob([bytes]));
@@ -22446,7 +22554,7 @@ function pwPick(n) {
 /* Vorschaubild entschlüsseln und für das Widget verkleinern (höchstens 480 Pixel, als JPEG) */
 async function pwJpeg(ph) {
   let bytes = await idb.get(ph.thumb);
-  if (!bytes) { try { const r = await api('apiGetBlobs', [ph.thumb]); bytes = r && r[ph.thumb] ? FSC.unb64(r[ph.thumb]) : null; if (bytes) idb.put(ph.thumb, bytes); } catch (e) { return ''; } }
+  if (!bytes) { try { const r = await blobsGet([ph.thumb]); bytes = r && r[ph.thumb] ? FSC.unb64(r[ph.thumb]) : null; if (bytes) idb.put(ph.thumb, bytes); } catch (e) { return ''; } }
   if (!bytes) return '';
   const blob = await openImg(ph.thumb, bytes); if (!blob) return '';
   const bmp = await createImageBitmap(blob);
@@ -22554,7 +22662,7 @@ function confetti() {
 
 /* ---------- Hochauflösende Aufnahmen (wählbar pro Gerät: Standard · Hoch) ----------
  * Standard: Fotos bis 1600 Pixel, Video-Grüsse 640 Pixel (1,2 Mbit/s), Sprache 48 kbit/s.
- * Hoch:     Fotos bis 4096 Pixel (Qualität 92), Video-Grüsse Full HD 1080p (5 Mbit/s), Sprache 128 kbit/s.
+ * Hoch:     Fotos bis 4096 Pixel (335: AVIF oder jpegli, SSIMULACRA 2 ≥ 85; 336: dazu 1800-Pixel-Ansicht), Video-Grüsse Full HD 1080p (5 Mbit/s), Sprache 128 kbit/s.
  * Verschlüsselt wird wie immer; hoch braucht etwa 3- bis 5-mal mehr Platz im Google-Speicher.
  */
 function recHi() { return LS.get('recQ') === 'hi'; }
@@ -22570,7 +22678,7 @@ function recSetHtml() {
   return `<div class="field" style="margin-top:16px"><span class="lbl">${wkL('Aufnahmequalität', 'Cilësia e regjistrimeve', 'Recording quality')}</span>
     <div class="segctl seg2" role="group">${[['std', wkL('Standard', 'Standard', 'Standard')], ['hi', wkL('Hoch', 'E lartë', 'High')]].map(([k, n]) => `<button type="button" data-recq="${k}" aria-pressed="${q === k}">${esc(n)}</button>`).join('')}</div>
     <p class="gl-note">${esc(q === 'hi'
-      ? wkL('Hoch: neue Fotos bis 4096 Pixel, Video-Grüsse in Full HD (1080p), Sprachaufnahmen in Musikqualität (128 kbit/s). Braucht etwa 3- bis 5-mal mehr Platz im Google-Speicher. Gilt für dieses Gerät und für neue Aufnahmen.', 'E lartë: fotot e reja deri në 4096 piksel, urimet me video në Full HD (1080p), regjistrimet e zërit në cilësi muzike (128 kbit/s). Zë 3 deri 5 herë më shumë vend në Google. Vlen për këtë pajisje dhe për regjistrimet e reja.', 'High: new photos up to 4096 pixels, video greetings in Full HD (1080p), voice recordings in music quality (128 kbit/s). Uses about 3 to 5 times more Google storage. Applies to this device and to new recordings.')
+      ? wkL('Hoch: neue Fotos bis 4096 Pixel (4K); die App nimmt AVIF oder JPEG, was bei gleicher Qualität kleiner ist. Zum Anschauen gibt es eine Fassung mit 1800 Pixeln, das grosse Bild lädt erst beim Zoomen. Video-Grüsse in Full HD (1080p), Sprachaufnahmen in Musikqualität (128 kbit/s). Ein Foto braucht etwa 0,7 bis 1 MB statt 0,15 MB im Google-Speicher. Gilt für dieses Gerät und für neue Aufnahmen.', 'E lartë: fotot e reja deri në 4096 piksel (4K); aplikacioni merr AVIF ose JPEG, cilido që është më i vogël me cilësi të njëjtë. Për t\'i parë ka një version me 1800 piksel, fotoja e madhe ngarkohet vetëm kur zmadhon. Urimet me video në Full HD (1080p), regjistrimet e zërit në cilësi muzike (128 kbit/s). Një foto zë rreth 0,7 deri 1 MB në vend të 0,15 MB në Google. Vlen për këtë pajisje dhe për regjistrimet e reja.', 'High: new photos up to 4096 pixels (4K); the app uses AVIF or JPEG, whichever is smaller at the same quality. For viewing there is an 1800-pixel version, the large picture loads only when you zoom in. Video greetings in Full HD (1080p), voice recordings in music quality (128 kbit/s). A photo takes about 0.7 to 1 MB instead of 0.15 MB of Google storage. Applies to this device and to new recordings.')
       : wkL('Standard: Fotos bis 1600 Pixel, Video-Grüsse 640 Pixel, Sprache in Telefonqualität. Spart Platz und Daten. «Hoch» für Fotos zum Drucken oder Vergrössern.', 'Standard: fotot deri në 1600 piksel, urimet me video 640 piksel, zëri në cilësi telefoni. Kursen vend dhe të dhëna. «E lartë» për foto për shtypje ose zmadhim.', 'Standard: photos up to 1600 pixels, video greetings 640 pixels, voice in phone quality. Saves space and data. “High” for photos to print or enlarge.'))}</p></div>`;
 }
 
@@ -25027,7 +25135,7 @@ function storyMedia(s) {
   const ppl = [...new Set([...(o.personIds || []), ...(o.tags || []).map(t => t && t.pid)])].map(id => S.people.get(id)).filter(Boolean);
   const names = ppl.slice(0, 4).map(p => callName(p)).join(', ') + (ppl.length > 4 ? ' …' : '');
   const yr = /^(\d{4})/.exec(o.date || '');
-  return `<div class="sy-media"><div class="sy-bg">${imgTag(o.thumb, { lazy: false })}</div>${imgTag(o.full || o.thumb, { big: !!o.full, lazy: false })}</div>
+  return `<div class="sy-media"><div class="sy-bg">${imgTag(o.thumb, { lazy: false })}</div>${imgTag(phV(o) || o.thumb, { big: !!o.full, lazy: false })}</div>
     <div class="sy-cap">${s.me ? `<span class="sy-me">${esc(wkL('Du bist drauf', 'Je në foto', 'You\'re in it'))}</span>` : ''}
       <b translate="no">${esc(s.by || '')}</b> <span>${esc(s.n === 1 ? wkL('hat ein Foto hochgeladen', 'ka ngarku një foto', 'uploaded a photo') : wkL(`hat ${s.n} Fotos hochgeladen`, `ka ngarku ${s.n} foto`, `uploaded ${s.n} photos`))}</span>
       ${o.caption ? `<p translate="no">${esc(o.caption)}</p>` : ''}${names || yr ? `<small translate="no">${esc([names, yr ? yr[1] : ''].filter(Boolean).join(' · '))}</small>` : ''}</div>`;
@@ -26725,7 +26833,7 @@ function upqPaint() {
     document.body.appendChild(el);
   }
   const ok = items.filter(x => x.st === 'ok').length, err = items.filter(x => x.st === 'err').length, n = items.length;
-  const net = items.some(x => x.st === 'net');
+  const net = items.some(x => x.st === 'net') || (typeof BIG !== 'undefined' && BIG.wait && busy.length > 0);
   const pct = Math.round((ok + err) / n * 100);
   el.classList.toggle('done', !busy.length); el.classList.toggle('err', !busy.length && err > 0);
   el.innerHTML = busy.length
@@ -27751,6 +27859,78 @@ function loadSetHtml() {
   return `<div class="field" style="margin-top:16px"><span class="lbl">${wkL('Beim Öffnen laden', 'Ngarkimi në hapje', 'Loading when opening')}</span><p class="gl-note" data-loadtxt>${esc(t)}</p></div>`;
 }
 
+/* ---------- 336 · 4K-Fotos: Hineinzoomen und Herunterladen in voller Auflösung ----------
+ * Im Foto zeigt die App die Ansichtsfassung (1800 Pixel). Erst hier lädt sie das grosse Bild (bis 4096 Pixel).
+ * Zoomen mit zwei Fingern, Mausrad oder Doppeltippen; verschieben mit einem Finger.
+ */
+const ICN_ZOOM = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M20 20l-4.6-4.6M10.5 7.5v6M7.5 10.5h6"/></svg>';
+const ICN_DL = '<svg viewBox="0 0 24 24" class="ic" aria-hidden="true"><path d="M12 4v11M7.5 10.5L12 15l4.5-4.5M5 19.5h14"/></svg>';
+function zmExt(bytes) { return isAvif(bytes) ? 'avif' : 'jpg'; }
+async function openZoom(ph) {
+  if (!ph || !ph.full) return;
+  const L = mkLayer('layer lb zm', 'zoom');
+  const pre = IMG.get(phV(ph)) || IMG.get(ph.thumb) || '';
+  L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><span class="count zm-info">${esc(wkL('Volle Auflösung wird geladen …', 'Po ngarkohet rezolucioni i plotë …', 'Loading full resolution …'))}</span><button type="button" class="icon-btn" data-act="zm-dl" aria-label="${esc(wkL('Herunterladen', 'Shkarko', 'Download'))}" disabled>${ICN_DL}</button></div>
+    <div class="zm-stage"><img class="zm-img" alt="${esc(ph.caption || 'Foto')}" draggable="false"${pre ? ` src="${pre}"` : ''}></div>
+    <p class="zm-hint">${esc(wkL('Mit zwei Fingern zoomen · doppelt tippen', 'Zmadho me dy gishta · prek dy herë', 'Pinch to zoom · double-tap'))}</p>`;
+  const st = L.el.querySelector('.zm-stage'), im = L.el.querySelector('.zm-img'), info = L.el.querySelector('.zm-info'), dl = L.el.querySelector('[data-act="zm-dl"]');
+  let z = { s: 1, x: 0, y: 0 }, url = '', plain = null;
+  const apply = () => { im.style.transform = `translate(${z.x}px,${z.y}px) scale(${z.s})`; };
+  const clampZ = () => {
+    z.s = Math.min(8, Math.max(1, z.s));
+    const r = st.getBoundingClientRect(), bw = im.offsetWidth * z.s, bh = im.offsetHeight * z.s;
+    const mx = Math.max(0, (bw - r.width) / 2), my = Math.max(0, (bh - r.height) / 2);
+    z.x = Math.min(mx, Math.max(-mx, z.x)); z.y = Math.min(my, Math.max(-my, z.y));
+    if (z.s === 1) { z.x = 0; z.y = 0; }
+  };
+  const zoomAt = (ns, cx, cy) => {
+    const r = st.getBoundingClientRect(), ox = cx - r.left - r.width / 2, oy = cy - r.top - r.height / 2, k = ns / z.s;
+    z.x = ox - (ox - z.x) * k; z.y = oy - (oy - z.y) * k; z.s = ns; clampZ(); apply();
+  };
+  const pts = new Map(); let pinch = null, drag = null, lastTap = 0;
+  st.addEventListener('pointerdown', e => {
+    st.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pts.size === 2) { const [a, b] = [...pts.values()]; pinch = { d: Math.hypot(a.x - b.x, a.y - b.y), s: z.s }; drag = null; }
+    else if (pts.size === 1) {
+      drag = { x: e.clientX, y: e.clientY, zx: z.x, zy: z.y };
+      const now = Date.now(); if (now - lastTap < 300) { zoomAt(z.s > 1.05 ? 1 : 2.5, e.clientX, e.clientY); drag = null; lastTap = 0; } else lastTap = now;
+    }
+  });
+  st.addEventListener('pointermove', e => {
+    if (!pts.has(e.pointerId)) return; pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
+    if (pinch && pts.size === 2) { const [a, b] = [...pts.values()]; zoomAt(pinch.s * Math.hypot(a.x - b.x, a.y - b.y) / (pinch.d || 1), (a.x + b.x) / 2, (a.y + b.y) / 2); }
+    else if (drag) { z.x = drag.zx + e.clientX - drag.x; z.y = drag.zy + e.clientY - drag.y; clampZ(); apply(); }
+  });
+  const up = e => { pts.delete(e.pointerId); if (pts.size < 2) pinch = null; if (!pts.size) drag = null; };
+  st.addEventListener('pointerup', up); st.addEventListener('pointercancel', up);
+  st.addEventListener('wheel', e => { e.preventDefault(); zoomAt(z.s * Math.exp(-e.deltaY * 0.0015), e.clientX, e.clientY); }, { passive: false });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') closeLayer(L);
+    if (b.dataset.act === 'zm-dl' && plain) act(async () => {
+      const name = `Foto-${(ph.date || isoOf(new Date())).replace(/[^0-9-]/g, '') || 'foto'}.${zmExt(plain)}`;
+      if (await saveFile(name, new Blob([plain], { type: imgType(plain) }))) toast(wkL('Foto gespeichert', 'Fotoja u ruajt', 'Photo saved'));
+    });
+  });
+  const oc = L.onClose; L.onClose = () => { if (url) URL.revokeObjectURL(url); if (oc) oc(); };
+  pushLayer(L);
+  try {
+    let bytes = await idb.get(ph.full);
+    if (!bytes) { const r = await blobsGet([ph.full]); bytes = r && r[ph.full] ? FSC.unb64(r[ph.full]) : null; }
+    if (!bytes) throw { code: 'user', message: wkL('Das Foto wurde nicht gefunden.', 'Fotoja nuk u gjet.', 'Photo not found.') };
+    plain = await FSC.decBlob(ph.full, ph.fk, bytes);
+    const show = await plainForView(plain);
+    url = URL.createObjectURL(new Blob([show], { type: imgType(show) }));
+    if (!layers.includes(L)) { URL.revokeObjectURL(url); return; }
+    const w0 = im.offsetWidth; im.src = url; if (w0) im.style.minWidth = '';
+    info.textContent = `${ph.w || ''} × ${ph.h || ''}`.replace(/^ × $/, '') || wkL('Volle Auflösung', 'Rezolucion i plotë', 'Full resolution');
+    dl.disabled = false;
+  } catch (e) {
+    info.textContent = wkL('Volle Auflösung nicht verfügbar', 'Rezolucioni i plotë nuk është në dispozicion', 'Full resolution not available');
+    console.warn(e);
+  }
+}
+
 
 /* ---------- Konstanten & Icons ---------- */
 let NODE_W = 96, NODE_H = 124, GAP_X = 20, PARTNER_GAP = 14, GAP_Y = 64, AV_R = 31, AV_CY = 4 + 31, NODE_EDGE = 82;
@@ -27932,7 +28112,10 @@ const idb = (() => {
     async clearBlobs() { try { const db = await open(); await new Promise(res => { const tx = db.transaction('b', 'readwrite'), st = tx.objectStore('b'), q = st.openKeyCursor ? st.openKeyCursor() : st.openCursor(); q.onsuccess = () => { const c = q.result; if (!c) return; if (typeof c.key === 'string' && !c.key.includes(':')) st.delete(c.key); c.continue(); }; tx.oncomplete = res; tx.onerror = res; tx.onabort = res; }); } catch (e) {} },
   };
 })();
-function noteBlobKeys(ph) { if (!ph) return; if (ph.full && ph.fk) BK.set(ph.full, ph.fk); if (ph.thumb && ph.tk) BK.set(ph.thumb, ph.tk); }
+const PH_VIEW_MAX = 1800;
+/* 336: Fassung zum Anschauen (bei 4K-Fotos 1800 Pixel, sonst das Foto selbst) */
+const phV = ph => (ph && (ph.view && BK.has(ph.view) ? ph.view : ph.full)) || '';
+function noteBlobKeys(ph) { if (!ph) return; if (ph.full && ph.fk) BK.set(ph.full, ph.fk); if (ph.view && ph.vk) BK.set(ph.view, ph.vk); if (ph.thumb && ph.tk) BK.set(ph.thumb, ph.tk); }
 function noteAnyKeys(kind, o) { if (kind === 'photos') noteBlobKeys(o); else if (kind === 'docs' && o.thumb && o.tk) BK.set(o.thumb, o.tk); else if ((kind === 'recipes' || kind === 'posts') && o.photo) noteBlobKeys(o.photo); else if (kind === 'treasures') (o.photos || []).forEach(noteBlobKeys); else if (kind === 'clips' && o.thumb && o.tk) BK.set(o.thumb, o.tk); }
 const jpeg = bytes => new Blob([bytes], { type: imgType(bytes) });
 async function blobBytes(blob) { return new Uint8Array(await blob.arrayBuffer()); }
@@ -27979,7 +28162,7 @@ async function pumpImgs() {
       const batch = bigs.length ? [bigs[0]] : miss.slice(0, 10);
       batch.forEach(id => imgWant.delete(id));
       let res;
-      try { res = await api('apiGetBlobs', batch); }
+      try { res = await blobsGet(batch); }
       catch (e) { console.warn(e); batch.forEach(id => imgFailedAt.set(id, Date.now())); continue; }
       for (const id of batch) {
         const bytes = res && res[id] ? FSC.unb64(res[id]) : null;
@@ -28651,7 +28834,7 @@ async function flush() {
     const putArr = [];
     for (const [id, kind] of ids) { const o = entryFor(id, kind); if (o) putArr.push(await encryptEntry(kind, o)); }
     await commitEntries(putArr, dels);
-    if (blobs.length) await api('apiDelBlobs', blobs);
+    if (blobs.length) await api('apiDelBlobs', bigExpand(blobs));
   })().then(() => { saveFailed = false; if (S.offline) { setOffline(false); setTimeout(() => load(false), 300); } if (!hasPending()) storePending(); syncNative(); pushSoon(); }, e => {
     console.warn(e);
     ids.forEach(([id, kind]) => { if (!Q.put.has(id) && !Q.del.has(id)) Q.put.set(id, kind); });
@@ -28708,7 +28891,7 @@ async function restorePending() {
   (pd.blobs || []).forEach(b => Q.blobs.add(b));
 }
 document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden' && hasPending()) storePending(); });
-function dropPhotoFiles(ph) { if (!ph) return; [ph.full, ph.thumb, ...(Array.isArray(ph.notes) ? ph.notes.map(n => n.audio) : [])].filter(Boolean).forEach(b => Q.blobs.add(b)); flushSoon(); }
+function dropPhotoFiles(ph) { if (!ph) return; [ph.full, ph.view, ph.thumb, ...(Array.isArray(ph.notes) ? ph.notes.map(n => n.audio) : [])].filter(Boolean).forEach(b => Q.blobs.add(b)); flushSoon(); }
 function paintSave() {
   const el = $('#saveState'); if (!el) return;
   if (S.offline) { el.hidden = false; el.className = 'save-state off'; el.innerHTML = `${I.wifioff}<span>Offline${hasPending() ? ` · ${Q.put.size + Q.del.size} offen` : ''}</span>`; el.disabled = false; return; }
@@ -30094,11 +30277,11 @@ function exifInfo(buf) {
 }
 /* In der Android-App liest die App den Standort beim Auswählen selbst (Android entfernt ihn sonst teilweise) */
 function nativePicked() { try { return NATIVE && NATIVE.pickedMeta ? JSON.parse(NATIVE.pickedMeta() || '[]') : []; } catch (e) { return []; } }
-async function encryptAndUpload(blob) {
+async function encryptAndUpload(blob, onPct) {
   if (S.offline) throw { code: 'user', message: 'Ohne Internet können keine Fotos, Aufnahmen oder Dokumente hochgeladen werden. Bitte später nochmals versuchen.' };
   const id = FSC.id(12);
   const { key, data } = await FSC.encBlob(id, await blobBytes(blob));
-  await api('apiPutBlob', id, FSC.b64(data));
+  await bigPut(id, data, onPct);   /* 338: grosse Dateien in Teilen, mit Weitermachen nach Abbruch */
   return { id, key, data };
 }
 async function uploadFiles(files, personIds) {
@@ -30119,12 +30302,17 @@ async function uploadOne(f, personIds, tid, picked) {
   if (ex.lat == null && nat.lat != null) { ex.lat = nat.lat; ex.lon = nat.lon; }
   const img = await loadImg(f);
   const full = await encodeImg(img, recPhotoMax(1800), recPhotoQ(0.85), 'photo');
+  /* 336: grosse Fotos (4K) bekommen eine Ansichtsfassung mit 1800 Pixeln; das grosse Bild lädt nur zum Hineinzoomen, Herunterladen und für Drucksachen */
+  const view = Math.max(full.w, full.h) > PH_VIEW_MAX * 1.15 ? await encodeImg(img, PH_VIEW_MAX, 0.85, 'view') : null;
+  try { console.debug('fs:enc ' + JSON.stringify(Object.assign({ fmt: full.fmt, w: full.w, h: full.h, size: full.blob.size, view: view ? view.blob.size : 0 }, full.cmp || {}))); } catch (e) {}
   const thumb = await encodeImg(img, 480, 0.8, 'thumb');
   const F = await encryptAndUpload(full.blob);
+  const V = view ? await encryptAndUpload(view.blob) : null;
   const T = await encryptAndUpload(thumb.blob);
-  setImg(T.id, thumb.blob); idb.put(T.id, T.data); setImg(F.id, full.blob);
+  setImg(T.id, thumb.blob); idb.put(T.id, T.data); setImg((V || F).id, (view || full).blob);
   const id = newId();
   const ph = { id, treeId: tid, full: F.id, fk: F.key, thumb: T.id, tk: T.key, w: full.w, h: full.h, caption: '', date: ex.date || '', place: '', personIds: [...personIds], createdAt: Date.now() };
+  if (V) { ph.view = V.id; ph.vk = V.key; }
   if (ex.lat != null) { ph.lat = ex.lat; ph.lon = ex.lon; }
   metaToPhoto(md, ph); if (c2) ph.c2 = c2;
   put('photos', ph);
@@ -30154,6 +30342,8 @@ function openLightbox(ids, index) {
   const oc = L.onClose; L.onClose = () => { window.removeEventListener('resize', L.onResize); if (oc) oc(); };
   L.el.addEventListener('pointerup', e => { if (L.sx == null) return; const dx = e.clientX - L.sx, dy = e.clientY - L.sy; L.sx = null; if (Math.abs(dx) > 50 && Math.abs(dx) > Math.abs(dy) * 1.3) L.step(dx < 0 ? 1 : -1); });
   L.el.addEventListener('pointercancel', () => { L.sx = null; });
+  /* 336: doppelt tippen öffnet das grosse Bild zum Zoomen */
+  L.el.addEventListener('dblclick', e => { if (L.tagMode || !e.target.closest('.lb-stage') || e.target.closest('.ftag,.lb-full')) return; const ph = S.photos.get(L.ids[L.index]); if (ph && ph.view) act(() => openZoom(ph)); });
   pushLayer(L);
 }
 function renderLightbox(L) {
@@ -30166,8 +30356,8 @@ function renderLightbox(L) {
   const tu = IMG.get(ph.thumb);
   const tags = (ph.tags || []).filter(t => isPerson(t.pid));
   L.el.innerHTML = `
-    <div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="count">${L.index + 1} / ${L.ids.length}</span><span style="width:48px"></span></div>
-    <div class="lb-stage${L.tagMode ? ' tagging' : ''}" data-thumb="${esc(ph.thumb)}"${tu ? ` style="background-image:url('${tu}')"` : ''}>${!dataSaver() || L.fullOk === ph.id || IMG.get(ph.full) ? imgTag(ph.full, { big: true, alt: ph.caption || 'Foto', lazy: false }) : `${imgTag(ph.thumb, { alt: ph.caption || 'Foto', lazy: false })}<button type="button" class="lb-full" data-act="fullimg">${I.photos}<span>${wkL('Volle Grösse laden', 'Ngarko madhësinë e plotë', 'Load full size')}</span></button>`}
+    <div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="count">${L.index + 1} / ${L.ids.length}</span>${ph.view && !L.tagMode ? `<button type="button" class="icon-btn lb-zoom" data-act="zoom4k" aria-label="${esc(wkL('In voller Auflösung ansehen', 'Shiko në rezolucion të plotë', 'View in full resolution'))}">${ICN_ZOOM}<small>4K</small></button>` : '<span style="width:48px"></span>'}</div>
+    <div class="lb-stage${L.tagMode ? ' tagging' : ''}" data-thumb="${esc(ph.thumb)}"${tu ? ` style="background-image:url('${tu}')"` : ''}>${!dataSaver() || L.fullOk === ph.id || IMG.get(phV(ph)) ? imgTag(phV(ph), { big: true, alt: ph.caption || 'Foto', lazy: false }) : `${imgTag(ph.thumb, { alt: ph.caption || 'Foto', lazy: false })}<button type="button" class="lb-full" data-act="fullimg">${I.photos}<span>${wkL('Volle Grösse laden', 'Ngarko madhësinë e plotë', 'Load full size')}</span></button>`}
       <div class="lb-tags"${L.showTags || L.tagMode ? '' : ' hidden'}>${tags.map((t, i) => `<button type="button" class="ftag${L.relTags ? ' rel' : ''}" data-ftag="${i}" style="left:${(t.x * 100).toFixed(2)}%;top:${(t.y * 100).toFixed(2)}%"><span class="dot"></span><span class="nm" translate="no">${lbTagLabel(t.pid, L.relTags)}</span></button>`).join('')}</div>
       ${L.tagMode ? '<div class="lb-taghint">Tippe auf ein Gesicht und wähle die Person</div>' : ''}
       ${L.ids.length > 1 ? `<button type="button" class="lb-nav prev" data-act="prev" aria-label="Vorheriges Foto">${I.back}</button><button type="button" class="lb-nav next" data-act="next" aria-label="Nächstes Foto">${I.chevR}</button>` : ''}</div>
@@ -30244,6 +30434,7 @@ function onLbClick(e, L) {
   if (t.dataset.act === 'prev') return L.step(-1);
   if (t.dataset.act === 'next') return L.step(1);
   if (t.dataset.act === 'fullimg') { L.fullOk = L.ids[L.index]; return L.render(); }
+  if (t.dataset.act === 'zoom4k') { const phz = S.photos.get(L.ids[L.index]); if (phz) act(() => openZoom(phz)); return; }
   if (t.dataset.act === 'phn-play') { const phx = S.photos.get(L.ids[L.index]); if (phx) act(() => phnPlay(phx, t.dataset.id)); return; }
   const ph = S.photos.get(L.ids[L.index]); if (!ph || !S.canWrite) return;
   switch (t.dataset.act) {
@@ -31013,7 +31204,7 @@ function storiesSection(p) {
 async function audioUrl(st) {
   if (AUD.has(st.audio)) return AUD.get(st.audio);
   let bytes = await idb.get(st.audio);
-  if (!bytes) { const r = await api('apiGetBlobs', [st.audio]); bytes = r && r[st.audio] ? FSC.unb64(r[st.audio]) : null; if (bytes) idb.put(st.audio, bytes); }
+  if (!bytes) { const r = await blobsGet([st.audio]); bytes = r && r[st.audio] ? FSC.unb64(r[st.audio]) : null; if (bytes) idb.put(st.audio, bytes); }
   if (!bytes) throw { code: 'user', message: 'Die Aufnahme wurde nicht gefunden.' };
   const plain = await FSC.decBlob(st.audio, st.ak, bytes);
   const u = URL.createObjectURL(new Blob([plain], { type: st.mime || 'audio/mp4' }));
@@ -31563,7 +31754,7 @@ async function docForm({ id = null, personIds = [], file = null } = {}) {
 }
 async function blobPlain(id, key) {
   let bytes = await idb.get(id);
-  if (!bytes) { const r = await api('apiGetBlobs', [id]); bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (bytes) idb.put(id, bytes); }
+  if (!bytes) { const r = await blobsGet([id]); bytes = r && r[id] ? FSC.unb64(r[id]) : null; if (bytes) idb.put(id, bytes); }
   if (!bytes) throw { code: 'user', message: 'Die Datei wurde nicht gefunden.' };
   return plainForView(await FSC.decBlob(id, key, bytes));
 }
@@ -32818,9 +33009,9 @@ function jpegInfo(b) {
 async function thumbBytes(ids, asJpeg = false) {
   const out = new Map(), miss = [];
   for (const id of ids) { const c = await idb.get(id); if (c) out.set(id, c); else miss.push(id); }
-  for (let i = 0; i < miss.length; i += 10) {
-    showBusy(`Fotos werden geladen: ${Math.min(i + 10, miss.length)} von ${miss.length}`);
-    try { const r = await api('apiGetBlobs', miss.slice(i, i + 10)); for (const id of miss.slice(i, i + 10)) if (r && r[id]) { const b = FSC.unb64(r[id]); out.set(id, b); idb.put(id, b); } } catch (e) {}
+for (let i = 0; i < miss.length; i += 4) {
+    showBusy(`Fotos werden geladen: ${Math.min(i + 4, miss.length)} von ${miss.length}`);
+    try { const r = await blobsGet(miss.slice(i, i + 4)); for (const id of miss.slice(i, i + 4)) if (r && r[id]) { const b = FSC.unb64(r[id]); out.set(id, b); idb.put(id, b); } } catch (e) {}
   }
   const plain = new Map();
   for (const [id, c] of out) { try { let b = await FSC.decBlob(id, BK.get(id), c); if (isAvif(b)) b = asJpeg ? await avifToJpeg(b) : await plainForView(b); plain.set(id, b); } catch (e) {} }
@@ -33326,7 +33517,7 @@ async function backupToDevice() {
     FSC.KR.raw.forEach((raw, v) => { ring.keys[v] = FSC.b64u(raw); });
     const box = await FSC.sealTo(rc.pub, FSC.TE.encode(JSON.stringify(ring)), 'sicherung');
     const ids = new Set();
-    for (const ph of G.photos.values()) { if (ph.full) ids.add(ph.full); if (ph.thumb) ids.add(ph.thumb); }
+    for (const ph of G.photos.values()) { if (ph.full) ids.add(ph.full); if (ph.view) ids.add(ph.view); if (ph.thumb) ids.add(ph.thumb); }
     for (const st of G.stories.values()) if (st.audio) ids.add(st.audio);
     for (const w of G.words.values()) if (w.audio) ids.add(w.audio);
     for (const d of G.docs.values()) { if (d.blob) ids.add(d.blob); if (d.thumb) ids.add(d.thumb); }
@@ -33337,7 +33528,7 @@ async function backupToDevice() {
     const list = [...ids], files = [];
     for (let i = 0; i < list.length; i += 8) {
       showBusy(`Fotos werden gesichert: ${Math.min(i + 8, list.length)} von ${list.length}`);
-      const res = await api('apiGetBlobs', list.slice(i, i + 8));
+      const res = await blobsGet(list.slice(i, i + 8));
       for (const id of list.slice(i, i + 8)) if (res && res[id]) files.push({ name: 'b/' + id, data: FSC.unb64(res[id]) });
     }
     const recs = await recBoxes(ring).catch(() => []);
@@ -33400,7 +33591,7 @@ async function restoreBackup(file) {
     for (let i = 0; i < blobIds.length; i += 200) (await api('apiHasBlobs', blobIds.slice(i, i + 200))).forEach(x => have.add(x));
     const up = blobIds.filter(id => !have.has(id));
     let n = 0;
-    for (const id of up) { showBusy(`Fotos werden hochgeladen: ${++n} von ${up.length}`); await api('apiPutBlob', id, FSC.b64(files.get('b/' + id))); }
+    for (const id of up) { showBusy(`Fotos werden hochgeladen: ${++n} von ${up.length}`); await bigPut(id, files.get('b/' + id)); }
     showBusy('Einträge werden verschlüsselt gespeichert …');
     quietPut = true; try { for (const [kind, o] of objs) put(kind, o); } finally { quietPut = false; }
     await flush();
