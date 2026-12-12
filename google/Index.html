@@ -382,6 +382,85 @@ table.pt{border-collapse:separate;border-spacing:0;font-size:.9rem;min-width:100
 .pt td.pt-lock{padding:0 8px;color:var(--muted)}.pt td.pt-lock .ic{width:16px;height:16px}
 .pt tbody tr:hover td,.pt tbody tr:hover th{background:rgba(46,125,91,.04)}
 .pt-empty{padding:24px!important;text-align:center!important;color:var(--muted)}
+.tm-menu{position:fixed;z-index:9000;min-width:240px;max-width:340px;background:var(--surface);border:1px solid var(--line);border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px}
+.tm-h{display:flex;align-items:center;gap:8px;padding:6px 8px 8px;font-size:.88rem;border-bottom:1px solid var(--line);margin-bottom:4px}
+.tm-h b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tm-i{display:flex;align-items:center;gap:10px;width:100%;border:0;background:none;font:inherit;font-size:.9rem;color:inherit;text-align:left;padding:7px 10px;border-radius:8px;cursor:pointer}
+.tm-i .ic,.tm-i svg{width:18px;height:18px;flex:none;opacity:.75}
+.tm-i:hover,.tm-i:focus-visible{background:var(--accent-soft);outline:none}
+.tm-i.danger{color:#B3261E}
+.tm-sep{height:1px;background:var(--line);margin:4px 6px}
+.tm-bar{position:fixed;z-index:8500;left:50%;top:84px;transform:translateX(-50%);display:flex;align-items:center;gap:10px;background:var(--surface);border:1px solid var(--line);border-radius:14px;box-shadow:0 8px 24px rgba(0,0,0,.16);padding:8px 10px 8px 12px;font-size:.9rem;max-width:calc(100vw - 32px)}
+body.tm-connecting #treeVp .node{cursor:crosshair}
+body.tm-connecting #treeVp .node:hover{outline:3px dashed var(--accent);outline-offset:3px}
+@media (hover:hover) and (pointer:fine) and (min-width:900px){#treeVp .node .av{cursor:grab}}
+body.tm-dragging,body.tm-dragging *{cursor:grabbing!important;user-select:none}
+#treeVp .node.tm-src{opacity:.45}
+#treeVp .node.tm-tgt{outline:3px solid var(--accent);outline-offset:4px;border-radius:14px}
+.tm-ghost{position:fixed;z-index:9500;pointer-events:none;transform:translate(-50%,-60%);display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.8rem;font-weight:600;opacity:.9}
+.tm-ghost span:last-child{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:1px 8px}
+.tm-ghost.on span:last-child{background:var(--accent);color:#fff;border-color:transparent}
+.fg-body{max-width:1100px;margin:0 auto}
+.fg-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.fg-card{padding:12px}
+.fg-faces{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.fg-f{width:58px;height:58px;border-radius:50%;overflow:hidden;border:2px solid var(--line);padding:0;background:var(--accent-soft);cursor:pointer}
+.fg-f img{width:100%;height:100%;object-fit:cover;display:block}
+.fg-f.off{opacity:.3;filter:grayscale(1);border-style:dashed}
+.fg-more{align-self:center;color:var(--muted);font-size:.85rem;padding:0 6px}
+.fg-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.fg-n{font-size:.85rem;color:var(--muted)}
+.fg-acts{display:flex;align-items:center;gap:6px}
+.fg-acts .btn{display:inline-flex;align-items:center;gap:6px}
+.xl-layer .layer-body.narrow textarea.xl-paste{width:100%;font:inherit;font-family:ui-monospace,monospace;font-size:.85rem;border:1px solid var(--line);border-radius:12px;padding:10px;background:var(--surface);color:inherit;tab-size:16}
+.xl-or{margin:12px 0}
+.xl-body{display:flex;flex-direction:column;min-height:0}
+.xl-bar{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;padding:4px 16px 6px}
+.xl-t th select{font:inherit;font-size:.8rem;max-width:170px}
+.xl-t td{padding:4px 8px;white-space:nowrap;max-width:200px;overflow:hidden;text-overflow:ellipsis;font-size:.85rem}
+.xl-t td.xl-mute{color:var(--muted);opacity:.6}
+.xl-t td.bad{color:#B3261E;font-weight:600}
+.xl-t tr.off td{opacity:.4}
+.xl-h{display:block;font-size:.72rem;color:var(--muted);margin-bottom:2px}
+.xl-do{min-width:190px}
+.xl-do select{font:inherit;font-size:.8rem;max-width:180px}
+.xl-st{display:block;font-size:.72rem;margin-top:2px}
+.xl-st.new{color:var(--accent)}.xl-st.fill{color:#8A6A1F}.xl-st.skip{color:var(--muted)}
+.src-card{padding:6px 12px}
+.src-row{display:flex;gap:10px;align-items:flex-start;padding:6px 0;border-bottom:1px solid var(--line)}
+.src-row:last-child{border-bottom:0}
+.src-f{min-width:84px;font-size:.85rem;color:var(--muted);padding-top:4px}
+.src-l{display:flex;flex-wrap:wrap;gap:6px}
+.src-chip{display:inline-flex;align-items:center;border:1px solid var(--line);border-radius:14px;background:var(--surface);font-size:.85rem}
+.src-t{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;color:inherit;padding:4px 4px 4px 10px;cursor:pointer}
+span.src-t{cursor:default;padding-right:10px}
+.src-t svg,.src-t .ic{width:16px;height:16px}
+.src-x{border:0;background:none;padding:4px 8px 4px 2px;cursor:pointer;color:var(--muted)}
+.src-x svg,.src-x .ic{width:14px;height:14px}
+.src-facts{display:flex;flex-wrap:wrap;gap:4px 14px;margin:4px 0 10px}
+.wf-st{display:flex;gap:12px;align-items:center;background:var(--accent-soft);border-radius:12px;padding:10px 12px;margin:6px 0 8px}
+.wf-st small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
+.pd-wrap,.rs-wrap{display:grid;grid-template-columns:330px 1fr;gap:16px;flex:1;min-height:0;padding:0 16px 16px}
+.pd-side,.rs-side{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.pd-l{font-size:.8rem;color:var(--muted);margin-top:6px}
+.pd-hint{font-size:.8rem;color:var(--muted);margin:2px 0}
+.pd-who{display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
+.pd-col{width:30px;height:30px;border-radius:50%;border:3px solid var(--surface);box-shadow:0 0 0 1px var(--line);background:linear-gradient(135deg,var(--c) 50%,var(--b) 50%);cursor:pointer}
+.pd-col.on{box-shadow:0 0 0 2px var(--accent)}
+.pd-prev{min-height:0;display:flex;align-items:center;justify-content:center;background:repeating-conic-gradient(var(--line) 0 25%,transparent 0 50%) 0 0/22px 22px;border-radius:12px;padding:16px;overflow:hidden}
+.pd-svg{max-width:100%;max-height:calc(100vh - 140px);box-shadow:0 6px 24px rgba(0,0,0,.18);background:#fff}
+.pd-svg .pd-n{cursor:pointer}
+.pd-svg .pd-n.off{opacity:.25}
+.pd-svg .ln{fill:none}
+@media (max-width:899px){.pd-wrap,.rs-wrap{grid-template-columns:1fr}.pd-svg{max-height:60vh}}
+.rs-prev{display:flex;flex-direction:column;gap:10px;align-items:center;justify-content:center;min-height:0}
+.rs-cmp{position:relative;max-width:100%;max-height:calc(100vh - 170px);line-height:0}
+.rs-cmp canvas{max-width:100%;max-height:calc(100vh - 170px);display:block}
+.rs-cmp .rs-b{position:absolute;inset:0;width:100%;height:100%;clip-path:inset(0 0 0 var(--s,50%))}
+.rs-bar{position:absolute;top:0;bottom:0;left:var(--s,50%);width:2px;background:#fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);pointer-events:none}
+.rs-lb{position:absolute;top:8px;line-height:1.2;font-size:.75rem;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:8px}
+.rs-lb.l{left:8px}.rs-lb.r{right:8px}
+.rs-split{width:min(520px,90%)}
 /* 345 Abtippen: Dokument links, Formular rechts */
 .tx-pane{position:fixed;left:0;top:0;bottom:0;width:var(--tx-w,50vw);z-index:80;display:flex;flex-direction:column;background:#151A17;color:#E6EEE9;border-right:1px solid rgba(255,255,255,.08)}
 body.tx-split{--tx-w:50vw}
@@ -8121,6 +8200,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'pcmehr', d: '2026-12-12', ok: () => S.canWrite && !S.friendMode && !IN_APP && tsDesk(), ic: () => I.spark,
+    t: ['Am PC: Fotos restaurieren, Poster gestalten', 'Në kompjuter: restauro foto, krijo poster', 'On the PC: restore photos, design posters'],
+    x: ['Alte Fotos von Staub und Kratzern befreien und schärfen, Poster bis A0 mit Vorschau gestalten, Personen im Baum per Rechtsklick und Ziehen verbinden, unbekannte Gesichter gruppiert benennen, Listen aus Excel einfügen, Belege zu Angaben, einen Fotoordner beobachten und GEDCOM mit Fotos.', 'Pastro fotot e vjetra nga pluhuri dhe gërvishtjet, krijo poster deri A0, lidh personat në trung me klik të djathtë dhe tërheqje, emërto fytyrat në grupe, fut lista nga Excel, dëshmi për të dhënat, vëzhgo një dosje me foto dhe GEDCOM me foto.', 'Clean dust and scratches off old photos and sharpen them, design posters up to A0 with a preview, connect people in the tree by right-click and dragging, name unknown faces in groups, paste lists from Excel, sources for facts, watch a photo folder and GEDCOM with photos.'] },
   { id: 'pcarbeit', d: '2026-12-11', ok: () => S.canWrite && !S.friendMode && !IN_APP && tsDesk(), ic: () => I.inst,
     t: ['Am PC arbeiten: Tabelle, Abtippen, Scanner', 'Në kompjuter: tabelë, shkrim, skaner', 'Working on the PC: table, transcribe, scanner'],
     x: ['Auf dem Computer: Personen als Tabelle bearbeiten, Urkunden neben dem Formular abtippen, Scanner-Seiten mit mehreren Fotos aufteilen, Fotos und ganze Ordner ins Fenster ziehen, die Diashow auf dem zweiten Bildschirm zeigen und den Stammbaum als eigenes Programm installieren.', 'Në kompjuter: ndrysho personat si tabelë, shkruaj dokumentet pranë formularit, ndaj faqet e skanerit me disa foto, tërhiqi fotot dhe dosjet në dritare, shfaq diashow në ekranin e dytë dhe instalo trungun si program më vete.', 'On the computer: edit people as a table, transcribe certificates next to the form, split scanner pages with several photos, drag photos and whole folders into the window, show the slideshow on a second screen and install the family tree as its own program.'] },
@@ -8286,6 +8368,7 @@ async function appNewsGo(id) {
     case 'fotoinfo': return setView('fotos');
     case 'zoom4k': return setView('fotos');
     case 'pcarbeit': return openPeopleTable();
+    case 'pcmehr': return openPosterDesigner();
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -11659,6 +11742,118 @@ function eduYearBanner() {
   return `<button type="button" class="round-banner edu-banner" data-act="edu-year"><span class="rb-ic">🎒</span><span class="rb-t"><b>Neues Schuljahr</b><small translate="no">${esc(txt)}</small></span></button>`;
 }
 
+/* 351 · Unbekannte Gesichter gruppiert benennen (alles im Gerät) */
+const FG_MAX_PHOTOS = 600, FG_JOIN = 0.48;
+function fgMenuRow() {
+  return `<button type="button" class="opt" data-v="fgroup">${ICN_FACE}<span>${esc(wkL('Unbekannte Gesichter benennen', 'Emërto fytyrat e panjohura', 'Name unknown faces'))}<small>${esc(wkL('Gleiche Gesichter als Gruppe, einmal benennen', 'Fytyrat e njëjta në grup, emërto një herë', 'Similar faces as a group, name them once'))}</small></span></button>`;
+}
+/* Gesichter einsammeln, die noch niemandem gehören */
+async function fgCollect(onProg) {
+  const m = await faceCache();
+  const list = [...S.photos.values()].filter(ph => ph.full && BK.has(ph.full)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, FG_MAX_PHOTOS);
+  const out = []; let i = 0;
+  for (const ph of list) {
+    onProg && onProg(++i, list.length);
+    let fs; if (m.has(ph.id)) fs = m.get(ph.id); else { try { fs = await facesOf(ph); } catch (e) { if (e && e.code === 'user') throw e; continue; } }
+    if (!fs || !fs.length) continue;
+    const lab = faceLabels(ph, fs);
+    fs.forEach(f => { if (!lab.has(f) && f.b[2] * f.b[3] > 0.0004) out.push({ phId: ph.id, f }); });
+  }
+  return out;
+}
+/* Gruppen: Leader-Verfahren mit Mittelwert, zweimal durchlaufen */
+function fgCluster(faces) {
+  let cl = [];
+  const cent = c => { const d = new Float32Array(128); c.items.forEach(x => { for (let k = 0; k < 128; k++) d[k] += x.f.d[k]; }); for (let k = 0; k < 128; k++) d[k] /= c.items.length; return d; };
+  for (let pass = 0; pass < 2; pass++) {
+    const seeds = pass ? cl.map(c => ({ d: c.d, items: [] })) : [];
+    faces.forEach(x => {
+      let best = null, bd = FG_JOIN;
+      seeds.forEach(c => { const dd = faceDist(x.f.d, c.d); if (dd < bd) { bd = dd; best = c; } });
+      if (best) { best.items.push(x); if (!pass) best.d = cent(best); } else seeds.push({ d: x.f.d, items: [x] });
+    });
+    cl = seeds.filter(c => c.items.length).map(c => ({ items: c.items, d: cent(c) }));
+  }
+  /* Pro Foto höchstens ein Gesicht derselben Gruppe: das nächste behalten, die anderen einzeln */
+  const extra = [];
+  cl.forEach(c => { const by = new Map(); c.items.forEach(x => { const o = by.get(x.phId); if (!o || faceDist(x.f.d, c.d) < faceDist(o.f.d, c.d)) by.set(x.phId, x); }); const keep = new Set(by.values()); c.items.filter(x => !keep.has(x)).forEach(x => extra.push({ items: [x], d: x.f.d })); c.items = [...keep]; });
+  return cl.concat(extra).sort((a, b) => b.items.length - a.items.length);
+}
+function fgGuess(c, gal) {
+  if (!gal || !gal.size) return null;
+  let best = null, bd = FACE_MAYBE;
+  gal.forEach((arr, pid) => { let s = 0, n = 0; arr.forEach(g => { const dd = faceDist(c.d, g.d); if (dd < 0.6) { s += dd; n++; } }); if (n) { const m = s / n; if (m < bd) { bd = m; best = pid; } } });
+  return best ? { pid: best, sure: bd < FACE_SURE } : null;
+}
+function fgApply(c, pid) {
+  const items = c.items.filter(x => !x.off).map(x => ({ phId: x.phId, faces: [{ on: true, pid, b: x.f.b }] }));
+  return faceApply(items);
+}
+async function openFaceGroups() {
+  if (!faceOn() && !await faceAsk()) return;
+  const L = mkLayer('layer fg-layer', 'fgroup');
+  let groups = null, busy = wkL('Gesichtserkennung wird geladen …', 'Njohja e fytyrave po ngarkohet …', 'Loading face recognition …'), showSingles = false, gal = null;
+  const crop = (x, i) => `<button type="button" class="fg-f${x.off ? ' off' : ''}" data-fgx="${i}" aria-pressed="${!x.off}" title="${esc(wkL('Antippen: nicht diese Person', 'Prek: jo ky person', 'Tap: not this person'))}"><img alt="" data-fgsrc="${esc(x.phId)}|${x.f.b.join(',')}"></button>`;
+  const card = (c, k) => {
+    const nPh = new Set(c.items.map(x => x.phId)).size, g = c.guess;
+    return `<div class="card fg-card" data-fgk="${k}">
+      <div class="fg-faces">${c.items.slice(0, 12).map((x, i) => crop(x, i)).join('')}${c.items.length > 12 ? `<span class="fg-more">+${c.items.length - 12}</span>` : ''}</div>
+      <div class="fg-row"><span class="fg-n">${esc(wkL(`${c.items.length} ${c.items.length === 1 ? 'Gesicht' : 'Gesichter'} auf ${nPh} ${nPh === 1 ? 'Foto' : 'Fotos'}`, `${c.items.length} fytyra në ${nPh} foto`, `${c.items.length} ${c.items.length === 1 ? 'face' : 'faces'} in ${nPh} ${nPh === 1 ? 'photo' : 'photos'}`))}</span>
+        <span class="fg-acts">${g ? `<button type="button" class="btn sm${g.sure ? ' primary' : ''}" data-fgok="${k}">${avatar(P(g.pid), 22)}<span>${esc(g.sure ? callName(P(g.pid)) : callName(P(g.pid)) + '?')}</span></button>` : ''}<button type="button" class="btn sm${g ? '' : ' primary'}" data-fgwho="${k}">${esc(wkL('Wer ist das?', 'Kush është?', 'Who is it?'))}</button><button type="button" class="icon-btn sm" data-fghide="${k}" aria-label="${esc(wkL('Ausblenden', 'Fshih', 'Hide'))}">${I.close}</button></span></div>
+    </div>`;
+  };
+  const draw = () => {
+    const multi = groups ? groups.filter(c => !c.done && !c.hide && c.items.length > 1) : [], single = groups ? groups.filter(c => !c.done && !c.hide && c.items.length === 1) : [];
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Unbekannte Gesichter', 'Fytyra të panjohura', 'Unknown faces'))}</h2><span style="width:48px"></span></div>
+      <div class="layer-body fg-body">
+        ${busy ? `<div class="fc-busy"><span class="spinner sm"></span><span>${esc(busy)}</span></div>` : `<p class="fr-note">${esc(groups && groups.length ? wkL('Gleiche Gesichter sind zusammengefasst. Einmal benennen markiert sie auf allen Fotos. Ein Gesicht antippen nimmt es aus der Gruppe.', 'Fytyrat e njëjta janë bashkuar. Emërtimi një herë i shënon në të gjitha fotot. Prek një fytyrë për ta hequr nga grupi.', 'Similar faces are grouped. Naming once tags them in every photo. Tap a face to take it out of the group.') : wkL('Keine unbekannten Gesichter gefunden.', 'S\'u gjetën fytyra të panjohura.', 'No unknown faces found.'))}</p>`}
+        <div class="fg-grid">${multi.map(c => card(c, groups.indexOf(c))).join('')}</div>
+        ${single.length ? (showSingles ? `<h3 class="sec">${esc(wkL('Einzelne Gesichter', 'Fytyra të vetme', 'Single faces'))}</h3><div class="fg-grid">${single.slice(0, 120).map(c => card(c, groups.indexOf(c))).join('')}</div>` : `<button type="button" class="btn block" data-act="fg-singles">${esc(wkL(`Einzelne Gesichter zeigen (${single.length})`, `Shfaq fytyrat e vetme (${single.length})`, `Show single faces (${single.length})`))}</button>`) : ''}
+        <p class="hint">${I.lock} ${esc(wkL('Alles passiert in diesem Gerät. Gespeichert wird nur die Markierung im Foto, verschlüsselt wie immer.', 'Gjithçka ndodh në këtë pajisje. Ruhet vetëm shënimi në foto, i koduar si gjithmonë.', 'Everything happens on this device. Only the tag in the photo is saved, encrypted as always.'))}</p>
+      </div>`;
+    fgHydrate(L.el);
+  };
+  const name = async (k, pid) => {
+    const c = groups[k]; if (!c || !pid) return;
+    const n = fgApply(c, pid); c.done = true;
+    toast(wkL(`${callName(P(pid))}: ${n} ${n === 1 ? 'Foto' : 'Fotos'} markiert`, `${callName(P(pid))}: u shënuan ${n} foto`, `${callName(P(pid))}: ${n} ${n === 1 ? 'photo' : 'photos'} tagged`));
+    /* Gelernt: andere Gruppen erneut vergleichen */
+    if (FACE.gal) { if (!FACE.gal.has(pid)) FACE.gal.set(pid, []); c.items.filter(x => !x.off).forEach(x => FACE.gal.get(pid).push({ d: x.f.d, ph: x.phId, b: x.f.b })); gal = FACE.gal; groups.forEach(g => { if (!g.done && !g.guess) g.guess = fgGuess(g, gal); }); }
+    draw();
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-fgx],[data-fgok],[data-fgwho],[data-fghide]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'fg-singles') { showSingles = true; return draw(); }
+    if (b.dataset.fgx !== undefined) { const c = groups[+b.closest('[data-fgk]').dataset.fgk], x = c.items[+b.dataset.fgx]; x.off = !x.off; b.classList.toggle('off', x.off); b.setAttribute('aria-pressed', String(!x.off)); return; }
+    if (b.dataset.fghide !== undefined) { groups[+b.dataset.fghide].hide = true; return draw(); }
+    if (!S.canWrite) return toast(wkL('Zum Markieren braucht es das Recht «Bearbeiten».', 'Për shënim duhet e drejta «Redakto».', 'Tagging needs the «Edit» right.'));
+    if (b.dataset.fgok !== undefined) { const k = +b.dataset.fgok; return name(k, groups[k].guess.pid); }
+    if (b.dataset.fgwho !== undefined) return act(async () => {
+      const k = +b.dataset.fgwho;
+      const v = await actionSheet(wkL('Wer ist das?', 'Kush është?', 'Who is it?'), [
+        { label: wkL('Person aus dem Stammbaum', 'Person nga trungu', 'Person from the tree'), value: 'pick', icon: I.people },
+        { label: wkL('Neue Person anlegen', 'Krijo person të ri', 'Create a new person'), value: 'new', icon: I.plus },
+      ]);
+      if (v === 'pick') return name(k, await pickPerson({ title: wkL('Wer ist das?', 'Kush është?', 'Who is it?'), friends: true }));
+      if (v === 'new') return name(k, await personForm({ preset: {}, title: wkL('Neue Person', 'Person i ri', 'New person') }));
+    });
+  });
+  pushLayer(L); draw();
+  try {
+    const st = await faceLearn((i, n) => { busy = wkL(`Gesichter lernen … ${i} von ${n} Fotos`, `Po mësoj fytyrat … ${i} nga ${n} foto`, `Learning faces … ${i} of ${n} photos`); if (layers.includes(L)) draw(); });
+    gal = st.gal;
+    const faces = await fgCollect((i, n) => { busy = wkL(`Fotos durchsehen … ${i} von ${n}`, `Po shikoj fotot … ${i} nga ${n}`, `Looking through photos … ${i} of ${n}`); if (layers.includes(L) && (i % 5 === 0 || i === n)) draw(); });
+    groups = fgCluster(faces); groups.forEach(c => { c.guess = fgGuess(c, gal); });
+  } catch (e) { busy = ''; if (layers.includes(L)) draw(); throw e; }
+  busy = ''; if (layers.includes(L)) draw();
+}
+/* Ausschnitte nachladen, sobald sie sichtbar sind */
+function fgHydrate(root) {
+  const imgs = [...root.querySelectorAll('img[data-fgsrc]')];
+  (async () => { for (const im of imgs) { if (!im.isConnected) return; const [ph, b] = im.dataset.fgsrc.split('|'); const u = await faceCrop(ph, b.split(',').map(Number), 120); if (u) im.src = u; im.removeAttribute('data-fgsrc'); } })();
+}
+
 /* ---------- 246 · «Wer ist drauf?» automatisch: Gesichter erkennen im Gerät ----------
  * Die App lernt Gesichter aus Fotos, auf denen Personen markiert sind (Markierung im Gesicht, Foto mit nur einer
  * Person, Profilbild). Bei neuen oder unmarkierten Fotos schlägt sie vor, wer drauf ist; ein Tipp bestätigt alle.
@@ -11891,6 +12086,7 @@ function openFaces() {
         <div class="fc-hero">${ICN_FACE}<p>${esc(wkL('Die App lernt die Gesichter aus Fotos, auf denen Personen markiert sind. Danach schlägt sie bei Fotos ohne Namen vor, wer drauf ist, und nach dem Hochladen gleich bei «Wer ist drauf?». Ein Tipp bestätigt alle.', 'Aplikacioni mëson fytyrat nga fotot ku personat janë shënuar. Pastaj propozon kush është në fotot pa emra, edhe menjëherë pas ngarkimit te «Kush është në foto?». Një prekje i konfirmon të gjitha.', 'The app learns faces from photos where people are tagged. Then it suggests who is in untagged photos, right after uploading too, in «Who\'s in it?». One tap confirms them all.'))}</p></div>
         ${st ? `<div class="fc-stats"><span><b>${st.people}</b>${esc(wkL('Personen gelernt', 'persona të mësuar', 'people learned'))}</span><span><b>${st.faces}</b>${esc(wkL('Gesichter', 'fytyra', 'faces'))}</span><span><b>${st.photos}</b>${esc(wkL('Fotos', 'foto', 'photos'))}</span></div>` : ''}
         ${busy ? `<div class="fc-busy"><span class="spinner sm"></span><span>${esc(busy)}</span></div>` : `<button type="button" class="btn primary block" data-act="fc-scan">${ICN_FACE}<span>${esc(wkL(`Fotos durchsehen (${Math.min(untagged, FACE_SCAN_MAX)} ohne Markierung)`, `Shiko fotot (${Math.min(untagged, FACE_SCAN_MAX)} pa shënim)`, `Look through photos (${Math.min(untagged, FACE_SCAN_MAX)} untagged)`))}</span></button>`}
+        ${busy ? '' : `<button type="button" class="btn block" data-act="fc-groups">${ICN_FACE}<span>${esc(wkL('Unbekannte Gesichter gruppiert benennen', 'Emërto fytyrat e panjohura në grupe', 'Name unknown faces in groups'))}</span></button>`}
         <p class="hint">${esc(wkL('Tipp: Je mehr Gesichter im Foto markiert sind (Foto öffnen, «Markieren», aufs Gesicht tippen), desto besser die Vorschläge. Auch das Profilbild zählt.', 'Këshillë: Sa më shumë fytyra të shënuara në foto (hap foton, «Shëno», prek fytyrën), aq më të mira propozimet. Edhe fotoja e profilit vlen.', 'Tip: the more faces tagged in photos (open a photo, «Tag», tap the face), the better the suggestions. Profile pictures count too.'))}</p>
         <p class="hint">${I.lock} ${esc(wkL('Alles passiert in diesem Gerät. Bilder und Gesichtsmerkmale werden nirgends hochgeladen; die Merkmale liegen verschlüsselt nur hier.', 'Gjithçka ndodh në këtë pajisje. Fotot dhe tiparet e fytyrës nuk ngarkohen askund; tiparet ruhen të koduara vetëm këtu.', 'Everything happens on this device. Photos and face features are never uploaded; the features are stored encrypted only here.'))}</p>
         ${faceOn() ? `<button type="button" class="mini-btn fc-off" data-act="fc-off">${esc(wkL('Ausschalten und Merkmale löschen', 'Çaktivizo dhe fshi tiparet', 'Turn off and delete features'))}</button>` : ''}
@@ -11900,6 +12096,7 @@ function openFaces() {
   L.el.addEventListener('click', e => {
     const b = e.target.closest('[data-act]'); if (!b) return;
     if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'fc-groups') return act(() => openFaceGroups());
     if (b.dataset.act === 'fc-off') return act(async () => { LS.set('faceOn', '0'); FACE.map = new Map(); FACE.gal = null; idb.put('face:v1:' + S.treeId, null); toast(wkL('Ausgeschaltet, Merkmale gelöscht', 'U çaktivizua, tiparet u fshinë', 'Turned off, features deleted')); draw(); });
     if (b.dataset.act === 'fc-scan') return act(async () => {
       if (!faceOn() && !await faceAsk()) return;
@@ -13497,6 +13694,146 @@ function giAnimMount(root) {
       } catch (e) {}
     });
   });
+}
+
+/* 357 · GEDCOM mit Fotos (GEDZIP): Export und Import mit Fotos und Dokumenten, für Ahnenblatt, MyHeritage, Gramps */
+function gzExt(bytes, mime) {
+  const t = mime || imgType(bytes);
+  return /pdf/.test(t) ? 'pdf' : /png/.test(t) ? 'png' : /webp/.test(t) ? 'webp' : /gif/.test(t) ? 'gif' : 'jpg';
+}
+function gzIsImg(d) {
+  if (!d || d.length < 12) return false;
+  const a = (i, n) => String.fromCharCode(...d.subarray(i, i + n));
+  return (d[0] === 0xFF && d[1] === 0xD8) || a(1, 3) === 'PNG' || a(0, 3) === 'GIF' || (a(0, 4) === 'RIFF' && a(8, 4) === 'WEBP') || (a(4, 4) === 'ftyp' && /avif|avis|heic|heix|mif1/.test(a(8, 4)));
+}
+function gzSafe(s) { return String(s || '').normalize('NFKD').replace(/[̀-ͯ]/g, '').replace(/[^A-Za-z0-9._-]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 50) || 'datei'; }
+async function exportGedzip() {
+  const ppl = sortedPeople();
+  const phs = [...S.photos.values()].filter(ph => ph.full && BK.has(ph.full) && (ph.personIds || []).some(id => S.people.has(id)));
+  const docs = [...S.docs.values()].filter(d => d.blob && (d.personIds || []).some(id => S.people.has(id)));
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('GEDCOM mit Fotos exportieren', 'Eksporto GEDCOM me foto', 'Export GEDCOM with photos'))}</div>
+    <div class="dlg-text">${esc(wkL('Eine ZIP-Datei mit der GEDCOM-Datei und einem Ordner «media» für Ahnenblatt, Gramps, MyHeritage oder RootsMagic. Die Datei ist nicht verschlüsselt: Namen, Daten, Adressen, Fotos und Dokumente sind darin lesbar.', 'Një skedar ZIP me skedarin GEDCOM dhe një dosje «media». Skedari nuk është i koduar: emrat, datat, adresat, fotot dhe dokumentet lexohen.', 'A ZIP file with the GEDCOM file and a «media» folder for Gramps, MyHeritage or RootsMagic. The file is not encrypted: names, dates, addresses, photos and documents are readable.'))}</div>
+    <div class="dlg-form">
+      <label class="check"><input type="checkbox" id="gz-ph"${phs.length ? ' checked' : ' disabled'}> ${esc(wkL(`Fotos (${phs.length})`, `Foto (${phs.length})`, `Photos (${phs.length})`))}</label>
+      <label class="check"><input type="checkbox" id="gz-av"> ${esc(wkL('Nur Profilbilder', 'Vetëm fotot e profilit', 'Profile pictures only'))}</label>
+      <label class="check"><input type="checkbox" id="gz-doc"${docs.length ? ' checked' : ' disabled'}> ${esc(wkL(`Dokumente (${docs.length})`, `Dokumente (${docs.length})`, `Documents (${docs.length})`))}</label>
+      <label class="check"><input type="checkbox" id="gz-small" checked> ${esc(wkL('Fotos kleiner (1800 Pixel, als JPEG)', 'Foto më të vogla (1800 piksel, JPEG)', 'Smaller photos (1800 pixels, as JPEG)'))}</label>
+    </div>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Exportieren', 'Eksporto', 'Export'))}</button></div>`,
+    { map: (x, el) => x === 'ok' ? { ph: el.querySelector('#gz-ph').checked, av: el.querySelector('#gz-av').checked, doc: el.querySelector('#gz-doc').checked, small: el.querySelector('#gz-small').checked } : null });
+  if (!v) return;
+  const iid = new Map(ppl.map((p, i) => [p.id, `@I${i + 1}@`]));
+  const avIds = new Set(ppl.map(p => p.avatarPhotoId).filter(Boolean));
+  const usePh = v.ph ? phs.filter(ph => !v.av || avIds.has(ph.id)) : [];
+  const useDoc = v.doc ? docs : [];
+  const files = [], objOf = new Map(), srcRecs = [];
+  let done = 0, failed = 0; const total = usePh.length + useDoc.length;
+  const prog = () => { const el = $('#busyText'); if (el) el.textContent = wkL(`Dateien werden entschlüsselt … ${done} von ${total}`, `Skedarët po deshifrohen … ${done} nga ${total}`, `Decrypting files … ${done} of ${total}`); };
+  showBusy(wkL('Dateien werden entschlüsselt …', 'Skedarët po deshifrohen …', 'Decrypting files …'));
+  try {
+    for (const ph of usePh) {
+      try {
+        const useView = v.small && ph.view && BK.has(ph.view);
+        let bytes = await blobPlain(useView ? ph.view : ph.full, useView ? ph.vk : ph.fk);
+        if (/avif/.test(imgType(bytes))) bytes = await avifToJpeg(bytes, 0.9);
+        const name = `media/fotos/${gzSafe((ph.date ? String(ph.date).slice(0, 10) + '-' : '') + (ph.caption || ph.id))}-${ph.id.slice(-6)}.${gzExt(bytes)}`;
+        files.push({ name, data: bytes });
+        (ph.personIds || []).forEach(pid => { if (!iid.has(pid)) return; if (!objOf.has(pid)) objOf.set(pid, []); objOf.get(pid).push({ file: name, form: gzExt(bytes), titl: ph.caption || '', date: ph.date || '', prim: P(pid) && P(pid).avatarPhotoId === ph.id }); });
+      } catch (e) { if (e && e.code === 'user') throw e; failed++; }
+      done++; if (done % 3 === 0) prog();
+    }
+    const docFile = new Map();
+    for (const d of useDoc) {
+      try {
+        const bytes = await blobPlain(d.blob, d.key);
+        const name = `media/dokumente/${gzSafe(d.title || d.id)}-${d.id.slice(-6)}.${gzExt(bytes, d.mime)}`;
+        files.push({ name, data: bytes }); docFile.set(d.id, name);
+        (d.personIds || []).forEach(pid => { if (!iid.has(pid)) return; if (!objOf.has(pid)) objOf.set(pid, []); objOf.get(pid).push({ file: name, form: gzExt(bytes, d.mime), titl: d.title || '' }); });
+      } catch (e) { if (e && e.code === 'user') throw e; failed++; }
+      done++; if (done % 3 === 0) prog();
+    }
+    /* Quellen (353) als SOUR-Datensätze */
+    const tx = s => String(s || '').replace(/@/g, '@@').replace(/[\r\n]+/g, ' ');
+    const sid = new Map();
+    const srcRef = e => { const k = srcKey(e); if (sid.has(k)) return sid.get(k); const id = `@S${sid.size + 1}@`; sid.set(k, id); const rec = [`0 ${id} SOUR`, `1 TITL ${tx(srcLabel(e))}`]; if (e.k === 'doc' && docFile.has(e.id)) rec.push('1 OBJE', `2 FILE ${docFile.get(e.id)}`, `3 FORM ${docFile.get(e.id).split('.').pop()}`); srcRecs.push(...rec); return id; };
+    const ged = buildGedcom().replace(/\r\n$/, '').split('\r\n');
+    const out = [];
+    const FACT_TAG = { birth: 'BIRT', death: 'DEAT', job: 'OCCU', live: 'RESI' };
+    let cur = null;
+    const flushIndi = () => {
+      if (!cur) return;
+      const p = cur.p, lines = cur.lines;
+      (objOf.get(p.id) || []).forEach(o => { lines.push('1 OBJE', `2 FILE ${o.file}`, `3 FORM ${o.form}`); if (o.titl) lines.push(`3 TITL ${tx(o.titl)}`); if (o.prim) lines.push('2 _PRIM Y'); });
+      Object.entries(p.src || {}).forEach(([f, arr]) => (arr || []).forEach(e => {
+        const ref = srcRef(e), tag = FACT_TAG[f], at = tag ? lines.findIndex(l => l.startsWith('1 ' + tag)) : -1;
+        if (at >= 0) { let j = at + 1; while (j < lines.length && !/^1 /.test(lines[j])) j++; lines.splice(j, 0, `2 SOUR ${ref}`); }
+        else lines.push(`1 SOUR ${ref}`, `2 PAGE ${tx(srcFactName(f))}`);
+      }));
+      out.push(...lines); cur = null;
+    };
+    const byI = new Map([...iid].map(([pid, x]) => [x, pid]));
+    for (const l of ged) {
+      if (/^0 /.test(l)) { flushIndi(); const m = /^0 (@I\d+@) INDI$/.exec(l); if (m && byI.has(m[1])) { cur = { p: P(byI.get(m[1])), lines: [l] }; continue; } if (l === '0 TRLR') { out.push(...srcRecs); out.push(l); continue; } }
+      if (cur) cur.lines.push(l); else out.push(l);
+    }
+    flushIndi();
+    const t = curTree(), base = gzSafe(t && t.name || 'stammbaum');
+    files.unshift({ name: `${base}.ged`, data: new TextEncoder().encode(out.join('\r\n') + '\r\n') });
+    const zip = makeZip(files);
+    hideBusy();
+    const ok = await saveFile(`${base}-${isoOf(new Date())}-mit-fotos.zip`, zip);
+    if (ok) toast(wkL(`GEDCOM mit ${files.length - 1} Dateien gespeichert${failed ? ` (${failed} nicht lesbar)` : ''}`, `GEDCOM me ${files.length - 1} skedarë u ruajt`, `GEDCOM with ${files.length - 1} files saved${failed ? ` (${failed} unreadable)` : ''}`));
+  } finally { hideBusy(); }
+}
+/* Import: ZIP mit .ged und Medien. Bilder werden als Fotos der Personen verschlüsselt hochgeladen. */
+function gzMediaRefs(text) {
+  const lines = text.replace(/^﻿/, '').split(/\r\n|\r|\n/);
+  const objs = new Map(), refs = new Map(); let cur = null, lvl1 = null, curObj = null, inObje = null;
+  for (const raw of lines) {
+    const m = /^\s*(\d+)\s+(?:(@[^@]+@)\s+)?(\S+)(?:\s(.*))?$/.exec(raw); if (!m) continue;
+    const lv = +m[1], tag = m[3].toUpperCase(), val = (m[4] || '').trim();
+    if (lv === 0) { cur = tag === 'INDI' ? m[2] : null; curObj = tag === 'OBJE' ? { files: [] } : null; if (curObj) objs.set(m[2], curObj); inObje = null; continue; }
+    if (curObj && tag === 'FILE') curObj.files.push(val);
+    if (curObj && tag === 'TITL') curObj.titl = val;
+    if (!cur) continue;
+    if (lv === 1) { lvl1 = tag; inObje = null; if (tag === 'OBJE') { const x = { files: [], ptr: /^@.+@$/.test(val) ? val : '' }; if (!refs.has(cur)) refs.set(cur, []); refs.get(cur).push(x); inObje = x; } continue; }
+    if (inObje && tag === 'FILE') inObje.files.push(val);
+    if (inObje && tag === 'TITL') inObje.titl = val;
+    if (inObje && tag === '_PRIM' && /^y/i.test(val)) inObje.prim = true;
+  }
+  refs.forEach(arr => arr.forEach(x => { if (x.ptr && objs.has(x.ptr)) { const o = objs.get(x.ptr); x.files = x.files.concat(o.files); x.titl = x.titl || o.titl; } }));
+  return refs;
+}
+async function gzImportMedia(gedText, zipFiles, xrefToId, tid) {
+  const refs = gzMediaRefs(gedText); if (!refs.size) return 0;
+  const byName = new Map(); zipFiles.forEach((data, name) => { byName.set(name.toLowerCase(), data); byName.set(name.split('/').pop().toLowerCase(), data); });
+  const want = new Map();   /* Datei → { pids, titl, prim } */
+  refs.forEach((arr, xref) => { const pid = xrefToId.get(xref); if (!pid) return; arr.forEach(x => x.files.forEach(fn => {
+    const k = String(fn).replace(/\\/g, '/').replace(/^file:\/\/\/?/i, '').toLowerCase(); const data = byName.get(k) || byName.get(k.split('/').pop()); if (!data || !gzIsImg(data)) return;
+    const w = want.get(k) || { data, name: k.split('/').pop(), pids: [], titl: x.titl || '', prim: [] }; if (!w.pids.includes(pid)) w.pids.push(pid); if (x.prim) w.prim.push(pid); want.set(k, w);
+  })); });
+  if (!want.size) return 0;
+  const meta = new Map(), files = [];
+  want.forEach(w => { const f = new File([w.data], w.name, { type: imgType(w.data) }); files.push({ f, w }); meta.set(f, { caption: w.titl, avatarFor: w.prim[0] || '' }); });
+  /* Fotos mit derselben Personenliste zusammen hochladen */
+  const groups = new Map(); files.forEach(x => { const k = x.w.pids.join(','); if (!groups.has(k)) groups.set(k, []); groups.get(k).push(x.f); });
+  groups.forEach((fs, k) => upqAdd(fs, k.split(','), { meta, tid }));
+  return files.length;
+}
+async function pickGedOrZip() {
+  const [f] = await pickFiles('.ged,.gedcom,.zip,.gdz,text/plain,application/zip'); if (!f) return;
+  return importGedAny(f);
+}
+async function importGedAny(f) {
+  if (!/\.(zip|gdz)$/i.test(f.name)) return importGedcom(f);
+  const z = await readZip(f);
+  const gedName = [...z.keys()].find(n => /\.ged(com)?$/i.test(n) && !/^__MACOSX/.test(n));
+  if (!gedName) throw { code: 'user', message: wkL('In der ZIP-Datei ist keine GEDCOM-Datei (.ged).', 'Në skedarin ZIP nuk ka skedar GEDCOM (.ged).', 'There is no GEDCOM file (.ged) in the ZIP file.') };
+  const gf = new File([z.get(gedName)], gedName.split('/').pop(), { type: 'text/plain' });
+  return importGedcom(gf, z);
+}
+function gzMenuRow() {
+  return `<button type="button" class="opt" data-v="gedzip">${I.album}<span>${esc(wkL('GEDCOM mit Fotos (ZIP)', 'GEDCOM me foto (ZIP)', 'GEDCOM with photos (ZIP)'))}<small>${esc(wkL('Export und Import mit Fotos und Dokumenten', 'Eksport dhe import me foto dhe dokumente', 'Export and import with photos and documents'))}</small></span></button>`;
 }
 
 /* ---------- 236 · Leere Plätze im Baum ----------
@@ -17992,22 +18329,22 @@ const MENU_GROUPS = [
   { k: 'fam', n: ['Verwandtschaft', 'Farefisnia', 'Relatives'], s: ['Wer ist wer, wie verwandt', 'Kush është kush, si jemi farefis', 'Who is who, how related'], ic: () => I.people,
     items: ['askq', 'say', 'kin', 'relgrid', 'welcome', 'viewas', 'friends', 'fis', 'fstory', 'stats', 'edu', 'ttravel'] },
   { k: 'mem', n: ['Fotos und Erinnerungen', 'Fotot dhe kujtimet', 'Photos and memories'], s: ['Erzählen, Morgengruss, Rezepte', 'Tregime, përshëndetja, receta', 'Stories, greeting, recipes'], ic: () => I.photos,
-    items: ['abend', 'tvlink', 'ask', 'mg', 'faces', 'livenames', 'albscan', 'scsplit', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
+    items: ['abend', 'tvlink', 'ask', 'mg', 'faces', 'fgroup', 'livenames', 'albscan', 'scsplit', 'lookalike', 'treasures', 'thennow', 'life', 'recipes', 'sky', 'nightstand', 'dupph'] },
   { k: 'cal', n: ['Termine, Haus und Garten', 'Takimet, shtëpia dhe kopshti', 'Dates, house and garden'], s: ['Kalender, Treffen, Erinnerungen', 'Kalendari, takimet, kujtesat', 'Calendar, gatherings, reminders'], ic: () => I.cal,
     items: ['mcal', 'events', 'bvideo', 'chores', 'calls', 'bdn', 'round', 'fest', 'hol', 'wichtel'] },
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'parcels', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'gaps', 'ptable', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'ptable', 'xlimp', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'quiz', 'lookalike', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
-    items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedimport'] },
+    items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedzip', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
-    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
+    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'wfolder', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
-Object.assign(MENU_KEYS, { ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
+const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print gestalten designer a0 a1 copyshop druckerei format', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+Object.assign(MENU_KEYS, { gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -21943,6 +22280,158 @@ function plinkHintHtml() {
   return `<div class="plink-hint"><p>${esc(wkL('Dieser Link öffnet eine Person im Familienstammbaum. Öffne ihn dort, wo du den Stammbaum sonst benutzt: in der Stammbaum-App oder über das Symbol auf dem Home-Bildschirm.', 'Kjo lidhje hap një person në trungun familjar. Hape aty ku e përdor zakonisht trungun: në aplikacion ose përmes ikonës në ekranin kryesor.', 'This link opens a person in the family tree. Open it where you usually use the family tree: in the family tree app or via the icon on your home screen.'))}</p>${intent ? `<a class="btn primary" href="${esc(intent)}">${I.tree}<span>${wkL('In der Stammbaum-App öffnen', 'Hape në aplikacion', 'Open in the family tree app')}</span></a>` : ''}</div>`;
 }
 
+/* 356 · Poster gestalten am grossen Bildschirm: Live-Vorschau, Papierformat bis A0, Druckdatei mit Beschnitt */
+const PD_PAPER = { A4: [210, 297], A3: [297, 420], A2: [420, 594], A1: [594, 841], A0: [841, 1189] };
+const PD_COLORS = {
+  green: { n: ['Grün', 'Gjelbër', 'Green'], accent: '#2B5A4C', branch: '#93ADA2' },
+  gold: { n: ['Gold', 'Ar', 'Gold'], accent: '#8A6A1F', branch: '#C9B27A' },
+  blue: { n: ['Blau', 'Blu', 'Blue'], accent: '#1F4E79', branch: '#8FA9C4' },
+  red: { n: ['Bordeaux', 'Bordo', 'Burgundy'], accent: '#7A1E2C', branch: '#C08C93' },
+  bw: { n: ['Schwarzweiss', 'Bardhezi', 'Black and white'], accent: '#111111', branch: '#9A9A9A' },
+};
+const MM = 72 / 25.4;
+function pdModeName(m) { return ({ nach: wkL('Nachkommen', 'Pasardhësit', 'Descendants'), vor: wkL('Vorfahren', 'Paraardhësit', 'Ancestors'), beide: wkL('Beide Seiten', 'Të dyja anët', 'Both sides'), leben: wkL('Lebensbaum', 'Pema e jetës', 'Tree of life'), sonne: wkL('Sonne', 'Dielli', 'Sun') })[m] || m; }
+/* Nachkommen bis Generation n, ohne ausgeblendete Zweige */
+function pdOnly(root, gens, hidden, keep) {
+  if (!gens && !hidden.size) return null;
+  const only = new Set([root]); const st = [[root, 0]];
+  while (st.length) { const [id, g] = st.pop(); if (gens && g >= gens - 1) continue; childrenOf(id).forEach(k => { if (only.has(k.id)) return; if (hidden.has(k.id)) { if (keep) only.add(k.id); return; } only.add(k.id); st.push([k.id, g + 1]); }); }
+  return only;
+}
+function pdLayout(o, keep = true) {
+  setNodeGeom(o.mode === 'leben' ? ltGeom() : 'round');
+  NODE_H += nodeInfoLines('round') * 13;
+  try {
+    const s = o.subj;
+    const lay = o.mode === 'vor' ? layoutAncestors(s) : o.mode === 'beide' ? layoutBothSides(s) : o.mode === 'leben' ? layoutLifeTree(s) : o.mode === 'sonne' ? layoutSun(s) : layoutDescendants(s, null, pdOnly(s, o.gens, o.hidden, keep));
+    const geo = { NODE_W, NODE_H, AV_R, AV_CY };
+    return { lay, geo, np: new Set([...lay.nodes.keys()].map(k => String(k).split('#')[0])).size };
+  } finally { setNodeGeom(effTreeStyle()); }
+}
+function pdPage(o, W, H) {
+  if (o.paper === 'auto') return null;
+  let [w, h] = PD_PAPER[o.paper].map(x => x * MM);
+  const land = o.orient === 'l' || (o.orient === 'auto' && W > H);
+  if (land) [w, h] = [h, w];
+  const b = o.bleed ? 3 * MM : 0;
+  return { w: w + 2 * b, h: h + 2 * b, bleed: b, margin: 12 * MM + b };
+}
+/* Vorschau als SVG */
+function pdSvg(o, r, urls) {
+  const { lay, geo } = r, HEAD = 110, W = lay.w + PAD * 2, H = lay.h + PAD * 2 + HEAD;
+  const col = PD_COLORS[o.color] || PD_COLORS.green, th = lay.life && lay.theme && lay.theme.bg ? lay.theme : null;
+  const page = pdPage(o, W, H);
+  const pw = page ? page.w : W, ph = page ? page.h : H;
+  const S0 = page ? Math.min((pw - 2 * page.margin) / W, (ph - 2 * page.margin) / H) : 1;
+  const ox = page ? (pw - W * S0) / 2 : 0, oy = page ? (ph - H * S0) / 2 : 0;
+  let nodes = '';
+  lay.nodes.forEach((pos, key) => {
+    const id = String(key).split('#')[0], p = P(id); if (!p) return;
+    const x = pos.x + PAD, y = pos.y + PAD + HEAD, cx = x + geo.NODE_W / 2, cy = y + geo.AV_CY, rr = geo.AV_R;
+    const ap = o.photos ? avatarPhoto(p) : null, u = ap && urls.get(ap.thumb);
+    const hidden = o.mode === 'nach' && o.hidden.has(id);
+    nodes += `<g class="pd-n${hidden ? ' off' : ''}" data-pdn="${esc(id)}">`;
+    nodes += u ? `<clipPath id="c${esc(String(key).replace(/[^\w-]/g, '_'))}"><circle cx="${cx}" cy="${cy}" r="${rr}"/></clipPath><image href="${u}" x="${cx - rr}" y="${cy - rr}" width="${rr * 2}" height="${rr * 2}" preserveAspectRatio="xMidYMid slice" clip-path="url(#c${esc(String(key).replace(/[^\w-]/g, '_'))})"/>`
+      : `<circle cx="${cx}" cy="${cy}" r="${rr}" fill="hsl(${hue(p)},32%,88%)"/><text x="${cx}" y="${cy + 7}" text-anchor="middle" font-size="19" font-weight="700" fill="hsl(${hue(p)},36%,30%)">${esc(initials(p))}</text>`;
+    nodes += `<circle cx="${cx}" cy="${cy}" r="${rr + 1}" fill="none" stroke="${isDead(p) ? '#8A948F' : '#C9D6D0'}" stroke-width="1.5"/>`;
+    const nm = [p.firstName || '', p.firstName ? p.lastName || '' : p.lastName || ''].filter(Boolean);
+    nm.forEach((t, i) => { nodes += `<text x="${cx}" y="${y + 84 + i * 14}" text-anchor="middle" font-size="11.5" font-weight="700" fill="${th ? th.ink : '#16201B'}">${esc(t)}</text>`; });
+    const yr = lifeShort(p); if (yr) nodes += `<text x="${cx}" y="${y + 84 + nm.length * 14 + 2}" text-anchor="middle" font-size="9.5" fill="${th ? th.sub : '#5A6862'}">${esc(yr)}</text>`;
+    nodes += '</g>';
+  });
+  const links = lay.links.map(lnSvg).join('') + lay.couples.join('') + (lay.svgExtra || '');
+  const bg = th ? (th.page || th.bg) : '#ffffff';
+  return `<svg class="pd-svg" viewBox="0 0 ${pw.toFixed(1)} ${ph.toFixed(1)}" xmlns="http://www.w3.org/2000/svg" font-family="Helvetica, Arial, sans-serif">
+    <rect width="${pw}" height="${ph}" fill="${bg}"/>
+    ${page && page.bleed ? `<rect x="${page.bleed}" y="${page.bleed}" width="${pw - 2 * page.bleed}" height="${ph - 2 * page.bleed}" fill="none" stroke="#E0457B" stroke-width="${Math.max(1, pw / 900)}" stroke-dasharray="${pw / 120} ${pw / 160}" class="pd-trim"/>` : ''}
+    <g transform="translate(${ox.toFixed(2)},${oy.toFixed(2)}) scale(${S0.toFixed(5)})">
+      <text x="${PAD}" y="62" font-size="30" font-weight="700" fill="${th ? th.ink : '#16201B'}">${esc(o.title)}</text>
+      <text x="${PAD}" y="90" font-size="13" fill="${th ? th.sub : '#5A6862'}">${esc(o.sub || pdAutoSub(o, r))}</text>
+      <g transform="translate(${PAD},${PAD + HEAD})" fill="none" stroke="${col.branch}" stroke-width="2" class="pd-links">${links}</g>
+      ${nodes}
+      ${lay.svgTop ? `<g transform="translate(${PAD},${PAD + HEAD})">${lay.svgTop}</g>` : ''}
+    </g></svg>`;
+}
+function pdAutoSub(o, r) {
+  const p = P(o.subj), n = r.np;
+  return wkL(`${pdModeName(o.mode)} ${o.mode === 'vor' ? 'von' : 'ab'} ${fullName(p)} · ${n} ${n === 1 ? 'Person' : 'Personen'}`, `${pdModeName(o.mode)} · ${fullName(p)} · ${n} persona`, `${pdModeName(o.mode)} · ${fullName(p)} · ${n} ${n === 1 ? 'person' : 'people'}`);
+}
+async function openPosterDesigner() {
+  if (!S.people.size) return toast(wkL('Der Stammbaum ist noch leer.', 'Trungu është ende bosh.', 'The family tree is still empty.'));
+  const t = curTree();
+  const o = { mode: ['nach', 'vor', 'beide', 'leben', 'sonne'].includes(S.treeMode) ? S.treeMode : 'nach', subj: treeSubject(), gens: 0, hidden: new Set(), title: (t && t.name) || wkL('Familienstammbaum', 'Trungu familjar', 'Family tree'), sub: '', paper: 'A1', orient: 'auto', bleed: true, color: 'green', photos: true };
+  const L = mkLayer('layer pd-layer', 'posterdes');
+  const urls = new Map();
+  let r = null;
+  const maxGen = () => { let m = 1; const st = [[o.subj, 1]]; const seen = new Set(); while (st.length) { const [id, g] = st.pop(); if (seen.has(id)) continue; seen.add(id); m = Math.max(m, g); childrenOf(id).forEach(k => st.push([k.id, g + 1])); } return m; };
+  const loadThumbs = async () => {
+    const ids = []; r.lay.nodes.forEach((_, k) => { const ap = avatarPhoto(P(String(k).split('#')[0])); if (ap && BK.has(ap.thumb) && !urls.has(ap.thumb)) ids.push(ap.thumb); });
+    if (!ids.length) return;
+    try { const m = await thumbBytes([...new Set(ids)], true); m.forEach((b, id) => { if (b && !urls.has(id)) urls.set(id, URL.createObjectURL(new Blob([b], { type: imgType(b) }))); }); } catch (e) {}
+    paint();
+  };
+  const paint = () => { const box = L.el.querySelector('.pd-prev'); if (box && r) box.innerHTML = pdSvg(o, r, urls); const info = L.el.querySelector('.pd-info'); if (info && r) info.textContent = pdInfo(); };
+  const relayout = () => { r = pdLayout(o); paint(); loadThumbs(); };
+  const pdInfo = () => {
+    const HEAD = 110, W = r.lay.w + PAD * 2, H = r.lay.h + PAD * 2 + HEAD, page = pdPage(o, W, H);
+    if (!page) { const k = Math.min(0.75, 14000 / Math.max(W, H)); return wkL(`${r.np} Personen · Grösse nach Inhalt: ${Math.round(W * k / MM / 10)} × ${Math.round(H * k / MM / 10)} cm`, `${r.np} persona · ${Math.round(W * k / MM / 10)} × ${Math.round(H * k / MM / 10)} cm`, `${r.np} people · size from content: ${Math.round(W * k / MM / 10)} × ${Math.round(H * k / MM / 10)} cm`); }
+    const s = Math.min((page.w - 2 * page.margin) / W, (page.h - 2 * page.margin) / H), nameMm = 11.5 * s / MM;
+    return wkL(`${r.np} Personen · Namen ${nameMm.toFixed(1).replace('.', ',')} mm hoch${nameMm < 2.2 ? ' · eher klein, grösseres Papier wählen' : ''}`, `${r.np} persona · emrat ${nameMm.toFixed(1)} mm`, `${r.np} people · names ${nameMm.toFixed(1)} mm high${nameMm < 2.2 ? ' · quite small, choose larger paper' : ''}`);
+  };
+  const opt = (k, v, label) => `<button type="button" class="pt-chip${o[k] === v ? ' on' : ''}" data-pdo="${k}" data-pdv="${v}">${esc(label)}</button>`;
+  const draw = () => {
+    const mg = o.mode === 'nach' ? maxGen() : 0;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Poster gestalten', 'Krijo posterin', 'Design a poster'))}</h2><span style="width:48px"></span></div>
+      <div class="pd-wrap">
+        <div class="pd-side">
+          <label class="pd-l">${esc(wkL('Ansicht', 'Pamja', 'View'))}</label><div class="pt-fs">${['nach', 'vor', 'beide', 'leben', 'sonne'].map(m => opt('mode', m, pdModeName(m))).join('')}</div>
+          <label class="pd-l">${esc(o.mode === 'vor' ? wkL('Vorfahren von', 'Paraardhësit e', 'Ancestors of') : wkL('Ab Person', 'Nga personi', 'From person'))}</label><button type="button" class="btn sm pd-who" data-act="pd-who">${avatar(P(o.subj), 24)}<span>${esc(fullName(P(o.subj)))}</span></button>
+          ${o.mode === 'nach' ? `<label class="pd-l" for="pd-gen">${esc(wkL('Generationen', 'Brezat', 'Generations'))}: <b>${o.gens || wkL('alle', 'të gjitha', 'all')}</b></label><input type="range" id="pd-gen" min="1" max="${mg}" step="1" value="${o.gens || mg}">
+          <p class="pd-hint">${esc(o.hidden.size ? wkL(`${o.hidden.size} ${o.hidden.size === 1 ? 'Zweig' : 'Zweige'} ausgeblendet · in der Vorschau anklicken zum Zeigen`, `${o.hidden.size} degë të fshehura`, `${o.hidden.size} ${o.hidden.size === 1 ? 'branch' : 'branches'} hidden · click in the preview to show`) : wkL('Eine Person in der Vorschau anklicken blendet sie mit ihren Nachkommen aus.', 'Kliko një person në paraqitje për ta fshehur me pasardhësit.', 'Click a person in the preview to hide them with their descendants.'))}</p>` : ''}
+          <label class="pd-l" for="pd-title">${esc(wkL('Titel', 'Titulli', 'Title'))}</label><input id="pd-title" class="pt-q" value="${esc(o.title)}">
+          <label class="pd-l" for="pd-sub">${esc(wkL('Untertitel', 'Nëntitulli', 'Subtitle'))}</label><input id="pd-sub" class="pt-q" value="${esc(o.sub)}" placeholder="${esc(r ? pdAutoSub(o, r) : '')}">
+          <label class="pd-l">${esc(wkL('Papier', 'Letra', 'Paper'))}</label><div class="pt-fs">${['A4', 'A3', 'A2', 'A1', 'A0'].map(x => opt('paper', x, x)).join('')}${opt('paper', 'auto', wkL('Nach Inhalt', 'Sipas përmbajtjes', 'Fit content'))}</div>
+          ${o.paper !== 'auto' ? `<div class="pt-fs">${opt('orient', 'auto', wkL('Automatisch', 'Automatik', 'Automatic'))}${opt('orient', 'p', wkL('Hoch', 'Vertikal', 'Portrait'))}${opt('orient', 'l', wkL('Quer', 'Horizontal', 'Landscape'))}</div>
+          <label class="check"><input type="checkbox" data-pdc="bleed"${o.bleed ? ' checked' : ''}> ${esc(wkL('3 mm Beschnitt für den Copyshop', '3 mm prerje për shtypshkronjën', '3 mm bleed for the print shop'))}</label>` : ''}
+          <label class="pd-l">${esc(wkL('Farbe', 'Ngjyra', 'Colour'))}</label><div class="pt-fs">${Object.keys(PD_COLORS).map(k => `<button type="button" class="pd-col${o.color === k ? ' on' : ''}" data-pdo="color" data-pdv="${k}" style="--c:${PD_COLORS[k].accent};--b:${PD_COLORS[k].branch}" aria-label="${esc(ml(PD_COLORS[k].n))}" title="${esc(ml(PD_COLORS[k].n))}"></button>`).join('')}</div>
+          <label class="check"><input type="checkbox" data-pdc="photos"${o.photos ? ' checked' : ''}> ${esc(wkL('Profilbilder statt Anfangsbuchstaben', 'Fotot e profilit në vend të inicialeve', 'Profile pictures instead of initials'))}</label>
+          <p class="pd-info hint"></p>
+          <p class="hint warn">${esc(wkL('Das PDF ist nicht verschlüsselt. Es enthält Namen, Lebensdaten und Profilbilder.', 'PDF nuk është i koduar. Përmban emra, data dhe foto.', 'The PDF is not encrypted. It contains names, dates and profile pictures.'))}</p>
+          <button type="button" class="btn primary block" data-act="pd-pdf">${I.poster}<span>${esc(wkL('PDF erstellen', 'Krijo PDF', 'Create PDF'))}</span></button>
+        </div>
+        <div class="pd-prev" aria-label="${esc(wkL('Vorschau', 'Paraqitja', 'Preview'))}"></div>
+      </div>`;
+    paint();
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-pdo],[data-pdn]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.pdo) { const k = b.dataset.pdo; o[k] = b.dataset.pdv; if (k === 'mode') { o.gens = 0; o.hidden = new Set(); } if (k === 'mode' || k === 'color') { r = null; draw(); return relayout(); } draw(); return paint(); }
+    if (b.dataset.pdn) { if (o.mode !== 'nach' || b.dataset.pdn === o.subj) return; const id = b.dataset.pdn; if (o.hidden.has(id)) o.hidden.delete(id); else o.hidden.add(id); draw(); return relayout(); }
+    if (b.dataset.act === 'pd-who') return act(async () => { const id = await pickPerson({ title: o.mode === 'vor' ? wkL('Vorfahren von …', 'Paraardhësit e …', 'Ancestors of …') : wkL('Poster ab …', 'Posteri nga …', 'Poster from …') }); if (!id) return; o.subj = id; o.hidden = new Set(); o.gens = 0; draw(); relayout(); });
+    if (b.dataset.act === 'pd-pdf') return act(async () => {
+      showBusy(wkL('Poster wird erstellt …', 'Posteri po krijohet …', 'Creating the poster …'));
+      let blob;
+      setNodeGeom(o.mode === 'leben' ? ltGeom() : 'round'); NODE_H += nodeInfoLines('round') * 13;
+      try {
+        const s = o.subj, lay = o.mode === 'vor' ? layoutAncestors(s) : o.mode === 'beide' ? layoutBothSides(s) : o.mode === 'leben' ? layoutLifeTree(s) : o.mode === 'sonne' ? layoutSun(s) : layoutDescendants(s, null, pdOnly(s, o.gens, o.hidden));
+        const HEAD = 110, W = lay.w + PAD * 2, H = lay.h + PAD * 2 + HEAD, col = PD_COLORS[o.color] || PD_COLORS.green;
+        blob = await buildPosterPdf(lay, o.title, o.sub || pdAutoSub(o, r), { page: pdPage(o, W, H), accent: col.accent, branch: col.branch, noPhotos: !o.photos });
+      } finally { hideBusy(); setNodeGeom(effTreeStyle()); }
+      const done = await saveFile(`${slugify(o.title)}-poster${o.paper !== 'auto' ? '-' + o.paper : ''}.pdf`, blob);
+      if (done) toast(wkL('Poster gespeichert', 'Posteri u ruajt', 'Poster saved'));
+    });
+  });
+  L.el.addEventListener('input', e => {
+    if (e.target.id === 'pd-title') { o.title = e.target.value; return paint(); }
+    if (e.target.id === 'pd-sub') { o.sub = e.target.value; return paint(); }
+    if (e.target.id === 'pd-gen') { const mg = +e.target.max; o.gens = +e.target.value >= mg ? 0 : +e.target.value; const lb = L.el.querySelector('label[for="pd-gen"] b'); if (lb) lb.textContent = o.gens || wkL('alle', 'të gjitha', 'all'); clearTimeout(L._gt); L._gt = setTimeout(relayout, 120); }
+  });
+  L.el.addEventListener('change', e => { const c = e.target.dataset.pdc; if (c) { o[c] = e.target.checked; paint(); if (c === 'photos') loadThumbs(); } });
+  L.onClose = () => urls.forEach(u => URL.revokeObjectURL(u));
+  pushLayer(L); draw(); relayout();
+}
+
 /* ---------- 289 · Quantensichere Schlüssel ----------
  * Ab Google-Code Version 10 bekommt jeder Zugang zusätzlich ein ML-KEM-768-Schlüsselpaar, und der Datenschlüssel K
  * wird für ihn hybrid verpackt (P-256 + ML-KEM, siehe crypto.js). Umstellen kann nur, wer das Geheimnis kennt:
@@ -22542,13 +23031,14 @@ function openPeopleTable() {
   };
   L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Personen als Tabelle', 'Personat si tabelë', 'People as a table'))}</h2></div>
     <div class="pt-bar"><input type="search" class="pt-q" placeholder="${esc(wkL('Suchen: Name, Ort, Telefon …', 'Kërko: emër, vend, telefon …', 'Search: name, place, phone …'))}" aria-label="${esc(wkL('Suchen', 'Kërko', 'Search'))}">
-      <div class="pt-fs" role="group">${PT_FILTERS.map(([k, n]) => `<button type="button" class="pt-chip${k === st.f ? ' on' : ''}" data-ptf="${k}">${esc(ml(n))}</button>`).join('')}</div><span class="pt-n"></span></div>
+      <div class="pt-fs" role="group">${PT_FILTERS.map(([k, n]) => `<button type="button" class="pt-chip${k === st.f ? ' on' : ''}" data-ptf="${k}">${esc(ml(n))}</button>`).join('')}</div><span class="pt-n"></span>${edit ? `<button type="button" class="mini-btn" data-act="pt-xl">${I.sheet}<span>${esc(wkL('Aus Excel einfügen', 'Fut nga Excel', 'Paste from Excel'))}</span></button>` : ''}</div>
     <p class="pt-help">${esc(edit ? wkL('In eine Zelle klicken und tippen. Tab: nächste Zelle · Enter: eine Zeile tiefer · Esc: zurücknehmen. Gespeichert wird beim Verlassen der Zelle.', 'Kliko në një qelizë dhe shkruaj. Tab: qeliza tjetër · Enter: një rresht poshtë · Esc: anulo. Ruhet kur del nga qeliza.', 'Click a cell and type. Tab: next cell · Enter: one row down · Esc: undo. Saved when you leave the cell.') : wkL('Nur ansehen: Zum Ändern braucht es das Recht «Bearbeiten».', 'Vetëm shikim: për ndryshime duhet e drejta «Redakto».', 'View only: editing needs the «Edit» right.'))}</p>
     <div class="pt-wrap"><table class="pt"><thead><tr><th class="pt-open"></th>${PT_COLS.map(c => `<th scope="col" class="pt-th" data-sort="${c.k}" style="min-width:${c.w}px" tabindex="0">${esc(ml(c.n))} <span class="pt-ar"></span></th>`).join('')}</tr></thead><tbody class="pt-tb"></tbody></table></div>`;
-  paintRows();
+  paintRows(); L.ptPaint = paintRows;
   L.el.addEventListener('click', e => {
     const t = e.target.closest('[data-act],[data-ptf],[data-sort],[data-open-p]'); if (!t) return;
     if (t.dataset.act === 'close') return closeLayer(L);
+    if (t.dataset.act === 'pt-xl') return act(() => openXlImport());
     if (t.dataset.ptf) { st.f = t.dataset.ptf; L.el.querySelectorAll('[data-ptf]').forEach(b => b.classList.toggle('on', b === t)); return paintRows(); }
     if (t.dataset.sort) { if (st.sort === t.dataset.sort) st.dir = -st.dir; else { st.sort = t.dataset.sort; st.dir = 1; } return paintRows(); }
     if (t.dataset.openP) return openPerson(t.dataset.openP);
@@ -22563,6 +23053,13 @@ function openPeopleTable() {
       const to = nx && nx.querySelector(`input[data-k="${inp.dataset.k}"]`);
       if (to) { to.focus(); to.select(); } else inp.blur();
     }
+  });
+  /* 352: Zeilen aus Excel einfügen (Ctrl+V ausserhalb einer Zelle oder mehrere Zeilen in eine Zelle) */
+  L.el.addEventListener('paste', e => {
+    if (!edit) return;
+    const t = (e.clipboardData && e.clipboardData.getData('text/plain')) || ''; if (!/\n/.test(t.trim()) || e.target.closest('.pt-q')) return;
+    const rows = xlParse(t); if (rows.length < 2 && !(rows[0] && rows[0].length > 1)) return;
+    e.preventDefault(); act(() => openXlImport(rows));
   });
   L.el.addEventListener('change', e => { const x = e.target.closest('.pt-tb input, .pt-tb select'); if (!x) return; const tr = x.closest('tr'); act(() => ptCommit(x, tr.dataset.pid)); });
   let qt = 0;
@@ -23527,6 +24024,171 @@ function relxOpen(pid) {
       return v;
     },
   }).then(v => { stopSpeak(); if (v === 'kin') openKinship(pid); });
+}
+
+/* 354 · Alte Fotos restaurieren: Staub und Kratzer entfernen, Farben auffrischen, KI-Schärfe (doppelte Auflösung).
+ * Alles im Gerät. Das Original bleibt; gespeichert wird eine neue, verschlüsselte Fassung neben dem Original.
+ */
+const RS = { tf: null, model: null, worker: null, seq: 0, wait: new Map() };
+function rsBase() { return (IS_WEB ? new URL('./', location.href).href : WEB_URL).replace(/\/?$/, '/') + 'restore/'; }
+/* Rechenarbeit (Staub, Kratzer, Farben) in einem eigenen Worker, damit die App bedienbar bleibt */
+const RS_WORKER = `
+function minmax(src, w, h, r, isMax) {
+  const tmp = new Uint8Array(w * h), out = new Uint8Array(w * h);
+  for (let y = 0; y < h; y++) { const o = y * w; for (let x = 0; x < w; x++) { let v = src[o + x]; const a = Math.max(0, x - r), b = Math.min(w - 1, x + r); for (let k = a; k <= b; k++) { const s = src[o + k]; if (isMax ? s > v : s < v) v = s; } tmp[o + x] = v; } }
+  for (let x = 0; x < w; x++) { for (let y = 0; y < h; y++) { let v = tmp[y * w + x]; const a = Math.max(0, y - r), b = Math.min(h - 1, y + r); for (let k = a; k <= b; k++) { const s = tmp[k * w + x]; if (isMax ? s > v : s < v) v = s; } out[y * w + x] = v; } }
+  return out;
+}
+function dust(px, w, h, level, boxes) {
+  const N = w * h, L = new Uint8Array(N);
+  for (let i = 0; i < N; i++) L[i] = (px[i * 4] * 77 + px[i * 4 + 1] * 150 + px[i * 4 + 2] * 29) >> 8;
+  const r = level > 1 ? 4 : 3, th = level > 1 ? 20 : 30;
+  const op = minmax(minmax(L, w, h, r, false), w, h, r, true), cl = minmax(minmax(L, w, h, r, true), w, h, r, false);
+  let m = new Uint8Array(N), n = 0;
+  for (let i = 0; i < N; i++) if (L[i] - op[i] > th || cl[i] - L[i] > th + 6) { m[i] = 1; n++; }
+  (boxes || []).forEach(b => { const x0 = Math.max(0, Math.floor((b[0] - b[2] * 0.15) * w)), y0 = Math.max(0, Math.floor((b[1] - b[3] * 0.15) * h)), x1 = Math.min(w, Math.ceil((b[0] + b[2] * 1.15) * w)), y1 = Math.min(h, Math.ceil((b[1] + b[3] * 1.15) * h)); for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) m[y * w + x] = 0; });
+  const md = new Uint8Array(N);
+  for (let y = 1; y < h - 1; y++) for (let x = 1; x < w - 1; x++) { const i = y * w + x; if (m[i] || m[i - 1] || m[i + 1] || m[i - w] || m[i + w]) md[i] = 1; }
+  m = md;
+  /* Schicht für Schicht von aussen nach innen auffüllen */
+  let todo = []; for (let i = 0; i < N; i++) if (m[i]) todo.push(i);
+  const filled = todo.length;
+  let guard = 0;
+  while (todo.length && guard++ < 200) {
+    const next = [], upd = [];
+    for (const i of todo) {
+      const x = i % w, y = (i / w) | 0; let s0 = 0, s1 = 0, s2 = 0, c = 0;
+      for (let dy = -1; dy <= 1; dy++) for (let dx = -1; dx <= 1; dx++) { if (!dx && !dy) continue; const xx = x + dx, yy = y + dy; if (xx < 0 || yy < 0 || xx >= w || yy >= h) continue; const j = yy * w + xx; if (m[j]) continue; const wt = dx && dy ? 0.7 : 1; s0 += px[j * 4] * wt; s1 += px[j * 4 + 1] * wt; s2 += px[j * 4 + 2] * wt; c += wt; }
+      if (c) upd.push([i, s0 / c, s1 / c, s2 / c]); else next.push(i);
+    }
+    for (const [i, a, b, d] of upd) { px[i * 4] = a; px[i * 4 + 1] = b; px[i * 4 + 2] = d; m[i] = 0; }
+    if (!upd.length) break;
+    todo = next;
+  }
+  return filled;
+}
+function colors(px, w, h) {
+  const N = w * h, step = Math.max(1, Math.floor(N / 400000));
+  /* 1. Farbstich: Kanäle auf gleiche Mittelwerte (Grauwelt), nur teilweise und begrenzt */
+  let sr = 0, sg = 0, sb = 0, cnt = 0;
+  for (let i = 0; i < N; i += step) { sr += px[i * 4]; sg += px[i * 4 + 1]; sb += px[i * 4 + 2]; cnt++; }
+  const m = (sr + sg + sb) / 3 / cnt, gn = [sr, sg, sb].map(x => { const g = m / Math.max(1, x / cnt); return 1 + 0.8 * (Math.min(1.5, Math.max(0.75, g)) - 1); });
+  /* 2. Kontrast: gemeinsame Tonwerte (Helligkeit), Schwarzpunkt höchstens 40 */
+  const hl = new Uint32Array(256); let n = 0;
+  for (let i = 0; i < N; i += step) { const r = px[i * 4] * gn[0], g = px[i * 4 + 1] * gn[1], b = px[i * 4 + 2] * gn[2]; hl[Math.min(255, (r * 0.3 + g * 0.59 + b * 0.11) | 0)]++; n++; }
+  const pct = p => { let s = 0; const t = n * p; for (let v = 0; v < 256; v++) { s += hl[v]; if (s >= t) return v; } return 255; };
+  const lo = Math.min(40, pct(0.003)), hi = Math.max(lo + 80, pct(0.997)), k = Math.min(1.8, 255 / (hi - lo));
+  const luts = gn.map(g => { const l = new Uint8ClampedArray(256); for (let v = 0; v < 256; v++) l[v] = 255 * Math.pow(Math.max(0, Math.min(1, ((v * g) - lo) * k / 255)), 0.95); return l; });
+  for (let i = 0; i < N; i++) { px[i * 4] = luts[0][px[i * 4]]; px[i * 4 + 1] = luts[1][px[i * 4 + 1]]; px[i * 4 + 2] = luts[2][px[i * 4 + 2]]; }
+}
+onmessage = e => {
+  const { id, px, w, h, dust: lv, colors: col, boxes } = e.data;
+  try { let n = 0; if (lv) n = dust(px, w, h, lv, boxes); if (col) colors(px, w, h); postMessage({ id, px, n }, [px.buffer]); }
+  catch (err) { postMessage({ id, err: String(err && err.message || err) }); }
+};`;
+function rsWork(cv, opts) {
+  if (!RS.worker) { RS.worker = new Worker(URL.createObjectURL(new Blob([RS_WORKER], { type: 'text/javascript' }))); RS.worker.onmessage = e => { const f = RS.wait.get(e.data.id); if (f) { RS.wait.delete(e.data.id); f(e.data); } }; }
+  const ctx = cv.getContext('2d'), im = ctx.getImageData(0, 0, cv.width, cv.height), id = ++RS.seq;
+  return new Promise((res, rej) => {
+    RS.wait.set(id, d => { if (d.err) return rej(new Error(d.err)); try { ctx.putImageData(new ImageData(d.px, cv.width, cv.height), 0, 0); res(d.n || 0); } catch (e) { rej(e); } });
+    RS.worker.postMessage({ id, px: im.data, w: cv.width, h: cv.height, dust: opts.dust, colors: opts.colors, boxes: opts.boxes }, [im.data.buffer]);
+  });
+}
+async function rsTf() {
+  if (RS.model) return RS.model;
+  if (!window.tf) await new Promise((res, rej) => { const s = document.createElement('script'); s.src = rsBase() + 'tf.min.js'; s.onload = res; s.onerror = () => rej({ code: 'user', message: wkL('Die KI-Schärfe konnte nicht geladen werden. Ist das Internet da?', 'Mprehtësia KI nuk u ngarkua. A ka internet?', 'The AI sharpening could not be loaded. Is there internet?') }); document.head.appendChild(s); });
+  RS.tf = window.tf;
+  try { await RS.tf.setBackend('webgl'); } catch (e) {}
+  await RS.tf.ready();
+  RS.model = await RS.tf.loadLayersModel(rsBase() + 'model.json');
+  return RS.model;
+}
+/* Doppelte Auflösung mit ESRGAN (in Kacheln, damit auch grosse Bilder gehen) */
+async function rsUpscale(cv, onProg) {
+  const model = await rsTf(), tf = RS.tf;
+  const T = 96, P = 8, w = cv.width, h = cv.height, out = document.createElement('canvas'); out.width = w * 2; out.height = h * 2;
+  const octx = out.getContext('2d'), tile = document.createElement('canvas'), tctx = tile.getContext('2d', { willReadFrequently: true });
+  const nx = Math.ceil(w / T), ny = Math.ceil(h / T); let k = 0;
+  for (let ty = 0; ty < ny; ty++) for (let tx = 0; tx < nx; tx++) {
+    const x0 = tx * T, y0 = ty * T, x1 = Math.min(w, x0 + T), y1 = Math.min(h, y0 + T);
+    const sx = Math.max(0, x0 - P), sy = Math.max(0, y0 - P), ex = Math.min(w, x1 + P), ey = Math.min(h, y1 + P);
+    tile.width = ex - sx; tile.height = ey - sy; tctx.drawImage(cv, sx, sy, ex - sx, ey - sy, 0, 0, ex - sx, ey - sy);
+    const res = tf.tidy(() => model.predict(tf.browser.fromPixels(tile).toFloat().expandDims(0)).clipByValue(0, 255).squeeze().toInt());
+    const data = await tf.browser.toPixels(res); res.dispose();
+    const img = new ImageData(data, tile.width * 2, tile.height * 2), tmp = document.createElement('canvas'); tmp.width = img.width; tmp.height = img.height; tmp.getContext('2d').putImageData(img, 0, 0);
+    octx.drawImage(tmp, (x0 - sx) * 2, (y0 - sy) * 2, (x1 - x0) * 2, (y1 - y0) * 2, x0 * 2, y0 * 2, (x1 - x0) * 2, (y1 - y0) * 2);
+    k++; onProg && onProg(k, nx * ny);
+    if (k % 4 === 0) await new Promise(r => setTimeout(r, 0));
+  }
+  return out;
+}
+function rsCanvasOf(src, max) {
+  const k = Math.min(1, max / Math.max(src.width, src.height)), cv = document.createElement('canvas');
+  cv.width = Math.round(src.width * k); cv.height = Math.round(src.height * k); cv.getContext('2d').drawImage(src, 0, 0, cv.width, cv.height); return cv;
+}
+async function rsRun(src, o, max, onProg) {
+  let cv = rsCanvasOf(src, o.ai ? Math.min(max, 1600) : max);
+  if (o.dust || o.colors) await rsWork(cv, o);
+  if (o.ai) cv = await rsUpscale(cv, onProg);
+  return cv;
+}
+async function openRestore(phId) {
+  const ph = G.photos.get(phId); if (!ph || !ph.full) return;
+  showBusy(wkL('Foto wird geöffnet …', 'Fotoja po hapet …', 'Opening photo …'));
+  let img;
+  try { const bytes = await blobPlain(ph.full, ph.fk); const bm = await createImageBitmap(new Blob([bytes], { type: imgType(bytes) })).catch(async () => { const j = await avifToJpeg(bytes); return createImageBitmap(new Blob([j], { type: 'image/jpeg' })); }); const c = document.createElement('canvas'); c.width = bm.width; c.height = bm.height; c.getContext('2d').drawImage(bm, 0, 0); img = c; } finally { hideBusy(); }
+  let boxes = []; try { const m = await faceCache(); boxes = (m.get(phId) || []).map(f => f.b); } catch (e) {}
+  const o = { dust: 1, colors: true, ai: false, boxes };
+  const L = mkLayer('layer rs-layer', 'restore');
+  const before = rsCanvasOf(img, 1200);
+  let after = null, busy = '', run = 0, split = 50;
+  const draw = () => {
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Foto restaurieren', 'Restauro foton', 'Restore photo'))}</h2><span style="width:48px"></span></div>
+      <div class="rs-wrap">
+        <div class="rs-side">
+          <label class="pd-l">${esc(wkL('Staub und Kratzer', 'Pluhuri dhe gërvishtjet', 'Dust and scratches'))}</label><div class="pt-fs">${[[0, wkL('Aus', 'Jo', 'Off')], [1, wkL('Leicht', 'Lehtë', 'Light')], [2, wkL('Stark', 'Fort', 'Strong')]].map(([v, t]) => `<button type="button" class="pt-chip${o.dust === v ? ' on' : ''}" data-rs="dust" data-v="${v}">${esc(t)}</button>`).join('')}</div>
+          <label class="check"><input type="checkbox" data-rsc="colors"${o.colors ? ' checked' : ''}> ${esc(wkL('Farben auffrischen, Gelbstich weg', 'Fresko ngjyrat, hiq zverdhjen', 'Refresh colours, remove yellow cast'))}</label>
+          <label class="check"><input type="checkbox" data-rsc="ai"${o.ai ? ' checked' : ''}> ${esc(wkL('KI-Schärfe: doppelte Auflösung', 'Mprehtësi KI: rezolucion i dyfishtë', 'AI sharpening: double resolution'))}</label>
+          <p class="pd-hint">${esc(wkL('Die KI-Schärfe lädt beim ersten Mal etwa 4 MB und rechnet je nach Computer bis zu einer Minute.', 'Mprehtësia KI ngarkon herën e parë rreth 4 MB.', 'AI sharpening loads about 4 MB the first time and can take up to a minute.'))}${boxes.length ? ' ' + esc(wkL('Gesichter werden beim Staub-Entfernen geschont.', 'Fytyrat ruhen gjatë heqjes së pluhurit.', 'Faces are left alone when removing dust.')) : ''}</p>
+          ${busy ? `<div class="fc-busy"><span class="spinner sm"></span><span class="rs-busy">${esc(busy)}</span></div>` : ''}
+          <p class="hint">${I.lock} ${esc(wkL('Alles im Gerät. Das Original bleibt; die neue Fassung kommt verschlüsselt neben das Original.', 'Gjithçka në pajisje. Origjinali mbetet; versioni i ri ruhet i koduar pranë tij.', 'Everything on the device. The original stays; the new version is saved encrypted next to it.'))}</p>
+          <button type="button" class="btn primary block" data-act="rs-save"${after && !busy ? '' : ' disabled'}>${I.save}<span>${esc(wkL('Als neue Fassung speichern', 'Ruaje si version të ri', 'Save as a new version'))}</span></button>
+        </div>
+        <div class="rs-prev" style="--s:${split}%">
+          <div class="rs-cmp"><canvas class="rs-a"></canvas><canvas class="rs-b"></canvas><div class="rs-bar"></div><span class="rs-lb l">${esc(wkL('Vorher', 'Para', 'Before'))}</span><span class="rs-lb r">${esc(wkL('Nachher', 'Pas', 'After'))}</span></div>
+          <input type="range" class="rs-split" min="0" max="100" value="${split}" aria-label="${esc(wkL('Vorher und Nachher vergleichen', 'Krahaso para dhe pas', 'Compare before and after'))}">
+        </div>
+      </div>`;
+    const a = L.el.querySelector('.rs-a'), b = L.el.querySelector('.rs-b');
+    a.width = before.width; a.height = before.height; a.getContext('2d').drawImage(before, 0, 0);
+    b.width = before.width; b.height = before.height; b.getContext('2d').drawImage(after || before, 0, 0, before.width, before.height);
+  };
+  const preview = async () => {
+    const my = ++run; busy = wkL('Vorschau wird berechnet …', 'Paraqitja po llogaritet …', 'Calculating preview …'); draw();
+    try {
+      const cv = await rsRun(before, o, o.ai ? 600 : 1200, (i, n) => { const el = L.el.querySelector('.rs-busy'); if (el) el.textContent = wkL(`KI-Schärfe … ${Math.round(i * 100 / n)} %`, `Mprehtësia KI … ${Math.round(i * 100 / n)} %`, `AI sharpening … ${Math.round(i * 100 / n)} %`); });
+      if (my !== run) return; after = cv;
+    } catch (e) { if (my === run) { busy = ''; draw(); } throw e; }
+    busy = ''; if (layers.includes(L)) draw();
+  };
+  L.el.addEventListener('click', e => {
+    const t = e.target.closest('[data-act],[data-rs]'); if (!t) return;
+    if (t.dataset.act === 'close') return closeLayer(L);
+    if (t.dataset.rs) { o[t.dataset.rs] = +t.dataset.v; return act(preview); }
+    if (t.dataset.act === 'rs-save') return act(async () => {
+      busy = wkL('Volle Grösse wird berechnet …', 'Po llogaritet madhësia e plotë …', 'Calculating full size …'); draw();
+      let cv; try { cv = await rsRun(img, o, 4096, (i, n) => { const el = L.el.querySelector('.rs-busy'); if (el) el.textContent = wkL(`KI-Schärfe … ${Math.round(i * 100 / n)} %`, `Mprehtësia KI … ${Math.round(i * 100 / n)} %`, `AI sharpening … ${Math.round(i * 100 / n)} %`); }); } finally { busy = ''; }
+      const blob = await new Promise(r => cv.toBlob(r, 'image/jpeg', 0.95));
+      const f = new File([blob], `restauriert-${phId}.jpg`, { type: 'image/jpeg' });
+      const meta = new Map([[f, { album: ph.album || '', date: ph.date || '', dateFrom: ph.dateFrom || '', caption: (ph.caption ? ph.caption + ' · ' : '') + wkL('restauriert', 'e restauruar', 'restored'), tags: ph.tags || null, from: phId, place: ph.place || '', lat: ph.lat, lon: ph.lon }]]);
+      upqAdd([f], (ph.personIds || []).filter(id => isPerson(id)), { meta });
+      toast(wkL('Neue Fassung wird verschlüsselt gespeichert. Das Original bleibt.', 'Versioni i ri po ruhet i koduar. Origjinali mbetet.', 'The new version is being saved encrypted. The original stays.'));
+      closeLayer(L);
+    });
+  });
+  L.el.addEventListener('input', e => { if (e.target.classList.contains('rs-split')) { split = +e.target.value; L.el.querySelector('.rs-prev').style.setProperty('--s', split + '%'); } });
+  L.el.addEventListener('change', e => { const c = e.target.dataset.rsc; if (c) { o[c] = e.target.checked; act(preview); } });
+  pushLayer(L); draw(); act(preview);
 }
 
 /* ---------- Karte «Unsere Wurzeln»: gezeichnete Kosovo-Karte mit den Herkunftsorten ---------- */
@@ -25500,6 +26162,83 @@ function sndSetBind(el) {
   el.addEventListener('change', e => { if (e.target.matches('[data-sndnight]')) LS.set('sndNight', e.target.checked ? 'on' : 'off'); });
 }
 
+/* 353 · Quellen zu Angaben: «Woher wissen wir das?»
+ * p.src = { birth: [{ k: 'doc'|'ph'|'txt', id?, t?, at, by }], ... } im Personeneintrag, verschlüsselt wie alles.
+ */
+const SRC_FACTS = [
+  ['name', ['Name', 'Emri', 'Name']], ['birth', ['Geburt', 'Lindja', 'Birth']], ['death', ['Tod', 'Vdekja', 'Death']],
+  ['parents', ['Eltern', 'Prindërit', 'Parents']], ['marriage', ['Hochzeit', 'Martesa', 'Marriage']], ['live', ['Wohnort', 'Vendbanimi', 'Residence']],
+  ['origin', ['Herkunft', 'Prejardhja', 'Origin']], ['job', ['Beruf', 'Profesioni', 'Occupation']],
+];
+const SRC_FIELD = { 'f-first': 'name', 'f-last': 'name', 'f-bname': 'name', 'f-nick': 'name', 'f-bd': 'birth', 'f-bp': 'birth', 'f-bt': 'birth', 'f-dd': 'death', 'f-dp': 'death', 'f-job': 'job', 'f-emp': 'job', 'f-lp': 'live', 'f-or': 'origin', 'f-fis': 'origin' };
+function srcFactName(k) { const f = SRC_FACTS.find(x => x[0] === k); return f ? ml(f[1]) : k; }
+function srcKey(e) { return e.k === 'txt' ? 'txt:' + norm(e.t || '') : e.k + ':' + e.id; }
+function srcLabel(e) {
+  if (e.k === 'doc') { const d = S.docs.get(e.id); return d ? (d.title || wkL('Dokument', 'Dokument', 'Document')) : wkL('Dokument (gelöscht)', 'Dokument (i fshirë)', 'Document (deleted)'); }
+  if (e.k === 'ph') { const ph = S.photos.get(e.id); return ph ? (ph.caption || wkL('Foto', 'Foto', 'Photo')) + (ph.date ? ' · ' + String(ph.date).slice(0, 4) : '') : wkL('Foto (gelöscht)', 'Foto (e fshirë)', 'Photo (deleted)'); }
+  return e.t || '';
+}
+function srcIcon(e) { return e.k === 'doc' ? I.doc : e.k === 'ph' ? I.photos : I.speak; }
+/* Quelle für mehrere Angaben vermerken */
+async function srcAdd(pid, facts, entry) {
+  const p = G.people.get(pid); if (!p || !facts.length) return 0;
+  const src = JSON.parse(JSON.stringify(p.src || {})); let n = 0;
+  const e = Object.assign({ at: Date.now(), by: (S.me && S.me.name) || '' }, entry);
+  facts.forEach(f => { const arr = src[f] || (src[f] = []); if (!arr.some(x => srcKey(x) === srcKey(e))) { arr.push(e); n++; } });
+  if (n) await upd(pid, { src });
+  return n;
+}
+async function srcRemove(pid, fact, key) {
+  const p = G.people.get(pid); if (!p || !p.src || !p.src[fact]) return;
+  const src = JSON.parse(JSON.stringify(p.src)); src[fact] = src[fact].filter(x => srcKey(x) !== key); if (!src[fact].length) delete src[fact];
+  await upd(pid, { src });
+}
+function srcCount(p) { return p && p.src ? Object.values(p.src).reduce((s, a) => s + a.length, 0) : 0; }
+function srcSection(p) {
+  const n = srcCount(p);
+  if (!n && !(S.canWrite && (docsOf(p.id).length || n))) return '';
+  const rows = SRC_FACTS.filter(([k]) => p.src && p.src[k] && p.src[k].length).map(([k, nm]) => `<div class="src-row"><span class="src-f">${esc(ml(nm))}</span><span class="src-l">${p.src[k].map(e => `<span class="src-chip">${e.k === 'txt' ? `<span class="src-t">${srcIcon(e)}<span>${esc(srcLabel(e))}</span></span>` : `<button type="button" class="src-t" data-act="src-open" data-s="${esc(srcKey(e))}">${srcIcon(e)}<span>${esc(srcLabel(e))}</span></button>`}${S.canWrite ? `<button type="button" class="src-x" data-act="src-del" data-f="${k}" data-s="${esc(srcKey(e))}" aria-label="${esc(wkL('Beleg entfernen', 'Hiq dëshminë', 'Remove source'))}">${I.close}</button>` : ''}</span>`).join('')}</span></div>`).join('');
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Woher wissen wir das?', 'Si e dimë këtë?', 'How do we know?'))}${n ? ` · ${n}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-act="src-add">${I.plus} ${esc(wkL('Beleg', 'Dëshmi', 'Source'))}</button>` : ''}</div>
+    ${rows ? `<div class="card src-card">${rows}</div>` : `<p class="empty-note">${esc(wkL('Noch keine Belege. Eine Urkunde oder ein Foto als Beleg für Geburt, Name oder Eltern vermerken.', 'Ende pa dëshmi. Shëno një dokument ose foto si dëshmi për lindjen, emrin ose prindërit.', 'No sources yet. Note a certificate or photo as a source for birth, name or parents.'))}</p>`}`;
+}
+/* Beleg hinzufügen: welche Angaben, welche Quelle */
+async function srcForm(pid) {
+  const p = P(pid); if (!p) return;
+  const docs = docsOf(pid), phs = [...S.photos.values()].filter(ph => (ph.personIds || []).includes(pid)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 60);
+  const v = await dialog(`<div class="dlg-title">${esc(wkL(`Beleg für ${callName(p)}`, `Dëshmi për ${callName(p)}`, `Source for ${callName(p)}`))}</div>
+    <div class="dlg-form">
+      <div class="dlg-text">${esc(wkL('Was ist damit belegt?', 'Çka dëshmohet?', 'What does it show?'))}</div>
+      <div class="src-facts">${SRC_FACTS.map(([k, nm], i) => `<label class="check"><input type="checkbox" data-sf="${k}"${i === 1 ? ' checked' : ''}> ${esc(ml(nm))}</label>`).join('')}</div>
+      <div class="field"><label for="src-what">${esc(wkL('Quelle', 'Burimi', 'Source'))}</label><select id="src-what">
+        ${docs.map(d => `<option value="doc:${esc(d.id)}">${esc(wkL('Dokument', 'Dokument', 'Document'))}: ${esc(d.title || '')}</option>`).join('')}
+        ${phs.map(ph => `<option value="ph:${esc(ph.id)}">${esc(wkL('Foto', 'Foto', 'Photo'))}: ${esc(ph.caption || (ph.date ? String(ph.date).slice(0, 10) : wkL('ohne Titel', 'pa titull', 'untitled')))}</option>`).join('')}
+        <option value="txt:"${docs.length || phs.length ? '' : ' selected'}>${esc(wkL('Andere Quelle (Text) …', 'Burim tjetër (tekst) …', 'Other source (text) …'))}</option></select></div>
+      <div class="field" id="src-txtf"${docs.length || phs.length ? ' hidden' : ''}><label for="src-txt">${esc(wkL('Welche Quelle?', 'Cili burim?', 'Which source?'))}</label><input id="src-txt" autocomplete="off" placeholder="${esc(wkL('z. B. Erzählung von Nana, 2019 · Kirchenbuch Prizren', 'p.sh. Rrëfimi i nanës, 2019', 'e.g. Told by Grandma, 2019 · Parish register'))}"></div>
+    </div>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Vermerken', 'Shëno', 'Save'))}</button></div>`,
+    { map: (x, el) => x === 'ok' ? { facts: [...el.querySelectorAll('[data-sf]:checked')].map(i => i.dataset.sf), what: el.querySelector('#src-what').value, txt: el.querySelector('#src-txt').value.trim() } : null,
+      onOpen: el => { const s = el.querySelector('#src-what'); s.addEventListener('change', () => { el.querySelector('#src-txtf').hidden = !s.value.startsWith('txt:'); if (s.value.startsWith('txt:')) el.querySelector('#src-txt').focus(); }); } });
+  if (!v) return;
+  if (!v.facts.length) return toast(wkL('Bitte mindestens eine Angabe wählen.', 'Zgjidh të paktën një të dhënë.', 'Choose at least one item.'));
+  const [k, id] = [v.what.split(':')[0], v.what.slice(v.what.indexOf(':') + 1)];
+  if (k === 'txt' && !v.txt) return toast(wkL('Bitte die Quelle beschreiben.', 'Përshkruaj burimin.', 'Please describe the source.'));
+  const n = await srcAdd(pid, v.facts, k === 'txt' ? { k, t: v.txt } : { k, id });
+  toast(n ? wkL('Beleg vermerkt', 'Dëshmia u shënua', 'Source noted') : wkL('War schon vermerkt', 'Ishte shënuar tashmë', 'Already noted'));
+}
+async function srcClick(t, pid) {
+  const a = t.dataset.act;
+  if (a === 'src-add') return srcForm(pid);
+  if (a === 'src-del') return srcRemove(pid, t.dataset.f, t.dataset.s);
+  if (a === 'src-open') {
+    const [k, id] = [t.dataset.s.split(':')[0], t.dataset.s.slice(t.dataset.s.indexOf(':') + 1)];
+    if (k === 'doc' && S.docs.has(id)) return openDoc(id);
+    if (k === 'ph' && S.photos.has(id)) return openLightbox([id], 0);
+    toast(wkL('Diese Quelle gibt es nicht mehr.', 'Ky burim nuk ekziston më.', 'This source no longer exists.'));
+  }
+}
+/* Nach dem Abtippen: getippte Felder → Angaben */
+function srcFromFields(ids) { return [...new Set([...ids].map(i => SRC_FIELD[i]).filter(Boolean))]; }
+
 /* ---------- 87 · Hinweise als Stapel ----------
  * Oben in der Personenliste liegen die Hinweise (Geburtstagsgrüsse, Anrufe, Neues, Sicherung …) nicht mehr
  * untereinander, sondern nebeneinander zum Wischen. Das Wichtigste zuerst, darunter «1 von 4» und Punkte.
@@ -26236,6 +26975,7 @@ function txInsert(word) {
   if (f.matches('input[placeholder*="TT.MM"], input[placeholder*="DD.MM"], input[data-dt]') && /^\d{1,2}[.\/-]\d{1,2}[.\/-]\d{2,4}$/.test(w)) w = w.replace(/[\/-]/g, '.');
   if (w === w.toUpperCase() && /[A-ZÄÖÜÇË]{2,}/.test(w)) w = w.charAt(0) + w.slice(1).toLowerCase();
   f.value = f.value.trim() ? `${f.value.trim()} ${w}` : w;
+  if (TX.used && f.id) TX.used.add(f.id);
   f.dispatchEvent(new Event('input', { bubbles: true })); f.dispatchEvent(new Event('change', { bubbles: true }));
   f.focus();
   try { f.setSelectionRange(f.value.length, f.value.length); } catch (e) {}
@@ -26302,15 +27042,19 @@ async function txWho(pids) {
   if (v === '__other') { const id = await pickPerson({ title: wkL('Person wählen', 'Zgjedh personin', 'Choose person') }); return id || undefined; }
   return v;
 }
-async function openTranscribe(blob, title, pids) {
+async function openTranscribe(blob, title, pids, ref) {
   if (!S.canWrite || !blob) return;
   const pid = await txWho(pids); if (pid === undefined) return;
   if (TX.pane) txClose(TX.pane);
-  const pane = txPane(blob, title); TX.pane = pane;
+  const pane = txPane(blob, title); TX.pane = pane; TX.used = new Set();
   txOcr(blob, pane);
+  let rid = null;
   try {
-    if (pid) await personForm({ id: pid }); else await personForm({ title: wkL('Neue Person', 'Person i ri', 'New person') });
+    rid = pid ? await personForm({ id: pid }) : await personForm({ title: wkL('Neue Person', 'Person i ri', 'New person') });
   } finally { txClose(pane); }
+  /* 353: was aus dem Dokument abgetippt wurde, ist damit belegt */
+  const facts = ref && rid ? srcFromFields(TX.used || []) : [];
+  if (facts.length && await srcAdd(rid, facts, ref)) toast(wkL(`Als Beleg vermerkt: ${facts.map(srcFactName).join(', ')}`, `U shënua si dëshmi: ${facts.map(srcFactName).join(', ')}`, `Noted as source: ${facts.map(srcFactName).join(', ')}`));
 }
 function txBtn(act) { return S.canWrite ? `<button type="button" class="icon-btn tx-go" data-act="${act}" aria-label="${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}">${I.text}<small>${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}</small></button>` : ''; }
 
@@ -26633,7 +27377,7 @@ const ICN10 = {
   sibs: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="11.5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.5 20c0-4 1.6-7 3.5-7s3.5 3 3.5 7M9 20c0-3.2 1.3-5.6 3-5.6s3 2.4 3 5.6M16.3 20c0-2.5 1.2-4.4 2.7-4.4s2.7 1.9 2.7 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 function treeDockHtml() { return `<div class="tree-dock" id="treeDock"><div class="tree-panel" id="treePanel" hidden></div><div class="tree-tools" id="treeTools"></div></div>`; }
-function treeTap(id) { glowSeen('p:' + id); if (S.pathMode) return showPath(id); if (peekOn()) return treePeek(id); openPerson(id); }
+function treeTap(id) { if (tmTap(id)) return; glowSeen('p:' + id); if (S.pathMode) return showPath(id); if (peekOn()) return treePeek(id); openPerson(id); }
 function nodeKeyOf(id) { if (!S.lay) return null; let k2 = null; for (const k of S.lay.nodes.keys()) { if (String(k).split('#')[0] !== id) continue; if (!(S.lay.dups && S.lay.dups.has(k))) return k; if (k2 == null) k2 = k; } return k2; }
 function nodeCenter(k) { const n = S.lay.nodes.get(k); return { x: n.x + PAD + NODE_W / 2, y: n.y + PAD + (AV_R ? AV_CY : NODE_H / 2) }; }
 /* nach jedem Zeichnen des Baums */
@@ -26843,6 +27587,148 @@ async function showPathInTree(id) {
   await new Promise(r => setTimeout(r, 120));
   if (S.lay && (nodeKeyOf(id) == null || nodeKeyOf(refId()) == null) && S.treeMode !== 'alle') { S.treeMode = 'alle'; S.centeredFor = null; renderMain(); await new Promise(r => setTimeout(r, 120)); }
   showPath(id);
+}
+
+/* 350 · Baum mit der Maus bearbeiten: Rechtsklick-Menü und Person auf Person ziehen */
+function tmFine() { try { return WIDE.matches && matchMedia('(hover: hover) and (pointer: fine)').matches; } catch (e) { return false; } }
+let TM = null;
+function tmClose() { const m = document.getElementById('tmMenu'); if (m) m.remove(); document.removeEventListener('pointerdown', tmOutside, true); document.removeEventListener('keydown', tmKey, true); window.removeEventListener('blur', tmClose); }
+function tmOutside(e) { if (!e.target.closest('#tmMenu')) tmClose(); }
+function tmKey(e) {
+  const m = document.getElementById('tmMenu'); if (!m) return;
+  const items = [...m.querySelectorAll('button')], i = items.indexOf(document.activeElement);
+  if (e.key === 'Escape') { e.preventDefault(); tmClose(); }
+  else if (e.key === 'ArrowDown') { e.preventDefault(); items[(i + 1) % items.length].focus(); }
+  else if (e.key === 'ArrowUp') { e.preventDefault(); items[(i - 1 + items.length) % items.length].focus(); }
+}
+function tmMenu(id, x, y) {
+  const p = P(id); if (!p) return;
+  tmClose();
+  const nm = callName(p), w = S.canWrite && !S.friendMode;
+  const row = (v, ic, t, cls = '') => `<button type="button" role="menuitem" class="tm-i${cls}" data-tm="${v}">${ic}<span>${esc(t)}</span></button>`;
+  const sep = '<div class="tm-sep" role="separator"></div>';
+  let h = `<div class="tm-h">${avatar(p, 28)}<b>${esc(fullName(p))}</b></div>`;
+  h += row('open', I.userc, wkL('Profil öffnen', 'Hap profilin', 'Open profile'));
+  if (w) h += row('edit', I.edit, wkL('Bearbeiten', 'Ndrysho', 'Edit'));
+  if (w) {
+    h += sep;
+    h += row('child', I.plus, wkL(`Kind von ${nm} hinzufügen`, `Shto fëmijë të ${nm}`, `Add child of ${nm}`));
+    if ((p.parentIds || []).filter(x => S.people.has(x)).length < 2) h += row('parent', I.plus, wkL(`Elternteil von ${nm} hinzufügen`, `Shto prind të ${nm}`, `Add parent of ${nm}`));
+    h += row('partner', I.plus, wkL(`Partner/in von ${nm} hinzufügen`, `Shto partner/e të ${nm}`, `Add partner of ${nm}`));
+    if ((p.parentIds || []).some(x => S.people.has(x))) h += row('sibling', I.plus, wkL(`Geschwister von ${nm} hinzufügen`, `Shto vëlla/motër të ${nm}`, `Add sibling of ${nm}`));
+    h += row('connect', I.link, wkL('Verbinden mit …', 'Lidh me …', 'Connect with …'));
+  }
+  h += sep + row('core', I.people, wkL('Kernfamilie hervorheben', 'Thekso familjen e ngushtë', 'Highlight close family'));
+  h += row('root', I.tree, wkL('Baum ab hier zeigen', 'Shfaq trungun prej këtu', 'Show tree from here'));
+  if (w) h += sep + row('del', I.trash, wkL('Löschen …', 'Fshij …', 'Delete …'), ' danger');
+  const m = document.createElement('div');
+  m.id = 'tmMenu'; m.className = 'tm-menu'; m.setAttribute('role', 'menu'); m.innerHTML = h;
+  document.body.appendChild(m);
+  const r = m.getBoundingClientRect();
+  m.style.left = Math.max(8, Math.min(x, innerWidth - r.width - 8)) + 'px';
+  m.style.top = Math.max(8, Math.min(y, innerHeight - r.height - 8)) + 'px';
+  m.addEventListener('click', e => { const b = e.target.closest('[data-tm]'); if (!b) return; tmClose(); tmAct(b.dataset.tm, id); });
+  setTimeout(() => { document.addEventListener('pointerdown', tmOutside, true); document.addEventListener('keydown', tmKey, true); window.addEventListener('blur', tmClose); const f = m.querySelector('button'); if (f) f.focus({ preventScroll: true }); }, 0);
+}
+function tmAct(v, id) {
+  if (v === 'open') return openPerson(id);
+  if (v === 'edit') return act(() => personForm({ id }));
+  if (['child', 'parent', 'partner', 'sibling'].includes(v)) return act(() => addRelative(id, v));
+  if (v === 'connect') return tmConnectMode(id);
+  if (v === 'core') return showCore(id);
+  if (v === 'root') { S.treeMode = 'nach'; LS.set('mode', 'nach'); S.nachRoot = id; S.centerTarget = id; return renderMain(); }
+  if (v === 'del') return act(() => deletePerson(id));
+}
+/* Verbinden: Person anklicken (nach «Verbinden mit …») oder Bild auf eine andere Person ziehen */
+function tmConnectMode(id) {
+  const p = P(id); if (!p) return;
+  tmConnEnd();
+  TM = { src: id };
+  document.body.classList.add('tm-connecting');
+  const bar = document.createElement('div');
+  bar.id = 'tmBar'; bar.className = 'tm-bar';
+  bar.innerHTML = `${avatar(p, 28)}<span>${esc(wkL(`${callName(p)} verbinden: jetzt die andere Person anklicken`, `Lidh ${callName(p)}: tash kliko personin tjetër`, `Connect ${callName(p)}: now click the other person`))}</span><button type="button" class="btn sm" data-tm="x">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>`;
+  bar.addEventListener('click', e => { if (e.target.closest('[data-tm="x"]')) tmConnEnd(); });
+  document.body.appendChild(bar);
+  TM.key = e => { if (e.key === 'Escape') tmConnEnd(); };
+  document.addEventListener('keydown', TM.key);
+}
+function tmConnEnd() { if (TM && TM.key) document.removeEventListener('keydown', TM.key); TM = null; document.body.classList.remove('tm-connecting'); const b = document.getElementById('tmBar'); if (b) b.remove(); }
+/* Klick im Verbinden-Modus abfangen (aus treeTap) */
+function tmTap(id) {
+  if (!TM) return false;
+  const src = TM.src; tmConnEnd();
+  if (id !== src) act(() => tmDrop(src, id));
+  return true;
+}
+function tmWhy(a, b, kind) {
+  const pa = P(a), pb = P(b), live = ids => (ids || []).filter(x => S.people.has(x));
+  if (kind === 'child') {
+    if (live(pa.parentIds).includes(b)) return wkL('ist schon Kind', 'është tashmë fëmijë', 'already a child');
+    if (live(pa.parentIds).length >= 2) return wkL('hat schon zwei Elternteile', 'ka tashmë dy prindër', 'already has two parents');
+    if (descendantsOf(a).has(b)) return wkL('ist ein Nachkomme', 'është pasardhës', 'is a descendant');
+  }
+  if (kind === 'parent') {
+    if (live(pb.parentIds).includes(a)) return wkL('ist schon Elternteil', 'është tashmë prind', 'already a parent');
+    if (live(pb.parentIds).length >= 2) return wkL('hat schon zwei Elternteile', 'ka tashmë dy prindër', 'already has two parents');
+    if (descendantsOf(b).has(a)) return wkL('ist ein Nachkomme', 'është pasardhës', 'is a descendant');
+  }
+  if (kind === 'partner' && arePartners(a, b)) return wkL('sind schon ein Paar', 'janë tashmë çift', 'already a couple');
+  if (kind === 'sibling') {
+    if (!live(pb.parentIds).length && !live(pa.parentIds).length) return wkL('bei beiden sind keine Eltern eingetragen', 'asnjëri nuk ka prindër', 'neither has parents');
+    if (siblingsOf(pa).some(s => s.id === b)) return wkL('sind schon Geschwister', 'janë tashmë vëllezër/motra', 'already siblings');
+  }
+  return '';
+}
+async function tmDrop(a, b) {
+  const pa = P(a), pb = P(b); if (!pa || !pb || !S.canWrite) return;
+  const na = callName(pa), nb = callName(pb);
+  const opt = (kind, label) => { const why = tmWhy(a, b, kind); return { label, value: why ? '' : kind, sub: why || undefined, icon: why ? I.lock : I.link, disabled: !!why }; };
+  const opts = [
+    opt('child', wkL(`${na} ist Kind von ${nb}`, `${na} është fëmijë i/e ${nb}`, `${na} is a child of ${nb}`)),
+    opt('parent', wkL(`${na} ist Elternteil von ${nb}`, `${na} është prind i/e ${nb}`, `${na} is a parent of ${nb}`)),
+    opt('partner', wkL(`${na} und ${nb} sind ein Paar`, `${na} dhe ${nb} janë çift`, `${na} and ${nb} are a couple`)),
+    opt('sibling', wkL(`${na} und ${nb} sind Geschwister`, `${na} dhe ${nb} janë vëllezër/motra`, `${na} and ${nb} are siblings`)),
+  ].filter(o => o.value);
+  if (!opts.length) return toast(wkL('Die beiden lassen sich so nicht verbinden.', 'Këta të dy nuk mund të lidhen kështu.', 'These two cannot be connected this way.'));
+  const v = await actionSheet(wkL(`${na} und ${nb} verbinden`, `Lidh ${na} dhe ${nb}`, `Connect ${na} and ${nb}`), opts);
+  if (!v) return;
+  if (v === 'child') linkRelative(b, 'child', a);
+  else if (v === 'parent') linkRelative(b, 'parent', a);
+  else if (v === 'partner') linkRelative(a, 'partner', b);
+  else if (v === 'sibling') { if ((pb.parentIds || []).some(x => S.people.has(x))) linkRelative(b, 'sibling', a); else linkRelative(a, 'sibling', b); }
+  S.focusId = a; renderMain();
+}
+/* Ziehen: auf dem Bild einer Person mit der Maus drücken und auf eine andere Person ziehen */
+function tmDragStart(e, vp) {
+  if (e.pointerType !== 'mouse' || e.button !== 0 || !S.canWrite || S.friendMode || S.lupe || !tmFine()) return false;
+  const av = e.target.closest('.node .av'); if (!av) return false;
+  const node = av.closest('.node'), id = node.dataset.id, p = P(id); if (!p) return false;
+  e.preventDefault();
+  const sx = e.clientX, sy = e.clientY;
+  let ghost = null, tgt = null;
+  const hit = (x, y) => { const el = document.elementFromPoint(x, y); const n = el && el.closest && el.closest('#treeVp .node'); return n && n.dataset.id !== id ? n : null; };
+  const move = ev => {
+    if (!ghost && Math.hypot(ev.clientX - sx, ev.clientY - sy) < 6) return;
+    if (!ghost) {
+      ghost = document.createElement('div'); ghost.className = 'tm-ghost'; ghost.innerHTML = `${avatar(p, 44)}<span>${esc(callName(p))}</span>`;
+      document.body.appendChild(ghost); node.classList.add('tm-src'); document.body.classList.add('tm-dragging');
+    }
+    ghost.style.left = ev.clientX + 'px'; ghost.style.top = ev.clientY + 'px';
+    const n = hit(ev.clientX, ev.clientY);
+    if (n !== tgt) { if (tgt) tgt.classList.remove('tm-tgt'); tgt = n; if (tgt) tgt.classList.add('tm-tgt'); }
+    ghost.classList.toggle('on', !!tgt);
+  };
+  const up = ev => {
+    window.removeEventListener('pointermove', move, true); window.removeEventListener('pointerup', up, true); window.removeEventListener('pointercancel', up, true);
+    node.classList.remove('tm-src'); document.body.classList.remove('tm-dragging');
+    if (tgt) tgt.classList.remove('tm-tgt');
+    if (!ghost) { if (ev.type === 'pointerup') { if (!tmTap(id)) treeTap(id); } return; }
+    ghost.remove();
+    if (tgt && ev.type === 'pointerup') act(() => tmDrop(id, tgt.dataset.id));
+  };
+  window.addEventListener('pointermove', move, true); window.addEventListener('pointerup', up, true); window.addEventListener('pointercancel', up, true);
+  return true;
 }
 
 /* ---------- 286 · Fernseher verbinden · 287 · Spiegeln mit einem Tipp ----------
@@ -27550,7 +28436,7 @@ document.addEventListener('visibilitychange', () => {
 /* ---------- 78 · Hochladen im Hintergrund: kleine Anzeige statt Warten, mit Liste und «Nochmals» ---------- */
 const UPQ = { items: [], running: false, batches: [] };
 function upqAdd(files, personIds, opts = {}) {
-  const batch = { items: files.map(f => ({ f, personIds: [...personIds], st: 'wait', tries: 0, tid: S.treeId, picked: nativePicked(), extra: opts.meta ? opts.meta.get(f) || null : null })), done: null };
+  const batch = { items: files.map(f => ({ f, personIds: [...personIds], st: 'wait', tries: 0, tid: opts.tid || S.treeId, picked: nativePicked(), extra: opts.meta ? opts.meta.get(f) || null : null })), done: null };
   const pr = new Promise(res => { batch.done = res; });
   batch.items.forEach(it => { it.batch = batch; });
   UPQ.items.push(...batch.items); UPQ.batches.push(batch);
@@ -27750,6 +28636,121 @@ async function sharedAudioOpen(pre) {
   await storyForm({ personIds: [], audio: file });
 }
 window.__fsAudio = () => { act(sharedAudioOpen); };
+
+/* 355 · Ordner beobachten: neue Fotos aus einem Ordner am PC automatisch verschlüsselt hochladen (solange die App offen ist) */
+const WF = { st: null, timer: 0, busy: false, warned: false, last: 0 };
+const WF_MAX = 6000;
+function wfSupported() { return IS_WEB && !IN_APP && typeof window.showDirectoryPicker === 'function'; }
+function wfKey() { return 'wf:v1:' + S.treeId; }
+async function wfLoad() { if (WF.st && WF.st.tid === S.treeId) return WF.st; const x = await idb.get(wfKey()); WF.st = x && x.h ? Object.assign({ tid: S.treeId, seen: [] }, x, { seenSet: new Set(x.seen || []) }) : null; return WF.st; }
+async function wfSave() { const s = WF.st; if (!s) return idb.put(wfKey(), null); await idb.put(wfKey(), { h: s.h, name: s.name, since: s.since, up: s.up || 0, last: s.last || 0, seen: [...s.seenSet].slice(-WF_MAX * 2) }); }
+async function wfPerm(ask) {
+  const h = WF.st && WF.st.h; if (!h || !h.queryPermission) return 'denied';
+  let p = await h.queryPermission({ mode: 'read' });
+  if (p !== 'granted' && ask) { try { p = await h.requestPermission({ mode: 'read' }); } catch (e) {} }
+  return p;
+}
+/* Alle Dateien im Ordner (bis 3 Ebenen tief) */
+async function wfList(h) {
+  const out = [];
+  const walk = async (d, path, depth) => {
+    for await (const [name, e] of d.entries()) {
+      if (out.length >= WF_MAX) return;
+      if (name.startsWith('.')) continue;
+      if (e.kind === 'file') { if (/\.(jpe?g|png|heic|heif|webp|avif|gif)$/i.test(name)) out.push({ e, path, name }); }
+      else if (depth < 3) await walk(e, path.concat(name), depth + 1);
+    }
+  };
+  await walk(h, [], 0);
+  return out;
+}
+async function wfNew(all) {
+  const s = WF.st, fresh = [];
+  for (const x of all) {
+    let f; try { f = await x.e.getFile(); } catch (e) { continue; }
+    const k = x.path.concat(x.name).join('/') + '|' + f.size + '|' + f.lastModified;
+    if (s.seenSet.has(k)) continue;
+    if (Date.now() - f.lastModified < 4000) continue;   /* wird vielleicht noch geschrieben */
+    fresh.push({ f, k, dir: x.path });
+  }
+  return fresh;
+}
+async function wfScan(manual) {
+  if (WF.busy || !S.loaded || !S.canWrite || S.friendMode) return 0;
+  const s = await wfLoad(); if (!s) return 0;
+  if (!manual && (document.hidden || S.offline)) return 0;
+  WF.busy = true;
+  try {
+    const p = await wfPerm(manual);
+    if (p !== 'granted') {
+      s.perm = p;
+      if (!WF.warned && !manual) { WF.warned = true; toast(wkL(`Ordner «${s.name}» wird nicht mehr beobachtet: Menü → Ordner beobachten → Wieder freigeben`, `Dosja «${s.name}» nuk vëzhgohet më: Menyja → Vëzhgo dosjen → Lejo përsëri`, `Folder «${s.name}» is no longer watched: Menu → Watch a folder → Allow again`)); }
+      return 0;
+    }
+    s.perm = 'granted';
+    const fresh = await wfNew(await wfList(s.h));
+    s.last = Date.now(); WF.last = s.last;
+    if (fresh.length) {
+      fresh.forEach(x => s.seenSet.add(x.k));
+      s.up = (s.up || 0) + fresh.length;
+      const meta = new Map(); fresh.forEach(x => { const a = pdAlbum(x.dir); if (a) meta.set(x.f, { album: a }); });
+      toast(wkL(`${fresh.length} ${fresh.length === 1 ? 'neues Foto' : 'neue Fotos'} aus «${s.name}» werden hochgeladen`, `${fresh.length} foto të reja nga «${s.name}» po ngarkohen`, `Uploading ${fresh.length} new ${fresh.length === 1 ? 'photo' : 'photos'} from «${s.name}»`));
+      upqAdd(fresh.map(x => x.f), [], { meta });
+    }
+    await wfSave();
+    return fresh.length;
+  } catch (e) { return 0; } finally { WF.busy = false; }
+}
+function wfStart() {
+  clearInterval(WF.timer); WF.timer = 0;
+  if (!wfSupported()) return;
+  wfLoad().then(s => { if (!s) return; WF.timer = setInterval(() => wfScan(false), 60000); setTimeout(() => wfScan(false), 4000); });
+}
+document.addEventListener('visibilitychange', () => { if (!document.hidden && WF.st && Date.now() - WF.last > 20000) wfScan(false); });
+async function wfChoose() {
+  let h; try { h = await window.showDirectoryPicker({ id: 'stammbaum-watch', mode: 'read' }); } catch (e) { return false; }
+  WF.st = { tid: S.treeId, h, name: h.name, since: Date.now(), up: 0, last: 0, seenSet: new Set() };
+  showBusy(wkL('Ordner wird gelesen …', 'Dosja po lexohet …', 'Reading the folder …'));
+  let all; try { all = await wfList(h); } finally { hideBusy(); }
+  const old = await wfNew(all);
+  if (old.length) {
+    const v = await actionSheet(wkL(`Im Ordner liegen schon ${old.length} Fotos`, `Në dosje ka tashmë ${old.length} foto`, `The folder already has ${old.length} photos`), [
+      { label: wkL('Nur neue Fotos ab jetzt', 'Vetëm fotot e reja tani e tutje', 'Only new photos from now on'), value: 'new', icon: I.clock },
+      { label: wkL(`Auch die ${old.length} vorhandenen hochladen`, `Ngarko edhe ${old.length} ekzistueset`, `Also upload the ${old.length} existing ones`), value: 'all', icon: I.up },
+    ]);
+    if (!v) { WF.st = null; return false; }
+    if (v === 'new') old.forEach(x => WF.st.seenSet.add(x.k));
+  }
+  await wfSave(); WF.warned = false;
+  wfStart(); await wfScan(true);
+  return true;
+}
+function wfMenuRow() {
+  if (!wfSupported() || !S.canWrite || S.friendMode) return '';
+  return `<button type="button" class="opt" data-v="wfolder">${I.folder}<span>${esc(wkL('Ordner beobachten', 'Vëzhgo dosjen', 'Watch a folder'))}<small>${esc(wkL('Neue Fotos aus einem Ordner am PC automatisch hochladen', 'Ngarko automatikisht fotot e reja nga një dosje', 'Automatically upload new photos from a folder'))}</small></span></button>`;
+}
+async function openWatchFolder() {
+  if (!wfSupported()) return toast(wkL('Das geht in Chrome und Edge am Computer.', 'Kjo funksionon në Chrome dhe Edge në kompjuter.', 'This works in Chrome and Edge on a computer.'));
+  const s = await wfLoad();
+  if (!s) {
+    const ok = await confirmDialog({ title: wkL('Ordner beobachten', 'Vëzhgo dosjen', 'Watch a folder'), text: wkL('Wähle einen Ordner, z. B. den, in den die Kamera oder das Handy Fotos kopiert. Solange der Stammbaum offen ist, schaut die App jede Minute nach und lädt neue Fotos verschlüsselt hoch. Unterordner werden Alben. Die App liest den Ordner nur, sie ändert und löscht nichts darin.', 'Zgjidh një dosje, p.sh. atë ku kamera ose telefoni kopjon fotot. Sa kohë që trungu është i hapur, aplikacioni shikon çdo minutë dhe ngarkon fotot e reja të koduara. Nëndosjet bëhen albume. Aplikacioni vetëm e lexon dosjen, nuk ndryshon e nuk fshin asgjë.', 'Choose a folder, e.g. the one your camera or phone copies photos into. While the family tree is open, the app checks every minute and uploads new photos encrypted. Subfolders become albums. The app only reads the folder; it never changes or deletes anything.'), ok: wkL('Ordner wählen', 'Zgjidh dosjen', 'Choose folder') });
+    if (ok) await wfChoose();
+    return;
+  }
+  const perm = await wfPerm(false);
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('Ordner beobachten', 'Vëzhgo dosjen', 'Watch a folder'))}</div>
+    <div class="wf-st">${I.folder}<div><b>${esc(s.name)}</b><small>${esc(perm === 'granted'
+      ? wkL(`Wird beobachtet seit ${fmtDate(isoOf(new Date(s.since)))} · ${s.up || 0} Fotos hochgeladen${s.last ? ' · zuletzt geprüft ' + new Date(s.last).toLocaleTimeString('de-CH', { hour: '2-digit', minute: '2-digit' }) : ''}`, `Vëzhgohet që ${fmtDate(isoOf(new Date(s.since)))} · ${s.up || 0} foto të ngarkuara`, `Watched since ${fmtDate(isoOf(new Date(s.since)))} · ${s.up || 0} photos uploaded`)
+      : wkL('Pausiert: der Browser braucht die Erlaubnis nochmals.', 'Në pauzë: shfletuesi ka nevojë sërish për leje.', 'Paused: the browser needs permission again.'))}</small></div></div>
+    <p class="dlg-text">${esc(wkL('Nur solange der Stammbaum in einem Fenster offen ist. Als Programm installiert (Menü → Als Programm auf dem PC) merkt sich Chrome die Erlaubnis meist dauerhaft.', 'Vetëm sa kohë që trungu është i hapur në një dritare. Si program i instaluar Chrome zakonisht e mban lejen.', 'Only while the family tree is open in a window. Installed as a program, Chrome usually remembers the permission.'))}</p>
+    ${perm === 'granted' ? `<button type="button" class="opt" data-v="scan">${I.refresh}<span>${esc(wkL('Jetzt nachsehen', 'Shiko tani', 'Check now'))}</span></button>` : `<button type="button" class="opt" data-v="allow">${I.check}<span>${esc(wkL('Wieder freigeben', 'Lejo përsëri', 'Allow again'))}</span></button>`}
+    <button type="button" class="opt" data-v="other">${I.folder}<span>${esc(wkL('Anderen Ordner wählen', 'Zgjidh dosje tjetër', 'Choose another folder'))}</span></button>
+    <button type="button" class="opt danger" data-v="stop">${I.close}<span>${esc(wkL('Nicht mehr beobachten', 'Mos e vëzhgo më', 'Stop watching'))}</span></button>
+    <button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Schliessen', 'Mbyll', 'Close'))}</button>`);
+  if (v === 'scan' || v === 'allow') { const n = await wfScan(true); if (!n) toast(WF.st && WF.st.perm === 'granted' ? wkL('Keine neuen Fotos', 'S\'ka foto të reja', 'No new photos') : wkL('Ohne Erlaubnis geht es nicht.', 'Pa leje nuk bën.', 'Not possible without permission.')); if (v === 'allow' && WF.st && WF.st.perm === 'granted') wfStart(); }
+  if (v === 'other') { await wfChoose(); }
+  if (v === 'stop') { WF.st = null; clearInterval(WF.timer); WF.timer = 0; await idb.put(wfKey(), null); toast(wkL('Ordner wird nicht mehr beobachtet', 'Dosja nuk vëzhgohet më', 'Folder no longer watched')); }
+}
 
 /* ---------- Gartenwetter in «Haus und Garten» ----------
  * Der Ort steht verschlüsselt in den Einstellungen (wie alles in Haus und Garten), nie bei Google.
@@ -28451,6 +29452,249 @@ function wxParse(j) {
 }
 const WX_API = 'https://api.open-meteo.com/v1/forecast';
 function wxUrl(la, lo, n) { return `${WX_API}?latitude=${(+la).toFixed(2)}&longitude=${(+lo).toFixed(2)}&daily=weather_code,temperature_2m_max,temperature_2m_min,precipitation_sum,precipitation_probability_max,wind_speed_10m_max&timezone=auto&forecast_days=${n || 16}`; }
+
+/* 352 · Aus Excel einfügen: Zeilen aus Excel, Google Tabellen, CSV oder einer Liste übernehmen */
+const XL_FIELDS = [
+  ['', ['– nicht übernehmen –', '– mos e merr –', '– skip –']],
+  ['firstName', ['Vorname', 'Emri', 'First name']], ['lastName', ['Nachname', 'Mbiemri', 'Last name']], ['name', ['Name (Vor- und Nachname)', 'Emri i plotë', 'Full name']],
+  ['birthName', ['Geburtsname', 'Mbiemri i lindjes', 'Birth name']], ['gender', ['Geschlecht', 'Gjinia', 'Sex']],
+  ['birthDate', ['Geboren', 'Lindur', 'Born']], ['birthPlace', ['Geburtsort', 'Vendlindja', 'Birthplace']], ['deathDate', ['Gestorben', 'Vdekur', 'Died']],
+  ['livePlace', ['Lebt in', 'Jeton në', 'Lives in']], ['phone', ['Telefon', 'Telefoni', 'Phone']], ['email', ['E-Mail', 'E-mail', 'Email']],
+  ['job', ['Beruf', 'Profesioni', 'Occupation']], ['father', ['Vater', 'Babai', 'Father']], ['mother', ['Mutter', 'Nëna', 'Mother']], ['notes', ['Notiz', 'Shënim', 'Note']],
+];
+const XL_HEAD = [
+  ['firstName', /^(vorname|vornamen|emri|first ?name|given ?names?|prénom)$/], ['lastName', /^(nachname|familienname|mbiemri|last ?name|surname|family ?name|nom)$/],
+  ['name', /^(name|emri dhe mbiemri|full ?name|person|personen?)$/], ['birthName', /^(geburtsname|ledig|mbiemri i lindjes|maiden ?name|birth ?name)$/],
+  ['gender', /^(geschlecht|gjinia|sex|gender|m\/w)$/], ['birthDate', /^(geburtsdatum|geboren|geburtstag|geb\.?|datëlindja|data e lindjes|lindur|birth ?date|born|date of birth|dob)$/],
+  ['birthPlace', /^(geburtsort|vendlindja|vendi i lindjes|birth ?place|place of birth)$/], ['deathDate', /^(todesdatum|gestorben|sterbedatum|gest\.?|vdekur|data e vdekjes|death ?date|died|date of death)$/],
+  ['livePlace', /^(wohnort|lebt in|ort|stadt|vendbanimi|jeton në|city|town|residence|lives in)$/], ['phone', /^(telefon|tel\.?|handy|mobile?|natel|telefoni|celulari|phone|mobile phone)$/],
+  ['email', /^(e-?mail|mail|email-adresse)$/], ['job', /^(beruf|tätigkeit|profesioni|puna|occupation|job)$/], ['father', /^(vater|babai|babë|father)$/], ['mother', /^(mutter|nëna|nana|mother)$/],
+  ['notes', /^(notiz|notizen|bemerkung|anmerkung|shënim|shënime|notes?|comment)$/],
+];
+/* Datei wählen (allgemein) */
+function pickFiles(accept, multiple = false) {
+  return new Promise(res => {
+    const inp = document.createElement('input'); inp.type = 'file'; inp.accept = accept; inp.multiple = multiple; inp.hidden = true;
+    let done = false; const fin = v => { if (done) return; done = true; inp.remove(); res(v); };
+    inp.addEventListener('change', () => fin([...(inp.files || [])]));
+    inp.addEventListener('cancel', () => fin([]));
+    document.body.appendChild(inp); inp.click();
+  });
+}
+/* Text in Zeilen und Spalten (Tabulator, Semikolon oder Komma; Anführungszeichen wie in CSV) */
+function xlParse(text) {
+  text = String(text || '').replace(/^﻿/, '').replace(/\r\n?/g, '\n').replace(/\n+$/, '');
+  if (!text.trim()) return [];
+  const first = text.split('\n', 1)[0];
+  const d = first.includes('\t') ? '\t' : (first.split(';').length > first.split(',').length ? ';' : first.includes(',') ? ',' : '\t');
+  const rows = []; let row = [], cell = '', q = false;
+  for (let i = 0; i < text.length; i++) {
+    const ch = text[i];
+    if (q) { if (ch === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += ch; continue; }
+    if (ch === '"' && cell === '') { q = true; continue; }
+    if (ch === d) { row.push(cell.trim()); cell = ''; continue; }
+    if (ch === '\n') { row.push(cell.trim()); rows.push(row); row = []; cell = ''; continue; }
+    cell += ch;
+  }
+  row.push(cell.trim()); rows.push(row);
+  /* Eine einzige Spalte mit «Vorname Nachname, 12.3.1980»: an Kommas trennen */
+  return rows.filter(r => r.some(Boolean));
+}
+/* Excel-Datei (.xlsx): erstes Blatt lesen, ohne Zusatzprogramm */
+async function xlReadXlsx(file) {
+  const z = await readZip(file), td = new TextDecoder();
+  const get = n => z.has(n) ? td.decode(z.get(n)) : '';
+  const dom = s => new DOMParser().parseFromString(s, 'application/xml');
+  const ss = [...dom(get('xl/sharedStrings.xml')).getElementsByTagName('si')].map(si => [...si.getElementsByTagName('t')].map(t => t.textContent).join(''));
+  let sheet = 'xl/worksheets/sheet1.xml';
+  try { const wb = dom(get('xl/workbook.xml')), first = wb.getElementsByTagName('sheet')[0], rid = first && (first.getAttribute('r:id') || first.getAttributeNS('http://schemas.openxmlformats.org/officeDocument/2006/relationships', 'id')); const rel = [...dom(get('xl/_rels/workbook.xml.rels')).getElementsByTagName('Relationship')].find(r => r.getAttribute('Id') === rid); if (rel) sheet = 'xl/' + rel.getAttribute('Target').replace(/^\/?xl\//, ''); } catch (e) {}
+  const doc = dom(get(sheet)); if (!get(sheet)) throw { code: 'user', message: wkL('In der Excel-Datei wurde kein Blatt gefunden.', 'Në skedarin Excel nuk u gjet asnjë fletë.', 'No sheet found in the Excel file.') };
+  const col = ref => { let n = 0; for (const ch of String(ref).replace(/\d+$/, '')) n = n * 26 + ch.charCodeAt(0) - 64; return n - 1; };
+  const rows = [];
+  [...doc.getElementsByTagName('row')].forEach(r => {
+    const out = [];
+    [...r.getElementsByTagName('c')].forEach(c => {
+      const t = c.getAttribute('t'), v = c.getElementsByTagName('v')[0], is = c.getElementsByTagName('is')[0];
+      let val = t === 's' ? ss[+(v && v.textContent)] || '' : t === 'inlineStr' ? (is ? is.textContent : '') : v ? v.textContent : '';
+      if (t !== 's' && t !== 'inlineStr' && t !== 'str' && /^\d{4,5}(\.0+)?$/.test(val) && +val > 366 && +val < 80000) val = { xl: +val };
+      out[col(c.getAttribute('r'))] = val;
+    });
+    rows.push(Array.from(out, x => x == null ? '' : x));
+  });
+  return rows.filter(r => r.some(x => x !== ''));
+}
+async function xlReadFile(f) {
+  if (/\.xlsx$/i.test(f.name)) return xlReadXlsx(f);
+  if (/\.xls$/i.test(f.name)) throw { code: 'user', message: wkL('Alte Excel-Dateien (.xls) bitte in Excel als .xlsx oder CSV speichern, oder die Zeilen kopieren und einfügen.', 'Skedarët e vjetër .xls ruaji si .xlsx ose CSV, ose kopjo rreshtat.', 'Please save old .xls files as .xlsx or CSV, or copy and paste the rows.') };
+  const buf = await f.arrayBuffer(); let t = new TextDecoder('utf-8').decode(buf);
+  if (t.includes('�')) t = new TextDecoder('windows-1252').decode(buf);
+  return xlParse(t);
+}
+function xlNormHead(s) { return norm(String(s || '')).replace(/[:*]/g, '').trim(); }
+function xlGuess(rows) {
+  const n = Math.max(...rows.map(r => r.length));
+  const head = rows[0].map(xlNormHead);
+  const map = head.map(h => { const hit = XL_HEAD.find(([, re]) => re.test(h)); return hit ? hit[0] : null; });
+  const hasHead = map.filter(Boolean).length >= Math.min(2, n) || (n === 1 && map[0]);
+  if (hasHead) return { hasHead: true, map: Array.from({ length: n }, (_, i) => map[i] || '') };
+  /* Ohne Überschrift: am Inhalt erkennen */
+  const body = rows.slice(0, 30), out = [], used = new Set();
+  for (let i = 0; i < n; i++) {
+    const vals = body.map(r => r[i]).filter(v => v !== '' && v != null);
+    const share = f => vals.length ? vals.filter(f).length / vals.length : 0;
+    let k = '';
+    if (share(v => typeof v === 'object' || parseDateInput(String(v)) || /^\d{4}$/.test(v)) > 0.6) k = used.has('birthDate') ? 'deathDate' : 'birthDate';
+    else if (share(v => /@/.test(v)) > 0.6) k = 'email';
+    else if (share(v => /^[+0(][\d\s()\/.-]{6,}$/.test(v)) > 0.6) k = 'phone';
+    else if (share(v => /^[mwfMWF]$|^(mann|frau|männlich|weiblich|burrë|grua|male|female)$/i.test(v)) > 0.6) k = 'gender';
+    else if (share(v => /\S\s+\S/.test(v)) > 0.6 && !used.has('name') && !used.has('firstName')) k = 'name';
+    else if (!used.has('firstName') && !used.has('name')) k = 'firstName';
+    else if (!used.has('lastName') && !used.has('name')) k = 'lastName';
+    else if (!used.has('livePlace')) k = 'livePlace';
+    if (k && used.has(k)) k = '';
+    if (k) used.add(k); out.push(k);
+  }
+  return { hasHead: false, map: out };
+}
+function xlCap(s) { return String(s || '').trim().replace(/\s+/g, ' ').split(' ').map(w => w && w === w.toUpperCase() && w.length > 2 ? w.charAt(0) + w.slice(1).toLowerCase() : w).map(w => w.charAt(0).toUpperCase() + w.slice(1)).join(' '); }
+function xlDate(v) {
+  if (v && typeof v === 'object' && v.xl) { const d = new Date(Date.UTC(1899, 11, 30) + v.xl * 864e5); return d.toISOString().slice(0, 10); }
+  const s = String(v || '').trim(); if (!s) return '';
+  const iso = /^\d{4}-\d{2}-\d{2}/.test(s) ? s.slice(0, 10) : parseDateInput(s);
+  return iso == null ? null : iso;
+}
+/* Eine Zeile in Angaben übersetzen */
+function xlRow(r, map) {
+  const o = {}, bad = [];
+  map.forEach((k, i) => {
+    let v = r[i]; if (!k || v === '' || v == null) return;
+    if (typeof v === 'object' && !v.xl) return;
+    if (k === 'name') { const w = xlCap(v).split(' '); if (w.length > 1) { o.lastName = o.lastName || w.pop(); o.firstName = o.firstName || w.join(' '); } else o.firstName = o.firstName || w[0]; return; }
+    if (k === 'deathDate' && /^(†|\+|x|ja|yes|po)$/i.test(String(v).trim())) { o.deceased = true; return; }
+    if (k === 'birthDate' || k === 'deathDate') { const d = xlDate(v); if (d === null) bad.push(String(v)); else if (d) o[k] = d; if (k === 'deathDate') o.deceased = true; return; }
+    if (k === 'gender') { const g = String(v).trim().toLowerCase(); o.gender = /^(m|mann|männlich|burrë|male|herr|hr\.?)$/.test(g) ? 'm' : /^(w|f|frau|weiblich|grua|female|frau)$/.test(g) ? 'w' : ''; return; }
+    if (k === 'phone') { o.phone = String(v).trim(); return; }
+    if (['firstName', 'lastName', 'birthName', 'birthPlace', 'livePlace', 'father', 'mother'].includes(k)) { o[k] = xlCap(v); return; }
+    o[k] = String(v).trim();
+  });
+  if (o.phone) { let iso = 'CHE'; try { const w = liveWhere(P(myPersonId())); if (w && w.iso) iso = w.iso; } catch (e) {} o.phone = telIntl(o.phone, iso); }
+  return { o, bad };
+}
+function xlFindByName(nm) {
+  const n = norm(nm); if (!n) return null;
+  const hits = [...S.people.values()].filter(q => norm(fullName(q)) === n || norm(callName(q) + ' ' + (q.lastName || '')) === n || (q.birthName && norm((q.firstName || '') + ' ' + q.birthName) === n));
+  return hits.length === 1 ? hits[0] : null;
+}
+function xlMatch(o) {
+  if (!o.firstName) return null;
+  const cand = { id: '__new', firstName: o.firstName, lastName: o.lastName || '', birthName: o.birthName || '', gender: o.gender || '', birthDate: o.birthDate || '', parentIds: [], partnerIds: [] };
+  let best = null, bs = 0;
+  S.people.forEach(q => { const sc = dupScore(cand, q); if (sc > bs) { bs = sc; best = q; } });
+  return bs >= 70 ? best : null;
+}
+const XL_COLS = ['firstName', 'lastName', 'birthName', 'gender', 'birthDate', 'birthPlace', 'deathDate', 'livePlace', 'phone', 'email', 'job', 'notes'];
+async function xlImport(rows, map, decide) {
+  let made = 0, filled = 0, linked = 0; const ids = [];
+  for (let i = 0; i < rows.length; i++) {
+    const d = decide[i]; if (!d || d.skip) { ids.push(null); continue; }
+    const { o } = xlRow(rows[i], map);
+    const data = {}; XL_COLS.forEach(k => { if (o[k]) data[k] = o[k]; }); if (o.deceased) data.deceased = true;
+    if (d.into) {
+      const p = S.people.get(d.into); if (!p) { ids.push(null); continue; }
+      const patch = {};
+      Object.keys(data).forEach(k => { const c = PT_COLS.find(x => x.k === k); if (c && ptLocked(p, c)) return; if (!p[k] && data[k]) patch[k] = data[k]; });
+      if (Object.keys(patch).length) { await upd(p.id, patch); filled++; }
+      ids.push(p.id);
+    } else {
+      if (!data.firstName && !data.lastName) { ids.push(null); continue; }
+      ids.push(savePersonData(null, { ...data, parentIds: [], partnerIds: [] })); made++;
+    }
+  }
+  /* Eltern verknüpfen: zuerst unter den eingefügten Zeilen suchen, dann im Stammbaum */
+  rebuild();
+  for (let i = 0; i < rows.length; i++) {
+    const id = ids[i]; if (!id) continue;
+    const { o } = xlRow(rows[i], map);
+    for (const k of ['father', 'mother']) {
+      if (!o[k]) continue;
+      let pid = null;
+      for (let j = 0; j < rows.length && !pid; j++) { if (!ids[j] || j === i) continue; const p = S.people.get(ids[j]) || G.people.get(ids[j]); if (p && (norm(fullName(p)) === norm(o[k]) || norm(p.firstName || '') === norm(o[k]))) pid = ids[j]; }
+      if (!pid) { const hit = xlFindByName(o[k]); if (hit) pid = hit.id; }
+      const me = G.people.get(id);
+      if (pid && pid !== id && me && !(me.parentIds || []).includes(pid) && (me.parentIds || []).filter(x => G.people.has(x)).length < 2) { linkRelative(id, 'parent', pid, true); linked++; }
+    }
+  }
+  changed();
+  return { made, filled, linked };
+}
+async function openXlImport(pre) {
+  if (!S.canWrite) return toast(wkL('Dafür braucht es das Recht «Bearbeiten».', 'Për këtë duhet e drejta «Redakto».', 'This needs the «Edit» right.'));
+  let rows = pre || null, guess = null, map = [], useHead = false, decide = [];
+  const L = mkLayer('layer xl-layer', 'xlimp');
+  const fieldSel = (i) => `<select data-xlc="${i}" aria-label="${esc(wkL(`Spalte ${i + 1}`, `Kolona ${i + 1}`, `Column ${i + 1}`))}">${XL_FIELDS.map(([k, n]) => `<option value="${k}"${map[i] === k ? ' selected' : ''}>${esc(ml(n))}</option>`).join('')}</select>`;
+  const data = () => (rows || []).slice(useHead ? 1 : 0);
+  const prep = () => {
+    guess = xlGuess(rows); map = guess.map.slice(); useHead = guess.hasHead;
+    decide = data().map(r => { const { o } = xlRow(r, map); const hit = xlMatch(o); return hit ? { into: hit.id, hit: hit.id } : { into: '' }; });
+  };
+  const redecide = () => { decide = data().map((r, i) => { const old = decide[i] || {}; const { o } = xlRow(r, map); const hit = xlMatch(o); return old.skip ? old : hit ? { into: old.into === '' && old.hit === hit.id ? '' : hit.id, hit: hit.id } : { into: '' }; }); };
+  const draw = () => {
+    if (!rows) {
+      L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Aus Excel einfügen', 'Fut nga Excel', 'Paste from Excel'))}</h2><span style="width:48px"></span></div>
+        <div class="layer-body narrow">
+          <p class="fr-note">${esc(wkL('In Excel, Google Tabellen oder Numbers die Zeilen markieren und kopieren (Ctrl+C), dann hier einfügen (Ctrl+V). Mit oder ohne Überschriften wie «Vorname», «Geboren», «Telefon».', 'Në Excel ose Google Sheets shëno rreshtat dhe kopjo (Ctrl+C), pastaj fut këtu (Ctrl+V). Me ose pa tituj si «Emri», «Lindur», «Telefoni».', 'In Excel, Google Sheets or Numbers select the rows and copy (Ctrl+C), then paste here (Ctrl+V). With or without headings like «First name», «Born», «Phone».'))}</p>
+          <textarea class="xl-paste" rows="8" placeholder="${esc(wkL('Vorname\tNachname\tGeboren\nArta\tKrasniqi\t14.03.1961', 'Emri\tMbiemri\tLindur\nArta\tKrasniqi\t14.03.1961', 'First name\tLast name\tBorn\nArta\tKrasniqi\t14.03.1961'))}" aria-label="${esc(wkL('Zeilen einfügen', 'Fut rreshtat', 'Paste rows'))}"></textarea>
+          <div class="xl-or"><button type="button" class="btn" data-act="xl-file">${I.doc}<span>${esc(wkL('Datei wählen (.xlsx, .csv)', 'Zgjidh skedarin (.xlsx, .csv)', 'Choose file (.xlsx, .csv)'))}</span></button></div>
+          <p class="hint">${I.lock} ${esc(wkL('Die Datei wird nur in diesem Gerät gelesen. Gespeichert werden nur die Personen, verschlüsselt wie immer.', 'Skedari lexohet vetëm në këtë pajisje. Ruhen vetëm personat, të koduar si gjithmonë.', 'The file is only read on this device. Only the people are saved, encrypted as always.'))}</p>
+        </div>`;
+      const ta = L.el.querySelector('.xl-paste');
+      ta.addEventListener('paste', () => setTimeout(() => { const r = xlParse(ta.value); if (r.length) { rows = r; prep(); draw(); } }, 0));
+      ta.addEventListener('input', () => { clearTimeout(ta._t); ta._t = setTimeout(() => { const r = xlParse(ta.value); if (r.length > 0 && /\n/.test(ta.value.trim())) { rows = r; prep(); draw(); } }, 900); });
+      setTimeout(() => ta.focus(), 50);
+      return;
+    }
+    const d = data(), n = Math.max(...rows.map(r => r.length));
+    const nNew = decide.filter(x => !x.skip && !x.into).length, nFill = decide.filter(x => !x.skip && x.into).length;
+    const prev = d.slice(0, 200).map((r, i) => {
+      const { o, bad } = xlRow(r, map), dd = decide[i], hit = dd.hit && S.people.get(dd.hit);
+      const st = dd.skip ? `<span class="xl-st skip">${esc(wkL('überspringen', 'kapërce', 'skip'))}</span>` : dd.into ? `<span class="xl-st fill">${esc(wkL(`ergänzt ${callName(S.people.get(dd.into))}`, `plotëson ${callName(S.people.get(dd.into))}`, `fills in ${callName(S.people.get(dd.into))}`))}</span>` : `<span class="xl-st new">${esc(wkL('neu', 'i ri', 'new'))}</span>`;
+      return `<tr class="${dd.skip ? 'off' : ''}"><td class="xl-do"><select data-xld="${i}" aria-label="${esc(wkL('Was tun?', 'Çka të bëhet?', 'What to do?'))}"><option value="new"${!dd.skip && !dd.into ? ' selected' : ''}>${esc(wkL('Neu anlegen', 'Krijo të ri', 'Create new'))}</option>${hit ? `<option value="fill"${dd.into ? ' selected' : ''}>${esc(wkL(`Ergänzen: ${fullName(hit)}${hit.birthDate ? ' (' + String(hit.birthDate).slice(0, 4) + ')' : ''}`, `Plotëso: ${fullName(hit)}`, `Fill in: ${fullName(hit)}`))}</option>` : ''}<option value="skip"${dd.skip ? ' selected' : ''}>${esc(wkL('Überspringen', 'Kapërce', 'Skip'))}</option></select>${st}</td>${Array.from({ length: n }, (_, k) => { const v = r[k]; const s = v && typeof v === 'object' ? toInput(xlDate(v)) : String(v == null ? '' : v); return `<td class="${map[k] ? '' : 'xl-mute'}${bad.includes(s) ? ' bad' : ''}">${esc(s)}</td>`; }).join('')}</tr>`;
+    }).join('');
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Aus Excel einfügen', 'Fut nga Excel', 'Paste from Excel'))}</h2><span style="width:48px"></span></div>
+      <div class="layer-body xl-body">
+        <div class="xl-bar"><label class="check"><input type="checkbox" data-act="xl-head"${useHead ? ' checked' : ''}> ${esc(wkL('Erste Zeile sind Überschriften', 'Rreshti i parë janë tituj', 'First row is headings'))}</label><span class="pt-n">${esc(wkL(`${d.length} Zeilen · ${nNew} neu · ${nFill} ergänzen`, `${d.length} rreshta · ${nNew} të rinj · ${nFill} plotësim`, `${d.length} rows · ${nNew} new · ${nFill} fill in`))}</span><button type="button" class="mini-btn" data-act="xl-again">${esc(wkL('Andere Daten', 'Të dhëna të tjera', 'Other data'))}</button></div>
+        <p class="pt-help">${esc(wkL('Oben pro Spalte wählen, was drinsteht. «Ergänzen» füllt bei einer vorhandenen Person nur leere Felder. Rot: Datum nicht lesbar. Vater und Mutter werden verknüpft, wenn der Name eindeutig ist.', 'Lart zgjidh për çdo kolonë çka përmban. «Plotëso» mbush te personi ekzistues vetëm fushat e zbrazëta. E kuqe: data nuk lexohet. Babai dhe nëna lidhen nëse emri është i qartë.', 'Choose above what each column contains. «Fill in» only fills empty fields of an existing person. Red: date not readable. Father and mother are linked when the name is unique.'))}</p>
+        <div class="pt-wrap"><table class="pt xl-t"><thead><tr><th class="xl-do">${esc(wkL('Was tun?', 'Çka të bëhet?', 'What to do?'))}</th>${Array.from({ length: n }, (_, i) => `<th>${useHead ? `<span class="xl-h">${esc(String(rows[0][i] || ''))}</span>` : ''}${fieldSel(i)}</th>`).join('')}</tr></thead><tbody>${prev}</tbody></table></div>
+        ${d.length > 200 ? `<p class="hint">${esc(wkL(`Vorschau zeigt 200 von ${d.length} Zeilen; übernommen werden alle.`, `Paraqitja tregon 200 nga ${d.length} rreshta; merren të gjithë.`, `Preview shows 200 of ${d.length} rows; all are imported.`))}</p>` : ''}
+      </div>
+      <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="xl-go"${nNew + nFill ? '' : ' disabled'}>${I.check}<span>${esc(wkL(`${nNew + nFill} übernehmen`, `Merr ${nNew + nFill}`, `Import ${nNew + nFill}`))}</span></button></div>`;
+  };
+  L.el.addEventListener('change', e => {
+    const s = e.target;
+    if (s.dataset.xlc !== undefined) { const k = s.value; if (k) map = map.map((x, j) => (x === k && j !== +s.dataset.xlc ? '' : x)); map[+s.dataset.xlc] = k; redecide(); return draw(); }
+    if (s.dataset.xld !== undefined) { const dd = decide[+s.dataset.xld]; dd.skip = s.value === 'skip'; dd.into = s.value === 'fill' ? dd.hit : ''; return draw(); }
+    if (s.dataset.act === 'xl-head') { useHead = s.checked; decide = []; redecide(); return draw(); }
+  });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b || b.tagName === 'INPUT') return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'xl-again') { rows = null; return draw(); }
+    if (b.dataset.act === 'xl-file') return act(async () => { const [f] = await pickFiles('.xlsx,.csv,.tsv,.txt,.xls'); if (!f) return; const r = await xlReadFile(f); if (!r.length) return toast(wkL('In der Datei wurden keine Zeilen gefunden.', 'Në skedar nuk u gjetën rreshta.', 'No rows found in the file.')); rows = r; prep(); draw(); });
+    if (b.dataset.act === 'xl-go') return act(async () => {
+      showBusy(wkL('Personen werden übernommen …', 'Personat po merren …', 'Importing people …'));
+      let r; try { r = await xlImport(data(), map, decide); } finally { hideBusy(); }
+      toast(wkL(`${r.made} neu, ${r.filled} ergänzt${r.linked ? `, ${r.linked} Eltern verknüpft` : ''}`, `${r.made} të rinj, ${r.filled} të plotësuar${r.linked ? `, ${r.linked} prindër të lidhur` : ''}`, `${r.made} new, ${r.filled} filled in${r.linked ? `, ${r.linked} parents linked` : ''}`));
+      closeLayer(L);
+      layers.forEach(l => { if (l.ptPaint) l.ptPaint(); });
+    });
+  });
+  if (rows) prep();
+  pushLayer(L); draw();
+}
+function xlMenuRow() {
+  if (!S.canWrite) return '';
+  return `<button type="button" class="opt" data-v="xlimp">${I.sheet}<span>${esc(wkL('Aus Excel einfügen', 'Fut nga Excel', 'Paste from Excel'))}<small>${esc(wkL('Personen aus einer Tabelle oder Liste übernehmen', 'Merr persona nga një tabelë ose listë', 'Import people from a spreadsheet or list'))}</small></span></button>`;
+}
 
 /* ---------- Einträge komprimiert speichern (Vorschlag 223) ----------
  * Einträge werden vor dem Verschlüsseln komprimiert und auf Grössenstufen aufgefüllt (siehe crypto.js, encZ).
@@ -29860,13 +31104,13 @@ function bindShell() {
     else if (S.loaded && !hasPending() && !flushing && Date.now() - lastLoad > 20000) load(false);
   });
 }
-function setView(v) { S.view = v; LS.set('view', v); render(); }
+function setView(v) { if (TM && v !== 'baum') tmConnEnd(); S.view = v; LS.set('view', v); render(); }
 let rq = 0;
 function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; render(); }); }
 function render() {
   renderTop(); renderMain(); renderTabs(); paintSave();
   layers.forEach(L => { if (L.live && L.render) L.render(); });
-  try { paBadge(); if (PA_LAUNCH.length) paLaunchRun(); } catch (e) {}
+  try { paBadge(); if (PA_LAUNCH.length) paLaunchRun(); if (S.loaded && WF.tid !== S.treeId) { WF.tid = S.treeId; WF.st = null; wfStart(); } } catch (e) {}
 }
 function renderTop() {
   if (S.friendMode) return frTopFriend();
@@ -30314,9 +31558,10 @@ function bindTree() {
   const pts = new Map();
   let start = null, moved = false, downNode = null, downFz = null, lpTimer = 0, lpFired = false;
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
-  vp.addEventListener('contextmenu', e => { e.preventDefault(); if (S.lupe) return; const n = e.target.closest('.node'); if (n && !lpFired) showCore(n.dataset.id); });
+  vp.addEventListener('contextmenu', e => { e.preventDefault(); if (S.lupe) return; const n = e.target.closest('.node'); if (n && !lpFired) { if (tmFine()) tmMenu(n.dataset.id, e.clientX, e.clientY); else showCore(n.dataset.id); } });
   vp.addEventListener('pointerdown', e => {
     if (e.pointerType === 'mouse' && e.button !== 0) return;
+    if (!pts.size && tmDragStart(e, vp)) return;
     try { vp.setPointerCapture(e.pointerId); } catch (err) {}
     pts.set(e.pointerId, { x: e.clientX, y: e.clientY });
     clearTimeout(lpTimer); lpFired = false;
@@ -30357,7 +31602,7 @@ function bindTree() {
   vp.addEventListener('pointerup', end); vp.addEventListener('pointercancel', end);
   vp.addEventListener('wheel', e => { e.preventDefault(); setTreeMoving(true); clearTimeout(wheelT); wheelT = setTimeout(() => setTreeMoving(false), 220); const r = vp.getBoundingClientRect(); zoomAt(Math.exp(-e.deltaY * 0.0015), e.clientX - r.left, e.clientY - r.top, false); }, { passive: false });
   vp.addEventListener('click', e => { if (e.detail === 0) { const f = e.target.closest('.fz-b'); if (f) return fzGo(+f.dataset.fz); const n = e.target.closest('.node'); if (n) treeTap(n.dataset.id); } });
-  vp.addEventListener('keydown', e => { if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && e.target.closest('.node')) { e.preventDefault(); showCore(e.target.closest('.node').dataset.id); } });
+  vp.addEventListener('keydown', e => { if ((e.key === 'ContextMenu' || (e.shiftKey && e.key === 'F10')) && e.target.closest('.node')) { e.preventDefault(); const nd = e.target.closest('.node'); if (tmFine()) { const r = nd.getBoundingClientRect(); tmMenu(nd.dataset.id, r.left + r.width / 2, r.top + r.height / 2); } else showCore(nd.dataset.id); } });
 }
 async function chooseTreePerson() {
   if (S.treeMode === 'alle') return pickFamily();
@@ -30574,6 +31819,7 @@ function renderPersonSheet(L) {
     ${dnaSection(p)}
     <span data-psec="stories"></span>${storiesSection(p)}
     ${docsSection(p)}
+    ${srcSection(p)}
     ${(() => { const rc = recipesSorted().filter(r => r.fromId === p.id); return rc.length ? `<button type="button" class="hint-btn soft" data-act="recipes">${I.bowl}<span>${rc.length === 1 ? '1 Rezept' : rc.length + ' Rezepte'} von ${esc(callName(p))}<small>${esc(rc.map(r => r.title).slice(0, 3).join(', '))}</small></span></button>` : ''; })()}
     ${p.createdBy || p.updatedBy ? `<p class="author-note">${esc([p.createdBy ? `Erfasst von ${p.createdBy}${p.createdAt ? ', ' + fmtWhen(p.createdAt) : ''}` : '', p.updatedBy && p.updatedAt && (p.updatedAt - (p.createdAt || 0) > 60000 || p.updatedBy !== p.createdBy) ? `zuletzt geändert von ${p.updatedBy}, ${fmtWhen(p.updatedAt)}` : ''].filter(Boolean).join(' · '))}${histOf(p.id).length ? ` · <button type="button" class="linkish" data-act="hist">Verlauf (${histOf(p.id).length})</button>` : ''}</p>` : histOf(p.id).length ? `<p class="author-note"><button type="button" class="linkish" data-act="hist">Verlauf (${histOf(p.id).length})</button></p>` : ''}
     <div class="foot-acts">${p.id !== meReal && S.me ? `<button type="button" class="btn block" data-act="setme">${I.userc} Das bin ich</button>` : ''}${S.canWrite && !isHome ? `<button type="button" class="btn block" data-act="sethome">${I.target} Als Hauptperson festlegen</button>` : ''}${S.canWrite ? `<button type="button" class="btn danger block" data-act="delete">${I.trash} Person löschen</button>` : ''}</div>`;
@@ -30595,6 +31841,7 @@ function onPersonClick(e, L) {
   if (t.dataset.dedit && S.canWrite) return act(() => docForm({ id: t.dataset.dedit }));
   if (t.dataset.heart) return act(() => toggleHeart(t.dataset.heart));
   if (t.dataset.comments) return openComments(t.dataset.comments);
+  if (t.dataset.act && t.dataset.act.startsWith('src-')) return act(() => srcClick(t, id));
   if (t.dataset.act === 'doc-add' && S.canWrite) return act(async () => { const f = await pickDocFile(); if (f) await docForm({ personIds: [id], file: f }); });
   if (t.dataset.act === 'hist') return openHistory(id);
   if (t.dataset.act === 'recipes') return openRecipes(id);
@@ -31088,8 +32335,9 @@ async function uploadOne(f, personIds, tid, picked, extra) {
   if (ex.lat != null) { ph.lat = ex.lat; ph.lon = ex.lon; }
   metaToPhoto(md, ph); if (c2) ph.c2 = c2;
   /* 341/346: Album aus dem Ordner, Datum und Text von der Rückseite (nur wenn noch leer) */
-  if (extra) { if (extra.album && !ph.album) ph.album = extra.album; if (extra.date && !ph.date) { ph.date = extra.date; if (extra.dateFrom) ph.dateFrom = extra.dateFrom; } if (extra.caption && !ph.caption) ph.caption = String(extra.caption).slice(0, 400); }
+  if (extra) { if (extra.album && !ph.album) ph.album = extra.album; if (extra.date && !ph.date) { ph.date = extra.date; if (extra.dateFrom) ph.dateFrom = extra.dateFrom; } if (extra.caption && !ph.caption) ph.caption = String(extra.caption).slice(0, 400); if (extra.tags && !(ph.tags || []).length) ph.tags = extra.tags; if (extra.from) ph.restoredFrom = extra.from; if (extra.place && !ph.place) ph.place = extra.place; if (typeof extra.lat === 'number' && typeof ph.lat !== 'number') { ph.lat = extra.lat; ph.lon = extra.lon; } }
   put('photos', ph);
+  if (extra && extra.avatarFor) { const q = G.people.get(extra.avatarFor); if (q && !q.avatarPhotoId) put('people', { ...q, avatarPhotoId: id }); }
   changed();
   return id;
 }
@@ -31153,6 +32401,7 @@ function renderLightbox(L) {
         <button type="button" data-act="frshare"${ph.fr ? ' class="on"' : ''}><span class="qi">${ICN_FR}</span>${esc(wkL('Freunde', 'Miqtë', 'Friends'))}</button>
         <button type="button" data-act="edit"><span class="qi">${I.text}</span>Angaben</button>
         ${WIDE.matches ? `<button type="button" data-act="txph"><span class="qi">${I.edit}</span>${esc(wkL('Abtippen', 'Shkruaj', 'Transcribe'))}</button>` : ''}
+        ${WIDE.matches && S.canWrite ? `<button type="button" data-act="rest"><span class="qi">${I.spark}</span>${esc(wkL('Restaurieren', 'Restauro', 'Restore'))}</button>` : ''}
         <button type="button" data-act="del"><span class="qi">${I.trash}</span>Löschen</button>
       </div>` : ''}
     </div>`;
@@ -31217,7 +32466,8 @@ function onLbClick(e, L) {
     case 'phn-del': return act(async () => { if (await phnDelete(ph, t.dataset.id) && layers.includes(L)) L.render(); });
     case 'tag': return act(async () => { const ids = await pickPerson({ title: 'Wer ist auf dem Foto?', friends: true, multi: true, selected: (ph.personIds || []).filter(x => isPerson(x)) }); if (ids) { let pAt = ph.pAt; ids.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); }); await updPhoto(ph.id, { personIds: ids, tags: (ph.tags || []).filter(x => ids.includes(x.pid)), pAt }); toast(ids.length ? `${ids.length} ${ids.length === 1 ? 'Person' : 'Personen'} zugeordnet` : 'Zuordnung entfernt'); } });
     case 'avatar': return act(() => setAvatarFromPhoto(ph));
-    case 'txph': return act(async () => { showBusy(wkL('Foto wird geöffnet …', 'Fotoja po hapet …', 'Opening photo …')); let bytes; try { bytes = await blobPlain(ph.full, ph.fk); } finally { hideBusy(); } await closeLayer(L); return openTranscribe(new Blob([bytes], { type: imgType(bytes) }), ph.caption || wkL('Foto', 'Foto', 'Photo'), ph.personIds || []); });
+    case 'rest': return act(async () => { await closeLayer(L); return openRestore(ph.id); });
+    case 'txph': return act(async () => { showBusy(wkL('Foto wird geöffnet …', 'Fotoja po hapet …', 'Opening photo …')); let bytes; try { bytes = await blobPlain(ph.full, ph.fk); } finally { hideBusy(); } await closeLayer(L); return openTranscribe(new Blob([bytes], { type: imgType(bytes) }), ph.caption || wkL('Foto', 'Foto', 'Photo'), ph.personIds || [], { k: 'ph', id: ph.id }); });
     case 'md-ppl': return act(async () => { const n = mdApply(mdFor([ph.id])); L.render(); toast(n ? wkL('Übernommen', 'U mor', 'Applied') : wkL('Niemand gefunden', 'S\'u gjet askush', 'Nobody found')); });
     case 'c2info': return act(() => c2Info(ph));
     case 'frshare': return act(() => frShareDialog('photos', ph.id));
@@ -31316,7 +32566,7 @@ async function openTreeMenu() {
       ${S.canWrite ? `<button type="button" class="opt" data-v="baby">${ICN7.baby}<span>Neues Baby<small>Mit Uhrzeit, Gewicht, Grösse und Geburtskarte</small></span></button>` : ''}
       <button type="button" class="opt" data-v="ask">${I.mic}<span>Erzählen lassen<small>Fragen an die Grosseltern, Antworten als Sprachaufnahme</small></span></button>
       ${abMenuRow()}${tvlMenuRow()}
-      ${faceMenuRow()}${camMenuRows()}${lkMenuRow()}
+      ${faceMenuRow()}${fgMenuRow()}${camMenuRows()}${lkMenuRow()}
       <button type="button" class="opt" data-v="flink">${I.link}<span>Familienlink<small>Euren Stammbaum mit dem einer anderen Familie verbinden</small></span></button>
       <button type="button" class="opt" data-v="fest">${I.qr}<span>Fotowand am Fest<small>QR-Code für die Gäste, Diashow auf dem Fernseher</small></span></button>
       ${S.canWrite ? `<button type="button" class="opt" data-v="mg">${I.mic}<span>Morgengruss für die Grosseltern<small>Kurzer Gruss mit deiner Stimme, jeden Morgen bei ihnen</small></span></button>` : ''}
@@ -31340,13 +32590,13 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="quiz">${I.game}<span>Familienspiel<small>«Wer ist das?» und albanische Bezeichnungen lernen</small></span></button>
       <button type="button" class="opt" data-v="health">${I.heart}<span>Gesundheit in der Familie<small>Erbliche Erkrankungen, nur für Ausgewählte sichtbar</small></span></button>
       ${dnaMenuRow()}
-      ${ocrMenuRow()}${ptMenuRow()}${scMenuRow()}
+      ${ocrMenuRow()}${ptMenuRow()}${xlMenuRow()}${scMenuRow()}
       <button type="button" class="opt" data-v="stats">${I.chart}<span>Statistik<small>Generationen, Namen, Geburtstage, wo die Familie lebt</small></span></button>
       <div class="dlg-sec">Einstellungen und Verwaltung</div>` : ''}
     ${t ? `<button type="button" class="opt" data-v="bdn">${BDN_BELL}<span>Geburtstags-Erinnerungen<small>${(() => { const c = bdnCfg(); return c ? (c.circle === 'close' ? 'Engste Familie' : c.circle === 'wide' ? 'Mit Onkel, Tanten und Cousins' : 'Alle') + (c.round !== false ? ' und runde Geburtstage' : '') : 'An alle Geburtstage'; })()}</small></span></button>` : ''}
     ${t ? newsMenuRow() + pushMenuRow() : ''}
     ${t ? `<button type="button" class="opt" data-v="me">${I.userc}<span>Ich im Stammbaum<small>${esc(myPersonId() ? fullName(P(myPersonId())) + ' – alle Bezeichnungen aus deiner Sicht' : 'Noch nicht gewählt – Bezeichnungen gelten für die Hauptperson')}</small></span></button>` : ''}
-    ${pairMenuRow()}${paMenuRow()}
+    ${pairMenuRow()}${paMenuRow()}${wfMenuRow()}
     ${t ? pvMenuRow() : ''}
     ${S.isAdmin ? `<button type="button" class="opt" data-v="members">${I.people}<span>Mitglieder &amp; Zugriff<small>Einladen, Rechte vergeben, Notfall-Schlüssel</small></span></button>
       <button type="button" class="opt" data-v="backup">${I.save}<span>Sicherung aufs Gerät<small>${lastBackupAt() ? `Letzte: ${esc(fmtDate(isoOf(new Date(lastBackupAt())), true))}${backupDue() ? ' – fällig' : ''}` : 'Noch keine Sicherung'} · verschlüsselt, mit allen Fotos</small></span></button>
@@ -31364,6 +32614,7 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="ics">${I.cal}<span>Geburtstage in den Kalender<small>Kalenderdatei fürs iPhone und andere Kalender</small></span></button>
       <button type="button" class="opt" data-v="vcf">${ICN7.contacts}<span>Kontakte aufs Handy<small>Telefonnummern der Verwandten ins Telefonbuch</small></span></button>` : ''}
     ${t && S.canWrite ? `<button type="button" class="opt" data-v="gedcom">${I.text}<span>GEDCOM-Datei exportieren<small>Unverschlüsselt, z.B. für Ahnenblatt oder MyHeritage</small></span></button>` : ''}
+    ${t && S.canWrite ? gzMenuRow() : ''}
     ${S.canWrite ? `<button type="button" class="opt" data-v="gedimport">${I.up}<span>Aus MyHeritage / Ancestry importieren<small>GEDCOM-Datei (.ged) einlesen</small></span></button>` : ''}
     ${IN_APP ? `<button type="button" class="opt" data-v="appsettings">${I.cake}<span>App-Einstellungen<small>Geburtstags-Erinnerungen und App-Sperre</small></span></button>${apkMenuRow()}` : ''}
     <button type="button" class="opt" data-v="tour">${ICN.help}<span>Kurze Einführung<small>Das Wichtigste in vier Schritten</small></span></button>
@@ -31452,6 +32703,9 @@ async function openTreeMenu() {
   if (v === 'say') return openSay();
   if (v === 'bvideo') return openBvideo();
   if (v === 'faces') return openFaces();
+  if (v === 'fgroup') return act(() => openFaceGroups());
+  if (v === 'xlimp') return act(() => openXlImport());
+  if (v === 'wfolder') return act(() => openWatchFolder());
   if (v === 'albscan') return openAlbumScan();
   if (v === 'livenames') return act(openLiveNames);
   if (v === 'lookalike') return openLookalike();
@@ -31463,7 +32717,7 @@ async function openTreeMenu() {
   if (v === 'recipes') return openRecipes();
   if (v === 'quiz') return openQuiz();
   if (v === 'stats') return openStats();
-  if (v === 'poster') return exportPoster();
+  if (v === 'poster') return WIDE.matches ? act(() => openPosterDesigner()) : exportPoster();
   if (v === 'book') return exportBook();
   if (v === 'wallcal') return exportWallCalendar();
   if (v === 'bdlist') return act(exportBirthdayList);
@@ -31482,6 +32736,7 @@ async function openTreeMenu() {
   if (v === 'rename') { const name = await textPrompt({ title: 'Stammbaum umbenennen', label: 'Name', value: t.name || '' }); if (name) await updTree({ name }); return; }
   if (v === 'home') { const id = await pickPerson({ title: 'Hauptperson wählen' }); if (id) { await updTree({ homePersonId: id }); S.nachRoot = null; S.vorPerson = null; S.centeredFor = null; toast(`${callName(P(id))} ist jetzt die Hauptperson`); } return; }
   if (v === 'gedcom') return exportGedcom();
+  if (v === 'gedzip') return act(() => exportGedzip());
   if (v === 'trash') return openTrash();
   if (v === 'snaps') return openSnapshots();
   if (v === 'bkcheck') return openBackupCheck();
@@ -32545,7 +33800,7 @@ async function openDoc(id) {
     const L = mkLayer('layer lightbox', 'docview'); const u = URL.createObjectURL(blob);
     L.onClose = () => URL.revokeObjectURL(u);
     L.el.innerHTML = `<div class="lb-top"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><span class="lb-count">${esc(d.title || 'Dokument')}</span>${/^image\//.test(d.mime) ? txBtn('tx') : ''}<button type="button" class="icon-btn" data-act="dl" aria-label="Speichern">${I.save}</button></div><div class="lb-stage doc-stage"><img src="${u}" alt="${esc(d.title || 'Dokument')}"></div>`;
-    L.el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'close') closeLayer(L); if (b.dataset.act === 'dl') act(() => saveFile(d.name || `${slugify(d.title)}.jpg`, blob)); if (b.dataset.act === 'tx') act(async () => { await closeLayer(L); await openTranscribe(blob, d.title, d.personIds || []); }); });
+    L.el.addEventListener('click', e => { const b = e.target.closest('[data-act]'); if (!b) return; if (b.dataset.act === 'close') closeLayer(L); if (b.dataset.act === 'dl') act(() => saveFile(d.name || `${slugify(d.title)}.jpg`, blob)); if (b.dataset.act === 'tx') act(async () => { await closeLayer(L); await openTranscribe(blob, d.title, d.personIds || [], { k: 'doc', id: d.id }); }); });
     pushLayer(L); return;
   }
   return viewFile(d.name || `${slugify(d.title)}.pdf`, blob);
@@ -33801,13 +35056,13 @@ async function deflate(bytes) {
   try { const cs = new CompressionStream('deflate'); const w = cs.writable.getWriter(); w.write(bytes); w.close(); return new Uint8Array(await new Response(cs.readable).arrayBuffer()); } catch (e) { return null; }
 }
 function latin1(str) { const u = new Uint8Array(str.length); for (let i = 0; i < str.length; i++) u[i] = str.charCodeAt(i) & 255; return u; }
-async function buildPosterPdf(lay, title, sub) {
-  const colors = { branch: hexRgb('#93ADA2'), accent: hexRgb('#2B5A4C'), ink: hexRgb('#16201B'), muted: hexRgb('#5A6862'), love: hexRgb('#D4566F') };
+async function buildPosterPdf(lay, title, sub, opts = {}) {
+  const colors = { branch: hexRgb(opts.branch || '#93ADA2'), accent: hexRgb(opts.accent || '#2B5A4C'), ink: hexRgb('#16201B'), muted: hexRgb('#5A6862'), love: hexRgb('#D4566F') };
   const HEAD = 110, W = lay.w + PAD * 2, H = lay.h + PAD * 2 + HEAD;
   const K = Math.min(0.75, 14000 / Math.max(W, H));           /* PDF-Seiten dürfen höchstens 200 Zoll gross sein */
   const keys = [...lay.nodes.keys()];
   const thumbs = new Map();
-  keys.forEach(k => { const p = P(String(k).split('#')[0]); const ph = avatarPhoto(p); if (ph && BK.has(ph.thumb)) thumbs.set(p.id, ph.thumb); });
+  if (!opts.noPhotos) keys.forEach(k => { const p = P(String(k).split('#')[0]); const ph = avatarPhoto(p); if (ph && BK.has(ph.thumb)) thumbs.set(p.id, ph.thumb); });
   const bytes = await thumbBytes([...new Set(thumbs.values())], true);
   const imgs = new Map(); let n = 0;
   for (const [pid, fid] of thumbs) { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { if (!imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); } else thumbs.delete(pid); }
@@ -33815,7 +35070,11 @@ async function buildPosterPdf(lay, title, sub) {
   const th = lay.life && lay.theme && lay.theme.bg ? lay.theme : null, pol = !!(th && th.polaroid);
   if (th) { colors.ink = hexRgb(th.ink); colors.muted = hexRgb(th.sub); }
   const lblDark = th && th.lbl === 'dark';
-  c.push(`${K.toFixed(5)} 0 0 ${(-K).toFixed(5)} 0 ${(H * K).toFixed(2)} cm`);
+  /* 356: festes Papierformat (mit Beschnitt), Inhalt mittig eingepasst */
+  const pg = opts.page || null;
+  const SK = pg ? Math.min((pg.w - 2 * pg.margin) / W, (pg.h - 2 * pg.margin) / H) : K;
+  if (pg) { c.push(`${th ? rgb(hexRgb(th.page || th.bg), 'rg') : '1 1 1 rg'} 0 0 ${pg.w.toFixed(2)} ${pg.h.toFixed(2)} re f`); c.push(`${SK.toFixed(5)} 0 0 ${(-SK).toFixed(5)} ${((pg.w - W * SK) / 2).toFixed(2)} ${(pg.h - (pg.h - H * SK) / 2).toFixed(2)} cm`); }
+  else c.push(`${K.toFixed(5)} 0 0 ${(-K).toFixed(5)} 0 ${(H * K).toFixed(2)} cm`);
   c.push(`${th ? rgb(hexRgb(th.page || th.bg), 'rg') : '1 1 1 rg'} 0 0 ${W} ${H} re f`);
   const text = (str, x, y, size, bold, col, align) => { const w = toWin(T(str)); const tw = textW(w, size, bold); const xx = align === 'c' ? x - tw / 2 : x; c.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb(col, 'rg')} 1 0 0 -1 ${xx.toFixed(2)} ${y.toFixed(2)} Tm ${pdfStr(w)} Tj ET`); };
   text(title, PAD, 62, 30, true, colors.ink);
@@ -33854,7 +35113,7 @@ async function buildPosterPdf(lay, title, sub) {
   });
   if (lay.svgTop) c.push(svgToPdf(lay.svgTop, ox, oy, colors));
   text('Familienstammbaum · ' + fmtDate(isoOf(new Date()), true), PAD, H - 26, 10, false, colors.muted);
-  return pdfAssemble([{ w: W * K, h: H * K, content: c.join('\n') }], [...imgs.values()], title);
+  return pdfAssemble([pg ? { w: pg.w, h: pg.h, trim: pg.bleed, content: c.join('\n') } : { w: W * K, h: H * K, content: c.join('\n') }], [...imgs.values()], title);
 }
 /* PDF mit mehreren Seiten zusammensetzen; Bilder als JPEG (DCTDecode) */
 async function pdfAssemble(pages, imgList, title) {
@@ -33870,7 +35129,7 @@ async function pdfAssemble(pages, imgList, title) {
   const xo = imgList.map((im, i) => `/${im.name} ${5 + i} 0 R`).join(' ');
   for (let i = 0; i < pages.length; i++) {
     const pgx = pages[i];
-    objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pgx.w.toFixed(2)} ${pgx.h.toFixed(2)}] /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xo ? ` /XObject << ${xo} >>` : ''} /ExtGState << ${Array.from({ length: 19 }, (_, i) => `/GS${i + 1} << /ca ${(i + 1) / 20} /CA ${(i + 1) / 20} >>`).join(' ')} >> >> /Contents ${firstPage + i * 2 + 1} 0 R >>`));
+    objs.push(enc(`<< /Type /Page /Parent 2 0 R /MediaBox [0 0 ${pgx.w.toFixed(2)} ${pgx.h.toFixed(2)}]${pgx.trim ? ` /TrimBox [${pgx.trim.toFixed(2)} ${pgx.trim.toFixed(2)} ${(pgx.w - pgx.trim).toFixed(2)} ${(pgx.h - pgx.trim).toFixed(2)}] /BleedBox [0 0 ${pgx.w.toFixed(2)} ${pgx.h.toFixed(2)}]` : ''} /Resources << /Font << /F1 3 0 R /F2 4 0 R >>${xo ? ` /XObject << ${xo} >>` : ''} /ExtGState << ${Array.from({ length: 19 }, (_, i) => `/GS${i + 1} << /ca ${(i + 1) / 20} /CA ${(i + 1) / 20} >>`).join(' ')} >> >> /Contents ${firstPage + i * 2 + 1} 0 R >>`));
     const content = latin1(pgx.content); const z = await deflate(content);
     objs.push(z ? stream('/Filter /FlateDecode', z) : stream('', content));
   }
@@ -34039,7 +35298,8 @@ async function exportPoster() {
     <div class="dlg-text">Es wird die aktuelle Ansicht als PDF gespeichert: <b>${esc(modeName[S.treeMode] || '')}</b> ${S.treeMode === 'vor' ? 'von' : 'ab'} <b>${esc(fullName(P(subj)))}</b>. <span>Die Ansicht kannst du unter «Baum» ändern. Das PDF ist beliebig gross druckbar, z.B. im Copyshop als A1 oder A0.</span></div>
     ${S.treeMode === 'leben' ? `<div class="dlg-text"><span>Stil:</span> <b>${esc(ltName(ltStyle()))}</b>. <span>Ändern über den Pinsel im Baum.</span></div>` : ''}
     <div class="dlg-text warn">Das PDF ist nicht verschlüsselt. Es enthält Namen, Lebensdaten und Profilbilder.</div>
-    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">Abbrechen</button><button type="button" class="btn primary" data-v="ok">PDF erstellen</button></div>`);
+    <div class="dlg-btns" style="flex-wrap:wrap"><button type="button" class="btn" data-v="__cancel">Abbrechen</button><button type="button" class="btn" data-v="des">${esc(wkL('Gestalten …', 'Krijo …', 'Design …'))}</button><button type="button" class="btn primary" data-v="ok">PDF erstellen</button></div>`);
+  if (v === 'des') return openPosterDesigner();
   if (v !== 'ok') return;
   setNodeGeom(S.treeMode === 'leben' ? ltGeom() : 'round');
   NODE_H += nodeInfoLines('round') * 13;                /* Alter und Beruf auch im Poster, wenn im Baum eingeschaltet */
@@ -34185,12 +35445,12 @@ function parseGedcom(text) {
 function pickGedFile() {
   return new Promise(res => {
     const inp = document.createElement('input');
-    inp.type = 'file'; inp.accept = '.ged,.gedcom,text/plain,application/octet-stream,*/*'; inp.hidden = true;
-    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); res(f ? act(() => importGedcom(f)) : null); });
+    inp.type = 'file'; inp.accept = '.ged,.gedcom,.zip,text/plain,application/zip,application/octet-stream,*/*'; inp.hidden = true;
+    inp.addEventListener('change', () => { const f = inp.files && inp.files[0]; inp.remove(); res(f ? act(() => importGedAny(f)) : null); });
     document.body.appendChild(inp); inp.click();
   });
 }
-async function importGedcom(file) {
+async function importGedcom(file, zipFiles) {
   const buf = new Uint8Array(await file.arrayBuffer());
   let text = new TextDecoder('utf-8').decode(buf);
   if (/\uFFFD/.test(text)) text = new TextDecoder('windows-1252').decode(buf);
@@ -34200,7 +35460,7 @@ async function importGedcom(file) {
   const src = (/^1\s+SOUR\s+(.+)$/m.exec(text) || [])[1] || '';
   const srcName = /myheritage/i.test(src) ? 'MyHeritage' : /ancestry/i.test(src) ? 'Ancestry' : /familysearch/i.test(src) ? 'FamilySearch' : '';
   const v = await dialog(`<div class="dlg-title">Stammbaum importieren</div>
-    <div class="dlg-text">${indi.size} Personen und ${fam.length} Familien${srcName ? ` aus ${srcName}` : ''} gefunden. Alles wird verschlüsselt gespeichert. Fotos aus der Datei werden nicht übernommen.</div>
+    <div class="dlg-text">${indi.size} Personen und ${fam.length} Familien${srcName ? ` aus ${srcName}` : ''} gefunden. Alles wird verschlüsselt gespeichert. ${zipFiles ? `Fotos aus der ZIP-Datei (${[...zipFiles.keys()].filter(n => gzIsImg(zipFiles.get(n))).length}) werden zu den Personen verschlüsselt hochgeladen; Dokumente (PDF) nicht.` : 'Fotos aus der Datei werden nicht übernommen.'}</div>
     <div class="dlg-form"><div class="field"><label for="g-name">Name des neuen Stammbaums</label><input id="g-name" value="${esc((file.name || 'Import').replace(/\.(ged|gedcom)$/i, ''))}"></div></div>
     <div class="dlg-btns" style="flex-wrap:wrap"><button type="button" class="btn" data-v="__cancel">Abbrechen</button>${S.treeId && S.people.size ? '<button type="button" class="btn" data-v="here">In diesen Stammbaum</button>' : ''}<button type="button" class="btn primary" data-v="new">Als neuer Stammbaum</button></div>`,
     { map: (x, el) => (x === 'new' || x === 'here' ? { where: x, name: el.querySelector('#g-name').value.trim() } : null) });
@@ -34231,8 +35491,9 @@ async function importGedcom(file) {
     if (t && !t.homePersonId) put('trees', { ...t, homePersonId: ids.values().next().value });
     await flush();
   } finally { hideBusy(); }
+  const nMedia = zipFiles ? await gzImportMedia(text, zipFiles, ids, tid) : 0;
   if (tid !== S.treeId) switchTree(tid); else changed();
-  toast(`${ppl.size} Personen importiert`);
+  toast(`${ppl.size} Personen importiert${nMedia ? `, ${nMedia} Fotos werden hochgeladen` : ''}`);
 }
 
 /* ---------- Verschlüsselte Sicherung (ZIP) ---------- */
