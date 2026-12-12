@@ -27941,7 +27941,22 @@ function openStory(slides) {
  * verschlüsselt wie alles, und ist dann für alle sichtbar, durchsuchbar und läuft als Untertitel im Hörbuch und im Lebensfilm.
  * Albanisch erkennt das kleine Modell nur schlecht: der Text ist ein Entwurf zum Nachlesen und Korrigieren.
  */
-const STT = { w: null, n: 0, cb: new Map(), busy: false };
+const STT = { w: null, n: 0, cb: new Map(), busy: false, avail: undefined, checked: false };
+/* Ist die Spracherkennung auf dieser Seite vorhanden? (In der eigenständigen Version ist der Ordner stt/ freiwillig.) */
+function sttAvail() {
+  if (!IS_WEB) return false;
+  if (STT.avail === undefined) { const v = LS.get('sttAvail'); STT.avail = v === '1' ? true : v === '0' ? false : null; }
+  if (!STT.checked) {
+    STT.checked = true;
+    fetch(sttBase() + 'sttw.js', { method: 'HEAD', cache: 'no-store' }).then(r => r.ok, () => null).then(ok => {
+      if (ok === null) return;   /* offline: beim letzten Stand bleiben */
+      const prev = STT.avail; STT.avail = ok; LS.set('sttAvail', ok ? '1' : '0');
+      if (prev !== ok) { try { render(); } catch (e) {} }
+    });
+  }
+  return STT.avail === true;
+}
+setTimeout(() => { try { sttAvail(); } catch (e) {} }, 1200);   /* früh prüfen, damit das Menü schon stimmt */
 function sttBase() { return (IS_WEB ? new URL('./', location.href).href : WEB_URL).replace(/\/?$/, '/') + 'stt/'; }
 function sttWorker() {
   if (STT.w) return STT.w;
@@ -28037,6 +28052,7 @@ function sttChunkAt(st, t) {
 }
 function sttBlock(st) {
   if (!st.audio) return '';
+  if (!sttAvail() && !(st.tr && st.tr.t)) return '';
   if (st.tr && st.tr.t) return `<details class="stt-box"><summary>${I.text} ${esc(wkL('Text der Aufnahme', 'Teksti i incizimit', 'Transcript'))}${st.tr.edited ? '' : ` <small>· ${esc(wkL('automatisch, bitte nachlesen', 'automatik, lexoje', 'automatic, please check'))}</small>`}</summary><div class="stt-t">${esc(st.tr.t)}</div>${S.canWrite ? `<button type="button" class="mini-btn" data-sttedit="${esc(st.id)}">${I.edit} ${esc(wkL('Text korrigieren', 'Korrigjo tekstin', 'Correct text'))}</button>` : ''}</details>`;
   return S.canWrite && !S.friendMode ? `<button type="button" class="mini-btn stt-go" data-stt="${esc(st.id)}">${I.text} ${esc(wkL('Abschreiben', 'Shkruaj', 'Transcribe'))}</button>` : '';
 }
@@ -28044,7 +28060,7 @@ async function sttClick(t) {
   if (t.dataset.stt) return sttOne(t.dataset.stt);
   if (t.dataset.sttedit) return sttEdit(t.dataset.sttedit);
 }
-function sttMenuRow() { return `<button type="button" class="opt" data-v="stt">${I.text}<span>${esc(wkL('Aufnahmen abschreiben und durchsuchen', 'Shkruaj dhe kërko incizimet', 'Transcribe and search recordings'))}<small>${esc(wkL('Sprachaufnahmen als Text, im Gerät', 'Incizimet si tekst, në pajisje', 'Voice recordings as text, on the device'))}</small></span></button>`; }
+function sttMenuRow() { return !sttAvail() ? '' : `<button type="button" class="opt" data-v="stt">${I.text}<span>${esc(wkL('Aufnahmen abschreiben und durchsuchen', 'Shkruaj dhe kërko incizimet', 'Transcribe and search recordings'))}<small>${esc(wkL('Sprachaufnahmen als Text, im Gerät', 'Incizimet si tekst, në pajisje', 'Voice recordings as text, on the device'))}</small></span></button>`; }
 function openSttList() {
   const L = mkLayer('layer stt-layer', 'stt');
   let q = '', prog = '';
