@@ -442,6 +442,9 @@ span.src-t{cursor:default;padding-right:10px}
 .wf-st small{display:block;color:var(--muted);font-size:.82rem;margin-top:2px}
 .pd-wrap,.rs-wrap{display:grid;grid-template-columns:330px 1fr;gap:16px;flex:1;min-height:0;padding:0 16px 16px}
 .pd-side,.rs-side{overflow:auto;display:flex;flex-direction:column;gap:8px;padding-right:4px}
+.pd-side>*,.rs-side>*{flex-shrink:0}
+.pd-side select,.pd-side .pt-q{flex:none;height:40px;border-radius:10px;border:1px solid var(--line);padding:0 12px;background:var(--surface);font:inherit;color:inherit}
+.pd-side textarea.pt-q{height:auto;min-height:64px;max-height:160px;padding:8px 12px;resize:vertical}
 .pd-l{font-size:.8rem;color:var(--muted);margin-top:6px}
 .pd-hint{font-size:.8rem;color:var(--muted);margin:2px 0}
 .pd-who{display:inline-flex;align-items:center;gap:8px;align-self:flex-start}
@@ -3665,6 +3668,51 @@ body.th-on main>.view{padding-bottom:80px}
 .lv-tag{position:absolute;left:50%;top:100%;transform:translate(-50%,6px);padding:5px 12px;border-radius:14px;background:rgba(10,20,16,.82);text-align:center;white-space:nowrap;line-height:1.2}
 .lv-tag b{display:block;font-size:1rem}.lv-tag small{display:block;font-size:.76rem;color:#b9d8cb}
 .cam-note{flex:none;margin:0;padding:10px 16px calc(12px + env(safe-area-inset-bottom));font-size:.8rem;color:#a9bab2;text-align:center}
+
+.bd-prev{min-height:0;position:relative;display:flex;align-items:stretch;justify-content:center;background:var(--surface-2,#EEF1EF);border-radius:12px;overflow:hidden}
+.bd-frame{flex:1;width:100%;min-height:calc(100vh - 140px);border:0;background:#fff}
+.bd-busy{position:absolute;top:12px;left:50%;transform:translateX(-50%);display:flex;gap:8px;align-items:center;background:var(--card,#fff);border-radius:20px;padding:6px 14px;box-shadow:0 2px 10px rgba(0,0,0,.15);font-size:.85rem;z-index:2}
+.bd-busy[hidden]{display:none}
+.bd-cv{width:30px;height:30px;border-radius:6px;overflow:hidden;display:inline-block;flex:none}
+.bd-cv img{width:100%;height:100%;object-fit:cover}
+.bd-pick{max-height:60vh;overflow:auto}
+.pb-prev{min-height:0;overflow:auto;display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:18px;align-content:start;background:var(--surface-2,#EEF1EF);border-radius:12px;padding:18px}
+.pb-page{position:relative;background:#fff;box-shadow:0 3px 14px rgba(0,0,0,.16);border-radius:2px;overflow:hidden;color:#333}
+.pb-slot{position:absolute;overflow:hidden;background:#e6e9e7;cursor:grab}
+.pb-slot img{width:100%;height:100%;object-fit:cover;display:block;pointer-events:none}
+.pb-slot.pb-drag{opacity:.45}
+.pb-slot.pb-over{outline:3px solid var(--accent,#2E7D5B);outline-offset:-3px}
+.pb-cap{position:absolute;left:6%;right:6%;bottom:2.2%;font-size:.68rem;color:#555;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:center}
+.pb-no{position:absolute;right:6px;top:4px;font-size:.66rem;color:#999;background:rgba(255,255,255,.8);border-radius:6px;padding:0 4px}
+.pb-alt{position:absolute;left:6px;top:4px;width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.9);box-shadow:0 1px 4px rgba(0,0,0,.2);cursor:pointer;font-size:.9rem}
+.pb-cover{outline:2px dashed var(--accent,#2E7D5B);outline-offset:4px}
+.pb-ct{position:absolute;left:6%;right:6%;top:72%;color:#2B5A4C;font-weight:700;font-size:1.2rem;line-height:1.2;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.pb-cs{position:absolute;left:6%;right:6%;top:86%;color:#666;font-size:.8rem;text-align:center;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.rl-row{display:flex;flex-wrap:wrap;gap:8px;margin:2px 0 6px}
+.rl-a{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border-radius:18px;border:1px solid var(--line);background:var(--surface);color:inherit;text-decoration:none;font-size:.86rem}
+.rl-a .ic{width:16px;height:16px;color:var(--accent)}
+.rl-a:hover{border-color:var(--accent)}
+.rl-hint{margin:2px 0 8px}
+.td-card{padding:4px 12px}
+.td-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line)}
+.td-row:last-child{border-bottom:0}
+.td-ck{flex:none;width:26px;height:26px;border-radius:50%;border:2px solid var(--accent);background:transparent;display:flex;align-items:center;justify-content:center;cursor:pointer;color:#fff;padding:0;margin-top:2px}
+.td-ck .ic{width:16px;height:16px}
+.td-row.done .td-ck{background:var(--accent)}
+.td-x{flex:1;text-align:left;background:none;border:0;padding:0;font:inherit;color:inherit;cursor:pointer;display:flex;flex-direction:column;gap:2px;min-width:0}
+.td-p{font-size:.8rem;font-weight:600;color:var(--accent)}
+.td-t{font-size:.95rem}
+.td-row.done .td-t{text-decoration:line-through;color:var(--muted)}
+.td-x small{font-size:.78rem;color:var(--muted)}
+.td-res{font-size:.86rem;background:var(--accent-soft);border-radius:8px;padding:4px 8px;margin-top:2px}
+.gs-body .section-h{margin-top:18px}
+.gs-card{padding:2px 12px;max-height:46vh;overflow:auto}
+.gs-row{display:flex;gap:10px;align-items:flex-start;padding:8px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.gs-row:last-child{border-bottom:0}
+.gs-row input{margin-top:4px;width:18px;height:18px;flex:none}
+.gs-row small{display:block;font-size:.8rem;color:var(--muted);margin-top:2px}
+.gs-row em{font-style:normal;font-weight:600;color:var(--ink)}
+.gs-row.diff em{color:#B5651D}
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -8226,6 +8274,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'pcbuch', d: '2026-12-12', ok: () => !S.friendMode && !IN_APP && tsDesk(), ic: () => I.book,
+    t: ['Am PC: Familienbuch gestalten, Fotobuch, offene Fragen', 'Në kompjuter: libri i familjes, libri me foto, pyetjet e hapura', 'On the PC: design the family book, photo book, open questions'],
+    x: ['Das Familienbuch mit Umschlag, Kapiteln und Vorschau gestalten, ein Fotobuch für ifolor oder CEWE erstellen, offene Fragen zu Personen notieren und verteilen, fertige Suchen bei FamilySearch und Co., eine GEDCOM-Datei mit dem Stammbaum abgleichen. Fotos, die schon da sind, werden beim Hochladen übersprungen.', 'Krijo librin e familjes me kopertinë dhe kapituj, një libër me foto për shtyp, shëno pyetjet e hapura për personat, kërkime të gatshme te FamilySearch, krahaso një skedar GEDCOM me trungun. Fotot që ekzistojnë kapërcehen gjatë ngarkimit.', 'Design the family book with cover, chapters and preview, create a photo book for printing, note open questions about people and share them, ready-made searches on FamilySearch and others, compare a GEDCOM file with the tree. Photos that already exist are skipped when uploading.'] },
   { id: 'pctasten', d: '2026-12-12', ok: () => !S.friendMode && !IN_APP && tsDesk(), ic: () => I.laptop,
     t: ['Am PC: Tastenkürzel und mehrere Fotos auf einmal', 'Në kompjuter: shkurtesa dhe disa foto njëherësh', 'On the PC: shortcuts and several photos at once'],
     x: ['Taste «?» zeigt alle Tastenkürzel (z. B. Ctrl+K Funktion suchen, 1–4 Ansichten). Bei den Fotos mit Ctrl- oder Shift-Klick mehrere auswählen und auf einmal Personen, Album, Datum oder Ort setzen, herunterladen oder löschen. Admins können die Sicherung automatisch in einen Ordner am PC legen lassen.', 'Tasti «?» tregon të gjitha shkurtesat. Te fotot zgjidh disa me Ctrl ose Shift dhe ndrysho njëherësh personat, albumin, datën ose vendin. Adminët mund ta ruajnë kopjen automatikisht në një dosje.', 'Press «?» for all shortcuts (e.g. Ctrl+K search features, 1–4 views). In photos select several with Ctrl or Shift click and set people, album, date or place at once, download or delete. Admins can have the backup saved automatically to a folder on the PC.'] },
@@ -8399,6 +8450,7 @@ async function appNewsGo(id) {
     case 'pcarbeit': return openPeopleTable();
     case 'pcmehr': return openPosterDesigner();
     case 'pctasten': return kbHelp();
+    case 'pcbuch': return act(() => openBookDesigner());
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -9102,6 +9154,87 @@ async function openBackupFolder() {
   if (v === 'run' || v === 'allow') { await bfRun(true); if (v === 'allow') bfStart(); return; }
   if (v === 'other') return bfChoose();
   if (v === 'stop') { BF.st = null; clearInterval(BF.timer); BF.timer = 0; await bfSave(); toast(wkL('Keine automatische Sicherung mehr in den Ordner. Die Dateien bleiben dort.', 'Nuk ka më kopje automatike. Skedarët mbeten.', 'No more automatic backups to the folder. The files stay there.')); }
+}
+
+/* 358 · Familienbuch gestalten: Einstellungen links, echtes PDF als Vorschau rechts */
+function bdSelIds(o) {
+  if (o.who === 'all') return null;
+  const root = o.root;
+  if (o.who === 'anc') { const s = new Set([root]); const st = [root]; while (st.length) { const id = st.pop(); (P(id) && P(id).parentIds || []).filter(x => S.people.has(x)).forEach(x => { if (!s.has(x)) { s.add(x); st.push(x); } }); } return [...s]; }
+  if (o.who === 'desc') { const s = new Set([root]); const st = [root]; while (st.length) { const id = st.pop(); childrenOf(id).forEach(k => { if (!s.has(k.id)) { s.add(k.id); st.push(k.id); } }); } [...s].forEach(id => partnersOf(P(id)).forEach(q => s.add(q.id))); return [...s]; }
+  if (o.who === 'fam') return [...S.people.values()].filter(p => bookFamily(p) === o.fam).map(p => p.id);
+  return null;
+}
+async function openBookDesigner() {
+  if (!S.people.size) return toast(wkL('Der Stammbaum ist noch leer.', 'Trungu është ende bosh.', 'The family tree is still empty.'));
+  const t = curTree();
+  const o = { format: 'A4', who: 'all', root: refId() || treeSubject(), fam: '', chapters: 'gen', nPhotos: 3, coverPhoto: '', coverTitle: wkL('Familienbuch', 'Libri i familjes', 'Family book'), coverSub: (t && t.name) || '', dedication: '', contact: false, stories: true, color: 'green' };
+  const fams = [...new Set([...S.people.values()].map(bookFamily))].sort((a, b) => a.localeCompare(b, 'de'));
+  o.fam = fams[0] || '';
+  const L = mkLayer('layer pd-layer bd-layer', 'bookdes');
+  let url = '', run = 0, timer = 0, last = null, busy = false;
+  const opt = (k, v, label) => `<button type="button" class="pt-chip${String(o[k]) === String(v) ? ' on' : ''}" data-bdo="${k}" data-bdv="${esc(String(v))}">${esc(label)}</button>`;
+  const coverPh = () => o.coverPhoto && S.photos.get(o.coverPhoto);
+  const draw = () => {
+    const n = (bdSelIds(o) || [...S.people.keys()]).length;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Familienbuch gestalten', 'Krijo librin e familjes', 'Design the family book'))}</h2><span style="width:48px"></span></div>
+      <div class="pd-wrap">
+        <div class="pd-side">
+          <label class="pd-l">${esc(wkL('Wer kommt ins Buch?', 'Kush hyn në libër?', 'Who is in the book?'))}</label>
+          <div class="pt-fs">${opt('who', 'all', wkL('Alle', 'Të gjithë', 'Everyone'))}${opt('who', 'anc', wkL('Vorfahren von …', 'Paraardhësit e …', 'Ancestors of …'))}${opt('who', 'desc', wkL('Nachkommen von …', 'Pasardhësit e …', 'Descendants of …'))}${fams.length > 1 ? opt('who', 'fam', wkL('Eine Familie', 'Një familje', 'One family')) : ''}</div>
+          ${o.who === 'anc' || o.who === 'desc' ? `<button type="button" class="btn sm pd-who" data-act="bd-root">${avatar(P(o.root), 24)}<span>${esc(fullName(P(o.root)))}</span></button>` : ''}
+          ${o.who === 'fam' ? `<select id="bd-fam" aria-label="${esc(wkL('Familie', 'Familja', 'Family'))}">${fams.map(f => `<option${f === o.fam ? ' selected' : ''}>${esc(f)}</option>`).join('')}</select>` : ''}
+          <p class="pd-hint">${esc(wkL(`${n} Personen`, `${n} persona`, `${n} people`))}</p>
+          <label class="pd-l">${esc(wkL('Kapitel', 'Kapitujt', 'Chapters'))}</label><div class="pt-fs">${opt('chapters', 'gen', wkL('Nach Generation', 'Sipas brezit', 'By generation'))}${opt('chapters', 'fam', wkL('Nach Familie', 'Sipas familjes', 'By family'))}${opt('chapters', 'none', wkL('Keine', 'Asnjë', 'None'))}</div>
+          <label class="pd-l">${esc(wkL('Fotos pro Person (neben dem Profilbild)', 'Foto për person', 'Photos per person (besides the profile picture)'))}</label><div class="pt-fs">${[0, 3, 6].map(x => opt('nPhotos', x, String(x))).join('')}</div>
+          <label class="pd-l">${esc(wkL('Format', 'Formati', 'Size'))}</label><div class="pt-fs">${opt('format', 'A4', 'A4')}${opt('format', 'A5', 'A5')}</div>
+          <label class="pd-l">${esc(wkL('Umschlag', 'Kopertina', 'Cover'))}</label>
+          <button type="button" class="btn sm pd-who" data-act="bd-cover">${coverPh() ? `<span class="bd-cv">${imgTag(coverPh().thumb)}</span>` : I.photos}<span>${esc(coverPh() ? wkL('Anderes Umschlagfoto', 'Foto tjetër', 'Other cover photo') : wkL('Umschlagfoto wählen', 'Zgjidh foton e kopertinës', 'Choose cover photo'))}</span></button>
+          <input id="bd-t" class="pt-q" value="${esc(o.coverTitle)}" aria-label="${esc(wkL('Titel', 'Titulli', 'Title'))}">
+          <input id="bd-s" class="pt-q" value="${esc(o.coverSub)}" aria-label="${esc(wkL('Untertitel', 'Nëntitulli', 'Subtitle'))}">
+          <label class="pd-l" for="bd-d">${esc(wkL('Widmung (eigene Seite, freiwillig)', 'Kushtimi (faqe më vete)', 'Dedication (own page, optional)'))}</label>
+          <textarea id="bd-d" class="pt-q" rows="2" placeholder="${esc(wkL('Für unsere Kinder und Enkel', 'Për fëmijët dhe nipat tanë', 'For our children and grandchildren'))}">${esc(o.dedication)}</textarea>
+          <label class="pd-l">${esc(wkL('Farbe', 'Ngjyra', 'Colour'))}</label><div class="pt-fs">${Object.keys(PD_COLORS).map(k => `<button type="button" class="pd-col${o.color === k ? ' on' : ''}" data-bdo="color" data-bdv="${k}" style="--c:${PD_COLORS[k].accent};--b:${PD_COLORS[k].branch}" aria-label="${esc(ml(PD_COLORS[k].n))}" title="${esc(ml(PD_COLORS[k].n))}"></button>`).join('')}</div>
+          <label class="check"><input type="checkbox" data-bdc="stories"${o.stories ? ' checked' : ''}> ${esc(wkL('Erinnerungen und Notizen', 'Kujtime dhe shënime', 'Memories and notes'))}</label>
+          <label class="check"><input type="checkbox" data-bdc="contact"${o.contact ? ' checked' : ''}> ${esc(wkL('Telefon, E-Mail und Adresse', 'Telefoni, e-maili dhe adresa', 'Phone, email and address'))}</label>
+          <p class="hint warn">${esc(wkL('Das PDF ist nicht verschlüsselt.', 'PDF nuk është i koduar.', 'The PDF is not encrypted.'))}</p>
+          <button type="button" class="btn primary block" data-act="bd-save">${I.book}<span>${esc(wkL('PDF speichern', 'Ruaj PDF', 'Save PDF'))}</span></button>
+        </div>
+        <div class="bd-prev"><div class="bd-busy"${busy ? '' : ' hidden'}><span class="spinner sm"></span><span>${esc(wkL('Vorschau wird erstellt …', 'Paraqitja po krijohet …', 'Creating preview …'))}</span></div>${url ? `<iframe class="bd-frame" title="${esc(wkL('Vorschau des Familienbuchs', 'Paraqitja e librit', 'Family book preview'))}" src="${url}#view=FitH"></iframe>` : ''}</div>
+      </div>`;
+  };
+  const build = async () => {
+    const my = ++run; busy = true; const bb = L.el.querySelector('.bd-busy'); if (bb) bb.hidden = false;
+    let blob;
+    try {
+      blob = await buildBook((t && t.name) || wkL('Familienstammbaum', 'Trungu familjar', 'Family tree'), { format: o.format, ids: bdSelIds(o), chapters: o.chapters, nPhotos: o.nPhotos, coverPhoto: o.coverPhoto, coverTitle: o.coverTitle.trim(), coverSub: o.coverSub.trim(), dedication: o.dedication.trim(), contact: o.contact, stories: o.stories, accent: (PD_COLORS[o.color] || PD_COLORS.green).accent });
+    } catch (e) { if (my === run) { busy = false; const x = L.el.querySelector('.bd-busy'); if (x) x.hidden = true; } throw e; } finally { hideBusy(); }
+    if (my !== run || !layers.includes(L)) return;
+    last = blob; if (url) URL.revokeObjectURL(url); url = URL.createObjectURL(blob); L.bdBlob = blob; busy = false;
+    const box = L.el.querySelector('.bd-prev'); if (box) box.innerHTML = `<div class="bd-busy" hidden></div><iframe class="bd-frame" title="${esc(wkL('Vorschau des Familienbuchs', 'Paraqitja e librit', 'Family book preview'))}" src="${url}#view=FitH"></iframe>`;
+  };
+  const later = () => { clearTimeout(timer); timer = setTimeout(() => act(build), 700); };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-bdo]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.bdo) { const k = b.dataset.bdo; o[k] = k === 'nPhotos' ? +b.dataset.bdv : b.dataset.bdv; draw(); return later(); }
+    if (b.dataset.act === 'bd-root') return act(async () => { const id = await pickPerson({ title: o.who === 'anc' ? wkL('Vorfahren von …', 'Paraardhësit e …', 'Ancestors of …') : wkL('Nachkommen von …', 'Pasardhësit e …', 'Descendants of …') }); if (id) { o.root = id; draw(); later(); } });
+    if (b.dataset.act === 'bd-cover') return act(async () => {
+      const list = [...S.photos.values()].filter(ph => ph.thumb && BK.has(ph.thumb) && !isPriv(ph)).sort((x, y) => photoInfo(y) - photoInfo(x)).slice(0, 60);
+      if (!list.length) return toast(wkL('Noch keine Fotos.', 'Ende pa foto.', 'No photos yet.'));
+      const v = await dialog(`<div class="dlg-title">${esc(wkL('Umschlagfoto', 'Foto e kopertinës', 'Cover photo'))}</div><div class="grid bd-pick">${list.map(ph => `<button type="button" data-v="${esc(ph.id)}">${imgTag(ph.thumb)}</button>`).join('')}</div><div class="dlg-btns">${o.coverPhoto ? `<button type="button" class="btn" data-v="none">${esc(wkL('Ohne Foto', 'Pa foto', 'No photo'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button></div>`, { onOpen: () => hydrateSoon() });
+      if (!v) return; o.coverPhoto = v === 'none' ? '' : v; draw(); later();
+    });
+    if (b.dataset.act === 'bd-save') return act(async () => {
+      if (!last || busy) await build();
+      const done = await saveFile(`${slugify((t && t.name) || 'familie')}-familienbuch-${o.format}.pdf`, last);
+      if (done) toast(wkL('Familienbuch gespeichert', 'Libri u ruajt', 'Family book saved'));
+    });
+  });
+  L.el.addEventListener('input', e => { const id = e.target.id; if (id === 'bd-t') o.coverTitle = e.target.value; else if (id === 'bd-s') o.coverSub = e.target.value; else if (id === 'bd-d') o.dedication = e.target.value; else return; later(); });
+  L.el.addEventListener('change', e => { const c = e.target.dataset.bdc; if (c) { o[c] = e.target.checked; later(); } if (e.target.id === 'bd-fam') { o.fam = e.target.value; draw(); later(); } });
+  L.onClose = () => { clearTimeout(timer); if (url) URL.revokeObjectURL(url); };
+  pushLayer(L); draw(); later();
 }
 
 /* ---------- 248 · Gratulations-Video der Familie ----------
@@ -13827,6 +13960,127 @@ function giAnimMount(root) {
   });
 }
 
+/* 362 · GEDCOM abgleichen: Export von MyHeritage, Ancestry oder FamilySearch mit dem Stammbaum vergleichen und gezielt übernehmen */
+const GS_F = [
+  ['firstName', ['Vorname', 'Emri', 'First name']], ['lastName', ['Nachname', 'Mbiemri', 'Last name']], ['birthName', ['Geburtsname', 'Mbiemri i lindjes', 'Birth name']],
+  ['nickname', ['Spitzname', 'Nofka', 'Nickname']], ['gender', ['Geschlecht', 'Gjinia', 'Sex']], ['birthDate', ['Geboren', 'Lindur', 'Born']], ['birthPlace', ['Geburtsort', 'Vendlindja', 'Birthplace']],
+  ['deathDate', ['Gestorben', 'Vdekur', 'Died']], ['deathPlace', ['Todesort', 'Vendi i vdekjes', 'Place of death']], ['job', ['Beruf', 'Profesioni', 'Occupation']],
+];
+function gsNorm(k, v) { v = String(v || '').trim(); return k.endsWith('Date') ? v.replace(/-00/g, '') : norm(v); }
+/* Ist der Wert aus der Datei nur ungenauer (z. B. nur das Jahr)? Dann kein Widerspruch */
+function gsSame(k, a, b) {
+  if (gsNorm(k, a) === gsNorm(k, b)) return true;
+  if (k.endsWith('Date')) { const x = gsNorm(k, a), y = gsNorm(k, b); return !!x && !!y && (x.startsWith(y) || y.startsWith(x)); }
+  if (k.endsWith('Place')) { const x = gsNorm(k, a), y = gsNorm(k, b); return !!x && !!y && (x.startsWith(y) || y.startsWith(x)); }
+  return false;
+}
+function gsShow(k, v) { if (!v) return '–'; if (k.endsWith('Date')) return fmtDate(v, true) || v; if (k === 'gender') return v === 'm' ? wkL('männlich', 'mashkull', 'male') : v === 'w' ? wkL('weiblich', 'femër', 'female') : v; return v; }
+function gsCompare(indi, fam) {
+  /* 1. Personen zuordnen: beste Übereinstimmung, jede Person nur einmal */
+  const pairs = [];
+  indi.forEach((o, x) => {
+    /* nur das Jahr vergleichen: ein abweichender Tag soll als Unterschied erscheinen, nicht als neue Person */
+    const cand = { id: '__g', firstName: o.firstName || '', lastName: o.lastName || '', birthName: o.birthName || '', gender: o.gender || '', birthDate: String(o.birthDate || '').slice(0, 4), parentIds: [], partnerIds: [] };
+    S.people.forEach(q => { const sc = dupScore(cand, q); if (sc >= (cand.birthDate && q.birthDate ? 70 : 60)) pairs.push({ x, id: q.id, sc }); });
+  });
+  pairs.sort((a, b) => b.sc - a.sc);
+  const xToId = new Map(), used = new Set();
+  pairs.forEach(p => { if (!xToId.has(p.x) && !used.has(p.id)) { xToId.set(p.x, p.id); used.add(p.id); } });
+  /* 2. Abweichende und fehlende Angaben */
+  const diffs = [];
+  xToId.forEach((id, x) => {
+    const o = indi.get(x), p = S.people.get(id);
+    GS_F.forEach(([k]) => {
+      const fv = o[k], tv = p[k]; if (!fv) return;
+      const c = PT_COLS.find(c2 => c2.k === k); if (c && ptLocked(p, c)) return;
+      if (!tv) diffs.push({ id, x, k, tv: '', fv, kind: 'fill', on: true });
+      else if (!gsSame(k, tv, fv)) diffs.push({ id, x, k, tv, fv, kind: 'diff', on: false });
+    });
+  });
+  /* 3. Neue Personen, mit Verbindung zum Stammbaum */
+  const fresh = [...indi.keys()].filter(x => !xToId.has(x));
+  const links = new Map(fresh.map(x => [x, []]));
+  const near = new Set();
+  fam.forEach(f => {
+    const ms = [f.h, f.w, ...f.kids].filter(Boolean);
+    ms.forEach(a => { if (!links.has(a)) return; ms.forEach(b => { if (a === b) return; if (xToId.has(b)) near.add(a); const role = f.kids.includes(a) ? (b === f.h || b === f.w ? 'child' : 'sib') : f.kids.includes(b) ? 'parent' : 'partner'; links.get(a).push({ b, role }); }); });
+  });
+  /* auch über andere neue Personen hinweg verbunden */
+  let grow = true; while (grow) { grow = false; fresh.forEach(x => { if (!near.has(x) && links.get(x).some(l => near.has(l.b))) { near.add(x); grow = true; } }); }
+  const news = fresh.map(x => ({ x, o: indi.get(x), on: near.has(x), links: links.get(x) }));
+  /* 4. Fehlende Verbindungen zwischen Personen, die es schon gibt */
+  const rels = [];
+  fam.forEach(f => {
+    const a = xToId.get(f.h), b = xToId.get(f.w);
+    if (a && b && !arePartners(a, b)) rels.push({ kind: 'partner', a, b, on: true });
+    f.kids.forEach(k => { const c = xToId.get(k); if (!c) return; [a, b].forEach(par => { if (!par) return; const pp = (S.people.get(c).parentIds || []).filter(z => S.people.has(z)); if (!pp.includes(par) && pp.length < 2 && !descendantsOf(c).has(par)) rels.push({ kind: 'parent', a: par, b: c, on: true }); }); });
+  });
+  const onlyTree = [...S.people.keys()].filter(id => !used.has(id)).length;
+  return { xToId, diffs, news, rels, onlyTree };
+}
+function gsRelText(l, indi, xToId) {
+  const nm = x => xToId.has(x) ? fullName(P(xToId.get(x))) : [indi.get(x).firstName, indi.get(x).lastName].filter(Boolean).join(' ');
+  const r = { child: wkL('Kind von', 'Fëmijë i', 'Child of'), parent: wkL('Elternteil von', 'Prind i', 'Parent of'), partner: wkL('Partner/in von', 'Partner/e i', 'Partner of'), sib: wkL('Geschwister von', 'Vëlla/motër e', 'Sibling of') }[l.role];
+  return `${r} ${nm(l.b)}${xToId.has(l.b) ? '' : ' (' + wkL('neu', 'i ri', 'new') + ')'}`;
+}
+async function openGedSync() {
+  if (!S.canWrite) return toast(wkL('Dafür braucht es das Recht «Bearbeiten».', 'Për këtë duhet e drejta «Redakto».', 'This needs the «Edit» right.'));
+  const [file] = await pickFiles('.ged,.gedcom,.zip,text/plain,application/zip'); if (!file) return;
+  let text;
+  if (/\.zip$/i.test(file.name)) { const z = await readZip(file); const g = [...z.keys()].find(n => /\.ged(com)?$/i.test(n)); if (!g) throw { code: 'user', message: wkL('In der ZIP-Datei ist keine GEDCOM-Datei (.ged).', 'Në ZIP nuk ka skedar GEDCOM.', 'There is no GEDCOM file in the ZIP.') }; text = new TextDecoder('utf-8').decode(z.get(g)); }
+  else { const buf = new Uint8Array(await file.arrayBuffer()); text = new TextDecoder('utf-8').decode(buf); if (/�/.test(text)) text = new TextDecoder('windows-1252').decode(buf); }
+  if (!/^\s*0\s+HEAD/m.test(text.slice(0, 2000))) throw { code: 'user', message: wkL('Das ist keine GEDCOM-Datei (.ged).', 'Ky nuk është skedar GEDCOM.', 'This is not a GEDCOM file.') };
+  const { indi, fam } = parseGedcom(text);
+  const R = gsCompare(indi, fam);
+  const L = mkLayer('layer gs-layer', 'gedsync');
+  const fname = file.name;
+  const draw = () => {
+    const nD = R.diffs.filter(d => d.on).length, nN = R.news.filter(d => d.on).length, nR = R.rels.filter(d => d.on).length;
+    const sec = (t, n, body) => `<h3 class="section-h">${esc(t)} · ${n}</h3>${body}`;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('GEDCOM abgleichen', 'Krahaso GEDCOM', 'Compare GEDCOM'))}</h2><span style="width:48px"></span></div>
+      <div class="layer-body narrow gs-body">
+        <p class="fr-note">${esc(wkL(`«${fname}»: ${indi.size} Personen. ${R.xToId.size} davon gibt es schon im Stammbaum, ${R.news.length} sind neu, ${R.onlyTree === 1 ? '1 Person gibt' : R.onlyTree + ' Personen gibt'} es nur im Stammbaum (bleiben, wie sie sind).`, `«${fname}»: ${indi.size} persona. ${R.xToId.size} ekzistojnë, ${R.news.length} të reja.`, `«${fname}»: ${indi.size} people. ${R.xToId.size} already exist in the tree, ${R.news.length} are new, ${R.onlyTree === 1 ? '1 exists' : R.onlyTree + ' exist'} only in the tree (left as they are).`))}</p>
+        ${sec(wkL('Angaben', 'Të dhënat', 'Details'), R.diffs.length, R.diffs.length ? `<div class="card gs-card">${R.diffs.map((d, i) => `<label class="gs-row${d.kind === 'diff' ? ' diff' : ''}"><input type="checkbox" data-gsd="${i}"${d.on ? ' checked' : ''}><span><b>${esc(fullName(P(d.id)))}</b> · ${esc(ml(GS_F.find(f => f[0] === d.k)[1]))}<small>${d.kind === 'fill' ? esc(wkL('fehlt im Stammbaum', 'mungon në trung', 'missing in the tree')) + ' → ' : esc(wkL('im Stammbaum', 'në trung', 'in the tree')) + ': ' + esc(gsShow(d.k, d.tv)) + ' · ' + esc(wkL('in der Datei', 'në skedar', 'in the file')) + ': '}<em>${esc(gsShow(d.k, d.fv))}</em></small></span></label>`).join('')}</div>` : `<p class="empty-note">${esc(wkL('Keine Unterschiede bei den Angaben.', 'S\'ka dallime.', 'No differences in the details.'))}</p>`)}
+        ${sec(wkL('Neue Personen', 'Persona të rinj', 'New people'), R.news.length, R.news.length ? `<div class="card gs-card">${R.news.map((d, i) => `<label class="gs-row"><input type="checkbox" data-gsn="${i}"${d.on ? ' checked' : ''}><span><b>${esc([d.o.firstName, d.o.lastName].filter(Boolean).join(' ') || '?')}</b>${d.o.birthDate ? ' · *' + esc(String(d.o.birthDate).slice(0, 4)) : ''}<small>${esc(d.links.slice(0, 3).map(l => gsRelText(l, indi, R.xToId)).join(' · ') || wkL('ohne Verbindung zum Stammbaum', 'pa lidhje me trungun', 'not connected to the tree'))}</small></span></label>`).join('')}</div>` : '')}
+        ${R.rels.length ? sec(wkL('Fehlende Verbindungen', 'Lidhje që mungojnë', 'Missing connections'), R.rels.length, R.rels.length ? `<div class="card gs-card">${R.rels.map((d, i) => `<label class="gs-row"><input type="checkbox" data-gsr="${i}"${d.on ? ' checked' : ''}><span>${esc(d.kind === 'partner' ? wkL(`${fullName(P(d.a))} und ${fullName(P(d.b))} sind ein Paar`, `${fullName(P(d.a))} dhe ${fullName(P(d.b))} janë çift`, `${fullName(P(d.a))} and ${fullName(P(d.b))} are a couple`) : wkL(`${fullName(P(d.a))} ist Elternteil von ${fullName(P(d.b))}`, `${fullName(P(d.a))} është prind i ${fullName(P(d.b))}`, `${fullName(P(d.a))} is a parent of ${fullName(P(d.b))}`))}</span></label>`).join('')}</div>` : '') : ''}
+        <p class="hint">${I.lock} ${esc(wkL('Die Datei wird nur in diesem Gerät gelesen. Übernommen wird nur, was angehakt ist, verschlüsselt wie immer. Bei abweichenden Angaben bleibt der Stammbaum, ausser du hakst die Angabe aus der Datei an.', 'Skedari lexohet vetëm në këtë pajisje. Merret vetëm çka është shënuar.', 'The file is only read on this device. Only what is ticked is taken over, encrypted as always. Where details differ, the tree stays as it is unless you tick the value from the file.'))}</p>
+      </div>
+      <div class="layer-foot"><button type="button" class="btn" data-act="close">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-act="gs-go"${nD + nN + nR ? '' : ' disabled'}>${I.check}<span>${esc(wkL(`Übernehmen (${nD + nN + nR})`, `Merr (${nD + nN + nR})`, `Apply (${nD + nN + nR})`))}</span></button></div>`;
+  };
+  L.el.addEventListener('change', e => {
+    const c = e.target; if (c.dataset.gsd) R.diffs[+c.dataset.gsd].on = c.checked; else if (c.dataset.gsn) R.news[+c.dataset.gsn].on = c.checked; else if (c.dataset.gsr) R.rels[+c.dataset.gsr].on = c.checked; else return;
+    const b = L.el.querySelector('[data-act="gs-go"]'); const n = R.diffs.filter(d => d.on).length + R.news.filter(d => d.on).length + R.rels.filter(d => d.on).length; b.disabled = !n; b.querySelector('span').textContent = wkL(`Übernehmen (${n})`, `Merr (${n})`, `Apply (${n})`);
+  });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.act === 'gs-go') return act(async () => {
+      showBusy(wkL('Wird übernommen …', 'Po merret …', 'Applying …'));
+      let nd = 0, nn = 0, nr = 0;
+      try {
+        const patch = new Map();
+        R.diffs.filter(d => d.on).forEach(d => { if (!patch.has(d.id)) patch.set(d.id, {}); patch.get(d.id)[d.k] = d.fv; if (d.k === 'deathDate' || d.k === 'deathPlace') patch.get(d.id).deceased = true; nd++; });
+        for (const [id, pt] of patch) await upd(id, pt);
+        const xId = new Map(R.xToId);
+        R.news.filter(d => d.on).forEach(d => { const o = d.o, data = {}; ['firstName', 'lastName', 'birthName', 'nickname', 'gender', 'birthDate', 'birthPlace', 'deathDate', 'deathPlace', 'job', 'employer', 'notes', 'phone', 'email'].forEach(k => { if (o[k]) data[k] = o[k]; }); if (o.deceased) data.deceased = true; xId.set(d.x, savePersonData(null, { ...data, parentIds: [], partnerIds: [] })); nn++; });
+        rebuild();
+        const isNew = x => !R.xToId.has(x) && xId.has(x);
+        fam.forEach(f => {
+          const a = xId.get(f.h), bb = xId.get(f.w);
+          if (a && bb && (isNew(f.h) || isNew(f.w)) && !arePartners(a, bb)) { linkRelative(a, 'partner', bb, true); nr++; }
+          f.kids.forEach(k => { const c = xId.get(k); if (!c) return; [[f.h, a], [f.w, bb]].forEach(([px, pid]) => { if (!pid || !(isNew(k) || isNew(px))) return; const me = G.people.get(c); const pp = (me.parentIds || []).filter(z => G.people.has(z)); if (!pp.includes(pid) && pp.length < 2) { linkRelative(c, 'parent', pid, true); nr++; } }); });
+        });
+        R.rels.filter(d => d.on).forEach(d => { if (d.kind === 'partner') { if (!arePartners(d.a, d.b)) { linkRelative(d.a, 'partner', d.b, true); nr++; } } else { const me = G.people.get(d.b); const pp = (me.parentIds || []).filter(z => G.people.has(z)); if (!pp.includes(d.a) && pp.length < 2) { linkRelative(d.b, 'parent', d.a, true); nr++; } } });
+        changed();
+      } finally { hideBusy(); }
+      toast(wkL(`${nd} Angaben, ${nn === 1 ? '1 neue Person' : nn + ' neue Personen'}, ${nr} Verbindungen übernommen`, `${nd} të dhëna, ${nn} persona të rinj, ${nr} lidhje`, `${nd} details, ${nn} new people, ${nr} connections applied`));
+      closeLayer(L);
+    });
+  });
+  pushLayer(L); draw();
+}
+function gsMenuRow() { return S.canWrite ? `<button type="button" class="opt" data-v="gedsync">${I.merge}<span>${esc(wkL('GEDCOM abgleichen', 'Krahaso GEDCOM', 'Compare GEDCOM'))}<small>${esc(wkL('Mit MyHeritage, Ancestry oder FamilySearch vergleichen und Neues übernehmen', 'Krahaso me MyHeritage ose Ancestry', 'Compare with MyHeritage, Ancestry or FamilySearch and take over what is new'))}</small></span></button>` : ''; }
+
 /* 357 · GEDCOM mit Fotos (GEDZIP): Export und Import mit Fotos und Dokumenten, für Ahnenblatt, MyHeritage, Gramps */
 function gzExt(bytes, mime) {
   const t = mime || imgType(bytes);
@@ -18551,16 +18805,16 @@ const MENU_GROUPS = [
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'roots', 'reise', 'near', 'parcels', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'gaps', 'ptable', 'xlimp', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'todo', 'ptable', 'xlimp', 'gedsync', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'quiz', 'lookalike', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
-    items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedzip', 'gedimport'] },
+    items: ['poster', 'book', 'photobook', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedzip', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'wfolder', 'bkfolder', 'keys', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
-const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print gestalten designer a0 a1 copyshop druckerei format', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
-Object.assign(MENU_KEYS, { bkfolder: 'sicherung ordner pc festplatte automatisch backup externe kopje dosje', keys: 'tastenkürzel tastatur shortcuts kürzel taste ctrl', gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
+const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print gestalten designer a0 a1 copyshop druckerei format', book: 'pdf drucken buch print familienbuch gestalten umschlag kapitel widmung a5', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
+Object.assign(MENU_KEYS, { photobook: 'fotobuch fotobuch album druck ifolor cewe bilderbuch fotoalbum libër fotografish photo book', todo: 'aufgaben fragen offen forschung todo erledigen recherche detyra pyetje tasks', gedsync: 'gedcom abgleichen vergleichen myheritage ancestry familysearch synchron aktualisieren krahaso compare sync', bkfolder: 'sicherung ordner pc festplatte automatisch backup externe kopje dosje', keys: 'tastenkürzel tastatur shortcuts kürzel taste ctrl', gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -21450,7 +21704,7 @@ async function pdUpload(list, pid) {
   if (albums.size) parts.push(wkL(`Alben: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`, `Albume: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`, `Albums: ${[...albums].slice(0, 3).join(', ')}${albums.size > 3 ? ' …' : ''}`));
   if (skip) parts.push(wkL(`${skip} andere Dateien übersprungen`, `${skip} skedarë të tjerë u anashkaluan`, `${skip} other files skipped`));
   toast(parts.join(' · '));
-  return upqAdd(imgs.map(x => x.f), pid ? [pid] : [], { meta });
+  return upqAddChecked(imgs.map(x => x.f), pid ? [pid] : [], { meta });
 }
 document.addEventListener('dragenter', e => { if (!pdOn() || !pdHasFiles(e)) return; e.preventDefault(); PD.depth++; pdOverlay(true); });
 document.addEventListener('dragover', e => { if (!pdOn() || !pdHasFiles(e)) return; e.preventDefault(); try { e.dataTransfer.dropEffect = 'copy'; } catch (x) {} });
@@ -22064,6 +22318,148 @@ function openPhNote(ph0) {
     pushLayer(L); paintRec(); hydrateSoon();
   });
 }
+
+/* 359 · Fotobuch aus einem Album, einem Jahr, einer Person oder der Auswahl: Seiten automatisch, Fotos per Ziehen tauschen, Druck-PDF */
+const PB_FMT = {
+  sq: { n: ['Quadrat 21 × 21 cm', 'Katror 21 × 21 cm', 'Square 21 × 21 cm'], w: 210, h: 210 },
+  a4l: { n: ['A4 quer', 'A4 horizontal', 'A4 landscape'], w: 297, h: 210 },
+  a4p: { n: ['A4 hoch', 'A4 vertikal', 'A4 portrait'], w: 210, h: 297 },
+};
+/* Platz für Fotos in Anteilen der Seite (x, y, b, h), unten bleibt Raum für den Bildtext */
+function pbSlots(n, alt, cap) {
+  const m = 0.06, g = 0.025, top = m, bot = cap ? 0.13 : m, W = 1 - 2 * m, H = 1 - top - bot;
+  if (n === 1) return [[m, top, W, H]];
+  if (n === 2) return alt ? [[m, top, W, (H - g) / 2], [m, top + (H + g) / 2, W, (H - g) / 2]] : [[m, top, (W - g) / 2, H], [m + (W + g) / 2, top, (W - g) / 2, H]];
+  if (n === 3) { const bw = W * 0.6; return [[m, top, bw - g / 2, H], [m + bw + g / 2, top, W - bw - g / 2, (H - g) / 2], [m + bw + g / 2, top + (H + g) / 2, W - bw - g / 2, (H - g) / 2]]; }
+  return [[m, top, (W - g) / 2, (H - g) / 2], [m + (W + g) / 2, top, (W - g) / 2, (H - g) / 2], [m, top + (H + g) / 2, (W - g) / 2, (H - g) / 2], [m + (W + g) / 2, top + (H + g) / 2, (W - g) / 2, (H - g) / 2]];
+}
+function pbPaginate(ids, per) {
+  const pages = []; const pat = [1, 2, 3, 4, 2, 3];
+  let i = 0, k = 0;
+  while (i < ids.length) { let n = per === 'mix' ? pat[k++ % pat.length] : +per; n = Math.min(n, ids.length - i); pages.push({ ids: ids.slice(i, i + n), alt: false }); i += n; }
+  return pages;
+}
+function pbCaption(ids) {
+  const phs = ids.map(id => S.photos.get(id)).filter(Boolean);
+  const cap = phs.map(ph => ph.caption).find(Boolean) || '';
+  const ds = phs.map(ph => ph.date).filter(Boolean).sort();
+  const when = ds.length ? (String(ds[0]).slice(0, 4) === String(ds[ds.length - 1]).slice(0, 4) ? (ds[0].length >= 7 ? fmtDate(ds[0].slice(0, 7) + '-01', true).replace(/^1\.\s*/, '') : ds[0].slice(0, 4)) : `${ds[0].slice(0, 4)}–${ds[ds.length - 1].slice(0, 4)}`) : '';
+  const names = [...new Set(phs.flatMap(ph => (ph.personIds || []).filter(isPerson)))].map(id => callName(P(id))).slice(0, 6);
+  return [cap, when, names.join(', ')].filter(Boolean).join(' · ');
+}
+function pbSource(o) {
+  let list = [...S.photos.values()].filter(ph => ph.thumb && BK.has(ph.thumb) && !isPriv(ph));
+  if (o.src === 'sel') list = list.filter(ph => PS.sel.has(ph.id));
+  else if (o.src.startsWith('album:')) list = list.filter(ph => ph.album === o.src.slice(6));
+  else if (o.src.startsWith('year:')) list = list.filter(ph => String(ph.date || '').slice(0, 4) === o.src.slice(5));
+  else if (o.src.startsWith('p:')) list = list.filter(ph => (ph.personIds || []).includes(o.src.slice(2)));
+  return list.sort((a, b) => String(a.date || '9999').localeCompare(String(b.date || '9999')) || (a.createdAt || 0) - (b.createdAt || 0)).slice(0, 200).map(ph => ph.id);
+}
+async function openPhotoBook() {
+  const albums = albumsOf(), years = [...new Set([...S.photos.values()].map(ph => String(ph.date || '').slice(0, 4)).filter(y => /^\d{4}$/.test(y)))].sort().reverse();
+  if (!S.photos.size) return toast(wkL('Noch keine Fotos.', 'Ende pa foto.', 'No photos yet.'));
+  const o = { src: PS.sel.size ? 'sel' : albums.length ? 'album:' + albums[0][0] : years.length ? 'year:' + years[0] : 'all', fmt: 'sq', per: 'mix', caps: true, bleed: true, title: '', sub: '' };
+  let pages = [], cover = '';
+  const reflow = () => { const ids = pbSource(o); cover = ids[0] || ''; pages = pbPaginate(ids, o.per); if (!o.title) o.title = o.src.startsWith('album:') ? o.src.slice(6) : o.src.startsWith('year:') ? o.src.slice(5) : o.src.startsWith('p:') ? fullName(P(o.src.slice(2))) : wkL('Unsere Fotos', 'Fotot tona', 'Our photos'); };
+  const L = mkLayer('layer pd-layer pb-layer', 'photobook');
+  const f = () => PB_FMT[o.fmt];
+  const pageHtml = (pg, pi) => {
+    const slots = pbSlots(pg.ids.length, pg.alt, o.caps);
+    return `<div class="pb-page" style="aspect-ratio:${f().w}/${f().h}" data-pi="${pi}">
+      ${pg.ids.map((id, si) => { const [x, y, w, h] = slots[si], ph = S.photos.get(id); return `<div class="pb-slot" draggable="true" data-pi="${pi}" data-si="${si}" style="left:${x * 100}%;top:${y * 100}%;width:${w * 100}%;height:${h * 100}%">${ph ? imgTag(ph.thumb) : ''}</div>`; }).join('')}
+      ${o.caps ? `<div class="pb-cap">${esc(pbCaption(pg.ids))}</div>` : ''}
+      <span class="pb-no">${pi + 1}</span>${pg.ids.length === 2 ? `<button type="button" class="pb-alt" data-pbalt="${pi}" aria-label="${esc(wkL('Anordnung wechseln', 'Ndrysho renditjen', 'Change arrangement'))}">⇅</button>` : ''}
+    </div>`;
+  };
+  const coverHtml = () => { const ph = S.photos.get(cover); return `<div class="pb-page pb-cover" style="aspect-ratio:${f().w}/${f().h}" title="${esc(wkL('Umschlag: ein Foto hierher ziehen', 'Kopertina: tërhiq një foto këtu', 'Cover: drag a photo here'))}"><div class="pb-slot" data-pi="-1" data-si="0" draggable="true" style="left:6%;top:6%;width:88%;height:62%">${ph ? imgTag(ph.thumb) : ''}</div><div class="pb-ct">${esc(o.title)}</div><div class="pb-cs">${esc(o.sub)}</div></div>`; };
+  const draw = () => {
+    const n = pages.reduce((s, p) => s + p.ids.length, 0);
+    const srcOpts = [PS.sel.size ? [`sel`, wkL(`Ausgewählte Fotos (${PS.sel.size})`, `Fotot e zgjedhura (${PS.sel.size})`, `Selected photos (${PS.sel.size})`)] : null, ...albums.map(([a, k]) => ['album:' + a, `${wkL('Album', 'Album', 'Album')}: ${a} (${k})`]), ...years.map(y => ['year:' + y, `${wkL('Jahr', 'Viti', 'Year')} ${y}`]), ['all', wkL('Alle Fotos (bis 200)', 'Të gjitha fotot (deri 200)', 'All photos (up to 200)')]].filter(Boolean);
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Fotobuch', 'Libri me foto', 'Photo book'))}</h2><span style="width:48px"></span></div>
+      <div class="pd-wrap">
+        <div class="pd-side">
+          <label class="pd-l" for="pb-src">${esc(wkL('Welche Fotos?', 'Cilat foto?', 'Which photos?'))}</label>
+          <select id="pb-src">${srcOpts.map(([v, t]) => `<option value="${esc(v)}"${o.src === v ? ' selected' : ''}>${esc(t)}</option>`).join('')}${o.src.startsWith('p:') ? `<option value="${esc(o.src)}" selected>${esc(fullName(P(o.src.slice(2))))}</option>` : ''}</select>
+          <button type="button" class="mini-btn" data-act="pb-person">${I.people} ${esc(wkL('Fotos einer Person', 'Fotot e një personi', 'Photos of a person'))}</button>
+          <p class="pd-hint">${esc(wkL(`${n} Fotos auf ${pages.length + 1} Seiten (mit Umschlag)`, `${n} foto në ${pages.length + 1} faqe`, `${n} photos on ${pages.length + 1} pages (with cover)`))}</p>
+          <label class="pd-l">${esc(wkL('Format', 'Formati', 'Size'))}</label><div class="pt-fs">${Object.keys(PB_FMT).map(k => `<button type="button" class="pt-chip${o.fmt === k ? ' on' : ''}" data-pbo="fmt" data-pbv="${k}">${esc(ml(PB_FMT[k].n))}</button>`).join('')}</div>
+          <label class="pd-l">${esc(wkL('Fotos pro Seite', 'Foto për faqe', 'Photos per page'))}</label><div class="pt-fs">${[['mix', wkL('Gemischt', 'Të përziera', 'Mixed')], ['1', '1'], ['2', '2'], ['4', '4']].map(([v, t]) => `<button type="button" class="pt-chip${o.per === v ? ' on' : ''}" data-pbo="per" data-pbv="${v}">${esc(t)}</button>`).join('')}</div>
+          <label class="pd-l" for="pb-t">${esc(wkL('Titel', 'Titulli', 'Title'))}</label><input id="pb-t" class="pt-q" value="${esc(o.title)}">
+          <input id="pb-s" class="pt-q" value="${esc(o.sub)}" placeholder="${esc(wkL('Untertitel, z. B. Sommer in Prizren', 'Nëntitulli', 'Subtitle'))}" aria-label="${esc(wkL('Untertitel', 'Nëntitulli', 'Subtitle'))}">
+          <label class="check"><input type="checkbox" data-pbc="caps"${o.caps ? ' checked' : ''}> ${esc(wkL('Bildtexte, Datum und Namen', 'Tekstet, data dhe emrat', 'Captions, date and names'))}</label>
+          <label class="check"><input type="checkbox" data-pbc="bleed"${o.bleed ? ' checked' : ''}> ${esc(wkL('3 mm Beschnitt für den Druck', '3 mm prerje për shtyp', '3 mm bleed for printing'))}</label>
+          <p class="pd-hint">${esc(wkL('Fotos mit der Maus aufeinander ziehen tauschen sie. Ein Foto auf den Umschlag ziehen macht es zum Titelbild. Beim Anbieter (z. B. ifolor, CEWE) das PDF als fertiges Fotobuch hochladen; das Format muss zu deren Buch passen.', 'Tërhiq fotot njëra mbi tjetrën për t\'i ndërruar. Ngarko PDF te ofruesi (p.sh. ifolor, CEWE).', 'Drag photos onto each other to swap them. Drag a photo onto the cover to make it the cover picture. Upload the PDF to the print service (e.g. ifolor, CEWE); the size must match their book.'))}</p>
+          <p class="hint warn">${esc(wkL('Das PDF ist nicht verschlüsselt.', 'PDF nuk është i koduar.', 'The PDF is not encrypted.'))}</p>
+          <button type="button" class="btn primary block" data-act="pb-pdf"${n ? '' : ' disabled'}>${I.book}<span>${esc(wkL('PDF erstellen', 'Krijo PDF', 'Create PDF'))}</span></button>
+        </div>
+        <div class="pb-prev">${n ? coverHtml() + pages.map(pageHtml).join('') : `<p class="empty-note">${esc(wkL('Keine Fotos in dieser Auswahl.', 'S\'ka foto në këtë zgjedhje.', 'No photos in this selection.'))}</p>`}</div>
+      </div>`;
+    hydrateSoon();
+  };
+  let drag = null;
+  L.el.addEventListener('dragstart', e => { const s = e.target.closest('.pb-slot'); if (!s) return; drag = { pi: +s.dataset.pi, si: +s.dataset.si }; e.dataTransfer.effectAllowed = 'move'; try { e.dataTransfer.setData('text/plain', 'pb'); } catch (x) {} s.classList.add('pb-drag'); });
+  L.el.addEventListener('dragover', e => { const s = e.target.closest('.pb-slot'); if (s && drag) { e.preventDefault(); L.el.querySelectorAll('.pb-over').forEach(x => x.classList.remove('pb-over')); s.classList.add('pb-over'); } });
+  L.el.addEventListener('dragend', () => { L.el.querySelectorAll('.pb-over,.pb-drag').forEach(x => x.classList.remove('pb-over', 'pb-drag')); drag = null; });
+  L.el.addEventListener('drop', e => {
+    const s = e.target.closest('.pb-slot'); if (!s || !drag) return; e.preventDefault();
+    const to = { pi: +s.dataset.pi, si: +s.dataset.si }, get = p => p.pi < 0 ? cover : pages[p.pi].ids[p.si];
+    const a = get(drag), b = get(to);
+    if (to.pi < 0) cover = a;                 /* Umschlag: Foto bleibt auch im Buch */
+    else if (drag.pi < 0) pages[to.pi].ids[to.si] = a;
+    else { pages[drag.pi].ids[drag.si] = b; pages[to.pi].ids[to.si] = a; }
+    drag = null; draw();
+  });
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-pbo],[data-pbalt]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.pbalt !== undefined) { const p = pages[+b.dataset.pbalt]; p.alt = !p.alt; return draw(); }
+    if (b.dataset.pbo) { o[b.dataset.pbo] = b.dataset.pbv; if (b.dataset.pbo === 'per') { const ids = pages.flatMap(p => p.ids); pages = pbPaginate(ids, o.per); } return draw(); }
+    if (b.dataset.act === 'pb-person') return act(async () => { const id = await pickPerson({ title: wkL('Fotobuch mit Fotos von …', 'Libër me fotot e …', 'Photo book with photos of …') }); if (id) { o.src = 'p:' + id; o.title = ''; reflow(); draw(); } });
+    if (b.dataset.act === 'pb-pdf') return act(async () => {
+      let blob; showBusy(wkL('Fotobuch wird erstellt …', 'Libri po krijohet …', 'Creating the photo book …'));
+      try { blob = await pbPdf(o, pages, cover); } finally { hideBusy(); }
+      L.pbBlob = blob;
+      const done = await saveFile(`fotobuch-${slugify(o.title || 'fotos')}.pdf`, blob);
+      if (done) toast(wkL('Fotobuch gespeichert', 'Libri me foto u ruajt', 'Photo book saved'));
+    });
+  });
+  L.el.addEventListener('change', e => {
+    if (e.target.id === 'pb-src') { o.src = e.target.value; o.title = ''; reflow(); return draw(); }
+    const c = e.target.dataset.pbc; if (c) { o[c] = e.target.checked; draw(); }
+  });
+  L.el.addEventListener('input', e => { if (e.target.id === 'pb-t') { o.title = e.target.value; const x = L.el.querySelector('.pb-ct'); if (x) x.textContent = o.title; } if (e.target.id === 'pb-s') { o.sub = e.target.value; const x = L.el.querySelector('.pb-cs'); if (x) x.textContent = o.sub; } });
+  reflow(); pushLayer(L); draw();
+}
+async function pbPdf(o, pages, cover) {
+  const fm = PB_FMT[o.fmt], MMP = 72 / 25.4, bl = o.bleed ? 3 * MMP : 0;
+  const PW = fm.w * MMP, PH = fm.h * MMP, W = PW + 2 * bl, H = PH + 2 * bl;
+  const all = [...new Set([cover, ...pages.flatMap(p => p.ids)].filter(Boolean))];
+  const fids = new Map(all.map(id => { const ph = S.photos.get(id); return [id, ph.view && BK.has(ph.view) ? ph.view : ph.full]; }));
+  const bytes = await thumbBytes([...new Set(fids.values())], true);
+  const imgs = new Map(); let n = 0;
+  fids.forEach((fid, id) => { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1) && !imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); });
+  const C = { ink: hexRgb('#16201B'), muted: hexRgb('#5A6862'), accent: hexRgb('#2B5A4C') };
+  const out = [];
+  const page = () => [`1 0 0 -1 0 ${H.toFixed(2)} cm`, `1 1 1 rg 0 0 ${W.toFixed(2)} ${H.toFixed(2)} re f`];
+  const txt = (c, s, x, y, size, bold, col, align) => { const w = toWin(T(s)); const tw = textW(w, size, bold); const xx = align === 'c' ? x - tw / 2 : x; c.push(`BT /${bold ? 'F2' : 'F1'} ${size} Tf ${rgb(col, 'rg')} 1 0 0 -1 ${xx.toFixed(2)} ${y.toFixed(2)} Tm ${pdfStr(w)} Tj ET`); };
+  const put = (c, id, x, y, w, h) => { const im = imgs.get(fids.get(id)); if (!im) return; const sc = Math.max(w / im.inf.w, h / im.inf.h), iw = im.inf.w * sc, ih = im.inf.h * sc; c.push(`q ${x.toFixed(2)} ${y.toFixed(2)} ${w.toFixed(2)} ${h.toFixed(2)} re W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(x + w / 2 - iw / 2).toFixed(2)} ${(y + h / 2 + ih / 2).toFixed(2)} cm /${im.name} Do Q`); };
+  /* Umschlag */
+  const c0 = page();
+  if (cover) put(c0, cover, bl + PW * 0.06, bl + PH * 0.06, PW * 0.88, PH * 0.62);
+  let ty = bl + PH * 0.78;
+  wrapText(T(o.title || ''), 26, true, PW * 0.86).slice(0, 2).forEach(l => { txt(c0, l, W / 2, ty, 26, true, C.accent, 'c'); ty += 32; });
+  if (o.sub) wrapText(T(o.sub), 14, false, PW * 0.86).slice(0, 2).forEach(l => { txt(c0, l, W / 2, ty + 4, 14, false, C.ink, 'c'); ty += 19; });
+  out.push({ w: W, h: H, trim: bl || undefined, content: c0.join('\n') });
+  pages.forEach((pg, i) => {
+    const c = page(), slots = pbSlots(pg.ids.length, pg.alt, o.caps);
+    pg.ids.forEach((id, k) => { const [x, y, w, h] = slots[k]; put(c, id, bl + x * PW, bl + y * PH, w * PW, h * PH); });
+    if (o.caps) { const cap = pbCaption(pg.ids); if (cap) { const l = fitText(T(cap), 10, false, PW * 0.86); txt(c, l, W / 2, bl + PH * 0.925, 10, false, C.muted, 'c'); } }
+    txt(c, String(i + 1), W / 2, bl + PH - 10, 7.5, false, C.muted, 'c');
+    out.push({ w: W, h: H, trim: bl || undefined, content: c.join('\n') });
+  });
+  return pdfAssemble(out, [...imgs.values()], wkL('Fotobuch', 'Libër me foto', 'Photo book') + ' ' + (o.title || ''));
+}
+function pbMenuRow() { return `<button type="button" class="opt" data-v="photobook">${I.album}<span>${esc(wkL('Fotobuch', 'Libër me foto', 'Photo book'))}<small>${esc(wkL('Aus einem Album oder Jahr, als Druck-PDF', 'Nga një album ose vit, si PDF për shtyp', 'From an album or year, as a print PDF'))}</small></span></button>`; }
 
 /* ---------- 66 · Verwandtschaft auf dem Gruppenfoto: über jedem markierten Gesicht die eigene Bezeichnung ---------- */
 function lbRelText(pid) {
@@ -24348,6 +24744,32 @@ function relxOpen(pid) {
       return v;
     },
   }).then(v => { stopSpeak(); if (v === 'kin') openKinship(pid); });
+}
+
+/* 360 · Recherche-Links: Suchen bei FamilySearch, Find a Grave, Ancestry, MyHeritage, Geneanet, Google Bücher.
+ * Die Links sind fertig ausgefüllt; Name und Jahr gehen erst beim Anklicken an die Seite. */
+function rlYear(d) { const m = /^(\d{4})/.exec(String(d || '')); return m ? +m[1] : 0; }
+function rlLinks(p) {
+  const fn = (p.firstName || '').trim(), ln = (p.lastName || '').trim(), bn = (p.birthName || '').trim();
+  if (!fn && !ln) return [];
+  const by = rlYear(p.birthDate), dy = rlYear(p.deathDate), place = (p.birthPlace || p.originPlace || '').trim();
+  const q = encodeURIComponent, sur = bn || ln;
+  const fs = `https://www.familysearch.org/search/record/results?q.givenName=${q(fn)}&q.surname=${q(sur)}${by ? `&q.birthLikeDate.from=${by - 2}&q.birthLikeDate.to=${by + 2}` : ''}${place ? `&q.birthLikePlace=${q(place)}` : ''}`;
+  const fg = `https://www.findagrave.com/memorial/search?firstname=${q(fn)}&lastname=${q(ln || bn)}${by ? `&birthyear=${by}&birthyearfilter=2` : ''}${dy ? `&deathyear=${dy}&deathyearfilter=2` : ''}`;
+  const an = `https://www.ancestry.com/search/?name=${q(fn)}_${q(sur)}${by ? `&birth=${by}` : ''}${place ? `&birth_x=_1-0&birth_place=${q(place)}` : ''}`;
+  const mh = `https://www.myheritage.com/names/${q((fn + '_' + sur).toLowerCase().replace(/\s+/g, '_'))}`;
+  const gn = `https://www.geneanet.org/fonds/individus/?go=1&nom=${q(sur)}&prenom=${q(fn)}`;
+  const gb = `https://www.google.com/search?tbm=bks&q=${q(`"${fn} ${sur}"${place ? ' ' + place : ''}`)}`;
+  const gg = `https://www.google.com/search?q=${q(`"${fn} ${ln || bn}"${by ? ' ' + by : ''}${place ? ' ' + place : ''}`)}`;
+  return [['FamilySearch', fs], ['Find a Grave', fg], ['Ancestry', an], ['MyHeritage', mh], ['Geneanet', gn], [wkL('Google Bücher', 'Google Libra', 'Google Books'), gb], ['Google', gg]];
+}
+function rlShow(p) { return !S.friendMode && (isDead(p) || (rlYear(p.birthDate) && rlYear(p.birthDate) < 1945)); }
+function rlSection(p) {
+  if (!rlShow(p)) return '';
+  const ls = rlLinks(p); if (!ls.length) return '';
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Weiter suchen', 'Kërko më tej', 'Search further'))}</h3></div>
+    <div class="rl-row">${ls.map(([n, u]) => `<a class="rl-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${I.search}<span>${esc(n)}</span></a>`).join('')}</div>
+    <p class="pd-hint rl-hint">${esc(wkL(`Fertige Suchen mit Name${rlYear(p.birthDate) ? ', Jahr' : ''} und Ort. Die Seite bekommt diese Angaben erst, wenn du einen Link öffnest.`, 'Kërkime të gatshme me emër, vit dhe vend. Faqja i merr këto vetëm kur e hap lidhjen.', `Ready-made searches with name${rlYear(p.birthDate) ? ', year' : ''} and place. The site only gets these details when you open a link.`))}</p>`;
 }
 
 /* 354 · Alte Fotos restaurieren: Staub und Kratzer entfernen, Farben auffrischen, KI-Schärfe (doppelte Auflösung).
@@ -27180,6 +27602,89 @@ async function askPickPerson() {
   if (id) openAsk(id);
 }
 
+/* 361 · Forschungs-Aufgaben: offene Fragen pro Person, mit Zuständigen und Ergebnis. Gespeichert im Personeneintrag (verschlüsselt). */
+function tdOf(p) { return (p && p.todo) || []; }
+function tdAll() { const out = []; S.people.forEach(p => tdOf(p).forEach(t => out.push({ p, t }))); return out; }
+async function tdSave(pid, list) { await upd(pid, { todo: list }); }
+async function tdEdit(pid, tid) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  const list = JSON.parse(JSON.stringify(tdOf(p))), cur = tid ? list.find(x => x.id === tid) : null;
+  let who = cur ? cur.who || '' : '';
+  const whoLabel = () => who ? fullName(P(who)) : wkL('Niemand bestimmt', 'Askush', 'Nobody yet');
+  const v = await dialog(`<div class="dlg-title">${esc(cur ? wkL('Aufgabe', 'Detyra', 'Task') : wkL(`Offene Frage zu ${callName(p)}`, `Pyetje e hapur për ${callName(p)}`, `Open question about ${callName(p)}`))}</div>
+    <div class="dlg-form">
+      <div class="field"><label for="td-t">${esc(wkL('Was ist zu tun?', 'Çka duhet bërë?', 'What needs doing?'))}</label><textarea id="td-t" rows="2" placeholder="${esc(wkL('z. B. Geburtsurkunde in Prizren anfragen', 'p.sh. kërko certifikatën e lindjes në Prizren', 'e.g. request the birth certificate in Prizren'))}">${esc(cur ? cur.t : '')}</textarea></div>
+      <div class="field"><label>${esc(wkL('Wer kümmert sich?', 'Kush merret?', 'Who takes care of it?'))}</label><button type="button" class="btn sm" data-td="who">${I.people}<span class="td-who">${esc(whoLabel())}</span></button></div>
+      ${cur ? `<div class="field"><label for="td-r">${esc(wkL('Ergebnis (wenn erledigt)', 'Rezultati (kur kryhet)', 'Result (when done)'))}</label><textarea id="td-r" rows="2">${esc(cur.res || '')}</textarea></div>` : ''}
+    </div>
+    <div class="dlg-btns" style="flex-wrap:wrap">${cur ? `<button type="button" class="btn danger" data-v="del">${esc(wkL('Löschen', 'Fshij', 'Delete'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button>${cur && !cur.done ? `<button type="button" class="btn" data-v="done">${I.check}<span>${esc(wkL('Erledigt', 'U krye', 'Done'))}</span></button>` : ''}<button type="button" class="btn primary" data-v="ok">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`,
+    { map: (x, el) => x === '__cancel' ? null : { v: x, t: el.querySelector('#td-t').value.trim(), r: el.querySelector('#td-r') ? el.querySelector('#td-r').value.trim() : '' },
+      onOpen: el => { el.querySelector('[data-td="who"]').addEventListener('click', async () => { const id = await pickPerson({ title: wkL('Wer kümmert sich?', 'Kush merret?', 'Who takes care of it?') }); if (id) { who = id; el.querySelector('.td-who').textContent = whoLabel(); } }); setTimeout(() => el.querySelector('#td-t').focus(), 50); } });
+  if (!v) return;
+  if (v.v === 'del') { await tdSave(pid, list.filter(x => x.id !== tid)); return toast(wkL('Aufgabe gelöscht', 'Detyra u fshi', 'Task deleted')); }
+  if (!v.t) return toast(wkL('Bitte beschreiben, was zu tun ist.', 'Përshkruaj çka duhet bërë.', 'Please describe what needs doing.'));
+  if (cur) { cur.t = v.t; cur.who = who; cur.res = v.r; if (v.v === 'done') { cur.done = Date.now(); cur.doneBy = (S.me && S.me.name) || ''; } }
+  else list.push({ id: newId(), t: v.t, who, at: Date.now(), by: (S.me && S.me.name) || '', done: 0, res: '' });
+  await tdSave(pid, list);
+  toast(v.v === 'done' ? wkL('Erledigt', 'U krye', 'Done') : wkL('Aufgabe gespeichert', 'Detyra u ruajt', 'Task saved'));
+}
+async function tdToggle(pid, tid) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  const list = JSON.parse(JSON.stringify(tdOf(p))), t = list.find(x => x.id === tid); if (!t) return;
+  if (t.done) { t.done = 0; return tdSave(pid, list); }
+  const r = await textPrompt({ title: wkL('Erledigt · Ergebnis', 'U krye · Rezultati', 'Done · result'), label: wkL('Was ist herausgekommen? (freiwillig)', 'Çka doli? (opsionale)', 'What came out? (optional)'), ok: wkL('Erledigt', 'U krye', 'Done'), optional: true });
+  if (r === null || r === undefined) return;
+  t.done = Date.now(); t.doneBy = (S.me && S.me.name) || ''; t.res = r || t.res || '';
+  await tdSave(pid, list);
+}
+function tdRow(p, t, withName) {
+  const w = t.who && P(t.who);
+  return `<div class="td-row${t.done ? ' done' : ''}">
+    ${S.canWrite ? `<button type="button" class="td-ck" data-act="td-ck" data-pid="${esc(p.id)}" data-tid="${esc(t.id)}" aria-pressed="${!!t.done}" aria-label="${esc(t.done ? wkL('Wieder offen', 'Përsëri e hapur', 'Reopen') : wkL('Erledigt', 'U krye', 'Done'))}">${t.done ? I.check : ''}</button>` : `<span class="td-ck">${t.done ? I.check : ''}</span>`}
+    <button type="button" class="td-x" data-act="td-ed" data-pid="${esc(p.id)}" data-tid="${esc(t.id)}">
+      ${withName ? `<span class="td-p">${esc(fullName(p))}</span>` : ''}<span class="td-t">${esc(t.t)}</span>
+      <small>${esc([w ? wkL(`kümmert sich: ${callName(w)}`, `merret: ${callName(w)}`, `on it: ${callName(w)}`) : '', t.done ? wkL(`erledigt ${fmtDate(isoOf(new Date(t.done)), true)}`, `kryer ${fmtDate(isoOf(new Date(t.done)), true)}`, `done ${fmtDate(isoOf(new Date(t.done)), true)}`) : t.by ? wkL(`von ${t.by}`, `nga ${t.by}`, `by ${t.by}`) : ''].filter(Boolean).join(' · '))}</small>
+      ${t.res ? `<span class="td-res">${esc(t.res)}</span>` : ''}
+    </button></div>`;
+}
+function tdSection(p) {
+  const list = tdOf(p);
+  if (!list.length && !S.canWrite) return '';
+  const open = list.filter(t => !t.done), done = list.filter(t => t.done);
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Offene Fragen', 'Pyetje të hapura', 'Open questions'))}${open.length ? ` · ${open.length}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-act="td-add">${I.plus} ${esc(wkL('Aufgabe', 'Detyrë', 'Task'))}</button>` : ''}</div>
+    ${list.length ? `<div class="card td-card">${open.map(t => tdRow(p, t)).join('')}${done.map(t => tdRow(p, t)).join('')}</div>` : `<p class="empty-note">${esc(wkL('Notiere, was noch herauszufinden ist, z. B. «Grab in Gjakova fotografieren». Alle sehen es und können es erledigen.', 'Shëno çka duhet gjetur ende. Të gjithë e shohin.', 'Note what is still to be found out, e.g. «photograph the grave in Gjakova». Everyone sees it and can do it.'))}</p>`}`;
+}
+async function tdClick(t, pid) {
+  const a = t.dataset.act;
+  if (a === 'td-add') return tdEdit(pid || t.dataset.pid);
+  if (a === 'td-ed') return S.canWrite ? tdEdit(t.dataset.pid, t.dataset.tid) : null;
+  if (a === 'td-ck') return tdToggle(t.dataset.pid, t.dataset.tid);
+}
+function tdMenuRow() { return `<button type="button" class="opt" data-v="todo">${I.check}<span>${esc(wkL('Forschungs-Aufgaben', 'Detyrat e kërkimit', 'Research tasks'))}<small>${esc(wkL('Offene Fragen zu allen Personen, wer kümmert sich', 'Pyetje të hapura për të gjithë', 'Open questions about everyone, who is on it'))}</small></span></button>`; }
+function openTodoList() {
+  const L = mkLayer('layer td-layer', 'todo');
+  let f = 'open';
+  const draw = () => {
+    const me = myPersonId();
+    const all = tdAll().filter(({ t }) => f === 'open' ? !t.done : f === 'done' ? t.done : !t.done && me && t.who === me).sort((a, b) => (a.t.done || 0) - (b.t.done || 0) || fullName(a.p).localeCompare(fullName(b.p), 'de'));
+    const nOpen = tdAll().filter(x => !x.t.done).length;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Forschungs-Aufgaben', 'Detyrat e kërkimit', 'Research tasks'))}</h2>${S.canWrite ? `<button type="button" class="btn primary sm" data-act="td-new">${I.plus} ${esc(wkL('Aufgabe', 'Detyrë', 'Task'))}</button>` : '<span style="width:48px"></span>'}</div>
+      <div class="layer-body narrow">
+        <div class="pt-fs">${[['open', wkL(`Offen · ${nOpen}`, `Të hapura · ${nOpen}`, `Open · ${nOpen}`)], ['mine', wkL('Meine', 'Të miat', 'Mine')], ['done', wkL('Erledigt', 'Të kryera', 'Done')]].map(([k, t]) => `<button type="button" class="pt-chip${f === k ? ' on' : ''}" data-tdf="${k}">${esc(t)}</button>`).join('')}</div>
+        ${all.length ? `<div class="card td-card">${all.map(({ p, t }) => tdRow(p, t, true)).join('')}</div>` : `<p class="empty-note">${esc(f === 'done' ? wkL('Noch nichts erledigt.', 'Ende asgjë e kryer.', 'Nothing done yet.') : wkL('Keine offenen Fragen. Im Profil einer Person unter «Offene Fragen» eine Aufgabe anlegen.', 'S\'ka pyetje të hapura.', 'No open questions. Add a task in a person\'s profile under «Open questions».'))}</p>`}
+      </div>`;
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-tdf]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.tdf) { f = b.dataset.tdf; return draw(); }
+    if (b.dataset.act === 'td-new') return act(async () => { const id = await pickPerson({ title: wkL('Zu welcher Person?', 'Për cilin person?', 'About which person?') }); if (id) { await tdEdit(id); draw(); } });
+    if (b.dataset.act && b.dataset.act.startsWith('td-')) return act(async () => { if (b.dataset.act === 'td-ed' && !S.canWrite) return openPerson(b.dataset.pid); await tdClick(b); draw(); });
+  });
+  L.repaint = draw;
+  pushLayer(L); draw();
+}
+
 /* ---------- 68 · Heimat-Tour: Familienorte unterwegs, mit Hinweis in der Nähe ----------
  * Orte: Herkunft, Wohnorte, Gräber und Fotos mit Standort (wie die Familienkarte). Der eigene Standort bleibt auf dem Gerät.
  */
@@ -28757,6 +29262,58 @@ document.addEventListener('visibilitychange', () => {
   apkFetch(false).then(() => { const after = (apkUpdate() || { latest: {} }).latest.v; if (after !== before) scheduleRender(); }).catch(() => {});
 });
 
+/* 365 · Doppelte beim Hochladen überspringen: gleiche Datei (Fingerabdruck SHA-256, verschlüsselt im Foto gespeichert)
+ * oder gleiches Bild bei älteren Fotos ohne Fingerabdruck (Bildvergleich der Vorschaubilder, alles im Gerät).
+ */
+async function udSha(f) { const h = await crypto.subtle.digest('SHA-256', await f.arrayBuffer()); return [...new Uint8Array(h).slice(0, 16)].map(x => x.toString(16).padStart(2, '0')).join(''); }
+async function udSimilar(f, olds) {
+  if (!olds.length) return null;
+  let img; try { img = await loadImg(f); } catch (e) { return null; }
+  const r = (img.naturalWidth || img.width) / Math.max(1, img.naturalHeight || img.height);
+  const cand = olds.filter(ph => !ph.w || !ph.h || Math.abs(ph.w / ph.h - r) / r < 0.03).slice(0, 400);
+  if (!cand.length) return null;
+  const need = cand.filter(ph => !PHASH.has(ph.id));
+  for (let i = 0; i < need.length; i += 12) {
+    const part = need.slice(i, i + 12);
+    const m = await thumbBytes(part.map(ph => ph.thumb)).catch(() => new Map());
+    for (const ph of part) { const b = m.get(ph.thumb); if (b) { try { PHASH.set(ph.id, await dHash(new Blob([b], { type: imgType(b) }))); } catch (e) {} } }
+  }
+  if (need.length) phashSave();
+  let h; try { h = await dHash(f); } catch (e) { return null; }
+  let best = null, bd = 4;
+  cand.forEach(ph => { const x = PHASH.get(ph.id); if (!x) return; const d = hamming(x, h); if (d < bd) { bd = d; best = ph; } });
+  return best;
+}
+async function udFilter(files) {
+  phashLoad();
+  const known = new Map(); S.photos.forEach(ph => { if (ph.sh) known.set(ph.sh, ph); });
+  const olds = [...S.photos.values()].filter(ph => !ph.sh && ph.thumb && BK.has(ph.thumb));
+  const keep = [], dups = [], seen = new Set();
+  for (const f of files) {
+    let sh = ''; try { sh = await udSha(f); } catch (e) {}
+    if (sh && seen.has(sh)) { dups.push({ f, ph: null }); continue; }
+    if (sh) seen.add(sh);
+    if (sh && known.has(sh)) { dups.push({ f, ph: known.get(sh) }); continue; }
+    const ph = await udSimilar(f, olds); if (ph) { dups.push({ f, ph }); continue; }
+    keep.push(f);
+  }
+  return { keep, dups };
+}
+/* Hochladen ohne Doppelte; quiet: ohne Rückfrage (beobachteter Ordner) */
+async function upqAddChecked(files, personIds, opts = {}, quiet) {
+  let r; try { r = await udFilter(files); } catch (e) { r = { keep: files, dups: [] }; }
+  if (r.dups.length && !quiet) {
+    const n = r.dups.length, t = $('#toast');
+    t.innerHTML = `<span>${esc(wkL(`${n} ${n === 1 ? 'Foto ist' : 'Fotos sind'} schon im Stammbaum und ${n === 1 ? 'wurde' : 'wurden'} übersprungen`, `${n} foto janë tashmë në trung dhe u kapërcyen`, `${n} ${n === 1 ? 'photo is' : 'photos are'} already in the family tree and ${n === 1 ? 'was' : 'were'} skipped`))}</span><button type="button" class="toast-btn">${esc(wkL('Trotzdem hochladen', 'Ngarko gjithsesi', 'Upload anyway'))}</button>`;
+    t.classList.add('show', 'has-act');
+    t.querySelector('button').onclick = () => { t.classList.remove('show', 'has-act'); upqAdd(r.dups.map(x => x.f), personIds, opts); };
+    clearTimeout(toastTimer); clearTimeout(undoTimer);
+    undoTimer = setTimeout(() => t.classList.remove('show', 'has-act'), 9000);
+  }
+  if (!r.keep.length) return [];
+  return upqAdd(r.keep, personIds, opts);
+}
+
 /* ---------- 78 · Hochladen im Hintergrund: kleine Anzeige statt Warten, mit Liste und «Nochmals» ---------- */
 const UPQ = { items: [], running: false, batches: [] };
 function upqAdd(files, personIds, opts = {}) {
@@ -28774,7 +29331,8 @@ async function upqRun() {
       const it = UPQ.items.find(x => x.st === 'wait'); if (!it) break;
       if (S.offline || navigator.onLine === false) { it.st = 'net'; upqPaint(); await new Promise(res => { const h = () => { window.removeEventListener('online', h); res(); }; window.addEventListener('online', h); setTimeout(h, 20000); }); it.st = 'wait'; continue; }
       it.st = 'run'; upqPaint();
-      try { it.id = await uploadOne(it.f, it.personIds, it.tid, it.picked, it.extra); it.st = 'ok'; }
+      if (!it.sh) { try { it.sh = await udSha(it.f); } catch (e) {} }
+      try { it.id = await uploadOne(it.f, it.personIds, it.tid, it.picked, it.sh ? Object.assign({}, it.extra || {}, { sh: it.sh }) : it.extra); it.st = 'ok'; }
       catch (e) {
         it.err = e; it.tries++;
         const net = e && (e.code === 'net' || e.code === 'no_google');
@@ -29016,13 +29574,15 @@ async function wfScan(manual) {
     s.last = Date.now(); WF.last = s.last;
     if (fresh.length) {
       fresh.forEach(x => s.seenSet.add(x.k));
-      s.up = (s.up || 0) + fresh.length;
       const meta = new Map(); fresh.forEach(x => { const a = pdAlbum(x.dir); if (a) meta.set(x.f, { album: a }); });
-      toast(wkL(`${fresh.length} ${fresh.length === 1 ? 'neues Foto' : 'neue Fotos'} aus «${s.name}» werden hochgeladen`, `${fresh.length} foto të reja nga «${s.name}» po ngarkohen`, `Uploading ${fresh.length} new ${fresh.length === 1 ? 'photo' : 'photos'} from «${s.name}»`));
-      upqAdd(fresh.map(x => x.f), [], { meta });
+      let r; try { r = await udFilter(fresh.map(x => x.f)); } catch (e) { r = { keep: fresh.map(x => x.f), dups: [] }; }
+      const nk = r.keep.length, nd = r.dups.length;
+      if (nk) { s.up = (s.up || 0) + nk; upqAdd(r.keep, [], { meta }); }
+      toast(nk ? wkL(`${nk} ${nk === 1 ? 'neues Foto' : 'neue Fotos'} aus «${s.name}» werden hochgeladen${nd ? ` (${nd} schon im Stammbaum)` : ''}`, `${nk} foto të reja nga «${s.name}» po ngarkohen`, `Uploading ${nk} new ${nk === 1 ? 'photo' : 'photos'} from «${s.name}»${nd ? ` (${nd} already in the tree)` : ''}`)
+        : wkL(`${nd} ${nd === 1 ? 'Foto' : 'Fotos'} aus «${s.name}» ${nd === 1 ? 'ist' : 'sind'} schon im Stammbaum`, `${nd} foto nga «${s.name}» janë tashmë në trung`, `${nd} ${nd === 1 ? 'photo' : 'photos'} from «${s.name}» already in the tree`));
     }
     await wfSave();
-    return fresh.length;
+    return WF.lastNew = fresh.length;
   } catch (e) { return 0; } finally { WF.busy = false; }
 }
 function wfStart() {
@@ -32147,6 +32707,8 @@ function renderPersonSheet(L) {
     <span data-psec="stories"></span>${storiesSection(p)}
     ${docsSection(p)}
     ${srcSection(p)}
+    ${tdSection(p)}
+    ${rlSection(p)}
     ${(() => { const rc = recipesSorted().filter(r => r.fromId === p.id); return rc.length ? `<button type="button" class="hint-btn soft" data-act="recipes">${I.bowl}<span>${rc.length === 1 ? '1 Rezept' : rc.length + ' Rezepte'} von ${esc(callName(p))}<small>${esc(rc.map(r => r.title).slice(0, 3).join(', '))}</small></span></button>` : ''; })()}
     ${p.createdBy || p.updatedBy ? `<p class="author-note">${esc([p.createdBy ? `Erfasst von ${p.createdBy}${p.createdAt ? ', ' + fmtWhen(p.createdAt) : ''}` : '', p.updatedBy && p.updatedAt && (p.updatedAt - (p.createdAt || 0) > 60000 || p.updatedBy !== p.createdBy) ? `zuletzt geändert von ${p.updatedBy}, ${fmtWhen(p.updatedAt)}` : ''].filter(Boolean).join(' · '))}${histOf(p.id).length ? ` · <button type="button" class="linkish" data-act="hist">Verlauf (${histOf(p.id).length})</button>` : ''}</p>` : histOf(p.id).length ? `<p class="author-note"><button type="button" class="linkish" data-act="hist">Verlauf (${histOf(p.id).length})</button></p>` : ''}
     <div class="foot-acts">${p.id !== meReal && S.me ? `<button type="button" class="btn block" data-act="setme">${I.userc} Das bin ich</button>` : ''}${S.canWrite && !isHome ? `<button type="button" class="btn block" data-act="sethome">${I.target} Als Hauptperson festlegen</button>` : ''}${S.canWrite ? `<button type="button" class="btn danger block" data-act="delete">${I.trash} Person löschen</button>` : ''}</div>`;
@@ -32155,6 +32717,7 @@ function onPersonClick(e, L) {
   const t = e.target.closest('[data-jump],[data-pnav],[data-mile],[data-km],[data-dnahap],[data-edu],[data-act],[data-open],[data-add],[data-pphoto],[data-upload],[data-copy],[data-play],[data-sedit],[data-sdel],[data-doc],[data-dedit],[data-heart],[data-comments],[data-scan],[data-speak],[data-gift-add],[data-gift-edit],[data-gift-buy],[data-gift-del]');
   if (!t || !L.el.contains(t)) return;
   const id = L.id;
+  if (t.dataset.act && t.dataset.act.startsWith('td-')) return act(() => tdClick(t, id));
   if (t.dataset.jump) return pcardJump(L, t.dataset.jump);
   if (t.dataset.pnav) return pcardGo(L, t.dataset.pnav, t.classList.contains('l') ? 'l' : 'r');
   if (t.dataset.giftAdd || t.dataset.giftEdit || t.dataset.giftBuy || t.dataset.giftDel) return act(() => onGiftClick(t));
@@ -32634,7 +33197,7 @@ async function uploadFiles(files, personIds) {
   const imgs = files.filter(f => /^image\//.test(f.type) || /\.(jpe?g|png|webp|gif|heic|heif)$/i.test(f.name));
   if (!imgs.length) { toast('Bitte Bilddateien wählen (JPG oder PNG).'); return; }
   if (S.offline) { toast('Ohne Internet können keine Fotos hochgeladen werden. Bitte später nochmals versuchen.'); return; }
-  return upqAdd(imgs, personIds);
+  return upqAddChecked(imgs, personIds);
 }
 /* Ein Foto verschlüsseln und speichern (läuft in der Warteschlange im Hintergrund) */
 async function uploadOne(f, personIds, tid, picked, extra) {
@@ -32663,6 +33226,7 @@ async function uploadOne(f, personIds, tid, picked, extra) {
   metaToPhoto(md, ph); if (c2) ph.c2 = c2;
   /* 341/346: Album aus dem Ordner, Datum und Text von der Rückseite (nur wenn noch leer) */
   if (extra) { if (extra.album && !ph.album) ph.album = extra.album; if (extra.date && !ph.date) { ph.date = extra.date; if (extra.dateFrom) ph.dateFrom = extra.dateFrom; } if (extra.caption && !ph.caption) ph.caption = String(extra.caption).slice(0, 400); if (extra.tags && !(ph.tags || []).length) ph.tags = extra.tags; if (extra.from) ph.restoredFrom = extra.from; if (extra.place && !ph.place) ph.place = extra.place; if (typeof extra.lat === 'number' && typeof ph.lat !== 'number') { ph.lat = extra.lat; ph.lon = extra.lon; } }
+  if (extra && extra.sh) ph.sh = extra.sh;
   put('photos', ph);
   if (extra && extra.avatarFor) { const q = G.people.get(extra.avatarFor); if (q && !q.avatarPhotoId) put('people', { ...q, avatarPhotoId: id }); }
   changed();
@@ -32934,6 +33498,7 @@ async function openTreeMenu() {
     ${t ? `<div class="dlg-sec">Ausdrucken und teilen</div>
       <button type="button" class="opt" data-v="poster">${I.poster}<span>Als Poster (PDF)<small>Aktuelle Baumansicht zum Ausdrucken</small></span></button>
       <button type="button" class="opt" data-v="book">${I.book}<span>Familienbuch (PDF)<small>Eine Seite pro Person mit Foto, Familie und Erinnerungen</small></span></button>
+      ${pbMenuRow()}
       <button type="button" class="opt" data-v="lifefilm">${I.play}<span>Lebensfilm (Video)<small>Die Fotos einer Person nach Jahren, mit Lebensstationen und Stimme</small></span></button>
       <button type="button" class="opt" data-v="growtree">${ICN10.grow}<span>Wachsender Baum (Video)<small>Der Lebensbaum wächst Generation für Generation</small></span></button>
       <button type="button" class="opt" data-v="bdlist">${I.cake}<span>Geburtstagsliste (PDF)<small>Alle Geburtstage auf einer A4-Seite, gross geschrieben</small></span></button>
@@ -32942,7 +33507,9 @@ async function openTreeMenu() {
       <button type="button" class="opt" data-v="vcf">${ICN7.contacts}<span>Kontakte aufs Handy<small>Telefonnummern der Verwandten ins Telefonbuch</small></span></button>` : ''}
     ${t && S.canWrite ? `<button type="button" class="opt" data-v="gedcom">${I.text}<span>GEDCOM-Datei exportieren<small>Unverschlüsselt, z.B. für Ahnenblatt oder MyHeritage</small></span></button>` : ''}
     ${t && S.canWrite ? gzMenuRow() : ''}
+    ${gsMenuRow()}
     ${S.canWrite ? `<button type="button" class="opt" data-v="gedimport">${I.up}<span>Aus MyHeritage / Ancestry importieren<small>GEDCOM-Datei (.ged) einlesen</small></span></button>` : ''}
+    ${tdMenuRow()}
     ${IN_APP ? `<button type="button" class="opt" data-v="appsettings">${I.cake}<span>App-Einstellungen<small>Geburtstags-Erinnerungen und App-Sperre</small></span></button>${apkMenuRow()}` : ''}
     <button type="button" class="opt" data-v="tour">${ICN.help}<span>Kurze Einführung<small>Das Wichtigste in vier Schritten</small></span></button>
     <button type="button" class="opt" data-v="glossary">${I.text}<span>Sprache &amp; Darstellung<small>Deutsch/Kosovarisch, Farbe, hell/dunkel, Schriftgrösse, Rahmen</small></span></button>
@@ -33045,8 +33612,10 @@ async function openTreeMenu() {
   if (v === 'quiz') return openQuiz();
   if (v === 'stats') return openStats();
   if (v === 'poster') return WIDE.matches ? act(() => openPosterDesigner()) : exportPoster();
-  if (v === 'book') return exportBook();
+  if (v === 'book') return WIDE.matches ? act(() => openBookDesigner()) : exportBook();
   if (v === 'wallcal') return exportWallCalendar();
+  if (v === 'photobook') return act(() => openPhotoBook());
+  if (v === 'todo') return openTodoList();
   if (v === 'bdlist') return act(exportBirthdayList);
   if (v === 'ics') return exportCalendar();
   if (v === 'news') return openNews();
@@ -33064,6 +33633,7 @@ async function openTreeMenu() {
   if (v === 'home') { const id = await pickPerson({ title: 'Hauptperson wählen' }); if (id) { await updTree({ homePersonId: id }); S.nachRoot = null; S.vorPerson = null; S.centeredFor = null; toast(`${callName(P(id))} ist jetzt die Hauptperson`); } return; }
   if (v === 'gedcom') return exportGedcom();
   if (v === 'gedzip') return act(() => exportGedzip());
+  if (v === 'gedsync') return act(() => openGedSync());
   if (v === 'trash') return openTrash();
   if (v === 'snaps') return openSnapshots();
   if (v === 'bkcheck') return openBackupCheck();
@@ -35490,8 +36060,9 @@ async function exportBook() {
     <div class="dlg-text">Ein PDF mit einer Seite pro Person: Foto, Lebensdaten, Herkunft, Familie und Erinnerungen. Schön zum Ausdrucken oder Verschenken.</div>
     <div class="dlg-form"><label class="check"><input type="checkbox" id="bk-contact"> Telefon, E-Mail und Adresse aufnehmen</label><label class="check"><input type="checkbox" id="bk-stories" checked> Erinnerungen und Notizen aufnehmen</label></div>
     <div class="dlg-text warn">Das PDF ist nicht verschlüsselt.</div>
-    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">Abbrechen</button><button type="button" class="btn primary" data-v="ok">PDF erstellen</button></div>`,
-    { map: (x, el) => x === 'ok' ? { contact: el.querySelector('#bk-contact').checked, stories: el.querySelector('#bk-stories').checked } : null });
+    <div class="dlg-btns" style="flex-wrap:wrap"><button type="button" class="btn" data-v="__cancel">Abbrechen</button><button type="button" class="btn" data-v="des">${esc(wkL('Gestalten …', 'Krijo …', 'Design …'))}</button><button type="button" class="btn primary" data-v="ok">PDF erstellen</button></div>`,
+    { map: (x, el) => x === 'ok' ? { contact: el.querySelector('#bk-contact').checked, stories: el.querySelector('#bk-stories').checked } : x === 'des' ? 'des' : null });
+  if (v === 'des') return openBookDesigner();
   if (!v) return;
   const t = curTree();
   let blob;
@@ -35501,20 +36072,33 @@ async function exportBook() {
   if (done) toast('Familienbuch gespeichert');
 }
 async function buildBook(title, opt) {
-  const W = 595.28, H = 841.89, M = 56, CW = W - 2 * M;
-  const C = { ink: hexRgb('#16201B'), muted: hexRgb('#5A6862'), accent: hexRgb('#2B5A4C'), line: hexRgb('#D5DFDA'), soft: hexRgb('#EEF4F1') };
+  /* 358: Format, Auswahl, Kapitel, Fotos, Umschlag, Widmung, Farbe */
+  const a5 = opt.format === 'A5';
+  const W = a5 ? 419.53 : 595.28, H = a5 ? 595.28 : 841.89, M = a5 ? 40 : 56, CW = W - 2 * M;
+  const C = { ink: hexRgb('#16201B'), muted: hexRgb('#5A6862'), accent: hexRgb(opt.accent || '#2B5A4C'), line: hexRgb('#D5DFDA'), soft: hexRgb('#EEF4F1') };
   /* Reihenfolge: nach Generationen ab den ältesten Vorfahren, innerhalb nach Geburt */
   const gen = new Map(); const ppl = [...S.people.values()];
   const g0 = id => { if (gen.has(id)) return gen.get(id); gen.set(id, 0); const p = P(id); const ps = (p.parentIds || []).filter(x => S.people.has(x)); const g = ps.length ? Math.max(...ps.map(g0)) + 1 : 0; gen.set(id, g); return g; };
   ppl.forEach(p => g0(p.id));
   ppl.forEach(p => { if (!(p.parentIds || []).some(x => S.people.has(x))) { const pa = partnersOf(p).filter(q => (q.parentIds || []).some(x => S.people.has(x))); if (pa.length) gen.set(p.id, Math.max(...pa.map(q => gen.get(q.id)))); } });
-  const order = ppl.sort((a, b) => gen.get(a.id) - gen.get(b.id) || byBirth(a, b));
+  const sel = opt.ids ? new Set(opt.ids) : null;
+  const famOf = p => bookFamily(p);
+  let order = ppl.sort((a, b) => gen.get(a.id) - gen.get(b.id) || byBirth(a, b));
+  if (sel) order = order.filter(p => sel.has(p.id));
+  if (opt.chapters === 'fam') order.sort((a, b) => famOf(a).localeCompare(famOf(b), 'de') || gen.get(a.id) - gen.get(b.id) || byBirth(a, b));
+  const chapterOf = p => opt.chapters === 'gen' ? wkL(`${gen.get(p.id) + 1}. Generation`, `Brezi ${gen.get(p.id) + 1}`, `Generation ${gen.get(p.id) + 1}`) : opt.chapters === 'fam' ? wkL(`Familie ${famOf(p)}`, `Familja ${famOf(p)}`, `The ${famOf(p)} family`) : '';
+  const chapters = opt.chapters && opt.chapters !== 'none' ? [...new Set(order.map(chapterOf))] : [];
   const pageOf = new Map();
   /* Fotos */
   const thumbs = new Map(); order.forEach(p => { const ph = avatarPhoto(p); if (ph && BK.has(ph.thumb)) thumbs.set(p.id, ph.thumb); });
-  const bytes = await thumbBytes([...new Set(thumbs.values())], true);
+  const more = new Map(); if (opt.nPhotos) order.forEach(p => { const av = avatarPhoto(p); const list = [...S.photos.values()].filter(ph => (ph.personIds || []).includes(p.id) && ph.thumb && BK.has(ph.thumb) && (!av || ph.id !== av.id) && !isPriv(ph)).sort((x, y) => photoInfo(y) - photoInfo(x) || String(x.date || '9').localeCompare(String(y.date || '9'))).slice(0, opt.nPhotos); if (list.length) more.set(p.id, list.map(ph => ph.thumb)); });
+  const coverPh = opt.coverPhoto && S.photos.get(opt.coverPhoto), coverId = coverPh && (coverPh.view && BK.has(coverPh.view) ? coverPh.view : coverPh.full);
+  const bytes = await thumbBytes([...new Set([...thumbs.values(), ...[...more.values()].flat(), ...(coverId ? [coverId] : [])])], true);
   const imgs = new Map(); let n = 0;
   for (const [pid, fid] of thumbs) { const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { if (!imgs.has(fid)) imgs.set(fid, { name: 'Im' + (++n), b, inf }); } else thumbs.delete(pid); }
+  const addImg = fid => { if (imgs.has(fid)) return true; const b = bytes.get(fid); const inf = b && jpegInfo(b); if (inf && (inf.c === 3 || inf.c === 1)) { imgs.set(fid, { name: 'Im' + (++n), b, inf }); return true; } return false; };
+  more.forEach((list, pid) => more.set(pid, list.filter(addImg)));
+  const coverIm = coverId && addImg(coverId) ? imgs.get(coverId) : null;
   const pages = [];
   let c = null, y = 0, pno = 0;
   const newPage = () => { if (c) pages.push({ w: W, h: H, content: c.join('\n') }); pno++; c = [`1 0 0 -1 0 ${H.toFixed(2)} cm`]; y = M; };
@@ -35524,24 +36108,37 @@ async function buildBook(title, opt) {
   const para = (str, size, bold, col, indent, gap, label) => { wrapText(T(str), size, bold, CW - (indent || 0)).forEach(l => { ensure(size * 1.45, label); txt(l, M + (indent || 0), y + size, size, bold, col); y += size * 1.45; }); y += gap || 0; };
   /* Titelseite */
   newPage();
-  txt('Familienbuch', W / 2, 300, 34, true, C.accent, 'c');
-  txt(title, W / 2, 345, 20, false, C.ink, 'c');
-  txt(`${order.length} Personen · Stand ${fmtDate(isoOf(new Date()), true)}`, W / 2, 380, 11, false, C.muted, 'c');
-  const home = P(refId()); const hph = home && thumbs.get(home.id) && imgs.get(thumbs.get(home.id));
-  if (hph) { const r = 70, cx = W / 2, cy = 470, sc = Math.max(2 * r / hph.inf.w, 2 * r / hph.inf.h), iw = hph.inf.w * sc, ih = hph.inf.h * sc; c.push(`q ${circlePath(cx, cy, r)} W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(cx - iw / 2).toFixed(2)} ${(cy + ih / 2).toFixed(2)} cm /${hph.name} Do Q`); }
+  const bigT = opt.coverTitle || wkL('Familienbuch', 'Libri i familjes', 'Family book'), subT = opt.coverSub || title;
+  if (coverIm) {
+    const bw = W - 2 * M, bh = H * 0.5, sc = Math.max(bw / coverIm.inf.w, bh / coverIm.inf.h), iw = coverIm.inf.w * sc, ih = coverIm.inf.h * sc;
+    c.push(`q ${M} ${M} ${bw.toFixed(2)} ${bh.toFixed(2)} re W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(M + bw / 2 - iw / 2).toFixed(2)} ${(M + bh / 2 + ih / 2).toFixed(2)} cm /${coverIm.name} Do Q`);
+    let ty = M + bh + 60; wrapText(T(bigT), a5 ? 26 : 34, true, CW).forEach(l => { txt(l, W / 2, ty, a5 ? 26 : 34, true, C.accent, 'c'); ty += a5 ? 32 : 40; });
+    wrapText(T(subT), a5 ? 15 : 20, false, CW).forEach(l => { txt(l, W / 2, ty + 4, a5 ? 15 : 20, false, C.ink, 'c'); ty += a5 ? 20 : 26; });
+    txt(`${order.length} Personen · Stand ${fmtDate(isoOf(new Date()), true)}`, W / 2, ty + 18, 11, false, C.muted, 'c');
+  } else {
+  txt(bigT, W / 2, H * 0.356, a5 ? 26 : 34, true, C.accent, 'c');
+  txt(subT, W / 2, H * 0.41, a5 ? 15 : 20, false, C.ink, 'c');
+  txt(`${order.length} Personen · Stand ${fmtDate(isoOf(new Date()), true)}`, W / 2, H * 0.451, 11, false, C.muted, 'c');
+  }
+  const home = P(refId()); const hph = !coverIm && home && thumbs.get(home.id) && imgs.get(thumbs.get(home.id));
+  if (hph) { const r = a5 ? 52 : 70, cx = W / 2, cy = H * 0.56, sc = Math.max(2 * r / hph.inf.w, 2 * r / hph.inf.h), iw = hph.inf.w * sc, ih = hph.inf.h * sc; c.push(`q ${circlePath(cx, cy, r)} W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(cx - iw / 2).toFixed(2)} ${(cy + ih / 2).toFixed(2)} cm /${hph.name} Do Q`); }
   /* Inhaltsverzeichnis: Seitenzahlen erst nach dem Satz bekannt -> zwei Durchgänge */
-  const tocLines = order.length, perPage = 40, tocPages = Math.ceil(tocLines / perPage);
-  const next = 2 + tocPages;
+  if (opt.dedication) { pages.push({ w: W, h: H, content: c.join('\n') }); pno++; c = [`1 0 0 -1 0 ${H.toFixed(2)} cm`]; let dy = H * 0.36; wrapText(T(opt.dedication), 13, false, CW - 40).forEach(l => { txt(l, W / 2, dy, 13, false, C.ink, 'c'); dy += 20; }); }
+  const perPage = Math.floor((H - 2 * M - 70) / 17.5), tocLines = order.length + chapters.length + Math.ceil(chapters.length / 3), tocPages = Math.max(1, Math.ceil(tocLines / perPage));
+  const next = 2 + (opt.dedication ? 1 : 0) + tocPages;
   /* Inhalt der Personen zuerst setzen (eigene Seitenzählung), dann Verzeichnis davor */
-  const saved = { pages, c };
+  const saved = { pages: pages.slice(), c };
   pages.length = 0; c = null;
   const personPages = [];
   const startNo = next;
   pno = startNo - 1;
+  const chapPage = new Map(); let lastCh = null;
   for (const p of order) {
+    const ch = chapters.length ? chapterOf(p) : '';
+    if (ch && ch !== lastCh) { newPage(); chapPage.set(ch, pno); lastCh = ch; txt(ch, W / 2, H * 0.42, a5 ? 24 : 30, true, C.accent, 'c'); const nCh = order.filter(q => chapterOf(q) === ch).length; txt(wkL(`${nCh} ${nCh === 1 ? 'Person' : 'Personen'}`, `${nCh} persona`, `${nCh} ${nCh === 1 ? 'person' : 'people'}`), W / 2, H * 0.42 + 30, 11, false, C.muted, 'c'); footer(''); }
     newPage(); pageOf.set(p.id, pno);
     const fid = thumbs.get(p.id), im = fid && imgs.get(fid);
-    const ph = 120;
+    const ph = a5 ? 96 : 120;
     if (im) { const sc = Math.max(ph / im.inf.w, ph / im.inf.h), iw = im.inf.w * sc, ih = im.inf.h * sc; c.push(`q ${M} ${y} ${ph} ${ph} re W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(M + ph / 2 - iw / 2).toFixed(2)} ${(y + ph / 2 + ih / 2).toFixed(2)} cm /${im.name} Do Q`); }
     else { const h2 = hue(p); c.push(`${rgb(hslRgb(h2, 32, 90), 'rg')} ${M} ${y} ${ph} ${ph} re f`); txt(toWin(initials(p)), M + ph / 2, y + ph / 2 + 12, 34, true, hslRgb(h2, 36, 30), 'c'); }
     const tx = M + ph + 22, tw = CW - ph - 22;
@@ -35555,6 +36152,8 @@ async function buildBook(title, opt) {
     if (r) { txt(relLine(r), tx, ty + 14, 10.5, true, C.accent); ty += 16; }
     y = Math.max(y + ph, ty) + 22;
     const label = fullName(p);
+    const mp = more.get(p.id) || [];
+    if (mp.length) { const per = Math.min(3, mp.length), gap = 8, sz = (CW - gap * (per - 1)) / per, rowsH = Math.ceil(mp.length / per) * (sz + gap); if (y + Math.min(rowsH, sz) > H - 60) { footer(label); newPage(); y = M + 10; } mp.forEach((fid, k) => { const im2 = imgs.get(fid); if (!im2) return; if (k && k % per === 0) y += sz + gap; if (y + sz > H - 60) { footer(label); newPage(); y = M + 10; } const x0 = M + (k % per) * (sz + gap), sc = Math.max(sz / im2.inf.w, sz / im2.inf.h), iw = im2.inf.w * sc, ih = im2.inf.h * sc; c.push(`q ${x0.toFixed(2)} ${y.toFixed(2)} ${sz.toFixed(2)} ${sz.toFixed(2)} re W n ${iw.toFixed(2)} 0 0 ${(-ih).toFixed(2)} ${(x0 + sz / 2 - iw / 2).toFixed(2)} ${(y + sz / 2 + ih / 2).toFixed(2)} cm /${im2.name} Do Q`); }); y += sz + gap + 10; }
     const kv = (k, val) => { if (!val) return; ensure(30, label); txt(k.toUpperCase(), M, y + 9, 8, true, C.muted); y += 13; para(val, 11, false, C.ink, 0, 7, label); };
     kv('Herkunft', [p.originPlace, p.fis ? `Fis ${p.fis}` : ''].filter(Boolean).join(' · '));
     kv('Beruf', [p.job, p.employer].filter(Boolean).join(', '));
@@ -35604,21 +36203,24 @@ async function buildBook(title, opt) {
   if (c) pages.push({ w: W, h: H, content: c.join('\n') });
   const body = pages.splice(0, pages.length);
   /* Inhaltsverzeichnis */
-  c = null; pno = 1;
-  const toc = [];
-  for (let i = 0; i < order.length; i += perPage) {
+  c = null; pno = 1 + (opt.dedication ? 1 : 0);
+  const toc = [], items = []; let lc = null;
+  order.forEach(p => { const ch = chapters.length ? chapterOf(p) : ''; if (ch && ch !== lc) { items.push({ ch, page: chapPage.get(ch) }); lc = ch; } items.push({ p, page: pageOf.get(p.id) }); });
+  for (let i = 0; i < items.length; i += perPage) {
     pno++; c = [`1 0 0 -1 0 ${H.toFixed(2)} cm`]; y = M;
-    if (i === 0) { txt('Inhalt', M, y + 24, 22, true, C.accent); y += 50; }
-    order.slice(i, i + perPage).forEach(p => {
-      const nm = fitText(fullName(p) + (lifeShort(p) ? '  ' + lifeShort(p) : ''), 10.5, false, CW - 40);
-      txt(nm, M, y + 12, 10.5, false, C.ink); txt(String(pageOf.get(p.id)), W - M, y + 12, 10.5, false, C.muted, 'r');
-      c.push(`${rgb(C.line, 'RG')} 0.4 w [1 2] 0 d ${M + textW(nm, 10.5, false) + 6} ${y + 12} m ${W - M - 24} ${y + 12} l S [] 0 d`);
+    if (i === 0) { txt(wkL('Inhalt', 'Përmbajtja', 'Contents'), M, y + 24, 22, true, C.accent); y += 50; }
+    items.slice(i, i + perPage).forEach(it => {
+      if (it.ch) { y += 4; txt(fitText(it.ch, 11.5, true, CW - 40), M, y + 12, 11.5, true, C.accent); txt(String(it.page), W - M, y + 12, 10.5, false, C.muted, 'r'); y += 19; return; }
+      const p = it.p, nm = fitText(fullName(p) + (lifeShort(p) ? '  ' + lifeShort(p) : ''), 10.5, false, CW - 40 - (chapters.length ? 12 : 0)), x0 = M + (chapters.length ? 12 : 0);
+      txt(nm, x0, y + 12, 10.5, false, C.ink); txt(String(it.page), W - M, y + 12, 10.5, false, C.muted, 'r');
+      c.push(`${rgb(C.line, 'RG')} 0.4 w [1 2] 0 d ${x0 + textW(nm, 10.5, false) + 6} ${y + 12} m ${W - M - 24} ${y + 12} l S [] 0 d`);
       y += 17.5;
     });
     toc.push({ w: W, h: H, content: c.join('\n') });
   }
-  return pdfAssemble([saved.c ? { w: W, h: H, content: saved.c.join('\n') } : null, ...toc, ...body].filter(Boolean), [...imgs.values()], 'Familienbuch ' + title);
+  return pdfAssemble([...saved.pages, saved.c ? { w: W, h: H, content: saved.c.join('\n') } : null, ...toc, ...body].filter(Boolean), [...imgs.values()], (opt.coverTitle || 'Familienbuch') + ' ' + title);
 }
+function bookFamily(p) { return (p.fis || p.birthName || p.lastName || wkL('ohne Namen', 'pa emër', 'no name')).trim(); }
 async function exportPoster() {
   if (!S.people.size) { toast('Der Stammbaum ist noch leer.'); return; }
   const modeName = { nach: 'Nachkommen', vor: 'Vorfahren', beide: 'Beide Seiten', alle: 'Familien', leben: 'Lebensbaum', sonne: 'Sonnen-Ansicht' };
