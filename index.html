@@ -6075,13 +6075,15 @@ function openRoundFeasts(year) {
   const L = mkLayer('layer', 'round');
   L.live = true;
   L.render = () => {
-    const list = roundFeasts(y), now = new Date().getFullYear();
-    const months = new Map(); list.forEach(x => { const m = x.date ? +x.date.slice(5, 7) : 0; (months.get(m) || months.set(m, []).get(m)).push(x); });
+    const now = new Date().getFullYear();
+    /* Im laufenden Jahr auch die Feste der nächsten 45 Tage aus dem neuen Jahr zeigen (z. B. im Dezember die im Januar) */
+    const list = roundFeasts(y).concat(y === now ? roundUpcoming(45).filter(x => x.date.startsWith(String(now + 1))) : []);
+    const months = new Map(); list.forEach(x => { const m = x.date ? +x.date.slice(5, 7) + (+x.date.slice(0, 4) > y ? 12 : 0) : 0; (months.get(m) || months.set(m, []).get(m)).push(x); });
     L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="Schliessen">${I.close}</button><h2>Runde Feste</h2></div>
       <div class="layer-body narrow">
         <div class="segctl seg3" role="group" style="grid-template-columns:repeat(2,1fr)">${[now, now + 1].map(v => `<button type="button" data-ry="${v}" aria-pressed="${v === y}">${v}</button>`).join('')}</div>
         <p class="lead-note">Runde Geburtstage (18, 20, 25, 30, 40 …) und Hochzeitsjubiläen der Lebenden. Für Hochzeiten muss das Hochzeitsdatum eingetragen sein.</p>
-        ${list.length ? [...months].sort((a, b) => (a[0] || 13) - (b[0] || 13)).map(([m, xs]) => `<h3 class="section-h">${m ? esc(monthName(m)) : 'Datum unbekannt'}</h3>${xs.map(x => `<div class="round-row">
+        ${list.length ? [...months].sort((a, b) => (a[0] || 99) - (b[0] || 99)).map(([m, xs]) => `<h3 class="section-h">${m ? esc(monthName(m > 12 ? m - 12 : m)) + (m > 12 ? ' ' + (y + 1) : '') : 'Datum unbekannt'}</h3>${xs.map(x => `<div class="round-row">
           <span class="rr-av">${avatar(x.p, 40)}${x.q ? avatar(x.q, 40) : ''}</span>
           <button type="button" class="rr-t" data-open="${esc(x.p.id)}"><b>${esc(feastWho(x))}</b><small>${x.k === 'bday' ? `<span>🎂 wird ${x.n}</span>` : `💍 <span>${esc(x.label)}</span>${x.n === 10 || x.n === 20 ? '' : ` · <span>${x.n} Jahre</span>`}`}${x.date ? ` · <span>${esc(fmtDate(x.date, true))}</span>` : ''}</small></button>
           <span class="rr-b">${x.k === 'bday' && x.date ? `<button type="button" class="mini-btn" data-rcard="${esc(x.p.id)}">${ICN.card} Glückwunschkarte</button>` : ''}${S.canWrite && x.date ? `<button type="button" class="mini-btn" data-rplan="${esc(x.k)}|${esc(x.p.id)}|${esc(x.q ? x.q.id : '')}|${esc(x.date)}|${x.n}">${I.cal} Fest planen</button>` : ''}</span>
@@ -27970,7 +27972,8 @@ async function sttPcm(st) {
 }
 /* Wiederholungen («nuk nuk nuk …») und Leerzeichen bereinigen */
 function sttClean(s) {
-  let t = String(s || '').replace(/\s+/g, ' ').trim();
+  /* Whisper schreibt bei Stille oder Musik Dinge wie «* Musik *» oder «[Applaus]»: weglassen */
+  let t = String(s || '').replace(/[*[(]\s*(musik|music|muzik[ëe]?|applaus|applause|lachen|laughter|stille|silence|geräusche?|noise|untertitel[^*\])]*)\s*[*\])]/gi, ' ').replace(/\s+/g, ' ').trim();
   t = t.replace(/\b(\S+)(?:\s+\1\b){3,}/gi, '$1 …');
   t = t.replace(/((?:\S+\s+){2,6}?\S+)(?:\s+\1){2,}/gi, '$1 …');
   return t;
@@ -28001,6 +28004,7 @@ async function sttRun(st, lang, onProg) {
     w.postMessage({ t: 'run', id, audio: pcm, lang }, [pcm.buffer]);
   });
   LS.set('sttLoaded', '1');
+  if (!sttClean(r.text)) throw { code: 'user', message: wkL('In der Aufnahme wurde keine Sprache erkannt.', 'Në incizim nuk u njoh e folur.', 'No speech was recognised in the recording.') };
   const c = (r.chunks || []).map(([a, b, t]) => [Math.round((a || 0) * 10) / 10, Math.round((b == null ? dur : b) * 10) / 10, sttClean(t)]).filter(x => x[2]);
   return { t: sttClean(r.text), c, lang: lang || '', dur: Math.round(dur * 10) / 10 };
 }
