@@ -461,6 +461,23 @@ span.src-t{cursor:default;padding-right:10px}
 .rs-lb{position:absolute;top:8px;line-height:1.2;font-size:.75rem;background:rgba(0,0,0,.55);color:#fff;padding:3px 8px;border-radius:8px}
 .rs-lb.l{left:8px}.rs-lb.r{right:8px}
 .rs-split{width:min(520px,90%)}
+.kb-list{max-height:62vh;overflow:auto;margin:4px 14px 10px}
+.kb-sec{font-size:.78rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin:12px 0 4px}
+.kb-row{display:grid;grid-template-columns:minmax(120px,42%) 1fr;gap:10px;align-items:center;padding:5px 0;border-bottom:1px solid var(--line);font-size:.9rem}
+.kb-k{display:flex;flex-wrap:wrap;gap:4px}
+kbd{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.78rem;min-width:22px;text-align:center;padding:2px 6px;border:1px solid var(--line);border-bottom-width:2px;border-radius:6px;background:var(--surface)}
+#phGrid .grid button.ps-sel{outline:3px solid var(--accent);outline-offset:-3px}
+#phGrid .grid button.ps-sel::after{content:'✓';position:absolute;top:6px;left:6px;width:24px;height:24px;border-radius:50%;background:var(--accent);color:#fff;font-size:14px;font-weight:700;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 2px #fff}
+body.ps-mode #phGrid .grid button{position:relative}
+body.ps-mode #phGrid .grid button:not(.ps-sel)::after{content:'';position:absolute;top:6px;left:6px;width:22px;height:22px;border-radius:50%;border:2px solid #fff;background:rgba(0,0,0,.25)}
+.ps-bar{position:fixed;z-index:60;left:0;right:0;margin:0 auto;width:max-content;bottom:calc(var(--nav-h,64px) + 48px + env(safe-area-inset-bottom));display:flex;align-items:center;gap:4px;flex-wrap:wrap;justify-content:center;max-width:calc(100vw - 24px);background:var(--surface);border:1px solid var(--line);border-radius:16px;box-shadow:0 10px 30px rgba(0,0,0,.18);padding:6px 8px}
+.ps-n{font-weight:600;font-size:.9rem;padding:0 8px}
+.ps-sp{width:1px;height:24px;background:var(--line);margin:0 4px}
+.ps-b{display:inline-flex;align-items:center;gap:6px;border:0;background:none;font:inherit;font-size:.86rem;color:inherit;padding:7px 10px;border-radius:10px;cursor:pointer}
+.ps-b svg,.ps-b .ic{width:18px;height:18px}
+.ps-b:hover:not(:disabled){background:var(--accent-soft)}
+.ps-b:disabled{opacity:.4;cursor:default}
+.ps-b.danger{color:#B3261E}
 /* 345 Abtippen: Dokument links, Formular rechts */
 .tx-pane{position:fixed;left:0;top:0;bottom:0;width:var(--tx-w,50vw);z-index:80;display:flex;flex-direction:column;background:#151A17;color:#E6EEE9;border-right:1px solid rgba(255,255,255,.08)}
 body.tx-split{--tx-w:50vw}
@@ -8200,6 +8217,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'pctasten', d: '2026-12-12', ok: () => !S.friendMode && !IN_APP && tsDesk(), ic: () => I.laptop,
+    t: ['Am PC: Tastenkürzel und mehrere Fotos auf einmal', 'Në kompjuter: shkurtesa dhe disa foto njëherësh', 'On the PC: shortcuts and several photos at once'],
+    x: ['Taste «?» zeigt alle Tastenkürzel (z. B. Ctrl+K Funktion suchen, 1–4 Ansichten). Bei den Fotos mit Ctrl- oder Shift-Klick mehrere auswählen und auf einmal Personen, Album, Datum oder Ort setzen, herunterladen oder löschen. Admins können die Sicherung automatisch in einen Ordner am PC legen lassen.', 'Tasti «?» tregon të gjitha shkurtesat. Te fotot zgjidh disa me Ctrl ose Shift dhe ndrysho njëherësh personat, albumin, datën ose vendin. Adminët mund ta ruajnë kopjen automatikisht në një dosje.', 'Press «?» for all shortcuts (e.g. Ctrl+K search features, 1–4 views). In photos select several with Ctrl or Shift click and set people, album, date or place at once, download or delete. Admins can have the backup saved automatically to a folder on the PC.'] },
   { id: 'pcmehr', d: '2026-12-12', ok: () => S.canWrite && !S.friendMode && !IN_APP && tsDesk(), ic: () => I.spark,
     t: ['Am PC: Fotos restaurieren, Poster gestalten', 'Në kompjuter: restauro foto, krijo poster', 'On the PC: restore photos, design posters'],
     x: ['Alte Fotos von Staub und Kratzern befreien und schärfen, Poster bis A0 mit Vorschau gestalten, Personen im Baum per Rechtsklick und Ziehen verbinden, unbekannte Gesichter gruppiert benennen, Listen aus Excel einfügen, Belege zu Angaben, einen Fotoordner beobachten und GEDCOM mit Fotos.', 'Pastro fotot e vjetra nga pluhuri dhe gërvishtjet, krijo poster deri A0, lidh personat në trung me klik të djathtë dhe tërheqje, emërto fytyrat në grupe, fut lista nga Excel, dëshmi për të dhënat, vëzhgo një dosje me foto dhe GEDCOM me foto.', 'Clean dust and scratches off old photos and sharpen them, design posters up to A0 with a preview, connect people in the tree by right-click and dragging, name unknown faces in groups, paste lists from Excel, sources for facts, watch a photo folder and GEDCOM with photos.'] },
@@ -8369,6 +8389,7 @@ async function appNewsGo(id) {
     case 'zoom4k': return setView('fotos');
     case 'pcarbeit': return openPeopleTable();
     case 'pcmehr': return openPosterDesigner();
+    case 'pctasten': return kbHelp();
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
     case 'fotosuche': S.photoFilter = 'all'; return setView('fotos');
@@ -8971,6 +8992,107 @@ async function blobsGet(ids) {
     else r[id] = null;
   }
   return r;
+}
+
+/* 349 · Sicherung in einen Ordner am PC: verschlüsselte Sicherung automatisch (täglich, wöchentlich, monatlich), die letzten behalten.
+ * Bereits gesicherte Dateien liegen verschlüsselt im Unterordner «dateien» und werden nicht nochmals von Google geladen.
+ */
+const BF = { st: null, timer: 0, busy: false, warned: false };
+const BF_EVERY = { day: 864e5, week: 7 * 864e5, month: 30 * 864e5 };
+const BF_RE = /^Familienstammbaum-Sicherung-\d{4}-\d{2}-\d{2}-\d{6}\.zip$/;
+function bfSupported() { return IS_WEB && !IN_APP && typeof window.showDirectoryPicker === 'function' && S.isAdmin; }
+async function bfLoad() { if (BF.st) return BF.st; const x = await idb.get('bf:v1'); BF.st = x && x.h ? x : null; return BF.st; }
+async function bfSave() { await idb.put('bf:v1', BF.st || null); }
+async function bfPerm(ask) {
+  const h = BF.st && BF.st.h; if (!h || !h.queryPermission) return 'denied';
+  let p = await h.queryPermission({ mode: 'readwrite' });
+  if (p !== 'granted' && ask) { try { p = await h.requestPermission({ mode: 'readwrite' }); } catch (e) {} }
+  return p;
+}
+function bfDue() { const s = BF.st; return !!s && (!s.last || Date.now() - s.last >= (BF_EVERY[s.every] || BF_EVERY.week) - 36e5); }
+async function bfCache(h) {
+  const dir = await h.getDirectoryHandle('dateien', { create: true });
+  return {
+    dir,
+    async get(id) { try { const f = await (await dir.getFileHandle(id)).getFile(); return f.size ? new Uint8Array(await f.arrayBuffer()) : null; } catch (e) { return null; } },
+    async put(id, bytes) { try { const w = await (await dir.getFileHandle(id, { create: true })).createWritable(); await w.write(bytes); await w.close(); } catch (e) {} },
+  };
+}
+async function bfRun(manual) {
+  if (BF.busy || !S.loaded || !S.isAdmin) return false;
+  const s = await bfLoad(); if (!s) return false;
+  if (!manual && (document.hidden || S.offline || !bfDue())) return false;
+  BF.busy = true;
+  const prog = manual ? (i, n) => showBusy(wkL(`Sicherung in den Ordner: ${i} von ${n} neuen Dateien`, `Kopja në dosje: ${i} nga ${n} skedarë të rinj`, `Backup to folder: ${i} of ${n} new files`)) : null;
+  try {
+    const p = await bfPerm(manual);
+    if (p !== 'granted') {
+      if (!manual && !BF.warned) { BF.warned = true; toast(wkL(`Sicherung in «${s.name}» braucht die Erlaubnis nochmals: Menü → Sicherung in einen Ordner`, `Kopja në «${s.name}» ka nevojë sërish për leje`, `Backup to «${s.name}» needs permission again: Menu → Backup to a folder`)); }
+      return false;
+    }
+    await flush();
+    if (hasPending()) { if (manual) throw { code: 'user', message: wkL('Bitte zuerst speichern (keine Verbindung).', 'Ruaj së pari (pa lidhje).', 'Please save first (no connection).') }; return false; }
+    if (manual) showBusy(wkL('Sicherung wird vorbereitet …', 'Kopja po përgatitet …', 'Preparing backup …'));
+    const cache = await bfCache(s.h);
+    const zip = await buildBackupZip(cache, prog);
+    const d = new Date(), fname = `Familienstammbaum-Sicherung-${isoOf(d)}-${String(d.getHours()).padStart(2, '0')}${String(d.getMinutes()).padStart(2, '0')}${String(d.getSeconds()).padStart(2, '0')}.zip`;
+    const w = await (await s.h.getFileHandle(fname, { create: true })).createWritable(); await w.write(zip); await w.close();
+    /* Alte Sicherungen über der gewählten Anzahl löschen (nur eigene Dateien dieses Namens) */
+    const old = []; for await (const [name, e] of s.h.entries()) if (e.kind === 'file' && BF_RE.test(name)) old.push(name);
+    old.sort().reverse().slice(Math.max(1, s.keep || 4)).forEach(n => { s.h.removeEntry(n).catch(() => {}); });
+    /* Zwischenablage aufräumen: Dateien, die in keiner Sicherung mehr gebraucht werden */
+    const inZip = new Set(); try { for (const k of (await readZip(zip)).keys()) if (k.startsWith('b/')) inZip.add(k.slice(2)); } catch (e) {}
+    if (inZip.size) { const drop = []; for await (const [name] of cache.dir.entries()) if (!inZip.has(name)) drop.push(name); for (const n of drop) await cache.dir.removeEntry(n).catch(() => {}); }
+    s.last = Date.now(); s.lastSize = zip.size; s.lastName = fname; s.err = ''; await bfSave();
+    backupDone();
+    toast(wkL(`Sicherung im Ordner «${s.name}» gespeichert (${fmtBytes(zip.size)}, ${zip.nNew} neue Dateien von Google)`, `Kopja u ruajt në «${s.name}» (${fmtBytes(zip.size)})`, `Backup saved in «${s.name}» (${fmtBytes(zip.size)}, ${zip.nNew} new files from Google)`));
+    return true;
+  } catch (e) {
+    if (s) { s.err = String(e && e.message || e).slice(0, 200); await bfSave().catch(() => {}); }
+    if (manual) throw e; return false;
+  } finally { BF.busy = false; if (manual) hideBusy(); }
+}
+function bfStart() {
+  clearInterval(BF.timer); BF.timer = 0;
+  if (!bfSupported()) return;
+  bfLoad().then(s => { if (!s) return; BF.timer = setInterval(() => bfRun(false), 36e5); setTimeout(() => bfRun(false), 30000); });
+}
+async function bfChoose() {
+  let h; try { h = await window.showDirectoryPicker({ id: 'stammbaum-backup', mode: 'readwrite' }); } catch (e) { return false; }
+  BF.st = { h, name: h.name, every: (BF.st && BF.st.every) || 'week', keep: (BF.st && BF.st.keep) || 4, last: 0, since: Date.now() };
+  await bfSave(); BF.warned = false; bfStart();
+  await bfRun(true);
+  return true;
+}
+function bfMenuRow() {
+  if (!bfSupported()) return '';
+  const s = BF.st;
+  return `<button type="button" class="opt" data-v="bkfolder">${I.folder}<span>${esc(wkL('Sicherung in einen Ordner', 'Kopja në një dosje', 'Backup to a folder'))}<small>${esc(s ? wkL(`Automatisch in «${s.name}»${s.last ? ' · zuletzt ' + fmtDate(isoOf(new Date(s.last)), true) : ''}`, `Automatikisht në «${s.name}»`, `Automatic to «${s.name}»`) : wkL('Automatisch auf den PC, z. B. auf eine externe Festplatte', 'Automatikisht në kompjuter', 'Automatically to the PC, e.g. an external drive'))}</small></span></button>`;
+}
+async function openBackupFolder() {
+  if (!bfSupported()) return toast(wkL('Das geht als Admin in Chrome und Edge am Computer.', 'Kjo funksionon si admin në Chrome dhe Edge.', 'This works for admins in Chrome and Edge on a computer.'));
+  const s = await bfLoad();
+  if (!s) {
+    const ok = await confirmDialog({ title: wkL('Sicherung in einen Ordner', 'Kopja në një dosje', 'Backup to a folder'), text: wkL('Wähle einen Ordner auf dem Computer, am besten auf einer externen Festplatte oder in einem Ordner, der in eine andere Cloud gesichert wird. Die App legt dort regelmässig eine verschlüsselte Sicherung ab (wie «Sicherung aufs Gerät») und behält die letzten vier. Schon gesicherte Fotos lädt sie nicht nochmals von Google. Öffnen lassen sich die Sicherungen nur mit dem Notfall-Schlüssel.', 'Zgjidh një dosje në kompjuter, mundësisht në një disk të jashtëm. Aplikacioni ruan aty rregullisht një kopje të koduar dhe mban katër të fundit. Hapen vetëm me çelësin e emergjencës.', 'Choose a folder on the computer, ideally on an external drive or in a folder backed up to another cloud. The app regularly saves an encrypted backup there (like «Backup to device») and keeps the last four. Photos already backed up are not downloaded from Google again. The backups can only be opened with the emergency key.'), ok: wkL('Ordner wählen', 'Zgjidh dosjen', 'Choose folder') });
+    if (ok) await bfChoose();
+    return;
+  }
+  const perm = await bfPerm(false);
+  const chip = (k, v, t) => `<button type="button" class="pt-chip${s[k] === v ? ' on' : ''}" data-v="${k}:${v}">${esc(t)}</button>`;
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('Sicherung in einen Ordner', 'Kopja në një dosje', 'Backup to a folder'))}</div>
+    <div class="wf-st">${I.folder}<div><b>${esc(s.name)}</b><small>${esc(perm !== 'granted' ? wkL('Pausiert: der Browser braucht die Erlaubnis nochmals.', 'Në pauzë: duhet leje përsëri.', 'Paused: the browser needs permission again.') : s.last ? wkL(`Letzte Sicherung ${fmtDate(isoOf(new Date(s.last)), true)} · ${fmtBytes(s.lastSize || 0)}`, `Kopja e fundit ${fmtDate(isoOf(new Date(s.last)), true)}`, `Last backup ${fmtDate(isoOf(new Date(s.last)), true)} · ${fmtBytes(s.lastSize || 0)}`) : wkL('Noch keine Sicherung', 'Ende pa kopje', 'No backup yet'))}${s.err ? ' · ' + esc(wkL('Letzter Versuch fehlgeschlagen', 'Përpjekja e fundit dështoi', 'Last attempt failed')) : ''}</small></div></div>
+    <div class="pd-l">${esc(wkL('Wie oft', 'Sa shpesh', 'How often'))}</div><div class="pt-fs">${chip('every', 'day', wkL('Täglich', 'Çdo ditë', 'Daily'))}${chip('every', 'week', wkL('Wöchentlich', 'Çdo javë', 'Weekly'))}${chip('every', 'month', wkL('Monatlich', 'Çdo muaj', 'Monthly'))}</div>
+    <div class="pd-l">${esc(wkL('Behalten', 'Mbaj', 'Keep'))}</div><div class="pt-fs">${[2, 4, 8].map(n => chip('keep', n, wkL(`letzte ${n}`, `${n} të fundit`, `last ${n}`))).join('')}</div>
+    <p class="dlg-text">${esc(wkL('Gesichert wird, wenn die Sicherung fällig ist und der Stammbaum in einem Fenster offen ist.', 'Kopja bëhet kur është koha dhe trungu është i hapur.', 'A backup is made when one is due and the family tree is open in a window.'))}</p>
+    <button type="button" class="opt" data-v="${perm === 'granted' ? 'run' : 'allow'}">${perm === 'granted' ? I.save : I.check}<span>${esc(perm === 'granted' ? wkL('Jetzt sichern', 'Ruaj tani', 'Back up now') : wkL('Wieder freigeben und sichern', 'Lejo përsëri dhe ruaj', 'Allow again and back up'))}</span></button>
+    <button type="button" class="opt" data-v="other">${I.folder}<span>${esc(wkL('Anderen Ordner wählen', 'Zgjidh dosje tjetër', 'Choose another folder'))}</span></button>
+    <button type="button" class="opt danger" data-v="stop">${I.close}<span>${esc(wkL('Nicht mehr automatisch sichern', 'Mos e ruaj më automatikisht', 'Stop automatic backups'))}</span></button>
+    <button type="button" class="opt muted" data-v="__cancel">${esc(wkL('Schliessen', 'Mbyll', 'Close'))}</button>`);
+  if (!v) return;
+  if (/^(every|keep):/.test(v)) { const [k, x] = v.split(':'); s[k] = k === 'keep' ? +x : x; await bfSave(); toast(wkL('Gespeichert', 'U ruajt', 'Saved')); return openBackupFolder(); }
+  if (v === 'run' || v === 'allow') { await bfRun(true); if (v === 'allow') bfStart(); return; }
+  if (v === 'other') return bfChoose();
+  if (v === 'stop') { BF.st = null; clearInterval(BF.timer); BF.timer = 0; await bfSave(); toast(wkL('Keine automatische Sicherung mehr in den Ordner. Die Dateien bleiben dort.', 'Nuk ka më kopje automatike. Skedarët mbeten.', 'No more automatic backups to the folder. The files stay there.')); }
 }
 
 /* ---------- 248 · Gratulations-Video der Familie ----------
@@ -15714,6 +15836,91 @@ function ivChip(p) {
   return `<button type="button" class="tool-chip" data-act="intv">${I.people}<span>Interview: Vorfahren</span></button>`;
 }
 
+/* 342 · Tastenkürzel am Computer. «?» zeigt die Übersicht. Nie beim Tippen in einem Feld. */
+const KB_LIST = [
+  ['', ['Überall', 'Kudo', 'Everywhere']],
+  ['?', ['Diese Übersicht', 'Kjo përmbledhje', 'This overview']],
+  ['Ctrl K  /', ['Funktion suchen', 'Kërko funksionin', 'Search features']],
+  ['1 2 3 4', ['Baum · Personen · Fotos · Pinnwand', 'Trungu · Personat · Fotot · Muri', 'Tree · People · Photos · Board']],
+  ['S', ['Person suchen', 'Kërko personin', 'Search a person']],
+  ['N', ['Person hinzufügen', 'Shto person', 'Add a person']],
+  ['U', ['Fotos hochladen', 'Ngarko foto', 'Upload photos']],
+  ['T', ['Personen als Tabelle', 'Personat si tabelë', 'People as a table']],
+  ['I', ['Mein Profil', 'Profili im', 'My profile']],
+  ['M', ['Menü', 'Menyja', 'Menu']],
+  ['Ctrl Z', ['Rückgängig (solange die Meldung unten steht)', 'Zhbëj (sa kohë që shfaqet mesazhi)', 'Undo (while the message is shown)']],
+  ['Esc', ['Schliessen', 'Mbyll', 'Close']],
+  ['', ['Im Baum', 'Në trung', 'In the tree']],
+  ['+  −', ['Vergrössern · Verkleinern', 'Zmadho · Zvogëlo', 'Zoom in · out']],
+  ['0', ['Ganzen Baum zeigen', 'Shfaq gjithë trungun', 'Show the whole tree']],
+  ['F', ['Im Baum suchen', 'Kërko në trung', 'Find in the tree']],
+  ['', ['Im Profil', 'Në profil', 'In a profile']],
+  ['←  →', ['Vorherige · nächste Person', 'Personi i mëparshëm · i radhës', 'Previous · next person']],
+  ['E', ['Bearbeiten', 'Ndrysho', 'Edit']],
+  ['', ['Bei den Fotos', 'Te fotot', 'In photos']],
+  ['←  →', ['Vorheriges · nächstes Foto', 'Foto e mëparshme · e radhës', 'Previous · next photo']],
+  ['Z', ['In 4K zoomen', 'Zmadho në 4K', 'Zoom in 4K']],
+  ['Ctrl+Klick  Shift+Klick', ['Mehrere Fotos auswählen', 'Zgjidh disa foto', 'Select several photos']],
+  ['Ctrl A', ['Alle Fotos auswählen', 'Zgjidh të gjitha fotot', 'Select all photos']],
+  ['Entf', ['Ausgewählte Fotos löschen', 'Fshij fotot e zgjedhura', 'Delete selected photos']],
+];
+function kbMenuRow() {
+  if (IN_APP) return '';
+  return `<button type="button" class="opt" data-v="keys">${I.laptop}<span>${esc(wkL('Tastenkürzel', 'Shkurtesat e tastierës', 'Keyboard shortcuts'))}<small>${esc(wkL('Mit der Tastatur schneller arbeiten · Taste «?»', 'Punë më e shpejtë me tastierë · tasti «?»', 'Work faster with the keyboard · key «?»'))}</small></span></button>`;
+}
+function kbHelp() {
+  const mac = /Mac|iPhone|iPad/.test(navigator.platform || '');
+  const k = s => s.split(/\s{1,2}/).filter(Boolean).map(x => `<kbd>${esc(mac ? x.replace('Ctrl', '⌘') : x === 'Entf' ? wkL('Entf', 'Delete', 'Delete') : x)}</kbd>`).join(' ');
+  return dialog(`<div class="dlg-title">${esc(wkL('Tastenkürzel', 'Shkurtesat e tastierës', 'Keyboard shortcuts'))}</div>
+    <div class="kb-list">${KB_LIST.map(([key, t]) => key ? `<div class="kb-row"><span class="kb-k">${k(key)}</span><span>${esc(ml(t))}</span></div>` : `<div class="kb-sec">${esc(ml(t))}</div>`).join('')}</div>
+    <div class="dlg-btns"><button type="button" class="btn primary" data-v="__cancel">${esc(wkL('Schliessen', 'Mbyll', 'Close'))}</button></div>`);
+}
+function kbTyping(e) { const t = e.target; return !!(t && (t.isContentEditable || /^(INPUT|TEXTAREA|SELECT)$/.test(t.tagName))); }
+async function kbMenuSearch() {
+  const top = layers[layers.length - 1]; if (top && top.kind === 'dlg') return;
+  $('#treeBtn').click();
+  for (let i = 0; i < 40; i++) { const m = document.querySelector('.mn'); if (m) { m.dataset.view = 'tiles'; const q = m.querySelector('.mn-search input'); if (q) { q.focus(); return; } } await new Promise(r => setTimeout(r, 25)); }
+}
+document.addEventListener('keydown', e => {
+  if (e.defaultPrevented || e.altKey || !S.loaded || S.friendMode || simpleOn()) return;
+  const top = layers[layers.length - 1], mod = e.ctrlKey || e.metaKey, key = e.key;
+  /* Ctrl+Z: Rückgängig aus der Meldung unten */
+  if (mod && !e.shiftKey && key.toLowerCase() === 'z' && !kbTyping(e)) { const u = document.querySelector('#toast.show .toast-btn'); if (u && /Rückgängig|Zhbëj|Undo/i.test(u.textContent)) { e.preventDefault(); u.click(); } return; }
+  if (mod && key.toLowerCase() === 'k') { e.preventDefault(); kbMenuSearch(); return; }
+  if (kbTyping(e)) return;
+  /* Mehrfachauswahl bei den Fotos */
+  if (!top && S.view === 'fotos') {
+    if (mod && key.toLowerCase() === 'a') { e.preventDefault(); psStart(); psCells().forEach(c => PS.sel.add(c.dataset.phid)); psPaint(); return; }
+    if (PS.on && (key === 'Delete' || key === 'Backspace') && PS.sel.size && S.canWrite) { e.preventDefault(); const b = document.querySelector('#psBar [data-ps="del"]'); if (b) b.click(); return; }
+    if (PS.on && key === 'Escape') { e.preventDefault(); psEnd(); return; }
+  }
+  if (mod) return;
+  if (key === '?') { e.preventDefault(); if (!top || top.kind !== 'dlg') kbHelp(); return; }
+  /* Im Foto */
+  if (top && top.kind === 'lb') { if (key === 'z' || key === 'Z') { const b = top.el.querySelector('[data-act="zoom4k"]'); if (b) { e.preventDefault(); b.click(); } } return; }
+  /* Im Profil */
+  if (top && top.kind === 'person') {
+    if (key === 'ArrowLeft' || key === 'ArrowRight') { const b = top.el.querySelector(key === 'ArrowLeft' ? '.pside.l' : '.pside.r'); if (b) { e.preventDefault(); b.click(); } return; }
+    if ((key === 'e' || key === 'E') && S.canWrite) { const b = top.el.querySelector('[data-act="edit"]'); if (b) { e.preventDefault(); b.click(); } return; }
+  }
+  /* Angedocktes Profil am breiten Bildschirm stört die übrigen Kürzel nicht */
+  if (top && !layers.every(x => x.dock)) return;
+  const k = key.length === 1 ? key.toLowerCase() : key;
+  const tabs = { 1: 'baum', 2: 'personen', 3: 'fotos', 4: 'pinnwand' };
+  if (tabs[k]) { e.preventDefault(); if (top) closeLayers(layers.length).then(() => setView(tabs[k])); else setView(tabs[k]); return; }
+  if (k === '/') { e.preventDefault(); kbMenuSearch(); return; }
+  if (k === 'm') { e.preventDefault(); $('#treeBtn').click(); return; }
+  if (k === 's') { e.preventDefault(); const go = () => { const q = document.getElementById('q'); if (q) { q.focus(); q.select(); } }; if (S.view !== 'personen') { setView('personen'); setTimeout(go, 60); } else go(); return; }
+  if (k === 'n' && S.canWrite) { e.preventDefault(); act(() => addPersonSheet('')); return; }
+  if (k === 'u' && S.canWrite) { e.preventDefault(); const f = document.getElementById('fileInput'); if (f) f.click(); return; }
+  if (k === 't' && WIDE.matches) { e.preventDefault(); act(() => openPeopleTable()); return; }
+  if (k === 'i') { const me = myPersonId(); if (me) { e.preventDefault(); openPerson(me); } return; }
+  if (S.view === 'baum') {
+    const z = { '+': 'in', '=': 'in', '-': 'out', '0': 'fit', f: 'find' }[k];
+    if (z) { const b = document.querySelector(`#main [data-z="${z}"]`); if (b) { e.preventDefault(); b.click(); } }
+  }
+});
+
 /* ---------- 67 · Kinderbuch «Meine Familie»: Seite für Seite die Familie, auf Deutsch und Shqip ----------
  * Vorlesen mit der eigenen Stimme: Aufnahmen werden wie die Wortkarten verschlüsselt gespeichert (Art «words», Schlüssel book.<Kind>.<Person>).
  */
@@ -18341,10 +18548,10 @@ const MENU_GROUPS = [
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
     items: ['poster', 'book', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedzip', 'gedimport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
-    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'wfolder', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
+    items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'pairpc', 'pcinst', 'wfolder', 'bkfolder', 'keys', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
 const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print gestalten designer a0 a1 copyshop druckerei format', book: 'pdf drucken buch print', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
-Object.assign(MENU_KEYS, { gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
+Object.assign(MENU_KEYS, { bkfolder: 'sicherung ordner pc festplatte automatisch backup externe kopje dosje', keys: 'tastenkürzel tastatur shortcuts kürzel taste ctrl', gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -18455,6 +18662,7 @@ function menuBackupSheet() {
   return actionSheet(wkL('Sicherung', 'Kopja rezervë', 'Backup'), [
     { value: 'backup', label: 'Sicherung aufs Gerät', sub: last ? `${fmtDate(isoOf(new Date(last)), true)}${backupDue() ? ' – fällig' : ''}` : '', icon: I.save },
     { value: 'snaps', label: 'Automatische Sicherung', icon: I.cloud },
+    ...(bfSupported() ? [{ value: 'bkfolder', label: wkL('Sicherung in einen Ordner', 'Kopja në një dosje', 'Backup to a folder'), sub: BF.st ? `«${BF.st.name}»${BF.st.last ? ' · ' + fmtDate(isoOf(new Date(BF.st.last)), true) : ''}` : wkL('Automatisch auf den PC', 'Automatikisht në kompjuter', 'Automatically to the PC'), icon: I.folder }] : []),
     { value: 'bkcheck', label: 'Sicherung prüfen', icon: I.shield },
     { value: 'restore', label: 'Sicherung einspielen', icon: I.up },
   ]);
@@ -21925,6 +22133,113 @@ function phScrubMount(list) {
   sc.querySelector('.ps-track').innerHTML = marks.length > 1 ? marks.map(([i, y]) => `<span style="top:${(i / Math.max(1, list.length - 1) * 100).toFixed(1)}%">${y}</span>`).join('') : '';
 }
 function phScrubRemove() { const sc = document.getElementById('phScrub'); if (sc) sc.remove(); }
+
+/* 343 · Mehrere Fotos auswählen: Ctrl/Cmd-Klick, Shift-Klick für einen Bereich, oder «Auswählen». Danach alle auf einmal bearbeiten. */
+const PS = { on: false, sel: new Set(), last: null };
+function psCells() { return [...document.querySelectorAll('#phGrid .grid [data-phid]')]; }
+function psPaint() {
+  psCells().forEach(b => { const on = PS.sel.has(b.dataset.phid); b.classList.toggle('ps-sel', on); if (PS.on) b.setAttribute('aria-pressed', String(on)); else b.removeAttribute('aria-pressed'); });
+  document.body.classList.toggle('ps-mode', PS.on);
+  let bar = document.getElementById('psBar');
+  if (!PS.on || S.view !== 'fotos') { if (bar) bar.remove(); document.body.classList.remove('ps-mode'); return; }
+  if (!bar) { bar = document.createElement('div'); bar.id = 'psBar'; bar.className = 'ps-bar'; bar.setAttribute('role', 'toolbar'); bar.addEventListener('click', psBarClick); document.body.appendChild(bar); }
+  const n = PS.sel.size, w = S.canWrite && !S.friendMode, dis = n ? '' : ' disabled';
+  const btn = (a, ic, t, cls = '') => `<button type="button" class="ps-b${cls}" data-ps="${a}"${a === 'all' || a === 'none' || a === 'x' ? '' : dis}>${ic}<span>${esc(t)}</span></button>`;
+  bar.innerHTML = `<span class="ps-n">${esc(wkL(`${n} ausgewählt`, `${n} të zgjedhura`, `${n} selected`))}</span>
+    ${btn('all', I.check, wkL('Alle', 'Të gjitha', 'All'))}${btn('none', I.close, wkL('Keine', 'Asnjë', 'None'))}<span class="ps-sp"></span>
+    ${w ? btn('ppl', I.people, wkL('Personen', 'Persona', 'People')) + btn('album', I.album, wkL('Album', 'Album', 'Album')) + btn('date', I.cal, wkL('Datum', 'Data', 'Date')) + btn('place', I.pin, wkL('Ort', 'Vendi', 'Place')) : ''}
+    ${btn('dl', I.save, wkL('Herunterladen', 'Shkarko', 'Download'))}${w ? btn('del', I.trash, wkL('Löschen', 'Fshij', 'Delete'), ' danger') : ''}
+    <button type="button" class="icon-btn sm" data-ps="x" aria-label="${esc(wkL('Auswahl beenden', 'Mbyll zgjedhjen', 'End selection'))}">${I.close}</button>`;
+}
+function psStart() { PS.on = true; psPaint(); }
+function psEnd() { PS.on = false; PS.sel.clear(); PS.last = null; psPaint(); }
+/* Klick im Foto-Raster: true = erledigt (nicht öffnen) */
+function psClick(e, t) {
+  if (!t || !t.dataset.phid || !t.closest('#phGrid')) return false;
+  const mod = e.ctrlKey || e.metaKey || e.shiftKey;
+  if (!PS.on && !mod) return false;
+  e.preventDefault();
+  if (!PS.on) PS.on = true;
+  const id = t.dataset.phid;
+  if (e.shiftKey && PS.last) {
+    const ids = psCells().map(b => b.dataset.phid), a = ids.indexOf(PS.last), b = ids.indexOf(id);
+    if (a >= 0 && b >= 0) ids.slice(Math.min(a, b), Math.max(a, b) + 1).forEach(x => PS.sel.add(x));
+  } else if (PS.sel.has(id)) PS.sel.delete(id); else PS.sel.add(id);
+  PS.last = id;
+  psPaint();
+  return true;
+}
+function psIds() { return [...PS.sel].filter(id => S.photos.has(id)); }
+async function psBarClick(e) {
+  const b = e.target.closest('[data-ps]'); if (!b || b.disabled) return;
+  const a = b.dataset.ps;
+  if (a === 'x') return psEnd();
+  if (a === 'all') { psCells().forEach(c => PS.sel.add(c.dataset.phid)); return psPaint(); }
+  if (a === 'none') { PS.sel.clear(); return psPaint(); }
+  const ids = psIds(); if (!ids.length) return;
+  const n = ids.length, nTxt = wkL(`${n} ${n === 1 ? 'Foto' : 'Fotos'}`, `${n} foto`, `${n} ${n === 1 ? 'photo' : 'photos'}`);
+  if (a === 'ppl') return act(async () => {
+    const common = ids.map(id => (S.photos.get(id).personIds || []).filter(isPerson)).reduce((x, y) => x.filter(z => y.includes(z)));
+    const picked = await pickPerson({ title: wkL(`Wer ist auf den ${nTxt}?`, `Kush është në ${nTxt}?`, `Who is in the ${nTxt}?`), friends: true, multi: true, selected: common });
+    if (!picked) return;
+    const add = picked.filter(x => !common.includes(x)), rem = common.filter(x => !picked.includes(x));
+    for (const id of ids) {
+      const ph = G.photos.get(id); if (!ph) continue;
+      let pids = (ph.personIds || []).filter(x => !rem.includes(x)); add.forEach(x => { if (!pids.includes(x)) pids.push(x); });
+      let pAt = ph.pAt; add.forEach(x => { pAt = pAtWith(Object.assign({}, ph, { pAt }), x); });
+      await updPhoto(id, { personIds: pids, tags: (ph.tags || []).filter(t => pids.includes(t.pid)), pAt });
+    }
+    toast(wkL(`${nTxt}: ${add.length} hinzugefügt${rem.length ? `, ${rem.length} entfernt` : ''}`, `${nTxt}: ${add.length} të shtuar`, `${nTxt}: ${add.length} added${rem.length ? `, ${rem.length} removed` : ''}`));
+    psPaint();
+  });
+  if (a === 'album' || a === 'date' || a === 'place') return act(async () => {
+    const first = S.photos.get(ids[0]), albums = albumsOf().map(x => x[0]);
+    const lab = a === 'album' ? wkL('Album', 'Album', 'Album') : a === 'date' ? wkL('Datum (oder nur das Jahr)', 'Data (ose vetëm viti)', 'Date (or just the year)') : wkL('Ort', 'Vendi', 'Place');
+    const cur = a === 'album' ? first.album || '' : a === 'date' ? (first.date ? toInput(first.date) : '') : first.place || '';
+    const v = await dialog(`<div class="dlg-title">${esc(lab)} · ${esc(nTxt)}</div><div class="dlg-form"><div class="field"><label for="ps-v">${esc(lab)}</label><input id="ps-v" autocomplete="off" value="${esc(cur)}"${a === 'album' ? ' list="ps-al"' : a === 'date' ? ' inputmode="numeric" placeholder="TT.MM.JJJJ"' : ''}>${a === 'album' ? `<datalist id="ps-al">${albums.map(x => `<option value="${esc(x)}">`).join('')}</datalist>` : ''}</div></div>
+      <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Für alle übernehmen', 'Për të gjitha', 'Apply to all'))}</button></div>`,
+      { map: (x, el) => x === 'ok' ? el.querySelector('#ps-v').value.trim() : null, onOpen: el => { const i = el.querySelector('#ps-v'); i.focus(); i.select(); } });
+    if (v === null || v === undefined) return;
+    let patch;
+    if (a === 'album') patch = { album: v.slice(0, 60) };
+    else if (a === 'place') patch = { place: v.slice(0, 120) };
+    else { if (!v) patch = { date: '', dateFrom: '' }; else { const d = /^\d{4}$/.test(v) ? v : parseDateInput(v); if (!d) return toast(wkL('Dieses Datum verstehe ich nicht.', 'Këtë datë nuk e kuptoj.', 'I don\'t understand this date.')); patch = { date: d, dateFrom: 'hand' }; } }
+    for (const id of ids) await updPhoto(id, patch);
+    toast(wkL(`${nTxt} geändert`, `${nTxt} u ndryshuan`, `${nTxt} changed`));
+  });
+  if (a === 'dl') return act(async () => {
+    const files = []; let i = 0, fail = 0;
+    showBusy(wkL('Fotos werden entschlüsselt …', 'Fotot po deshifrohen …', 'Decrypting photos …'));
+    try {
+      for (const id of ids) {
+        const ph = S.photos.get(id); i++;
+        const el = $('#busyText'); if (el) el.textContent = wkL(`Fotos werden entschlüsselt … ${i} von ${n}`, `Po deshifrohen … ${i} nga ${n}`, `Decrypting photos … ${i} of ${n}`);
+        try {
+          let bytes = await blobPlain(ph.full, ph.fk);
+          if (/avif/.test(imgType(bytes))) bytes = await avifToJpeg(bytes, 0.92);
+          const base = gzSafe((ph.date ? String(ph.date).slice(0, 10) + ' ' : '') + (ph.caption || 'foto'));
+          files.push({ name: `${base}-${id.slice(-6)}.${gzExt(bytes)}`, data: bytes });
+        } catch (e) { if (e && e.code === 'user') throw e; fail++; }
+      }
+    } finally { hideBusy(); }
+    if (!files.length) return toast(wkL('Die Fotos konnten nicht geladen werden.', 'Fotot nuk u ngarkuan.', 'The photos could not be loaded.'));
+    if (files.length === 1) { await saveFile(files[0].name, new Blob([files[0].data], { type: imgType(files[0].data) })); return; }
+    const ok = await saveFile(`fotos-${isoOf(new Date())}.zip`, makeZip(files));
+    if (ok) toast(wkL(`${files.length} Fotos gespeichert${fail ? ` (${fail} nicht lesbar)` : ''}`, `${files.length} foto u ruajtën`, `${files.length} photos saved${fail ? ` (${fail} unreadable)` : ''}`));
+  });
+  if (a === 'del') return act(async () => {
+    const ok = await confirmDialog({ title: wkL(`${nTxt} löschen?`, `Fshij ${nTxt}?`, `Delete ${nTxt}?`), text: wkL(`Die Fotos kommen in den Papierkorb und können ${TRASH_DAYS} Tage lang wiederhergestellt werden.`, `Fotot shkojnë në kosh dhe mund të rikthehen ${TRASH_DAYS} ditë.`, `The photos go to the bin and can be restored for ${TRASH_DAYS} days.`), ok: wkL('Löschen', 'Fshij', 'Delete'), danger: true });
+    if (!ok) return;
+    for (const id of ids) {
+      const avatars = [];
+      for (const p of [...G.people.values()]) if (p.avatarPhotoId === id) { avatars.push(p.id); put('people', { ...p, avatarPhotoId: '' }); }
+      trash('photos', id, { _links: { avatars } });
+    }
+    changed(); psEnd();
+    toastUndo(wkL(`${nTxt} im Papierkorb`, `${nTxt} në kosh`, `${nTxt} in the bin`), () => ids.forEach(id => restoreEntry(id)));
+  });
+}
+function psHeadBtn() { return `<button type="button" class="btn sm${PS.on ? ' on' : ''}" data-act="ps-start" aria-pressed="${PS.on}">${I.check} ${esc(wkL('Auswählen', 'Zgjidh', 'Select'))}</button>`; }
 
 /* ---------- 267 · Fotostapel ----------
  * Serienbilder (fast gleiche Fotos vom selben Tag) liegen im Raster als ein Stapel: das beste vorne, «+n» daneben.
@@ -31104,13 +31419,13 @@ function bindShell() {
     else if (S.loaded && !hasPending() && !flushing && Date.now() - lastLoad > 20000) load(false);
   });
 }
-function setView(v) { if (TM && v !== 'baum') tmConnEnd(); S.view = v; LS.set('view', v); render(); }
+function setView(v) { if (TM && v !== 'baum') tmConnEnd(); if (PS.on && v !== 'fotos') psEnd(); S.view = v; LS.set('view', v); render(); }
 let rq = 0;
 function scheduleRender() { if (rq) return; rq = requestAnimationFrame(() => { rq = 0; render(); }); }
 function render() {
   renderTop(); renderMain(); renderTabs(); paintSave();
   layers.forEach(L => { if (L.live && L.render) L.render(); });
-  try { paBadge(); if (PA_LAUNCH.length) paLaunchRun(); if (S.loaded && WF.tid !== S.treeId) { WF.tid = S.treeId; WF.st = null; wfStart(); } } catch (e) {}
+  try { paBadge(); if (PA_LAUNCH.length) paLaunchRun(); if (S.loaded && WF.tid !== S.treeId) { WF.tid = S.treeId; WF.st = null; wfStart(); } if (S.loaded && !BF.started) { BF.started = true; bfStart(); } } catch (e) {}
 }
 function renderTop() {
   if (S.friendMode) return frTopFriend();
@@ -31206,6 +31521,8 @@ function renderWelcome(main) {
 function onMainClick(e) {
   const t = e.target.closest('[data-stack],[data-act],[data-open],[data-photo],[data-upload],[data-pf],[data-phsort],[data-mode],[data-z],[data-ev],#treePersonChip');
   if (!t) return;
+  if (psClick(e, t)) return;
+  if (t.dataset.act === 'ps-start') { if (PS.on) psEnd(); else psStart(); return renderMain(); }
   if ((t.dataset.stack || t.dataset.act === 'stk-tg') && onStackClick(t)) return;
   if (t.dataset.ev) return openEvent(t.dataset.ev);
   if (t.id === 'treePersonChip') return act(chooseTreePerson);
@@ -31680,7 +31997,7 @@ function renderPhotosView(main) {
   objBind(main);
   $('#phHead').innerHTML = (all.length ? objHeadHtml(list.length) : '') + `<div class="seg" role="group" aria-label="Filter"><button type="button" data-pf="all" aria-pressed="${S.photoFilter === 'all'}">Alle ${all.length}</button><button type="button" data-pf="untagged" aria-pressed="${S.photoFilter === 'untagged'}">Ohne Person ${untagged}</button></div>` +
     (albums.length || nfr ? `<div class="chips-row albums-row">${nfr ? `<button type="button" class="fchip fr-fchip${S.photoFilter === 'friends' ? ' on' : ''}" data-pf="friends">${ICN_FR} ${esc(wkL('Mit Freunden', 'Me miqtë', 'With friends'))} · ${nfr}</button>` : ''}${albums.map(([a, n]) => `<button type="button" class="fchip${S.photoFilter === 'album:' + a ? ' on' : ''}" data-pf="album:${esc(a)}">${I.album} ${esc(a)} · ${n}</button>`).join('')}</div>` : '') +
-    (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>` : '') +
+    (list.length > 1 ? `<button type="button" class="btn sm" data-act="slides">${I.play} Diashow</button>${psHeadBtn()}` : '') +
     (S.canWrite ? `<button type="button" class="btn sm" data-act="scan">${ICN.scan} Papierfoto</button><button type="button" class="btn sm" data-act="albscan">${ICN.scan} ${esc(wkL('Album scannen', 'Skano albumin', 'Scan album'))}</button>${scMenuBtn()}${pdFolderBtn()}<button type="button" class="btn primary sm" data-upload="">${I.camera} Fotos hinzufügen</button>` : '');
   $('#phGrid').innerHTML = list.length
     ? stackGridHtml(list) || `<div class="grid">${list.map((ph, i) => `<button type="button" data-photo="${i}" data-phid="${esc(ph.id)}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>`
@@ -31689,6 +32006,7 @@ function renderPhotosView(main) {
   if (objOn() && !OBJ.busy) setTimeout(objScan, 1500); else objPaint();
   if (list.length >= 2) { const sk = stackToggleHtml(list); if (sk) $('#phHead').insertAdjacentHTML('beforeend', `<div class="chips-row stk-row">${sk}</div>`); }
   phScrubMount(list);
+  psPaint();
 }
 
 /* ---------- Personenblatt ---------- */
@@ -32596,7 +32914,7 @@ async function openTreeMenu() {
     ${t ? `<button type="button" class="opt" data-v="bdn">${BDN_BELL}<span>Geburtstags-Erinnerungen<small>${(() => { const c = bdnCfg(); return c ? (c.circle === 'close' ? 'Engste Familie' : c.circle === 'wide' ? 'Mit Onkel, Tanten und Cousins' : 'Alle') + (c.round !== false ? ' und runde Geburtstage' : '') : 'An alle Geburtstage'; })()}</small></span></button>` : ''}
     ${t ? newsMenuRow() + pushMenuRow() : ''}
     ${t ? `<button type="button" class="opt" data-v="me">${I.userc}<span>Ich im Stammbaum<small>${esc(myPersonId() ? fullName(P(myPersonId())) + ' – alle Bezeichnungen aus deiner Sicht' : 'Noch nicht gewählt – Bezeichnungen gelten für die Hauptperson')}</small></span></button>` : ''}
-    ${pairMenuRow()}${paMenuRow()}${wfMenuRow()}
+    ${pairMenuRow()}${paMenuRow()}${wfMenuRow()}${bfMenuRow()}${kbMenuRow()}
     ${t ? pvMenuRow() : ''}
     ${S.isAdmin ? `<button type="button" class="opt" data-v="members">${I.people}<span>Mitglieder &amp; Zugriff<small>Einladen, Rechte vergeben, Notfall-Schlüssel</small></span></button>
       <button type="button" class="opt" data-v="backup">${I.save}<span>Sicherung aufs Gerät<small>${lastBackupAt() ? `Letzte: ${esc(fmtDate(isoOf(new Date(lastBackupAt())), true))}${backupDue() ? ' – fällig' : ''}` : 'Noch keine Sicherung'} · verschlüsselt, mit allen Fotos</small></span></button>
@@ -32740,6 +33058,8 @@ async function openTreeMenu() {
   if (v === 'trash') return openTrash();
   if (v === 'snaps') return openSnapshots();
   if (v === 'bkcheck') return openBackupCheck();
+  if (v === 'bkfolder') return act(() => openBackupFolder());
+  if (v === 'keys') return kbHelp();
   if (v === 'pin') { setView('pinnwand'); return; }
   if (v === 'ask') return act(askPickPerson);
   if (v === 'gedimport') return pickGedFile();
@@ -35549,6 +35869,27 @@ async function backupToDevice() {
   if (hasPending()) throw { code: 'user', message: 'Bitte zuerst speichern (keine Verbindung).' };
   showBusy('Sicherung wird vorbereitet …');
   try {
+    const zip = await buildBackupZip(null, (i, n) => showBusy(`Fotos werden gesichert: ${i} von ${n}`));
+    hideBusy();
+    const fname = `Familienstammbaum-Sicherung-${isoOf(new Date())}.zip`;
+    const ok = await saveFile(fname, zip);
+    if (ok) {
+      backupDone();
+      toast(`Sicherung gespeichert (${fmtBytes(zip.size)}). Öffnen lässt sie sich nur mit dem Notfall-Schlüssel.`);
+      hideBusy();
+      setTimeout(() => { secondCopyDialog(zip, fname).catch(handleErr); }, 900);
+    }
+  } finally { hideBusy(); }
+}
+function backupDone() {
+  const now = Date.now();
+  LS.set('lastBackup', String(now));
+  for (const t of [...G.trees.values()]) put('trees', { ...t, lastBackup: now });
+  changed();
+}
+/* Verschlüsselte Sicherung als ZIP. cache (349): { get(id) → bytes|null, put(id, bytes) } für schon gesicherte Dateien */
+async function buildBackupZip(cache, onProg) {
+  {
     const r = await api('apiCreds');
     const rc = r.creds.find(c => c.s === 'rec' && !/^vt/.test(c.id)) || r.creds.find(c => c.s === 'rec');
     if (!rc || !rc.pk) throw { code: 'user', message: 'Erstelle zuerst unter «Mitglieder & Zugriff» einen Notfall-Schlüssel.' };
@@ -35565,28 +35906,19 @@ async function backupToDevice() {
     for (const t of G.treasures.values()) (t.photos || []).forEach(ph => { if (ph.full) ids.add(ph.full); if (ph.thumb) ids.add(ph.thumb); });
     for (const c of G.clips.values()) { if (c.blob) ids.add(c.blob); if (c.thumb) ids.add(c.thumb); }
     for (const e of LOCKED.values()) (e.o.bl || []).forEach(b => ids.add(b));
-    const list = [...ids], files = [];
-    for (let i = 0; i < list.length; i += 8) {
-      showBusy(`Fotos werden gesichert: ${Math.min(i + 8, list.length)} von ${list.length}`);
-      const res = await blobsGet(list.slice(i, i + 8));
-      for (const id of list.slice(i, i + 8)) if (res && res[id]) files.push({ name: 'b/' + id, data: FSC.unb64(res[id]) });
+    const list = [...ids], files = [], need = [];
+    for (const id of list) { const c = cache ? await cache.get(id) : null; if (c) files.push({ name: 'b/' + id, data: c }); else need.push(id); }
+    for (let i = 0; i < need.length; i += 8) {
+      onProg && onProg(Math.min(i + 8, need.length), need.length);
+      const res = await blobsGet(need.slice(i, i + 8));
+      for (const id of need.slice(i, i + 8)) if (res && res[id]) { const b = FSC.unb64(res[id]); files.push({ name: 'b/' + id, data: b }); if (cache) await cache.put(id, b); }
     }
     const recs = await recBoxes(ring).catch(() => []);
     const manifest = { format: 'familienstammbaum-sicherung', version: 2, createdAt: new Date().toISOString(), rec: { pub: rc.pub, pk: rc.pk, box }, recs, e: d.e || [] };
     const zip = makeZip([{ name: 'familienstammbaum.json', data: FSC.TE.encode(JSON.stringify(manifest)) }, ...files]);
-    hideBusy();
-    const fname = `Familienstammbaum-Sicherung-${isoOf(new Date())}.zip`;
-    const ok = await saveFile(fname, zip);
-    if (ok) {
-      const now = Date.now();
-      LS.set('lastBackup', String(now));
-      for (const t of [...G.trees.values()]) put('trees', { ...t, lastBackup: now });
-      changed();
-      toast(`Sicherung gespeichert (${fmtBytes(zip.size)}). Öffnen lässt sie sich nur mit dem Notfall-Schlüssel.`);
-      hideBusy();
-      setTimeout(() => { secondCopyDialog(zip, fname).catch(handleErr); }, 900);
-    }
-  } finally { hideBusy(); }
+    zip.nNew = need.length; zip.nAll = list.length;
+    return zip;
+  }
 }
 function pickBackupFile() {
   return new Promise(res => {
