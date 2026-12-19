@@ -3790,6 +3790,52 @@ body.pa-dragging,body.pa-dragging *{cursor:grabbing!important;user-select:none}
 .da-layer .layer-body>.pt-q,.plc-layer .layer-body>.pt-q,.stt-layer .layer-body>.pt-q{display:block;width:100%;max-width:none;flex:none;box-sizing:border-box;height:42px;margin:0 0 8px;border-radius:21px;border:1px solid var(--line);padding:0 16px;background:var(--surface);color:inherit;font:inherit}
 .plc-story{padding:12px 14px}
 .pa-foot span{white-space:nowrap}
+/* 376-380 · Gewissheit, Suchprotokoll, Sackgasse, Archivbriefe */
+.cf-card{padding:2px 0}
+.cf-row{display:flex;align-items:center;gap:10px;width:100%;padding:11px 14px;background:none;border:0;border-top:1px solid var(--line);text-align:left;font:inherit;color:inherit}
+.cf-card>.cf-row:first-child{border-top:0}
+.cf-row.static{cursor:default}
+.cf-row:disabled{opacity:1}
+.cf-f{flex:1;min-width:0;font-weight:500}
+.cf-l{color:var(--muted);font-size:.86rem;flex:none}
+.cf-dot{width:11px;height:11px;border-radius:50%;flex:none;background:var(--muted)}
+.cf-dot.cf-y{background:#2E9E6B}.cf-dot.cf-m{background:#E0A32E}.cf-dot.cf-v{background:#C85A54}
+.cf-opts .opt.on{background:var(--chip)}
+.cf-sum{padding:16px 14px;text-align:center}
+.cf-big{font-size:2.1rem;font-weight:600;line-height:1.1}
+.cf-bar{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:10px 0 8px;background:var(--chip)}
+.cf-bar>span.cf-y{background:#2E9E6B}.cf-bar>span.cf-m{background:#E0A32E}.cf-bar>span.cf-v{background:#C85A54}
+.cf-leg{display:flex;flex-wrap:wrap;gap:4px 14px;justify-content:center;font-size:.86rem;color:var(--muted)}
+.cf-leg span{display:inline-flex;align-items:center;gap:6px}
+.sl-card{padding:2px 0}
+.sl-row{display:flex;align-items:flex-start;gap:8px;padding:10px 12px;border-top:1px solid var(--line)}
+.sl-card>.sl-row:first-child{border-top:0}
+.sl-ic{flex:none;width:26px;height:26px;border-radius:50%;display:grid;place-items:center;background:var(--chip)}
+.sl-ic .ic{width:16px;height:16px}
+.sl-row.r-f .sl-ic{background:#2E9E6B22;color:#2E9E6B}
+.sl-row.r-m .sl-ic{background:#E0A32E22;color:#B9821C}
+.sl-x{flex:1;min-width:0;background:none;border:0;padding:0;text-align:left;font:inherit;color:inherit}
+.sl-x .sl-p{display:block;font-size:.84rem;color:var(--muted)}
+.sl-x .sl-s{display:block;font-weight:500}
+.sl-x small{display:block;color:var(--muted)}
+.sl-t{display:block;margin-top:3px;font-size:.9rem}
+.sl-rs{display:flex;flex-wrap:wrap;gap:6px 16px}
+.sl-rs .check{margin:0}
+.sl-q,.layer .sl-q{width:100%;margin:0 0 10px;box-sizing:border-box}
+.rl-a.done{border-color:#2E9E6B55}
+.rl-a.done.r-n{opacity:.62}
+.bw-head{display:flex;align-items:center;gap:12px;padding:12px 14px}
+.bw-head small{display:block;color:var(--muted)}
+.bw-acts{display:grid;gap:8px;margin:16px 0 8px}
+.bw-ta,.layer .bw-ta{width:100%;box-sizing:border-box;font-size:.88rem;line-height:1.45}
+.ar-w{margin:6px 0 12px}
+.dlg-form .field select{width:100%;height:46px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 10px;box-sizing:border-box}
+.gx-sum{padding:10px 14px}
+.gx-row{display:flex;align-items:baseline;gap:10px;padding:5px 0}
+.gx-row b{font-size:1.3rem;min-width:2.2em;text-align:right}
+.kl-u{stroke:var(--muted);stroke-dasharray:2 5}
+.tree-svg .ln[data-k="u"]{stroke-dasharray:2 5;opacity:.55}
+
 </style>
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -8353,6 +8399,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'belege', d: '2026-12-19', ok: () => !S.friendMode && !simpleOn(), ic: () => I.shield,
+    t: ['Belegt oder vermutet? Und Briefe ans Archiv', 'E dëshmuar apo e hamendur? Dhe letra arkivave', 'Proven or guessed? And letters to archives'],
+    x: ['Jede Angabe zeigt jetzt, worauf sie beruht: belegt, wahrscheinlich oder Vermutung. Dazu ein Suchprotokoll («auch nichts gefunden ist wertvoll»), die Seite «Sackgasse knacken» für Personen ohne Eltern, fertige Briefe an Zivilstandsämter und Archive, und eine GEDCOM-Datei zum Teilen, in der Lebende geschützt sind.', 'Çdo e dhënë tregon ku mbështetet: e dëshmuar, ka gjasa ose hamendje. Me protokoll kërkimi, faqen «Thyej murin», letra për arkivat dhe GEDCOM për ndarje.', 'Every item now shows what it rests on: confirmed, likely or hypothesis. Plus a search log, a «break the brick wall» page, ready-made letters to archives, and a GEDCOM to share with living people protected.'] },
   { id: 'pruefen', d: '2026-12-12', ok: () => !S.friendMode && !simpleOn(), ic: () => I.pin,
     t: ['Fehler finden, Ortsseiten, Aufnahmen als Text', 'Gjej gabimet, faqet e vendeve, incizimet si tekst', 'Find mistakes, place pages, recordings as text'],
     x: ['«Stimmt das?» findet unmögliche Daten im Stammbaum. Jeder Ort der Familie hat eine eigene Seite mit Personen, Fotos und Geschichte (im Profil auf den Ort tippen). Sprachaufnahmen lassen sich im Gerät abschreiben, Dokumente im Archiv durchsuchen, Personen als Excel speichern, und Admins sehen alle Änderungen auf einen Blick.', '«A është e saktë?» gjen të dhëna të pamundura. Çdo vend ka faqen e vet. Incizimet shkruhen në pajisje, dokumentet kërkohen në arkiv.', '«Is this right?» finds impossible dates in the tree. Every family place has its own page with people, photos and history (tap the place in a profile). Voice recordings can be transcribed on the device, documents searched in the archive, people saved as Excel, and admins see all changes at a glance.'] },
@@ -8533,6 +8582,7 @@ async function appNewsGo(id) {
     case 'pcmehr': return openPosterDesigner();
     case 'pctasten': return kbHelp();
     case 'pcbuch': return act(() => openBookDesigner());
+    case 'belege': return openCert();
     case 'pruefen': return openPlaus();
     case 'abend': return openAbend();
     case 'quanten': return openMembers();
@@ -16791,6 +16841,9 @@ async function kumbarRow(pid, i) {
 function kumbNetOn() { return LS.get('kumbNet') === '1'; }
 function kumbNetAny() { for (const p of S.people.values()) if (kumbarsOf(p).length) return true; return false; }
 function kumbNetOcc(k) { const kd = kumbarKind(k.k); return uiLang() === 'sq' ? kd[2] : DE(kd[1]); }
+function treeCfCheck() {
+  return `<label class="check big-check"><input type="checkbox" data-tcf${treeCfOn() ? ' checked' : ''}> <span>${esc(wkL('Belege zeigen', 'Shfaq dëshmitë', 'Show proof'))}</span><small>${esc(wkL('Noch unbelegte Eltern-Linien werden fein gestrichelt', 'Lidhjet pa dëshmi vizatohen me vija', 'Unproven parent links are drawn dotted'))}</small></label>`;
+}
 function kumbNetCheck() {
   if (!kumbNetAny() && !kumbNetOn()) return '';
   return `<label class="check big-check"><input type="checkbox" data-kn${kumbNetOn() ? ' checked' : ''}> <span>${esc(wkL('Kumbara und Paten', 'Kumbarët', 'Godparents (kumbara)'))}</span><small>${esc(wkL('Goldene Bögen von den Paten zu ihren Patenkindern', 'Harqe të arta nga kumbarët te fëmijët e tyre', 'Golden arcs from godparents to their godchildren'))}</small></label>`;
@@ -17954,7 +18007,7 @@ function openTreeLook() {
     const st = treeStyle();
     if (S.treeMode === 'leben') {
       L.el.innerHTML = `<div class="dlg-panel"><div class="grab"></div>${ltPickerHtml()}
-        <div class="lts-desc"><label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>${nodeInfoChecks()}${kumbNetCheck()}</div>
+        <div class="lts-desc"><label class="check big-check"><input type="checkbox" data-gb${genBandsOn() ? ' checked' : ''}> <span>Generationen-Bänder</span><small>Farbige Streifen pro Generation mit Bezeichnung und Jahrgängen</small></label>${nodeInfoChecks()}${kumbNetCheck()}${treeCfCheck()}</div>
         <div class="dlg-btns"><button type="button" class="btn primary" data-act="close">Fertig</button></div></div>`;
       return;
     }
@@ -17965,6 +18018,7 @@ function openTreeLook() {
       ${nodeInfoChecks()}
       ${ghostCheckHtml()}
       ${kumbNetCheck()}
+      ${treeCfCheck()}
       ${treeBgPicker()}
       <div class="dlg-btns"><button type="button" class="btn primary" data-act="close">Fertig</button></div></div>`;
   };
@@ -17983,6 +18037,7 @@ function openTreeLook() {
     if (e.target.closest('[data-ghosts]')) { LS.set('ghosts', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-ndna]')) { LS.set('nodeDna', e.target.checked ? '1' : '0'); S.centeredFor = null; renderMain(); }
     if (e.target.closest('[data-kn]')) { LS.set('kumbNet', e.target.checked ? '1' : '0'); renderMain(); }
+    if (e.target.closest('[data-tcf]')) { LS.set('treeCf', e.target.checked ? '1' : '0'); renderMain(); }
     if (e.target.closest('[data-lta]')) { LS.set('ltAnim', e.target.checked ? '1' : '0'); renderMain(); }
   });
   pushLayer(L); paint();
@@ -19123,16 +19178,21 @@ const MENU_GROUPS = [
   { k: 'maps', n: ['Karten und Orte', 'Harta dhe vende', 'Maps and places'], s: ['Weltkarte, Wurzeln, Reise', 'Harta e botës, rrënjët, udhëtimi', 'World map, roots, journey'], ic: () => ICN_GLOBE,
     items: ['welt', 'map', 'places', 'roots', 'reise', 'near', 'parcels', 'graves', 'htour'] },
   { k: 'anc', n: ['Ahnenforschung', 'Kërkimi i paraardhësve', 'Family history research'], s: ['Ahnentafel, Namen, Lücken', 'Tabela, emrat, boshllëqet', 'Ancestor chart, names, gaps'], ic: () => I.tree,
-    items: ['ahnen', 'fan', 'intv', 'gaps', 'plaus', 'todo', 'docarch', 'ptable', 'xlimp', 'gedsync', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
+    items: ['ahnen', 'fan', 'intv', 'gaps', 'wall', 'cert', 'slog', 'plaus', 'todo', 'docarch', 'ptable', 'xlimp', 'gedsync', 'names', 'namelex', 'dupes', 'flink', 'health', 'dna', 'ocr'] },
   { k: 'kids', n: ['Für die Kinder', 'Për fëmijët', 'For the children'], s: ['Albanisch, Schule, Spiel', 'Shqip, shkolla, loja', 'Albanian, school, game'], ic: () => I.game,
     items: ['words', 'kidbook', 'quiz', 'lookalike', 'relgrid'] },
   { k: 'print', n: ['Drucken und teilen', 'Printo dhe ndaj', 'Print and share'], s: ['Poster, Buch, Videos', 'Poster, libër, video', 'Poster, book, videos'], ic: () => I.poster,
-    items: ['poster', 'book', 'photobook', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedzip', 'gedimport', 'xlexport'] },
+    items: ['poster', 'book', 'photobook', 'growtree', 'bdlist', 'wallcal', 'ics', 'vcf', 'gedcom', 'gedshare', 'gedzip', 'gedimport', 'xlexport'] },
   { k: 'set', n: ['Einstellungen und Sicherheit', 'Cilësimet dhe siguria', 'Settings and security'], s: ['Sprache, Mitglieder, Sicherung', 'Gjuha, anëtarët, kopja rezervë', 'Language, members, backup'], ic: () => ICN_GEAR,
     items: ['glossary', 'newsset', 'me', 'privacy', 'members', 'changes', 'pairpc', 'pcinst', 'wfolder', 'bkfolder', 'keys', 'bkmenu', 'trash', 'appsettings', 'apk', 'tour', 'reload', 'rename', 'home', 'delete'] },
 ];
 const MENU_KEYS = { abend: 'diashow familienabend fernseher tv fernsehen streamen chromecast airplay spiegeln musik slideshow televizor mbremje familjare', tvlink: 'fernseher verbinden tv code smart tv android tv laptop hdmi televizor lidh', albscan: 'album scannen scanner albumseite fotoalbum alte fotos papierfotos skano albumi album scan pages', livenames: 'kamera live gesichter wer ist das namen erkennen kush eshte fytyrat camera faces who names', say: 'sagen sprechen diktieren satz eintragen schnell thuaj fol shëno shpejt say speak dictate sentence quick add', friends: 'freunde freund freundin freundinnen kollege kollegin kollegen nachbar nachbarn schulfreund schulfreundin shok shoqe shokët miq mik miqtë komshi komshinj friends friend neighbour neighbors colleague', treasures: 'schatz schätze erbstück erbe erben qilim teppich plis schmuck gold uhr bibel kuran koran tracht çifteli lahuta thesar thesare trashegim stoli ore heirloom treasure jewellery watch', faces: 'gesicht gesichter erkennen wer ist drauf markieren automatisch fytyra fytyrat njoh face faces recognize tag', lookalike: 'ähnlich ähnlichkeit wem siehst du ähnlich aussehen gleicht mama papa ngjan ngjashmëri kujt i ngjan lookalike resemble similar', bvideo: 'geburtstag video film gruss gratulation glückwunsch aufnehmen ditëlindje urim video film birthday video greeting', ocr: 'scannen scan scanner grabstein grab grabmal urkunde liste foto text texterkennung ocr kamera abfotografieren gur varr varri varrezat dokument lista skano fotografo gravestone certificate list camera', dna: 'dna adn gene genetik haplogruppe haplogrup haplogroup y-dna ydna mtdna cm centimorgan treffer match matches përputhje myheritage ancestry 23andme ftdna familytreedna gedmatch livingdna rohdaten herkunft ethnizität ethnicity prejardhja e-v13 l283 z2103 test', parcels: 'grundstück grundstueck grundstücke parzelle parzellen land acker wiese wald boden kataster grundbuch erbe erbschaft anteil urkunde toka tokat parcela parcelat ara livadh pyll kadastra trashëgimia trashegimia pronë prona fleta poseduese land parcel cadastre deed', privacy: 'privatsphäre privatsphaere privat datenschutz verbergen ausblenden anonym sichtbar wer sieht privatësia', mcal: 'kalender ferien schulferien sommerferien ferienplan schulplan pushime pushimet kalendari holidays school', nightstand: 'nachttisch uhr wecker bilderrahmen fotorahmen standby laden ladegeraet nacht diashow komodine ora korniza nata bedside clock frame charging', chores: 'haus garten abfall muell kehricht karton papier gruengut gartenabfall abfuhr entsorgung rosen hecke rasen schneiden duengen erinnerung mbeturinat kopshti shtepia waste garden', relgrid: 'raster tabelle wer ist was fuer wen bezeichnungen verwandtschaft axha daja halla tezja kush eshte cka per ke tabela who is what grid', htour: 'heimat tour reise kosovo gps orte unterwegs vendlindja', kidbook: 'kinderbuch buch kinder bilderbuch familja ime libri pdf vorlesen', welcome: 'wer ist wer willkommen familie kennenlernen verwandte kush eshte kush', graves: 'friedhof grab graeber gräber varri varrezat kerze cemetery grave', viewas: 'sicht perspektive ansicht augen als wer bin ich verwandt këndvështrim pamja view perspective', poster: 'pdf drucken print gestalten designer a0 a1 copyshop druckerei format', book: 'pdf drucken buch print familienbuch gestalten umschlag kapitel widmung a5', wallcal: 'pdf drucken print', bdlist: 'pdf drucken print', growtree: 'video film', lifefilm: 'video film', backup: 'sicherung backup kopje', snaps: 'sicherung backup', restore: 'sicherung backup', bkcheck: 'sicherung backup', glossary: 'sprache sprachen englisch english deutsch kosovarisch shqip anglisht gjermanisht wörter begriffe kombinieren farbe schrift dunkel gjuha gjuhët language languages theme töne ton tone sound klang lautstärke stumm tingujt zëri', members: 'einladen invite ftese', ics: 'kalender ical', vcf: 'telefon kontakte', bdn: 'geburtstag erinnerung', welt: 'karte map harta', map: 'karte map harta', gedcom: 'export myheritage ancestry', gedimport: 'import myheritage ancestry' };
-Object.assign(MENU_KEYS, { plaus: 'fehler prüfen stimmt widerspruch falsch datum kontrolle plausibel gabim kontrollo mistakes check', phassign: 'fotos zuordnen ziehen personen markieren foto baum cakto tërhiq assign drag photos', docarch: 'dokumente archiv urkunden briefe suche volltext pdf scan dokumentet arkiv certifikata documents archive search', stt: 'abschreiben transkript text aufnahme sprache untertitel whisper diktat shkruaj incizim transcribe recording subtitles', xlexport: 'excel xlsx export tabelle liste einladung speichern tabela eksport spreadsheet', places: 'orte ort dorf stadt seite geschichte herkunft vendet fshat qytet places village town', changes: 'änderungen protokoll verlauf wer hat geändert rückgängig admin ndryshimet changes log undo audit', photobook: 'fotobuch fotobuch album druck ifolor cewe bilderbuch fotoalbum libër fotografish photo book', todo: 'aufgaben fragen offen forschung todo erledigen recherche detyra pyetje tasks', gedsync: 'gedcom abgleichen vergleichen myheritage ancestry familysearch synchron aktualisieren krahaso compare sync', bkfolder: 'sicherung ordner pc festplatte automatisch backup externe kopje dosje', keys: 'tastenkürzel tastatur shortcuts kürzel taste ctrl', gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
+Object.assign(MENU_KEYS, {
+  cert: 'sicher beleg belege belegt quelle quellen gewissheit vermutung wahrscheinlich beweis nachweis urkunde dëshmi burim siguri confirmed likely hypothesis proof source evidence',
+  slog: 'suche suchprotokoll gesucht nichts gefunden protokoll recherche archiv notiz kërkim protokoll search log searched nothing found',
+  wall: 'sackgasse mauer wand brick wall eltern fehlen vorfahren stecken weiter kommen auftrag steckbrief mur prindër brick wall stuck dead end',
+  gedshare: 'gedcom teilen hochladen myheritage geneanet ancestry familysearch verwandte finden lebende schützen anonym ndaj share upload living protected',
+  plaus: 'fehler prüfen stimmt widerspruch falsch datum kontrolle plausibel gabim kontrollo mistakes check', phassign: 'fotos zuordnen ziehen personen markieren foto baum cakto tërhiq assign drag photos', docarch: 'dokumente archiv urkunden briefe suche volltext pdf scan dokumentet arkiv certifikata documents archive search', stt: 'abschreiben transkript text aufnahme sprache untertitel whisper diktat shkruaj incizim transcribe recording subtitles', xlexport: 'excel xlsx export tabelle liste einladung speichern tabela eksport spreadsheet', places: 'orte ort dorf stadt seite geschichte herkunft vendet fshat qytet places village town', changes: 'änderungen protokoll verlauf wer hat geändert rückgängig admin ndryshimet changes log undo audit', photobook: 'fotobuch fotobuch album druck ifolor cewe bilderbuch fotoalbum libër fotografish photo book', todo: 'aufgaben fragen offen forschung todo erledigen recherche detyra pyetje tasks', gedsync: 'gedcom abgleichen vergleichen myheritage ancestry familysearch synchron aktualisieren krahaso compare sync', bkfolder: 'sicherung ordner pc festplatte automatisch backup externe kopje dosje', keys: 'tastenkürzel tastatur shortcuts kürzel taste ctrl', gedzip: 'gedcom zip fotos medien export ahnenblatt gramps myheritage rootsmagic gedzip bilder dokumente', wfolder: 'ordner beobachten automatisch hochladen kamera import fotos pc computer synchronisieren dosje', xlimp: 'excel csv tabelle liste einfügen importieren übernehmen google sheets numbers personen xlsx import', fgroup: 'gesichter unbekannt gruppe gruppieren benennen markieren wer ist das fytyra emërto', ptable: 'tabelle liste excel bearbeiten sortieren filtern zellen pc computer tabelë', scsplit: 'scanner scannen flachbett pdf albumseite aufteilen rückseite skaner', pcinst: 'programm installieren pc computer windows mac taskleiste fenster app instalo' });
 const ml = (a) => wkL(a[0], a[1], a[2]);
 /* Saison: einige Einträge zeigen die Kacheln nur zur passenden Zeit (in der Suche und in der Liste immer) */
 function menuInSeason(v) {
@@ -21798,17 +21858,19 @@ function fosterRel(a, b) {
 }
 /* Linien im Baum: «~a» adoptiert (gestrichelt), «~f» Pflege (gepunktet) */
 function lnSvg(d) { return d.charCodeAt(0) === 126 ? `<path class="ln" data-k="${d[1]}" d="${d.slice(2)}"/>` : `<path class="ln" d="${d}"/>`; }
-function lnKindOf(childId, a, b) { if (isGhostId(a) && (!b || isGhostId(b))) return '~g'; const k = linkKind(childId, a) || (b ? linkKind(childId, b) : null); return k ? '~' + k.t : ''; }
+function lnKindOf(childId, a, b) { if (isGhostId(a) && (!b || isGhostId(b))) return '~g'; const k = linkKind(childId, a) || (b ? linkKind(childId, b) : null); if (k) return '~' + k.t; return treeCfOn() && !cfParentsOk(P(childId)) ? '~u' : ''; }
+function treeCfOn() { return LS.get('treeCf') === '1'; }
 /* Legende über dem Baum, nur wenn es solche Linien gibt */
 function paintKindLegend(lay) {
   const el = document.getElementById('kindLegend'); if (!el) return;
   const links = (lay.links || []).join('|') + (lay.svgExtra || '');
   const cps = (lay.couples || []).join('') + (lay.svgExtra || '');
-  const has = { a: /~a|data-k="a"/.test(links), f: /~f|data-k="f"/.test(links), x: /class="cp" data-x/.test(cps) };
+  const has = { a: /~a|data-k="a"/.test(links), f: /~f|data-k="f"/.test(links), x: /class="cp" data-x/.test(cps), u: /~u|data-k="u"/.test(links) };
   const it = [];
   if (has.a) it.push(`<span><svg width="26" height="8" aria-hidden="true"><path d="M1 4H25" class="kl kl-a"/></svg>${esc(wkL('adoptiert', 'i birësuar', 'adopted'))}</span>`);
   if (has.f) it.push(`<span><svg width="26" height="8" aria-hidden="true"><path d="M1 4H25" class="kl kl-f"/></svg>${esc(wkL('Pflege', 'kujdestari', 'foster'))}</span>`);
   if (has.x) it.push(`<span><svg width="26" height="8" aria-hidden="true"><path d="M1 4H25" class="kl kl-x"/></svg>${esc(wkL('getrennt / geschieden', 'të ndarë', 'separated / divorced'))}</span>`);
+  if (has.u) it.push(`<span><svg width="26" height="8" aria-hidden="true"><path d="M1 4H25" class="kl kl-u"/></svg>${esc(wkL('Eltern noch unbelegt', 'prindër pa dëshmi', 'parents unproven'))}</span>`);
   el.hidden = !it.length; el.innerHTML = it.join('');
 }
 /* Formular: Art der Verbindung zu einem Elternteil */
@@ -25425,7 +25487,7 @@ function rlSection(p) {
   if (!rlShow(p)) return '';
   const ls = rlLinks(p); if (!ls.length) return '';
   return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Weiter suchen', 'Kërko më tej', 'Search further'))}</h3></div>
-    <div class="rl-row">${ls.map(([n, u]) => `<a class="rl-a" href="${esc(u)}" target="_blank" rel="noopener noreferrer">${I.search}<span>${esc(n)}</span></a>`).join('')}</div>
+    <div class="rl-row">${ls.map(([n, u]) => { const d = slDone(p, n); return `<a class="rl-a${d ? ' done r-' + d.r : ''}" href="${esc(u)}" target="_blank" rel="noopener noreferrer" data-rl="${esc(n)}" data-pid="${esc(p.id)}" title="${esc(d ? slResName(d.r) + (d.at ? ' · ' + fmtWhen(d.at) : '') : '')}">${d ? slIcon(d.r) : I.search}<span>${esc(n)}</span></a>`; }).join('')}</div>
     <p class="pd-hint rl-hint">${esc(wkL(`Fertige Suchen mit Name${rlYear(p.birthDate) ? ', Jahr' : ''} und Ort. Die Seite bekommt diese Angaben erst, wenn du einen Link öffnest.`, 'Kërkime të gatshme me emër, vit dhe vend. Faqja i merr këto vetëm kur e hap lidhjen.', `Ready-made searches with name${rlYear(p.birthDate) ? ', year' : ''} and place. The site only gets these details when you open a link.`))}</p>`;
 }
 
@@ -27581,13 +27643,13 @@ function srcLabel(e) {
   if (e.k === 'ph') { const ph = S.photos.get(e.id); return ph ? (ph.caption || wkL('Foto', 'Foto', 'Photo')) + (ph.date ? ' · ' + String(ph.date).slice(0, 4) : '') : wkL('Foto (gelöscht)', 'Foto (e fshirë)', 'Photo (deleted)'); }
   return e.t || '';
 }
-function srcIcon(e) { return e.k === 'doc' ? I.doc : e.k === 'ph' ? I.photos : I.speak; }
+function srcIcon(e) { return e.hint ? I.gap : e.k === 'doc' ? I.doc : e.k === 'ph' ? I.photos : I.speak; }
 /* Quelle für mehrere Angaben vermerken */
 async function srcAdd(pid, facts, entry) {
   const p = G.people.get(pid); if (!p || !facts.length) return 0;
   const src = JSON.parse(JSON.stringify(p.src || {})); let n = 0;
   const e = Object.assign({ at: Date.now(), by: (S.me && S.me.name) || '' }, entry);
-  facts.forEach(f => { const arr = src[f] || (src[f] = []); if (!arr.some(x => srcKey(x) === srcKey(e))) { arr.push(e); n++; } });
+  facts.forEach(f => { const arr = src[f] || (src[f] = []); const ex = arr.find(x => srcKey(x) === srcKey(e)); if (!ex) { arr.push(e); n++; } else if (e.b && !ex.b) { ex.b = 1; n++; } });   /* 376 · «nennt beide» nachtragen */
   if (n) await upd(pid, { src });
   return n;
 }
@@ -27599,33 +27661,45 @@ async function srcRemove(pid, fact, key) {
 function srcCount(p) { return p && p.src ? Object.values(p.src).reduce((s, a) => s + a.length, 0) : 0; }
 function srcSection(p) {
   const n = srcCount(p);
-  if (!n && !(S.canWrite && (docsOf(p.id).length || n))) return '';
+  if (!n && !S.canWrite) return '';
   const rows = SRC_FACTS.filter(([k]) => p.src && p.src[k] && p.src[k].length).map(([k, nm]) => `<div class="src-row"><span class="src-f">${esc(ml(nm))}</span><span class="src-l">${p.src[k].map(e => `<span class="src-chip">${e.k === 'txt' ? `<span class="src-t">${srcIcon(e)}<span>${esc(srcLabel(e))}</span></span>` : `<button type="button" class="src-t" data-act="src-open" data-s="${esc(srcKey(e))}">${srcIcon(e)}<span>${esc(srcLabel(e))}</span></button>`}${S.canWrite ? `<button type="button" class="src-x" data-act="src-del" data-f="${k}" data-s="${esc(srcKey(e))}" aria-label="${esc(wkL('Beleg entfernen', 'Hiq dëshminë', 'Remove source'))}">${I.close}</button>` : ''}</span>`).join('')}</span></div>`).join('');
   return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Woher wissen wir das?', 'Si e dimë këtë?', 'How do we know?'))}${n ? ` · ${n}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-act="src-add">${I.plus} ${esc(wkL('Beleg', 'Dëshmi', 'Source'))}</button>` : ''}</div>
     ${rows ? `<div class="card src-card">${rows}</div>` : `<p class="empty-note">${esc(wkL('Noch keine Belege. Eine Urkunde oder ein Foto als Beleg für Geburt, Name oder Eltern vermerken.', 'Ende pa dëshmi. Shëno një dokument ose foto si dëshmi për lindjen, emrin ose prindërit.', 'No sources yet. Note a certificate or photo as a source for birth, name or parents.'))}</p>`}`;
 }
 /* Beleg hinzufügen: welche Angaben, welche Quelle */
-async function srcForm(pid) {
+async function srcForm(pid, pre) {
   const p = P(pid); if (!p) return;
   const docs = docsOf(pid), phs = [...S.photos.values()].filter(ph => (ph.personIds || []).includes(pid)).sort((a, b) => (b.createdAt || 0) - (a.createdAt || 0)).slice(0, 60);
   const v = await dialog(`<div class="dlg-title">${esc(wkL(`Beleg für ${callName(p)}`, `Dëshmi për ${callName(p)}`, `Source for ${callName(p)}`))}</div>
     <div class="dlg-form">
       <div class="dlg-text">${esc(wkL('Was ist damit belegt?', 'Çka dëshmohet?', 'What does it show?'))}</div>
-      <div class="src-facts">${SRC_FACTS.map(([k, nm], i) => `<label class="check"><input type="checkbox" data-sf="${k}"${i === 1 ? ' checked' : ''}> ${esc(ml(nm))}</label>`).join('')}</div>
+      <div class="src-facts">${SRC_FACTS.map(([k, nm], i) => `<label class="check"><input type="checkbox" data-sf="${k}"${(pre ? pre.includes(k) : i === 1) ? ' checked' : ''}> ${esc(ml(nm))}</label>`).join('')}</div>
       <div class="field"><label for="src-what">${esc(wkL('Quelle', 'Burimi', 'Source'))}</label><select id="src-what">
         ${docs.map(d => `<option value="doc:${esc(d.id)}">${esc(wkL('Dokument', 'Dokument', 'Document'))}: ${esc(d.title || '')}</option>`).join('')}
         ${phs.map(ph => `<option value="ph:${esc(ph.id)}">${esc(wkL('Foto', 'Foto', 'Photo'))}: ${esc(ph.caption || (ph.date ? String(ph.date).slice(0, 10) : wkL('ohne Titel', 'pa titull', 'untitled')))}</option>`).join('')}
-        <option value="txt:"${docs.length || phs.length ? '' : ' selected'}>${esc(wkL('Andere Quelle (Text) …', 'Burim tjetër (tekst) …', 'Other source (text) …'))}</option></select></div>
+        <option value="txt:"${docs.length || phs.length ? '' : ' selected'}>${esc(wkL('Andere Quelle (Text) …', 'Burim tjetër (tekst) …', 'Other source (text) …'))}</option>
+        <option value="hint:">${esc(wkL('Nur ein Hinweis: fremder Stammbaum, Index …', 'Vetëm shenjë: trung i huaj, indeks …', 'Only a hint: someone else\u2019s tree, an index …'))}</option></select></div>
+      <label class="check" id="src-bothf" hidden><input type="checkbox" id="src-both"> ${esc(wkL('Das Dokument nennt Kind und Eltern zusammen', 'Dokumenti i përmend bashkë fëmijën dhe prindërit', 'The record names child and parents together'))}</label>
       <div class="field" id="src-txtf"${docs.length || phs.length ? ' hidden' : ''}><label for="src-txt">${esc(wkL('Welche Quelle?', 'Cili burim?', 'Which source?'))}</label><input id="src-txt" autocomplete="off" placeholder="${esc(wkL('z. B. Erzählung von Nana, 2019 · Kirchenbuch Prizren', 'p.sh. Rrëfimi i nanës, 2019', 'e.g. Told by Grandma, 2019 · Parish register'))}"></div>
     </div>
     <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Vermerken', 'Shëno', 'Save'))}</button></div>`,
-    { map: (x, el) => x === 'ok' ? { facts: [...el.querySelectorAll('[data-sf]:checked')].map(i => i.dataset.sf), what: el.querySelector('#src-what').value, txt: el.querySelector('#src-txt').value.trim() } : null,
-      onOpen: el => { const s = el.querySelector('#src-what'); s.addEventListener('change', () => { el.querySelector('#src-txtf').hidden = !s.value.startsWith('txt:'); if (s.value.startsWith('txt:')) el.querySelector('#src-txt').focus(); }); } });
+    { map: (x, el) => x === 'ok' ? { facts: [...el.querySelectorAll('[data-sf]:checked')].map(i => i.dataset.sf), what: el.querySelector('#src-what').value, txt: el.querySelector('#src-txt').value.trim(), both: el.querySelector('#src-both').checked } : null,
+      onOpen: el => {
+        const s = el.querySelector('#src-what');
+        const sync = () => {
+          const txt = /^(txt|hint):/.test(s.value);
+          el.querySelector('#src-txtf').hidden = !txt;
+          el.querySelector('#src-bothf').hidden = txt || !el.querySelector('[data-sf="parents"]').checked;
+        };
+        s.addEventListener('change', () => { sync(); if (/^(txt|hint):/.test(s.value)) el.querySelector('#src-txt').focus(); });
+        el.addEventListener('change', e => { if (e.target.matches('[data-sf]')) sync(); });
+        sync();
+      } });
   if (!v) return;
   if (!v.facts.length) return toast(wkL('Bitte mindestens eine Angabe wählen.', 'Zgjidh të paktën një të dhënë.', 'Choose at least one item.'));
   const [k, id] = [v.what.split(':')[0], v.what.slice(v.what.indexOf(':') + 1)];
-  if (k === 'txt' && !v.txt) return toast(wkL('Bitte die Quelle beschreiben.', 'Përshkruaj burimin.', 'Please describe the source.'));
-  const n = await srcAdd(pid, v.facts, k === 'txt' ? { k, t: v.txt } : { k, id });
+  if (/^(txt|hint)$/.test(k) && !v.txt) return toast(wkL('Bitte die Quelle beschreiben.', 'Përshkruaj burimin.', 'Please describe the source.'));
+  const n = await srcAdd(pid, v.facts, k === 'txt' ? { k, t: v.txt } : k === 'hint' ? { k: 'txt', t: v.txt, hint: 1 } : { k, id, ...(v.both && v.facts.includes('parents') ? { b: 1 } : {}) });
   toast(n ? wkL('Beleg vermerkt', 'Dëshmia u shënua', 'Source noted') : wkL('War schon vermerkt', 'Ishte shënuar tashmë', 'Already noted'));
 }
 async function srcClick(t, pid) {
@@ -33623,7 +33697,7 @@ function renderPersonSheet(L) {
     ${S.people.size > 1 ? `<button type="button" class="hint-btn soft" data-act="howrel">${I.link}<span>Wie sind wir verwandt?<small>${p.id === ref ? 'Verwandtschaft zu einer anderen Person herausfinden' : `Verbindung zwischen ${esc(callName(p))} und ${hp ? esc(p.id === me ? 'jemand anderem' : me ? 'dir' : callName(hp)) : 'jemand anderem'}`}</small></span></button>` : ''}
     ${viewAsBtn(p)}
     ${giftsSection(p)}
-    <div class="tool-row">${pcChip(p)}${trChip(p)}${kidBookChip(p)}${birthCardChip(p)}${milesChip(p)}${sibsChip(p)}${greetChip(p)}${bvChip(p)}${lkChip(p)}${mgChip(p)}${askChip(p)}${ivChip(p)}${kumbarChip(p)}${frChip(p)}${eduChip(p)}${filmChip(p)}${hbChip(p)}${growChip(p)}${termsChip(p)}${callChip(p)}<button type="button" class="tool-chip" data-act="fan">${ICN.fan}<span>Vorfahren-Fächer</span></button><button type="button" class="tool-chip" data-act="life">${ICN.life}<span>Lebenslinien</span></button>${isDead(p) && (S.canWrite || p.memorial) ? `<button type="button" class="tool-chip" data-act="memorial">${I.candle}<span>${p.memorial ? 'Gedenkseite' : 'Gedenkseite erstellen'}</span></button>` : ''}</div>
+    <div class="tool-row">${pcChip(p)}${trChip(p)}${kidBookChip(p)}${birthCardChip(p)}${milesChip(p)}${sibsChip(p)}${greetChip(p)}${bvChip(p)}${lkChip(p)}${mgChip(p)}${askChip(p)}${ivChip(p)}${kumbarChip(p)}${frChip(p)}${bwChip(p)}${arChip(p)}${eduChip(p)}${filmChip(p)}${hbChip(p)}${growChip(p)}${termsChip(p)}${callChip(p)}<button type="button" class="tool-chip" data-act="fan">${ICN.fan}<span>Vorfahren-Fächer</span></button><button type="button" class="tool-chip" data-act="life">${ICN.life}<span>Lebenslinien</span></button>${isDead(p) && (S.canWrite || p.memorial) ? `<button type="button" class="tool-chip" data-act="memorial">${I.candle}<span>${p.memorial ? 'Gedenkseite' : 'Gedenkseite erstellen'}</span></button>` : ''}</div>
     <div class="sec-row" data-psec="photos"><h3 class="section-h">Fotos${photos.length ? ` · ${photos.length}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-scan="${p.id}">${ICN.scan} Papierfoto</button><button type="button" class="mini-btn" data-upload="${p.id}">${I.camera} Hinzufügen</button>` : ''}</div>
     ${photos.length ? `<div class="grid">${photos.map((ph, i) => `<button type="button" data-pphoto="${i}" aria-label="${esc(ph.caption || 'Foto öffnen')}">${imgTag(ph.thumb)}</button>`).join('')}</div>` : '<p class="empty-note">Noch keine Fotos zugeordnet.</p>'}
     ${p.notes ? `<h3 class="section-h">Notizen</h3><div class="card notes">${esc(p.notes)}</div>` : ''}
@@ -33635,6 +33709,8 @@ function renderPersonSheet(L) {
     <span data-psec="stories"></span>${storiesSection(p)}
     ${docsSection(p)}
     ${srcSection(p)}
+    ${cfSection(p)}
+    ${slSection(p)}
     ${plSection(p)}
     ${tdSection(p)}
     ${rlSection(p)}
@@ -33643,10 +33719,15 @@ function renderPersonSheet(L) {
     <div class="foot-acts">${p.id !== meReal && S.me ? `<button type="button" class="btn block" data-act="setme">${I.userc} Das bin ich</button>` : ''}${S.canWrite && !isHome ? `<button type="button" class="btn block" data-act="sethome">${I.target} Als Hauptperson festlegen</button>` : ''}${S.canWrite ? `<button type="button" class="btn danger block" data-act="delete">${I.trash} Person löschen</button>` : ''}</div>`;
 }
 function onPersonClick(e, L) {
-  const t = e.target.closest('[data-stt],[data-sttedit],[data-place],[data-pl],[data-jump],[data-pnav],[data-mile],[data-km],[data-dnahap],[data-edu],[data-act],[data-open],[data-add],[data-pphoto],[data-upload],[data-copy],[data-play],[data-sedit],[data-sdel],[data-doc],[data-dedit],[data-heart],[data-comments],[data-scan],[data-speak],[data-gift-add],[data-gift-edit],[data-gift-buy],[data-gift-del]');
+  const rl = e.target.closest && e.target.closest('[data-rl]'); if (rl && S.canWrite) slPending(rl.dataset.pid, rl.dataset.rl);
+  const t = e.target.closest('[data-cf],[data-stt],[data-sttedit],[data-place],[data-pl],[data-jump],[data-pnav],[data-mile],[data-km],[data-dnahap],[data-edu],[data-act],[data-open],[data-add],[data-pphoto],[data-upload],[data-copy],[data-play],[data-sedit],[data-sdel],[data-doc],[data-dedit],[data-heart],[data-comments],[data-scan],[data-speak],[data-gift-add],[data-gift-edit],[data-gift-buy],[data-gift-del]');
   if (!t || !L.el.contains(t)) return;
   const id = L.id;
   if (t.dataset.act && t.dataset.act.startsWith('td-')) return act(() => tdClick(t, id));
+  if (t.dataset.cf) return act(() => cfSet(t.dataset.pid || id, t.dataset.cf));
+  if (t.dataset.act && t.dataset.act.startsWith('sl-')) return act(() => slClick(t, id));
+  if (t.dataset.act === 'bw-open') return openWall(id);
+  if (t.dataset.act === 'ar-open') return act(() => arForm(id));
   if (t.dataset.stt || t.dataset.sttedit) return act(() => sttClick(t));
   if (t.dataset.place) return openPlace(t.dataset.place);
   if (t.dataset.pl) return act(() => plClick(t));
@@ -34445,6 +34526,10 @@ async function openTreeMenu() {
     ${xeMenuRow()}
     ${S.canWrite ? `<button type="button" class="opt" data-v="gedimport">${I.up}<span>Aus MyHeritage / Ancestry importieren<small>GEDCOM-Datei (.ged) einlesen</small></span></button>` : ''}
     ${tdMenuRow()}
+    ${cfMenuRow()}
+    ${slMenuRow()}
+    ${bwMenuRow()}
+    ${gxMenuRow()}
     ${plMenuRow()}
     ${daMenuRow()}
     ${plcMenuRow()}
@@ -34555,6 +34640,10 @@ async function openTreeMenu() {
   if (v === 'wallcal') return exportWallCalendar();
   if (v === 'photobook') return act(() => openPhotoBook());
   if (v === 'todo') return openTodoList();
+  if (v === 'cert') return openCert();
+  if (v === 'slog') return openSlog();
+  if (v === 'wall') return act(() => openWall());
+  if (v === 'gedshare') return act(() => exportGedShare());
   if (v === 'plaus') return openPlaus();
   if (v === 'phassign') return paStart();
   if (v === 'docarch') return act(() => openDocArchive());
@@ -36733,13 +36822,553 @@ async function migrateLegacy() {
   } finally { S.migrating = false; hideBusy(); }
 }
 
+
+/* 376 · Wie sicher ist das? Gewissheit je Angabe, aus den Belegen gerechnet.
+ * Belegt = ein Dokument oder Foto, das die Angabe zeigt. Wahrscheinlich = Erzählung oder andere Quelle.
+ * Vermutung = kein Beleg oder nur ein Hinweis (fremder Online-Stammbaum, Index).
+ * Eltern gelten erst als belegt, wenn ein Dokument Kind und Eltern zusammen nennt.
+ * p.cf = { birth: 'y'|'m'|'v' } übersteuert von Hand; alles im Personeneintrag, verschlüsselt.
+ */
+const CF_LV = { y: ['Belegt', 'E dëshmuar', 'Confirmed'], m: ['Wahrscheinlich', 'Ka gjasa', 'Likely'], v: ['Vermutung', 'Hamendje', 'Hypothesis'] };
+const CF_ORDER = { y: 3, m: 2, v: 1 };
+function cfName(lv) { return ml(CF_LV[lv] || CF_LV.v); }
+function cfEntryLevel(e, fact) {
+  if (e.hint) return 'v';                                   /* fremder Stammbaum, Index: nur ein Hinweis */
+  if (e.k === 'doc' || e.k === 'ph') return fact === 'parents' && !e.b ? 'm' : 'y';
+  return 'm';                                               /* Erzählung oder andere Quelle */
+}
+/* Hat die Person überhaupt eine Angabe zu dieser Art? */
+function cfHas(p, k) {
+  if (k === 'name') return !!(p.firstName || p.lastName);
+  if (k === 'birth') return !!(p.birthDate || p.birthPlace || p.birthCountry);
+  if (k === 'death') return isDead(p);
+  if (k === 'parents') return (p.parentIds || []).filter(x => !isGhostId(x)).length > 0;
+  if (k === 'marriage') return (p.partnerIds || []).some(q => marriageOf(p, q));
+  if (k === 'live') return !!(p.livePlace || p.liveCountry || p.address);
+  if (k === 'origin') return !!(p.originPlace || p.fis);
+  if (k === 'job') return !!(p.job || p.employer);
+  return false;
+}
+function cfAuto(p, k) {
+  const list = (p.src && p.src[k]) || [];
+  let best = 'v';
+  list.forEach(e => { const lv = cfEntryLevel(e, k); if (CF_ORDER[lv] > CF_ORDER[best]) best = lv; });
+  return best;
+}
+function cfOf(p, k) {
+  const set = (p.cf || {})[k];
+  const auto = cfAuto(p, k);
+  return { lv: set || auto, auto, manual: !!set };
+}
+function cfFacts(p) { return SRC_FACTS.filter(([k]) => cfHas(p, k)).map(([k, nm]) => ({ k, nm: ml(nm), ...cfOf(p, k) })); }
+function cfStats(list) {
+  const out = { n: 0, y: 0, m: 0, v: 0 };
+  list.forEach(({ p }) => cfFacts(p).forEach(f => { out.n++; out[f.lv]++; }));
+  return out;
+}
+function cfParentsOk(p) { return !!p && cfHas(p, 'parents') && cfOf(p, 'parents').lv === 'y'; }
+function cfDot(lv) { return `<span class="cf-dot cf-${lv}" aria-hidden="true"></span>`; }
+function cfWhy(p, k) {
+  const list = (p.src && p.src[k]) || [];
+  if (!list.length) return wkL('Kein Beleg vermerkt', 'Pa dëshmi', 'No source noted');
+  const kinds = list.map(e => cfEntryLevel(e, k));
+  if (kinds.includes('y')) return wkL('Dokument oder Foto als Beleg', 'Dokument ose foto si dëshmi', 'Document or photo as source');
+  if (k === 'parents' && list.some(e => (e.k === 'doc' || e.k === 'ph') && !e.b)) return wkL('Das Dokument nennt nicht beide Generationen', 'Dokumenti nuk i përmend të dy brezat', 'The document does not name both generations');
+  if (kinds.includes('m')) return wkL('Erzählung oder andere Quelle', 'Rrëfim ose burim tjetër', 'Told or other source');
+  return wkL('Nur ein Hinweis, nicht geprüft', 'Vetëm një shenjë, e paverifikuar', 'Only a hint, not verified');
+}
+async function cfSet(pid, k) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  const cur = cfOf(p, k);
+  const v = await dialog(`<div class="dlg-title">${esc(cfFactTitle(k))}</div>
+    <div class="dlg-text">${esc(wkL(`Aus den Belegen gerechnet: ${cfName(cur.auto)} (${cfWhy(p, k)}).`, `Nga dëshmitë: ${cfName(cur.auto)} (${cfWhy(p, k)}).`, `From the sources: ${cfName(cur.auto)} (${cfWhy(p, k)}).`))}</div>
+    <div class="cf-opts">${['y', 'm', 'v'].map(lv => `<button type="button" class="opt${cur.manual && cur.lv === lv ? ' on' : ''}" data-v="${lv}">${cfDot(lv)}<span>${esc(cfName(lv))}<small>${esc(cfLvHint(lv))}</small></span></button>`).join('')}</div>
+    <div class="dlg-btns" style="flex-wrap:wrap"><button type="button" class="btn" data-v="src">${I.plus} ${esc(wkL('Beleg vermerken', 'Shëno dëshmi', 'Add a source'))}</button>${cur.manual ? `<button type="button" class="btn" data-v="auto">${esc(wkL('Wieder automatisch', 'Përsëri automatik', 'Back to automatic'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button></div>`);
+  if (!v) return;
+  if (v === 'src') return srcForm(pid, [k]);
+  const cf = JSON.parse(JSON.stringify(p.cf || {}));
+  if (v === 'auto') delete cf[k]; else cf[k] = v;
+  await upd(pid, { cf });
+  toast(v === 'auto' ? wkL('Wieder automatisch', 'Përsëri automatik', 'Back to automatic') : cfName(v));
+}
+function cfLvHint(lv) {
+  return lv === 'y' ? wkL('Ein Dokument zeigt es', 'Një dokument e tregon', 'A record shows it')
+    : lv === 'm' ? wkL('Aus einer Erzählung oder einem Hinweis', 'Nga një rrëfim ose shenjë', 'From a story or a hint')
+      : wkL('Noch nicht belegt', 'Ende e padëshmuar', 'Not yet proven');
+}
+function cfFactTitle(k) { return wkL(`Wie sicher: ${srcFactName(k)}?`, `Sa e sigurt: ${srcFactName(k)}?`, `How sure: ${srcFactName(k)}?`); }
+function cfSection(p) {
+  const fs = cfFacts(p); if (!fs.length) return '';
+  const y = fs.filter(f => f.lv === 'y').length;
+  const rows = fs.map(f => `<button type="button" class="cf-row" data-cf="${f.k}" data-pid="${esc(p.id)}"${S.canWrite ? '' : ' disabled'}>
+      ${cfDot(f.lv)}<span class="cf-f">${esc(f.nm)}</span><span class="cf-l">${esc(cfName(f.lv))}${f.manual ? ` · ${esc(wkL('von Hand', 'me dorë', 'by hand'))}` : ''}</span></button>`).join('');
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Wie sicher ist das?', 'Sa të sigurta janë?', 'How sure is this?'))} · ${y}/${fs.length}</h3></div>
+    <div class="card cf-card">${rows}</div>
+    <p class="pd-hint">${esc(wkL('Belegt heisst: ein Dokument oder Foto zeigt es. Eltern gelten erst als belegt, wenn ein Dokument Kind und Eltern zusammen nennt. Fremde Online-Stammbäume zählen als Hinweis.', 'E dëshmuar do të thotë: një dokument e tregon. Prindërit vlejnë vetëm kur një dokument i përmend bashkë. Trungjet e huaja online janë vetëm shenja.', 'Confirmed means a record shows it. Parents only count when a record names child and parents together. Other people\u2019s online trees count as hints.'))}</p>`;
+}
+function cfMenuRow() { return `<button type="button" class="opt" data-v="cert">${I.shield}<span>${esc(wkL('Wie sicher ist der Stammbaum?', 'Sa i sigurt është trungu?', 'How sure is the tree?'))}<small>${esc(wkL('Belegt, wahrscheinlich oder Vermutung · was noch zu belegen ist', 'E dëshmuar, ka gjasa ose hamendje', 'Confirmed, likely or hypothesis · what still needs proof'))}</small></span></button>`; }
+function cfPeople() { return [...S.people.values()].filter(p => !p._del); }
+function openCert() {
+  const L = mkLayer('layer cf-layer', 'cert');
+  let f = 'all';
+  const draw = () => {
+    const ppl = cfPeople().map(p => ({ p }));
+    const st = cfStats(ppl);
+    const pct = st.n ? Math.round(st.y * 100 / st.n) : 0;
+    const noPar = cfPeople().filter(p => cfHas(p, 'parents') && !cfParentsOk(p)).sort(byName);
+    const noSrc = cfPeople().filter(p => !srcCount(p) && cfFacts(p).length).sort(byName);
+    const list = f === 'par' ? noPar : f === 'src' ? noSrc : [];
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Wie sicher ist der Stammbaum?', 'Sa i sigurt është trungu?', 'How sure is the tree?'))}</h2></div>
+      <div class="layer-body narrow">
+        <div class="card cf-sum">
+          <div class="cf-big">${pct} %</div>
+          <div class="cf-bar" role="img" aria-label="${esc(`${st.y} ${wkL('belegt', 'të dëshmuara', 'confirmed')}, ${st.m} ${wkL('wahrscheinlich', 'ka gjasa', 'likely')}, ${st.v} ${wkL('Vermutung', 'hamendje', 'hypothesis')}`)}">
+            ${['y', 'm', 'v'].map(lv => st[lv] ? `<span class="cf-${lv}" style="flex:${st[lv]}"></span>` : '').join('')}</div>
+          <div class="cf-leg">${['y', 'm', 'v'].map(lv => `<span>${cfDot(lv)}${esc(cfName(lv))} · ${st[lv]}</span>`).join('')}</div>
+          <p class="pd-hint">${esc(wkL(`${st.n} Angaben von ${ppl.length} Personen. Belegt heisst: ein Dokument oder Foto zeigt es.`, `${st.n} të dhëna nga ${ppl.length} persona.`, `${st.n} items from ${ppl.length} people.`))}</p>
+        </div>
+        <div class="pt-fs">
+          <button type="button" class="pt-chip${f === 'all' ? ' on' : ''}" data-cff="all">${esc(wkL('Übersicht', 'Përmbledhje', 'Overview'))}</button>
+          <button type="button" class="pt-chip${f === 'par' ? ' on' : ''}" data-cff="par">${esc(wkL(`Eltern unbelegt · ${noPar.length}`, `Prindër pa dëshmi · ${noPar.length}`, `Parents unproven · ${noPar.length}`))}</button>
+          <button type="button" class="pt-chip${f === 'src' ? ' on' : ''}" data-cff="src">${esc(wkL(`Ohne Beleg · ${noSrc.length}`, `Pa asnjë dëshmi · ${noSrc.length}`, `No source · ${noSrc.length}`))}</button>
+        </div>
+        ${f === 'all' ? `<p class="gl-note">${esc(wkL('Im Profil jeder Person steht unter «Wie sicher ist das?», worauf jede Angabe beruht. Einen Beleg vermerkst du dort unter «Woher wissen wir das?».', 'Në profilin e secilit person shihet ku mbështetet çdo e dhënë.', 'Each profile shows what every item rests on, under «How sure is this?».'))}</p>` : ''}
+        ${list.length ? `<div class="card list">${list.map(p => `<button type="button" class="row" data-open="${esc(p.id)}">${avatar(p, 40)}<span class="meta"><span class="t">${esc(fullName(p))}</span><span class="s">${esc(f === 'par' ? cfWhy(p, 'parents') : wkL('Noch kein Beleg vermerkt', 'Ende pa dëshmi', 'No source noted yet'))}</span></span>${I.chevR}</button>`).join('')}</div>` : f !== 'all' ? `<p class="empty-note">${esc(wkL('Nichts offen. Schön!', 'Asgjë e hapur.', 'Nothing open.'))}</p>` : ''}
+      </div>`;
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-cff],[data-open]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.cff) { f = b.dataset.cff; return draw(); }
+    if (b.dataset.open) return openPerson(b.dataset.open);
+  });
+  L.live = true; L.render = draw;
+  pushLayer(L); draw();
+}
+
+/* 377 · Suchprotokoll: wo schon gesucht wurde, auch wenn nichts gefunden wurde.
+ * p.slog = [{ id, s: 'FamilySearch', q: wonach, r: 'n'|'f'|'m', t: Notiz, at, by }] im Personeneintrag, verschlüsselt.
+ */
+const SL_RES = { f: ['Gefunden', 'U gjet', 'Found'], m: ['Unsicher', 'I pasigurt', 'Unsure'], n: ['Nichts gefunden', 'Asgjë', 'Nothing found'] };
+const SL = { ask: null };
+function slOf(p) { return (p && p.slog) || []; }
+function slAll() { const out = []; S.people.forEach(p => { if (!p._del) slOf(p).forEach(e => out.push({ p, e })); }); return out.sort((a, b) => (b.e.at || 0) - (a.e.at || 0)); }
+function slResName(r) { return ml(SL_RES[r] || SL_RES.n); }
+function slIcon(r) { return r === 'f' ? I.check : r === 'm' ? I.gap : I.close; }
+async function slSave(pid, list) { await upd(pid, { slog: list }); }
+async function slAdd(pid, entry) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  const list = JSON.parse(JSON.stringify(slOf(p)));
+  list.push(Object.assign({ id: newId(), at: Date.now(), by: (S.me && S.me.name) || '', r: 'n', q: '', t: '' }, entry));
+  await slSave(pid, list.slice(-80));
+}
+/* Dialog: eine Suche eintragen oder ändern */
+async function slForm(pid, eid, pre) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  const list = JSON.parse(JSON.stringify(slOf(p))), cur = eid ? list.find(x => x.id === eid) : null;
+  const v0 = cur || Object.assign({ s: '', q: '', r: 'n', t: '' }, pre || {});
+  const v = await dialog(`<div class="dlg-title">${esc(cur ? wkL('Suche ändern', 'Ndrysho kërkimin', 'Edit search') : wkL(`Suche zu ${callName(p)}`, `Kërkim për ${callName(p)}`, `Search about ${callName(p)}`))}</div>
+    <div class="dlg-form">
+      <div class="field"><label for="sl-s">${esc(wkL('Wo gesucht?', 'Ku u kërkua?', 'Searched where?'))}</label><input id="sl-s" autocomplete="off" value="${esc(v0.s)}" placeholder="${esc(wkL('z. B. FamilySearch · Arkivi i Gjakovës', 'p.sh. FamilySearch', 'e.g. FamilySearch'))}"></div>
+      <div class="field"><label for="sl-q">${esc(wkL('Wonach? (freiwillig)', 'Për çka? (opsionale)', 'For what? (optional)'))}</label><input id="sl-q" autocomplete="off" value="${esc(v0.q)}" placeholder="${esc(wkL('z. B. Geburt 1920–1930, Rogovë', 'p.sh. lindja 1920–1930', 'e.g. birth 1920–1930'))}"></div>
+      <div class="field"><label>${esc(wkL('Ergebnis', 'Rezultati', 'Result'))}</label>
+        <div class="sl-rs">${['n', 'm', 'f'].map(r => `<label class="check"><input type="radio" name="slr" value="${r}"${v0.r === r ? ' checked' : ''}> ${esc(slResName(r))}</label>`).join('')}</div></div>
+      <div class="field"><label for="sl-t">${esc(wkL('Notiz (freiwillig)', 'Shënim (opsionale)', 'Note (optional)'))}</label><textarea id="sl-t" rows="2" placeholder="${esc(wkL('z. B. Jahrgänge 1918–1925 fehlen dort', 'p.sh. mungojnë vitet 1918–1925', 'e.g. years 1918–1925 are missing there'))}">${esc(v0.t)}</textarea></div>
+    </div>
+    <div class="dlg-btns">${cur ? `<button type="button" class="btn danger" data-v="del">${esc(wkL('Löschen', 'Fshij', 'Delete'))}</button>` : ''}<button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Speichern', 'Ruaj', 'Save'))}</button></div>`,
+    { map: (x, el) => x === '__cancel' ? null : x === 'del' ? 'del' : { s: el.querySelector('#sl-s').value.trim(), q: el.querySelector('#sl-q').value.trim(), r: (el.querySelector('[name="slr"]:checked') || {}).value || 'n', t: el.querySelector('#sl-t').value.trim() },
+      onOpen: el => setTimeout(() => el.querySelector(v0.s ? '#sl-q' : '#sl-s').focus(), 50) });
+  if (!v) return;
+  if (v === 'del') { await slSave(pid, list.filter(x => x.id !== eid)); return toast(wkL('Eintrag gelöscht', 'Hyrja u fshi', 'Entry deleted')); }
+  if (!v.s) return toast(wkL('Bitte eintragen, wo gesucht wurde.', 'Shëno ku u kërkua.', 'Please note where you searched.'));
+  if (cur) Object.assign(cur, v); else list.push(Object.assign({ id: newId(), at: Date.now(), by: (S.me && S.me.name) || '' }, v));
+  await slSave(pid, list.slice(-80));
+  toast(wkL('Im Suchprotokoll vermerkt', 'U shënua në protokoll', 'Noted in the search log'));
+}
+/* Nach dem Öffnen eines Recherche-Links: beim Zurückkommen fragen */
+function slPending(pid, src) { SL.ask = { pid, src, at: Date.now() }; }
+async function slAskNow() {
+  const a = SL.ask; SL.ask = null;
+  const p = a && P(a.pid); if (!p || !S.canWrite) return;
+  const v = await dialog(`<div class="dlg-title">${esc(wkL(`Etwas gefunden bei ${a.src}?`, `A gjete diçka te ${a.src}?`, `Found anything on ${a.src}?`))}</div>
+    <div class="dlg-text">${esc(wkL(`Auch «nichts gefunden» ist wertvoll: dann sucht niemand in der Familie nochmals dort nach ${callName(p)}.`, `Edhe «asgjë» ka vlerë: askush nuk kërkon prapë.`, `«Nothing» is worth noting too, so nobody searches there again.`))}</div>
+    <div class="dlg-btns" style="flex-wrap:wrap">
+      <button type="button" class="btn" data-v="skip">${esc(wkL('Nicht vermerken', 'Mos shëno', 'Don\u2019t note'))}</button>
+      <button type="button" class="btn" data-v="n">${esc(wkL('Nichts gefunden', 'Asgjë', 'Nothing found'))}</button>
+      <button type="button" class="btn primary" data-v="f">${esc(wkL('Etwas gefunden', 'Gjeta diçka', 'Found something'))}</button></div>`);
+  if (!v || v === 'skip') return;
+  if (v === 'n') { await slAdd(a.pid, { s: a.src, r: 'n' }); return toast(wkL('Vermerkt: nichts gefunden', 'U shënua: asgjë', 'Noted: nothing found')); }
+  await slForm(a.pid, null, { s: a.src, r: 'f' });
+}
+function slWatch() {
+  const chk = () => { if (SL.ask && Date.now() - SL.ask.at > 2500 && !document.hidden) act(slAskNow); };
+  window.addEventListener('focus', chk);
+  document.addEventListener('visibilitychange', () => setTimeout(chk, 300));
+}
+function slRow(p, e, withName) {
+  return `<div class="sl-row r-${e.r}">
+    <span class="sl-ic">${slIcon(e.r)}</span>
+    <button type="button" class="sl-x" data-act="sl-ed" data-pid="${esc(p.id)}" data-eid="${esc(e.id)}">
+      ${withName ? `<span class="sl-p">${esc(fullName(p))}</span>` : ''}<span class="sl-s">${esc(e.s)}</span>
+      <small>${esc([slResName(e.r), e.q, e.at ? fmtWhen(e.at) : '', e.by].filter(Boolean).join(' · '))}</small>
+      ${e.t ? `<span class="sl-t">${esc(e.t)}</span>` : ''}
+    </button></div>`;
+}
+function slSection(p) {
+  const list = slOf(p).slice().sort((a, b) => (b.at || 0) - (a.at || 0));
+  if (!list.length && !(S.canWrite && rlShow(p))) return '';
+  return `<div class="sec-row"><h3 class="section-h">${esc(wkL('Schon gesucht', 'Tashmë u kërkua', 'Already searched'))}${list.length ? ` · ${list.length}` : ''}</h3>${S.canWrite ? `<button type="button" class="mini-btn" data-act="sl-add">${I.plus} ${esc(wkL('Suche', 'Kërkim', 'Search'))}</button>` : ''}</div>
+    ${list.length ? `<div class="card sl-card">${list.map(e => slRow(p, e)).join('')}</div>` : `<p class="empty-note">${esc(wkL('Hier steht, wo schon gesucht wurde, auch wenn nichts herauskam. So sucht niemand zweimal dasselbe.', 'Këtu shihet ku është kërkuar, edhe kur nuk doli asgjë.', 'This records where someone already looked, even when nothing came of it.'))}</p>`}`;
+}
+/* Hinweis im Abschnitt «Weiter suchen»: diese Seite wurde schon abgesucht */
+function slDone(p, src) { return slOf(p).filter(e => norm(e.s) === norm(src)).sort((a, b) => (b.at || 0) - (a.at || 0))[0] || null; }
+async function slClick(t, pid) {
+  const a = t.dataset.act;
+  if (a === 'sl-add') return slForm(pid || t.dataset.pid);
+  if (a === 'sl-ed') return S.canWrite ? slForm(t.dataset.pid, t.dataset.eid) : null;
+}
+function slMenuRow() { return `<button type="button" class="opt" data-v="slog">${I.search}<span>${esc(wkL('Suchprotokoll', 'Protokolli i kërkimeve', 'Search log'))}<small>${esc(wkL('Wo schon gesucht wurde, auch ohne Fund', 'Ku është kërkuar, edhe pa gjetur', 'Where someone already looked, finds or not'))}</small></span></button>`; }
+function openSlog() {
+  const L = mkLayer('layer sl-layer', 'slog');
+  let f = 'all', q = '';
+  const draw = () => {
+    const all = slAll();
+    const list = all.filter(({ p, e }) => (f === 'all' || e.r === f) && (!q || norm(fullName(p) + ' ' + e.s + ' ' + e.q + ' ' + e.t).includes(norm(q))));
+    const n = r => all.filter(x => x.e.r === r).length;
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="close" aria-label="${esc(wkL('Schliessen', 'Mbyll', 'Close'))}">${I.close}</button><h2>${esc(wkL('Suchprotokoll', 'Protokolli i kërkimeve', 'Search log'))}</h2>${S.canWrite ? `<button type="button" class="btn primary sm" data-act="sl-new">${I.plus} ${esc(wkL('Suche', 'Kërkim', 'Search'))}</button>` : ''}</div>
+      <div class="layer-body narrow">
+        <input class="sl-q" type="search" placeholder="${esc(wkL('Suchen: Person, Archiv, Notiz', 'Kërko: person, arkiv, shënim', 'Search: person, archive, note'))}" value="${esc(q)}" aria-label="${esc(wkL('Suchen', 'Kërko', 'Search'))}">
+        <div class="pt-fs">${[['all', wkL(`Alle · ${all.length}`, `Të gjitha · ${all.length}`, `All · ${all.length}`)], ['f', `${slResName('f')} · ${n('f')}`], ['n', `${slResName('n')} · ${n('n')}`], ['m', `${slResName('m')} · ${n('m')}`]].map(([k, t]) => `<button type="button" class="pt-chip${f === k ? ' on' : ''}" data-slf="${k}">${esc(t)}</button>`).join('')}</div>
+        ${list.length ? `<div class="card sl-card">${list.map(({ p, e }) => slRow(p, e, true)).join('')}</div>` : `<p class="empty-note">${esc(all.length ? wkL('Nichts gefunden.', 'Asgjë.', 'Nothing here.') : wkL('Noch nichts vermerkt. Im Profil einer Person unter «Schon gesucht» eintragen, oder einen Link unter «Weiter suchen» öffnen: danach fragt die App, ob etwas herauskam.', 'Ende asgjë.', 'Nothing noted yet.'))}</p>`}
+      </div>`;
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-slf]'); if (!b) return;
+    if (b.dataset.act === 'close') return closeLayer(L);
+    if (b.dataset.slf) { f = b.dataset.slf; return draw(); }
+    if (b.dataset.act === 'sl-new') return act(async () => { const id = await pickPerson({ title: wkL('Zu welcher Person?', 'Për cilin person?', 'About which person?') }); if (id) { await slForm(id); draw(); } });
+    if (b.dataset.act === 'sl-ed') return act(async () => { await slClick(b); draw(); });
+  });
+  L.el.addEventListener('input', e => { if (e.target.classList.contains('sl-q')) { q = e.target.value; const el = e.target; draw(); const n2 = L.el.querySelector('.sl-q'); if (n2) { n2.focus(); n2.setSelectionRange(el.value.length, el.value.length); } } });
+  L.live = true; L.render = draw;
+  pushLayer(L); draw();
+}
+
+/* 378 · Sackgasse knacken: eine Person ohne Eltern, alles Bekannte auf einer Seite, dazu mögliche Kandidaten.
+ * «Als Auftrag kopieren» macht einen knappen Steckbrief. Nur Verstorbene, mit Warnung.
+ */
+function bwScore(p) {
+  let s = 0;
+  if (p.birthDate) s += 2; if (p.birthPlace) s += 2; if (p.originPlace || p.fis) s += 2;
+  if (isDead(p)) s += 1; if (p.deathDate) s += 1; if (p.deathPlace) s += 1;
+  s += Math.min(3, srcCount(p)); s += Math.min(2, docsOf(p.id).length);
+  return s;
+}
+function bwList() {
+  return [...S.people.values()].filter(p => !p._del && !(p.parentIds || []).filter(x => !isGhostId(x)).length)
+    .filter(p => isDead(p) || (rlYear(p.birthDate) && rlYear(p.birthDate) < 1945) || !p.birthDate)
+    .sort((a, b) => bwScore(b) - bwScore(a) || fullName(a).localeCompare(fullName(b), 'de'));
+}
+/* Wer könnte der Vater oder die Mutter sein: gleicher Nachname oder Fis, 18–50 Jahre älter, nicht schon Kind davon */
+function bwCands(p) {
+  const by = rlYear(p.birthDate);
+  const sur = norm(p.lastName || p.birthName || ''), fis = norm(p.fis || ''), org = norm(p.originPlace || '');
+  const down = descendantsOf(p.id);
+  return [...S.people.values()].filter(q => {
+    if (q._del || q.id === p.id || down.has(q.id) || (p.parentIds || []).includes(q.id)) return false;
+    const qy = rlYear(q.birthDate);
+    if (by && qy && !(by - qy >= 15 && by - qy <= 55)) return false;
+    if (by && q.deathDate && rlYear(q.deathDate) < by - 1) return false;
+    const same = (sur && (norm(q.lastName) === sur || norm(q.birthName) === sur)) || (fis && norm(q.fis) === fis) || (org && norm(q.originPlace) === org);
+    return !!same;
+  }).map(q => {
+    const why = [];
+    if (sur && (norm(q.lastName) === sur || norm(q.birthName) === sur)) why.push(wkL('gleicher Name', 'emër i njëjtë', 'same name'));
+    if (fis && norm(q.fis) === fis) why.push(wkL('gleicher Fis', 'fis i njëjtë', 'same fis'));
+    if (org && norm(q.originPlace) === org) why.push(wkL('gleiche Herkunft', 'prejardhje e njëjtë', 'same origin'));
+    return { q, why: why.join(' · ') };
+  }).sort((a, b) => (rlYear(a.q.birthDate) || 9999) - (rlYear(b.q.birthDate) || 9999)).slice(0, 12);
+}
+/* Knapper Steckbrief zum Weitergeben. Lebende kommen nicht hinein. */
+function bwBrief(p) {
+  const L = [];
+  const dead = q => isDead(q);
+  const nm = q => fullName(q) + (lifeShort(q) ? ` (${lifeShort(q)})` : '');
+  L.push(wkL(`Gesucht: die Eltern von ${fullName(p)}`, `Kërkohen: prindërit e ${fullName(p)}`, `Wanted: the parents of ${fullName(p)}`));
+  L.push('');
+  L.push(wkL('Was bekannt ist:', 'Çka dihet:', 'What is known:'));
+  cfFacts(p).forEach(f => {
+    const val = f.k === 'name' ? fullName(p) + (p.birthName && p.birthName !== p.lastName ? wkL(`, geborene ${p.birthName}`, `, e lindur ${p.birthName}`, `, née ${p.birthName}`) : '')
+      : f.k === 'birth' ? [toInput(p.birthDate), p.birthPlace, p.birthCountry].filter(Boolean).join(', ')
+        : f.k === 'death' ? [toInput(p.deathDate), p.deathPlace].filter(Boolean).join(', ') || wkL('ja', 'po', 'yes')
+          : f.k === 'origin' ? [p.originPlace, p.fis ? 'Fis ' + p.fis : ''].filter(Boolean).join(', ')
+            : f.k === 'live' ? [p.livePlace, p.liveCountry].filter(Boolean).join(', ')
+              : f.k === 'job' ? [p.job, p.employer].filter(Boolean).join(', ')
+                : f.k === 'marriage' ? partnersOf(p).filter(dead).map(q => { const m = marriageOf(p, q); return nm(q) + (m && m.date ? ' ' + toInput(m.date) : '') + (m && m.place ? ', ' + m.place : ''); }).join(' · ')
+                  : '';
+    if (val) L.push(`- ${srcFactName(f.k)}: ${val} [${cfName(f.lv)}]`);
+  });
+  const kids = childrenOf(p.id).filter(dead);
+  if (kids.length) L.push(`- ${wkL('Kinder', 'Fëmijët', 'Children')}: ${kids.map(nm).join(' · ')}`);
+  const liv = [...descendantsOf(p.id)].filter(id => { const q = P(id); return q && !q._del && !isDead(q); }).length;
+  if (liv) L.push(`- ${wkL(`dazu ${liv} lebende Nachkommen (nicht genannt)`, `edhe ${liv} pasardhës të gjallë (pa emra)`, `plus ${liv} living descendants (not named)`)}`);
+  const sl = slOf(p);
+  if (sl.length) {
+    L.push('', wkL('Schon gesucht (ohne Fund, wenn nicht anders vermerkt):', 'Tashmë u kërkua:', 'Already searched:'));
+    sl.forEach(e => L.push(`- ${e.s}${e.q ? ': ' + e.q : ''} → ${slResName(e.r)}${e.t ? ' · ' + e.t : ''}`));
+  }
+  const srcs = SRC_FACTS.filter(([k]) => p.src && p.src[k] && p.src[k].length);
+  if (srcs.length) {
+    L.push('', wkL('Belege, die es gibt:', 'Dëshmitë që ekzistojnë:', 'Sources on file:'));
+    srcs.forEach(([k]) => L.push(`- ${srcFactName(k)}: ${p.src[k].map(e => srcLabel(e)).join(' · ')}`));
+  }
+  const td = tdOf(p).filter(t => !t.done);
+  if (td.length) { L.push('', wkL('Offene Fragen:', 'Pyetje të hapura:', 'Open questions:')); td.forEach(t => L.push('- ' + t.t)); }
+  const cands = bwCands(p).filter(c => dead(c.q));
+  if (cands.length) { L.push('', wkL('Mögliche Kandidaten im Stammbaum (nicht belegt):', 'Kandidatë të mundshëm (pa dëshmi):', 'Possible candidates in the tree (unproven):')); cands.forEach(c => L.push(`- ${nm(c.q)} · ${c.why}`)); }
+  L.push('', wkL('Bitte nur mit Quelle antworten: Was belegt die Verbindung, und wo liegt das Dokument?', 'Përgjigju vetëm me burim: çka e dëshmon lidhjen dhe ku gjendet dokumenti?', 'Please answer with sources only: what proves the link, and where is the record?'));
+  return L.join('\n');
+}
+function bwCopy(p) {
+  if (!isDead(p)) return toast(wkL('Nur bei Verstorbenen: Angaben lebender Personen gehören nicht in einen Auftrag.', 'Vetëm për të ndjerët.', 'Only for people who have died.'));
+  return dialog(`<div class="dlg-title">${esc(wkL('Als Auftrag kopieren', 'Kopjo si porosi', 'Copy as a brief'))}</div>
+    <div class="dlg-text">${esc(wkL('Der Text enthält nur Verstorbene. Lebende Nachkommen werden nur gezählt, nicht genannt.', 'Teksti përmban vetëm të ndjerët.', 'The text contains only people who have died.'))}</div>
+    <div class="dlg-text"><b>${esc(wkL('Achtung:', 'Kujdes:', 'Careful:'))}</b> ${esc(wkL('Was du hier hinausgibst, ist nicht mehr verschlüsselt. Gib es nur Leuten, denen du vertraust, und schick es nicht in einen offenen Chat.', 'Çka del këtu nuk është më e enkriptuar.', 'What leaves here is no longer encrypted.'))}</div>
+    <textarea class="bw-ta" rows="10" readonly>${esc(bwBrief(p))}</textarea>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Schliessen', 'Mbyll', 'Close'))}</button><button type="button" class="btn primary" data-v="copy">${I.copy} ${esc(wkL('Kopieren', 'Kopjo', 'Copy'))}</button></div>`,
+    { map: (x, el) => x === 'copy' ? (copyText(el.querySelector('.bw-ta').value), null) : null });
+}
+function bwChip(p) {
+  if (!S.canWrite || S.friendMode) return '';
+  if ((p.parentIds || []).filter(x => !isGhostId(x)).length) return '';
+  if (!(isDead(p) || (rlYear(p.birthDate) && rlYear(p.birthDate) < 1945))) return '';
+  return `<button type="button" class="chip" data-act="bw-open">${I.gap}<span>${esc(wkL('Sackgasse knacken', 'Thyej murin', 'Break the wall'))}</span></button>`;
+}
+function bwMenuRow() { return `<button type="button" class="opt" data-v="wall">${I.gap}<span>${esc(wkL('Sackgasse knacken', 'Thyej murin', 'Break the brick wall'))}<small>${esc(wkL('Personen ohne Eltern: alles Bekannte auf einer Seite, Kandidaten, Auftrag', 'Persona pa prindër: gjithçka në një faqe', 'People without parents: everything known on one page'))}</small></span></button>`; }
+function openWall(pid) {
+  const L = mkLayer('layer bw-layer', 'wall');
+  let sel = pid || null;
+  const draw = () => {
+    const list = bwList();
+    const p = sel && P(sel);
+    L.el.innerHTML = `<div class="layer-head"><button type="button" class="icon-btn" data-act="${p && pid !== sel ? 'back' : 'close'}" aria-label="${esc(wkL('Zurück', 'Prapa', 'Back'))}">${p && pid !== sel ? I.back : I.close}</button><h2>${esc(p ? fullName(p) : wkL('Sackgasse knacken', 'Thyej murin', 'Break the brick wall'))}</h2></div>
+      <div class="layer-body narrow">${p ? bwAkte(p) : `
+        <p class="gl-note">${esc(wkL('Diese Personen haben noch keine Eltern im Stammbaum. Oben steht, wo am meisten bekannt ist: dort lohnt sich die Suche zuerst.', 'Këta persona nuk kanë prindër në trung. Lart janë ata për të cilët dihet më shumë.', 'These people have no parents in the tree yet. The ones we know most about come first.'))}</p>
+        ${list.length ? `<div class="card list">${list.map(q => `<button type="button" class="row" data-bw="${esc(q.id)}">${avatar(q, 40)}<span class="meta"><span class="t">${esc(fullName(q))}</span><span class="s">${esc([lifeShort(q), q.originPlace || q.birthPlace || '', wkL(`${bwCands(q).length} Kandidaten`, `${bwCands(q).length} kandidatë`, `${bwCands(q).length} candidates`)].filter(Boolean).join(' · '))}</span></span>${I.chevR}</button>`).join('')}</div>` : `<p class="empty-note">${esc(wkL('Alle Personen haben Eltern. Schön!', 'Të gjithë kanë prindër.', 'Everyone has parents.'))}</p>`}`}
+      </div>`;
+  };
+  const bwAkte = (p) => {
+    const fs = cfFacts(p), cands = bwCands(p), sl = slOf(p), docs = docsOf(p.id);
+    return `
+      <div class="card bw-head">${avatar(p, 56)}<div><b>${esc(fullName(p))}</b><small>${esc(lifeShort(p))}</small></div></div>
+      <h3 class="section-h">${esc(wkL('Was wir wissen', 'Çka dimë', 'What we know'))}</h3>
+      <div class="card cf-card">${fs.map(f => `<div class="cf-row static">${cfDot(f.lv)}<span class="cf-f">${esc(f.nm)}</span><span class="cf-l">${esc(cfName(f.lv))}</span></div>`).join('') || `<p class="empty-note">${esc(wkL('Noch fast nichts eingetragen.', 'Ende pothuajse asgjë.', 'Almost nothing recorded yet.'))}</p>`}</div>
+      <h3 class="section-h">${esc(wkL('Mögliche Eltern im Stammbaum', 'Prindër të mundshëm', 'Possible parents in the tree'))}${cands.length ? ` · ${cands.length}` : ''}</h3>
+      ${cands.length ? `<div class="card list">${cands.map(c => `<div class="row static">${avatar(c.q, 36)}<span class="meta"><span class="t">${esc(fullName(c.q))}</span><span class="s">${esc([lifeShort(c.q), c.why].filter(Boolean).join(' · '))}</span></span>${S.canWrite ? `<button type="button" class="mini-btn" data-bwt="${esc(c.q.id)}" data-pid="${esc(p.id)}">${esc(wkL('Prüfen', 'Verifiko', 'Check'))}</button>` : ''}</div>`).join('')}</div>
+        <p class="pd-hint">${esc(wkL('Nur Namensgleichheit ist kein Beleg. «Prüfen» legt eine offene Frage an.', 'Vetëm emri i njëjtë nuk është dëshmi.', 'A matching name alone is no proof.'))}</p>`
+      : `<p class="empty-note">${esc(wkL('Niemand im Stammbaum passt nach Name, Fis oder Herkunft.', 'Askush nuk përputhet.', 'Nobody in the tree matches by name, fis or origin.'))}</p>`}
+      <h3 class="section-h">${esc(wkL('Schon gesucht', 'Tashmë u kërkua', 'Already searched'))}${sl.length ? ` · ${sl.length}` : ''}</h3>
+      ${sl.length ? `<div class="card sl-card">${sl.slice().sort((a, b) => (b.at || 0) - (a.at || 0)).map(e => slRow(p, e)).join('')}</div>` : `<p class="empty-note">${esc(wkL('Noch nichts vermerkt.', 'Ende asgjë.', 'Nothing noted yet.'))}</p>`}
+      ${docs.length ? `<h3 class="section-h">${esc(wkL('Dokumente', 'Dokumentet', 'Documents'))} · ${docs.length}</h3><div class="card list">${docs.slice(0, 8).map(d => `<button type="button" class="row" data-doc="${esc(d.id)}">${I.doc}<span class="meta"><span class="t">${esc(d.title || wkL('Dokument', 'Dokument', 'Document'))}</span><span class="s">${esc(toInput(d.date) || '')}</span></span></button>`).join('')}</div>` : ''}
+      <div class="bw-acts">
+        <button type="button" class="btn block" data-act="bw-open-p" data-pid="${esc(p.id)}">${I.people} ${esc(wkL('Profil öffnen', 'Hap profilin', 'Open profile'))}</button>
+        ${S.canWrite ? `<button type="button" class="btn block" data-act="bw-task" data-pid="${esc(p.id)}">${I.check} ${esc(wkL('Offene Frage anlegen', 'Shto pyetje', 'Add an open question'))}</button>` : ''}
+        ${S.canWrite && arShow(p) ? `<button type="button" class="btn block" data-act="bw-ar" data-pid="${esc(p.id)}">${I.mail} ${esc(wkL('Brief ans Archiv', 'Letër arkivit', 'Letter to an archive'))}</button>` : ''}
+        ${isDead(p) ? `<button type="button" class="btn block" data-act="bw-copy" data-pid="${esc(p.id)}">${I.copy} ${esc(wkL('Als Auftrag kopieren', 'Kopjo si porosi', 'Copy as a brief'))}</button>` : `<p class="pd-hint">${esc(wkL('«Als Auftrag kopieren» gibt es nur bei Verstorbenen.', 'Porosia vetëm për të ndjerët.', 'The brief is only for people who have died.'))}</p>`}
+      </div>`;
+  };
+  L.el.addEventListener('click', e => {
+    const b = e.target.closest('[data-act],[data-bw],[data-bwt],[data-doc]'); if (!b) return;
+    const a = b.dataset.act;
+    if (a === 'close') return closeLayer(L);
+    if (a === 'back') { sel = null; return draw(); }
+    if (b.dataset.bw) { sel = b.dataset.bw; return draw(); }
+    if (b.dataset.doc) return act(() => openDoc(b.dataset.doc));
+    if (b.dataset.bwt) return act(async () => {
+      const q = P(b.dataset.bwt), p = P(b.dataset.pid); if (!q || !p) return;
+      const list = JSON.parse(JSON.stringify(tdOf(p)));
+      list.push({ id: newId(), t: wkL(`Ist ${fullName(q)} ein Elternteil? Beleg suchen, der beide nennt.`, `A është ${fullName(q)} prind? Kërko dëshmi që i përmend të dy.`, `Is ${fullName(q)} a parent? Find a record naming both.`), who: myPersonId() || '', at: Date.now(), by: (S.me && S.me.name) || '', done: 0, res: '' });
+      await tdSave(p.id, list); toast(wkL('Als offene Frage vermerkt', 'U shënua si pyetje', 'Noted as an open question')); draw();
+    });
+    if (a === 'bw-open-p') return openPerson(b.dataset.pid);
+    if (a === 'bw-task') return act(async () => { await tdEdit(b.dataset.pid); draw(); });
+    if (a === 'bw-ar') return act(() => arForm(b.dataset.pid));
+    if (a === 'bw-copy') return act(() => bwCopy(P(b.dataset.pid)));
+  });
+  L.live = true; L.render = draw;
+  pushLayer(L); draw();
+}
+
+/* 379 · Brief ans Archiv: fertige Anfragen an Zivilstandsämter, Archive und Pfarreien,
+ * auf Shqip, Deutsch, Serbisch oder Englisch, mit den Angaben der Person schon ausgefüllt.
+ * Die Anfrage wird als Aufgabe und im Suchprotokoll vermerkt.
+ */
+const AR_ORGS = [
+  { id: 'ks-zgc', c: 'XK', lang: 'sq',
+    n: ['Zyra e Gjendjes Civile der Gemeinde', 'Zyra e Gjendjes Civile e komunës', 'Civil registry office of the municipality'],
+    w: ['Geburt, Heirat und Tod ab 1946 (Librat e Amzës). Die Bücher von vor 1999 wurden grossteils zerstört oder nach Serbien gebracht; beglaubigte Kopien sind seit dem Abkommen von 2011 eingescannt und in Kosovo wieder verfügbar.', 'Lindje, martesa dhe vdekje nga 1946 (Librat e Amzës). Librat para 1999 kryesisht u shkatërruan ose u dërguan në Serbi; kopjet e vërtetuara janë skanuar.', 'Births, marriages and deaths from 1946. Pre-1999 books were largely destroyed or taken to Serbia; certified copies have been scanned.'],
+    a: ['eine Abschrift des Eintrags aus dem Register (Libri i Amzës) mit den Namen der Eltern', 'një kopje të shënimit nga Libri i Amzës, me emrat e prindërve', 'a copy of the register entry including the names of the parents', 'prepis upisa iz matične knjige sa imenima roditelja'] },
+  { id: 'ks-ark', c: 'XK', lang: 'sq',
+    n: ['Agjencia Shtetërore e Arkivave të Kosovës', 'Agjencia Shtetërore e Arkivave të Kosovës', 'State Agency of Archives of Kosovo'],
+    w: ['Ältere Bestände, dazu sieben Arkivat Ndërkomunale: Prishtinë, Mitrovicë, Pejë, Gjakovë, Prizren, Gjilan und Ferizaj. Adresse und E-Mail stehen auf ashak.rks-gov.net.', 'Fonde më të vjetra, me shtatë arkiva ndërkomunale: Prishtinë, Mitrovicë, Pejë, Gjakovë, Prizren, Gjilan dhe Ferizaj.', 'Older holdings, with seven inter-municipal archives: Prishtina, Mitrovica, Peja, Gjakova, Prizren, Gjilan and Ferizaj.'],
+    a: ['Auskunft, ob es zu dieser Person oder Familie Unterlagen gibt (Register, Katasterakten, Schulakten)', 'informatë nëse ka lëndë arkivore për këtë person ose familje', 'information on whether any records exist for this person or family', 'informaciju da li postoji arhivska građa o ovoj osobi ili porodici'] },
+  { id: 'ks-rel', c: 'XK', lang: 'sq',
+    n: ['Moschee oder Pfarrei am Ort', 'Xhamia ose famullia e vendit', 'Mosque or parish at the place'],
+    w: ['Heiratsbücher (nikah) und ältere Einträge vor 1946, oft nur vor Ort und nicht digitalisiert.', 'Librat e nikahut dhe shënime më të vjetra para 1946, shpesh vetëm në vend.', 'Marriage books and older entries before 1946, usually only on site.'],
+    a: ['einen Blick in die alten Bücher des Orts für die Jahre um diese Person', 'një shikim në librat e vjetër për vitet rreth këtij personi', 'a look into the old books for the years around this person', 'uvid u stare knjige za godine oko ove osobe'] },
+  { id: 'rs-mat', c: 'RS', lang: 'sr',
+    n: ['Matična služba in Serbien (Bücher aus Kosovo vor 1999)', 'Shërbimi matikular në Serbi (librat para 1999)', 'Civil registry office in Serbia (pre-1999 Kosovo books)'],
+    w: ['Die 1999 nach Serbien gebrachten Bücher aus Kosovo werden dort weitergeführt. Eine Anfrage lohnt, wenn die Gemeinde in Kosovo den Jahrgang nicht hat.', 'Librat e marrë në Serbi më 1999 ruhen atje.', 'Books taken to Serbia in 1999 are kept there.'],
+    a: ['einen Auszug aus dem Registerbuch (izvod iz matične knjige) mit den Namen der Eltern', 'një ekstrakt nga libri, me emrat e prindërve', 'an extract from the register book including the names of the parents', 'izvod iz matične knjige sa imenima roditelja'] },
+  { id: 'ch-zsa', c: 'CH', lang: 'de',
+    n: ['Zivilstandsamt (Schweiz)', 'Zyra e gjendjes civile (Zvicër)', 'Civil registry office (Switzerland)'],
+    w: ['Geburt, Heirat und Tod seit 1876. Angaben zu den eigenen Vorfahren in direkter Linie gibt es ohne Bewilligung. Frei zugänglich sind auch ältere Register: Geburtsregister älter als 110 Jahre, Eheregister älter als 80, Todesregister älter als 50 Jahre. Für Seitenlinien braucht es eine Bewilligung des Kantons.', 'Lindje, martesa dhe vdekje nga 1876. Të dhënat e paraardhësve të drejtpërdrejtë jepen pa leje.', 'Births, marriages and deaths since 1876. Data on your own direct ancestors needs no permit.'],
+    a: ['einen Registerauszug zu meinem direkten Vorfahren, mit den Namen der Eltern', 'një ekstrakt për paraardhësin tim të drejtpërdrejtë', 'a register extract for my direct ancestor, with the names of the parents', 'izvod iz registra za mog pretka u pravoj liniji, sa imenima roditelja'] },
+  { id: 'ch-sta', c: 'CH', lang: 'de',
+    n: ['Staatsarchiv des Kantons (Schweiz)', 'Arkivi shtetëror i kantonit', 'Cantonal state archive (Switzerland)'],
+    w: ['Doppel der Zivilstandsregister (nicht rechtsverbindlich), Kirchenbücher, Bürgerregister. Viele Kantone haben einen Online-Katalog.', 'Kopjet e regjistrave, librat kishtarë.', 'Duplicates of the civil registers and parish books.'],
+    a: ['Einsicht in die Register und Kirchenbücher für diesen Ort und diese Jahre', 'qasje në regjistrat për këtë vend dhe këto vite', 'access to the registers and parish books for this place and these years', 'uvid u registre i crkvene knjige za ovo mesto i ove godine'] },
+  { id: 'de-sta', c: 'DE', lang: 'de',
+    n: ['Standesamt (Deutschland)', 'Zyra e gjendjes civile (Gjermani)', 'Registry office (Germany)'],
+    w: ['Geburt, Heirat und Tod seit 1876. Das Standesamt führt Geburtenregister 110 Jahre, Eheregister 80 Jahre und Sterberegister 30 Jahre; danach gehen sie ans Archiv.', 'Lindje, martesa dhe vdekje nga 1876.', 'Births, marriages and deaths since 1876.'],
+    a: ['eine beglaubigte Abschrift des Eintrags mit den Namen der Eltern', 'një kopje të vërtetuar të shënimit', 'a certified copy of the entry including the names of the parents', 'overen prepis upisa sa imenima roditelja'] },
+  { id: 'de-arc', c: 'DE', lang: 'de',
+    n: ['Stadt- oder Kreisarchiv (Deutschland)', 'Arkivi i qytetit ose i rrethit', 'City or district archive (Germany)'],
+    w: ['Personenstandsregister nach Ablauf der Fristen, dazu Meldekarten und Akten. Viele Register sind bei Ancestry oder Archion online.', 'Regjistrat pas afateve, kartela banimi dhe lëndë.', 'Registers after the deadlines, plus residents\u2019 cards and files.'],
+    a: ['Einsicht in das Personenstandsregister und die Meldeunterlagen zu dieser Person', 'qasje në regjistrat për këtë person', 'access to the register and residence records for this person', 'uvid u matični registar i podatke o prijavi boravka za ovu osobu'] },
+  { id: 'de-kb', c: 'DE', lang: 'de',
+    n: ['Kirchenbuchamt oder Pfarrei (Deutschland)', 'Zyra e librave kishtarë', 'Church record office or parish (Germany)'],
+    w: ['Taufen, Trauungen und Begräbnisse vor 1876. Evangelische Bücher oft bei Archion, katholische bei Matricula.', 'Pagëzime, kurorëzime dhe varrime para 1876.', 'Baptisms, marriages and burials before 1876.'],
+    a: ['einen Auszug aus dem Kirchenbuch (Taufe, Trauung oder Begräbnis) mit den Namen der Eltern', 'një ekstrakt nga libri kishtar', 'an extract from the parish register including the names of the parents', 'izvod iz crkvene knjige (krštenje, venčanje ili sahrana) sa imenima roditelja'] },
+];
+const AR_LANGS = [['sq', 'Shqip'], ['de', 'Deutsch'], ['sr', 'Srpski'], ['en', 'English']];
+function arShow(p) { return !!(S.canWrite && !S.friendMode && p && (isDead(p) || (rlYear(p.birthDate) && rlYear(p.birthDate) < 1945))); }
+function arOrgName(o) { return ml(o.n); }
+function arAsk(o, lang) { return o.a[{ de: 0, sq: 1, en: 2, sr: 3 }[lang]] || o.a[2]; }
+/* Land der Person: Geburtsland, sonst aus Geburts-, Herkunfts- oder Sterbeort */
+function arLand(p) {
+  const a = p.birthCountry ? landIso(p.birthCountry) : null; if (a) return a;
+  for (const t of [p.birthPlace, p.originPlace, p.deathPlace]) { const i = t ? placeLandIso(t, '') : null; if (i) return i; }
+  return null;
+}
+function arPlace(p) { return plcName(p.birthPlace) || plcName(p.originPlace) || plcName(p.deathPlace) || plcName(p.livePlace) || ''; }
+/* Die Angaben der Person als Zeilen, in der Sprache des Briefs */
+function arFacts(p, lang) {
+  const t = { de: { n: 'Name', b: 'Geboren', d: 'Gestorben', o: 'Herkunft', m: 'Heirat', f: 'Vater', mo: 'Mutter', bn: 'Geburtsname' },
+    sq: { n: 'Emri', b: 'Lindur', d: 'Vdekur', o: 'Prejardhja', m: 'Martesa', f: 'Babai', mo: 'Nëna', bn: 'Mbiemri i vajzërisë' },
+    sr: { n: 'Ime', b: 'Rođen(a)', d: 'Umro/la', o: 'Poreklo', m: 'Brak', f: 'Otac', mo: 'Majka', bn: 'Devojačko prezime' },
+    en: { n: 'Name', b: 'Born', d: 'Died', o: 'Origin', m: 'Marriage', f: 'Father', mo: 'Mother', bn: 'Maiden name' } }[lang] || {};
+  const L = [`${t.n}: ${fullName(p)}`];
+  if (p.birthName && p.birthName !== p.lastName) L.push(`${t.bn}: ${p.birthName}`);
+  const b = [toInput(p.birthDate), p.birthPlace, p.birthCountry].filter(Boolean).join(', '); if (b) L.push(`${t.b}: ${b}`);
+  const d = [toInput(p.deathDate), p.deathPlace].filter(Boolean).join(', '); if (d) L.push(`${t.d}: ${d}`);
+  const o = [p.originPlace, p.fis ? 'Fis ' + p.fis : ''].filter(Boolean).join(', '); if (o) L.push(`${t.o}: ${o}`);
+  partnersOf(p).filter(isDead).forEach(q => { const m = marriageOf(p, q); if (m) L.push(`${t.m}: ${fullName(q)}${m.date ? ', ' + toInput(m.date) : ''}${m.place ? ', ' + m.place : ''}`); });
+  parentsOf(p).filter(Boolean).forEach(q => { if (isDead(q)) L.push(`${q.gender === 'w' ? t.mo : t.f}: ${fullName(q)}${q.birthDate ? ', ' + toInput(q.birthDate) : ''}`); });
+  return L;
+}
+function arLetter(p, org, lang) {
+  const place = arPlace(p), ask = arAsk(org, lang), by = rlYear(p.birthDate);
+  const span = by ? `${by - 3}–${by + 3}` : '';
+  const T = {
+    sq: { s: `Kërkesë për të dhëna arkivore – ${fullName(p)}${by ? ', ' + by : ''}`,
+      g: 'Të nderuar,', i: 'Po hulumtoj historinë e familjes sime dhe kërkoj të dhëna për personin e mëposhtëm, i cili ka ndërruar jetë:',
+      r: `Ju lutem, a mund të më jepni ${ask}?`, y: span ? `Nëse viti nuk është i saktë, ju lutem shikoni vitet ${span}.` : '',
+      p: place ? `Vendi: ${place}.` : '', f: 'Jam i gatshëm të paguaj tarifat e parapara dhe të dërgoj dokumente shtesë nëse nevojiten.',
+      e: 'Ju faleminderit shumë për ndihmën.', sg: 'Me respekt,' },
+    de: { s: `Anfrage zu Personenstandsunterlagen – ${fullName(p)}${by ? ', ' + by : ''}`,
+      g: 'Sehr geehrte Damen und Herren', i: 'Ich erforsche meine Familiengeschichte und suche Angaben zu folgender verstorbener Person:',
+      r: `Könnten Sie mir bitte ${ask} zukommen lassen?`, y: span ? `Falls das Jahr nicht genau stimmt, bitte ich um eine Durchsicht der Jahre ${span}.` : '',
+      p: place ? `Ort: ${place}.` : '', f: 'Anfallende Gebühren übernehme ich gerne; weitere Unterlagen reiche ich auf Wunsch nach.',
+      e: 'Herzlichen Dank für Ihre Mühe.', sg: 'Freundliche Grüsse' },
+    sr: { s: `Molba za podatke iz matičnih knjiga – ${fullName(p)}${by ? ', ' + by : ''}`,
+      g: 'Poštovani,', i: 'Istražujem istoriju svoje porodice i tražim podatke o sledećem preminulom licu:',
+      r: `Molim Vas da mi dostavite ${ask}.`, y: span ? `Ako godina nije tačna, molim Vas proverite godine ${span}.` : '',
+      p: place ? `Mesto: ${place}.` : '', f: 'Spreman sam da platim propisane takse i da dostavim dodatna dokumenta.',
+      e: 'Unapred hvala na pomoći.', sg: 'S poštovanjem,' },
+    en: { s: `Request for records – ${fullName(p)}${by ? ', ' + by : ''}`,
+      g: 'Dear Sir or Madam', i: 'I am researching my family history and am looking for records about the following person, who has died:',
+      r: `Could you please provide ${ask}?`, y: span ? `If the year is not exact, please check the years ${span}.` : '',
+      p: place ? `Place: ${place}.` : '', f: 'I am happy to pay any fees and can send further documents on request.',
+      e: 'Thank you very much for your help.', sg: 'Kind regards,' },
+  }[lang] || {};
+  const body = [T.g, '', T.i, '', ...arFacts(p, lang), '', [T.p, T.r, T.y].filter(Boolean).join(' '), '', T.f, T.e, '', T.sg,
+    lang === 'sq' ? '[Emri, adresa, e-mail, telefoni]' : lang === 'sr' ? '[Ime, adresa, e-pošta, telefon]' : lang === 'en' ? '[Name, address, email, phone]' : '[Name, Adresse, E-Mail, Telefon]'].join('\n');
+  return { subj: T.s, body };
+}
+async function arForm(pid) {
+  const p = P(pid); if (!p || !S.canWrite) return;
+  if (!isDead(p)) return toast(wkL('Nur bei Verstorbenen: Angaben lebender Personen gehören nicht in eine Anfrage.', 'Vetëm për të ndjerët.', 'Only for people who have died.'));
+  const def = { XKX: 'ks-zgc', SRB: 'rs-mat', CHE: 'ch-zsa', DEU: 'de-sta' }[arLand(p)] || 'ks-zgc';
+  let org = AR_ORGS.find(o => o.id === def) || AR_ORGS[0];
+  let lang = org.lang;
+  const v = await dialog(`<div class="dlg-title">${esc(wkL(`Brief ans Archiv · ${callName(p)}`, `Letër arkivit · ${callName(p)}`, `Letter to an archive · ${callName(p)}`))}</div>
+    <div class="dlg-form">
+      <div class="field"><label for="ar-o">${esc(wkL('An wen?', 'Kujt?', 'To whom?'))}</label><select id="ar-o">${AR_ORGS.map(o => `<option value="${o.id}"${o.id === org.id ? ' selected' : ''}>${esc(o.c + ' · ' + arOrgName(o))}</option>`).join('')}</select></div>
+      <p class="pd-hint ar-w">${esc(ml(org.w))}</p>
+      <div class="field"><label>${esc(wkL('Sprache', 'Gjuha', 'Language'))}</label><div class="pt-fs">${AR_LANGS.map(([k, n]) => `<button type="button" class="pt-chip${k === lang ? ' on' : ''}" data-arl="${k}">${esc(n)}</button>`).join('')}</div></div>
+      <div class="field"><label for="ar-s">${esc(wkL('Betreff', 'Lënda', 'Subject'))}</label><input id="ar-s" autocomplete="off"></div>
+      <div class="field"><label for="ar-t">${esc(wkL('Brief', 'Letra', 'Letter'))}</label><textarea id="ar-t" rows="12"></textarea></div>
+      <p class="pd-hint">${esc(wkL('Der Brief enthält nur Angaben verstorbener Personen. Beim Verschicken sind sie nicht mehr verschlüsselt.', 'Letra përmban vetëm të dhëna të të ndjerëve.', 'The letter contains only details of people who have died.'))}</p>
+    </div>
+    <div class="dlg-btns" style="flex-wrap:wrap"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Schliessen', 'Mbyll', 'Close'))}</button>${navigator.share || (NATIVE && NATIVE.shareText) ? `<button type="button" class="btn" data-v="share">${esc(wkL('Teilen', 'Ndaj', 'Share'))}</button>` : ''}<button type="button" class="btn primary" data-v="copy">${I.copy} ${esc(wkL('Kopieren', 'Kopjo', 'Copy'))}</button></div>`,
+    { map: (x, el) => x === '__cancel' ? null : { v: x, s: el.querySelector('#ar-s').value, t: el.querySelector('#ar-t').value, o: el.querySelector('#ar-o').value },
+      onOpen: el => {
+        const fill = () => { const l = arLetter(p, org, lang); el.querySelector('#ar-s').value = l.subj; el.querySelector('#ar-t').value = l.body; el.querySelector('.ar-w').textContent = ml(org.w); };
+        el.querySelector('#ar-o').addEventListener('change', e => { org = AR_ORGS.find(o => o.id === e.target.value) || org; lang = org.lang; el.querySelectorAll('[data-arl]').forEach(b => b.classList.toggle('on', b.dataset.arl === lang)); fill(); });
+        el.addEventListener('click', e => { const b = e.target.closest('[data-arl]'); if (!b) return; lang = b.dataset.arl; el.querySelectorAll('[data-arl]').forEach(x => x.classList.toggle('on', x === b)); fill(); });
+        fill();
+      } });
+  if (!v) return;
+  const text = v.s + '\n\n' + v.t;
+  if (v.v === 'share') { if (!shareText(text)) await copyText(text); } else await copyText(text);
+  const w = arOrgName(org) + (arPlace(p) ? ' · ' + arPlace(p) : '');
+  const ok = await confirmDialog({ title: wkL('Als Aufgabe vermerken?', 'Ta shënoj si detyrë?', 'Note as a task?'), text: wkL(`Dann steht bei ${callName(p)} «Antwort abwarten: ${w}», und im Suchprotokoll ist vermerkt, dass dort angefragt wurde.`, `Te ${callName(p)} do të shënohet «pritet përgjigje».`, `${callName(p)} will show «waiting for an answer», and the search log will note the request.`), ok: wkL('Vermerken', 'Shëno', 'Note it') });
+  if (!ok) return;
+  const list = JSON.parse(JSON.stringify(tdOf(p)));
+  list.push({ id: newId(), t: wkL(`Antwort abwarten: ${w}`, `Pritet përgjigje: ${w}`, `Waiting for an answer: ${w}`), who: myPersonId() || '', at: Date.now(), by: (S.me && S.me.name) || '', done: 0, res: '' });
+  await tdSave(p.id, list);
+  await slAdd(p.id, { s: w, q: wkL('Anfrage geschickt', 'Kërkesë e dërguar', 'Request sent'), r: 'm', t: v.s });
+  toast(wkL('Vermerkt. Die Antwort gehört dann unter «Dokumente».', 'U shënua.', 'Noted. File the answer under «Documents».'));
+}
+function arChip(p) { return arShow(p) ? `<button type="button" class="chip" data-act="ar-open">${I.mail}<span>${esc(wkL('Brief ans Archiv', 'Letër arkivit', 'Letter to an archive'))}</span></button>` : ''; }
+
+/* 380 · GEDCOM zum Teilen: für MyHeritage, Geneanet oder FamilySearch, damit sich entfernte Verwandte melden.
+ * Verstorbene gehen vollständig hinaus, Lebende nur als «Lebende Person» ohne Namen, Daten, Orte und Fotos.
+ */
+function gxLiving() { return [...S.people.values()].filter(p => !p._del && !isDead(p)); }
+function gxDead() { return [...S.people.values()].filter(p => !p._del && isDead(p)); }
+function gxName() { return wkL('Lebende Person', 'Person i gjallë', 'Living person'); }
+function gxMenuRow() { return S.canWrite ? `<button type="button" class="opt" data-v="gedshare">${I.link}<span>${esc(wkL('GEDCOM zum Teilen (Lebende geschützt)', 'GEDCOM për ndarje (të gjallët të mbrojtur)', 'GEDCOM to share (living protected)'))}<small>${esc(wkL('Für MyHeritage, Geneanet oder FamilySearch: Verstorbene vollständig, Lebende ohne Namen und Daten', 'Të ndjerët plotësisht, të gjallët pa emra', 'The deceased in full, the living without names or dates'))}</small></span></button>` : ''; }
+async function exportGedShare() {
+  const t = curTree(), nd = gxDead().length, nl = gxLiving().length;
+  const v = await dialog(`<div class="dlg-title">${esc(wkL('GEDCOM zum Teilen', 'GEDCOM për ndarje', 'GEDCOM to share'))}</div>
+    <div class="dlg-text">${esc(wkL(`Diese Datei ist zum Hochladen bei MyHeritage, Geneanet, Ancestry oder FamilySearch gedacht. Findet jemand dort dieselben Vorfahren, meldet er sich bei dir: so kommen oft Fotos und Dokumente aus anderen Familienzweigen dazu.`, `Kjo skedë është për MyHeritage, Geneanet ose FamilySearch. Kush ka të njëjtët paraardhës, mund të lajmërohet.`, `This file is meant for MyHeritage, Geneanet, Ancestry or FamilySearch, so distant relatives with the same ancestors can find you.`))}</div>
+    <div class="card gx-sum">
+      <div class="gx-row"><b>${nd}</b><span>${esc(wkL('Verstorbene · vollständig', 'Të ndjerë · plotësisht', 'Deceased · in full'))}</span></div>
+      <div class="gx-row"><b>${nl}</b><span>${esc(wkL(`Lebende · nur als «${gxName()}»`, `Të gjallë · vetëm si «${gxName()}»`, `Living · only as «${gxName()}»`))}</span></div>
+    </div>
+    <div class="dlg-form">
+      <label class="check"><input type="checkbox" id="gx-or" checked> ${esc(wkL('Herkunftsort und Fis der Verstorbenen mitgeben', 'Jep edhe vendin e prejardhjes dhe fisin', 'Include origin and fis of the deceased'))}</label>
+      <label class="check"><input type="checkbox" id="gx-no"> ${esc(wkL('Notizen der Verstorbenen mitgeben', 'Jep edhe shënimet', 'Include notes of the deceased'))}</label>
+    </div>
+    <div class="dlg-text">${esc(wkL('Von Lebenden geht nur hinaus, dass es sie gibt und wie sie im Baum hängen: kein Name, kein Datum, kein Ort, keine Adresse, kein Foto. Adressen, Telefonnummern und Erinnerungen sind nie dabei.', 'Nga të gjallët del vetëm lidhja në trung: pa emër, datë, vend ose foto.', 'From living people only their place in the tree leaves: no name, date, place or photo.'))}</div>
+    <div class="dlg-btns"><button type="button" class="btn" data-v="__cancel">${esc(wkL('Abbrechen', 'Anulo', 'Cancel'))}</button><button type="button" class="btn primary" data-v="ok">${esc(wkL('Datei erstellen', 'Krijo skedën', 'Create file'))}</button></div>`,
+    { map: (x, el) => x === 'ok' ? { or: el.querySelector('#gx-or').checked, no: el.querySelector('#gx-no').checked } : null });
+  if (!v) return;
+  const text = buildGedcom({ share: true, origin: v.or, notes: v.no });
+  const done = await saveFile(`${slugify(t?.name)}-zum-teilen-${isoOf(new Date())}.ged`, new Blob([text], { type: 'text/plain' }));
+  if (done) toast(wkL(`Datei gespeichert · ${nl} Lebende geschützt`, `Skeda u ruajt · ${nl} të gjallë të mbrojtur`, `File saved · ${nl} living people protected`));
+}
+
 /* ---------- Beschäftigt-Anzeige ---------- */
 function showBusy(text) { const b = $('#busy'); if (!b) return; b.hidden = false; $('#busyText').textContent = text || ''; }
 function hideBusy() { const b = $('#busy'); if (b) b.hidden = true; }
 
 /* ---------- Sicherung ---------- */
-function buildGedcom() {
+function buildGedcom(o = {}) {
   const ppl = sortedPeople();
+  const prot = p => !!(o.share && !isDead(p));   /* 380 · Lebende nur als «Lebende Person» */
   const iid = new Map(ppl.map((p, i) => [p.id, `@I${i + 1}@`]));
   const fams = new Map();
   const key = ids => [...ids].sort().join('+');
@@ -36750,6 +37379,11 @@ function buildGedcom() {
   const multi = (lvl, tag, s) => { const lines = String(s).split(/\r?\n/); return [`${lvl} ${tag} ${tx(lines[0])}`, ...lines.slice(1).map(l => `${lvl + 1} CONT ${tx(l)}`)]; };
   const out = ['0 HEAD', '1 SOUR FAMILIENSTAMMBAUM', '2 NAME Familienstammbaum', '1 SUBM @SUB1@', '1 GEDC', '2 VERS 5.5.1', '2 FORM LINEAGE-LINKED', '1 CHAR UTF-8', `1 DATE ${gedDate(isoOf(new Date()))}`, '0 @SUB1@ SUBM', `1 NAME ${tx(curTree()?.name || 'Familienstammbaum')}`];
   ppl.forEach(p => {
+    if (prot(p)) {
+      out.push(`0 ${iid.get(p.id)} INDI`, `1 NAME ${tx(gxName())} //`, `1 SEX ${p.gender === 'm' ? 'M' : p.gender === 'w' ? 'F' : 'U'}`, `1 NOTE ${tx(wkL('Lebende Person: Angaben zurückgehalten', 'Person i gjallë: të dhënat të mbajtura', 'Living person: details withheld'))}`);
+      fams.forEach((f, k) => { if (f.kids.includes(p.id)) out.push(`1 FAMC ${fid.get(k)}`); if (f.ids.includes(p.id)) out.push(`1 FAMS ${fid.get(k)}`); });
+      return;
+    }
     out.push(`0 ${iid.get(p.id)} INDI`, `1 NAME ${tx(p.firstName)} /${tx(p.lastName)}/`);
     if (p.firstName) out.push(`2 GIVN ${tx(p.firstName)}`);
     if (p.lastName) out.push(`2 SURN ${tx(p.lastName)}`);
@@ -36759,12 +37393,13 @@ function buildGedcom() {
     if (p.birthDate || p.birthPlace || p.birthCountry) { out.push('1 BIRT'); if (p.birthDate) out.push(`2 DATE ${gedDate(p.birthDate)}`); const bpl = [p.birthPlace, p.birthCountry && !landKey(p.birthPlace || '').includes(landKey(p.birthCountry)) ? p.birthCountry : ''].filter(Boolean).join(', '); if (bpl) out.push(`2 PLAC ${tx(bpl)}`); }
     if (isDead(p)) { out.push(p.deathDate || p.deathPlace ? '1 DEAT' : '1 DEAT Y'); if (p.deathDate) out.push(`2 DATE ${gedDate(p.deathDate)}`); if (p.deathPlace) out.push(`2 PLAC ${tx(p.deathPlace)}`); }
     if (isDead(p) && (p.grave || p.graveGeo)) { out.push('1 BURI'); if (p.grave) out.push(`2 PLAC ${tx(p.grave)}`); if (p.graveGeo) { const [la, lo] = p.graveGeo.split(','); if (!p.grave) out.push('2 PLAC Grab'); out.push('3 MAP', `4 LATI ${+la < 0 ? 'S' : 'N'}${Math.abs(+la)}`, `4 LONG ${+lo < 0 ? 'W' : 'E'}${Math.abs(+lo)}`); } }
-    if (p.originPlace) out.push(`1 FACT ${tx(p.originPlace)}`, '2 TYPE Herkunftsort');
-    if (p.fis) out.push(`1 FACT ${tx(p.fis)}`, '2 TYPE Fis');
-    if (p.address || p.phone || p.email || p.livePlace || p.liveCountry) { out.push('1 RESI'); if (p.livePlace || p.liveCountry) out.push(`2 PLAC ${tx([p.livePlace, p.liveCountry].filter(Boolean).join(', '))}`); if (p.address) out.push(...multi(2, 'ADDR', p.address)); if (p.phone) out.push(`2 PHON ${tx(p.phone)}`); if (p.email) out.push(`2 EMAIL ${tx(p.email)}`); }
+    if (p.originPlace && o.origin !== false) out.push(`1 FACT ${tx(p.originPlace)}`, '2 TYPE Herkunftsort');
+    if (p.fis && o.origin !== false) out.push(`1 FACT ${tx(p.fis)}`, '2 TYPE Fis');
+    if (!o.share && (p.address || p.phone || p.email || p.livePlace || p.liveCountry)) { out.push('1 RESI'); if (p.livePlace || p.liveCountry) out.push(`2 PLAC ${tx([p.livePlace, p.liveCountry].filter(Boolean).join(', '))}`); if (p.address) out.push(...multi(2, 'ADDR', p.address)); if (p.phone) out.push(`2 PHON ${tx(p.phone)}`); if (p.email) out.push(`2 EMAIL ${tx(p.email)}`); }
     if (p.job) { out.push(`1 OCCU ${tx(p.job)}`); if (p.employer) out.push(`2 CORP ${tx(p.employer)}`); }
     eduList(p).forEach(e => out.push(`1 EDUC ${tx(eduInfo(e).main)}`));
-    if (p.notes) out.push(...multi(1, 'NOTE', p.notes));
+    if (p.notes && o.notes !== false && !o.share) out.push(...multi(1, 'NOTE', p.notes));
+    if (p.notes && o.share && o.notes) out.push(...multi(1, 'NOTE', p.notes));
     fams.forEach((f, k) => { if (f.kids.includes(p.id)) { out.push(`1 FAMC ${fid.get(k)}`); const lk = f.ids.map(x => linkKind(p, x)).find(Boolean); if (lk) out.push(`2 PEDI ${lk.t === 'a' ? 'adopted' : 'foster'}`); } if (f.ids.includes(p.id)) out.push(`1 FAMS ${fid.get(k)}`); });
   });
   fams.forEach((f, k) => {
@@ -36773,9 +37408,9 @@ function buildGedcom() {
     if (b && (P(a)?.gender === 'w' || P(b)?.gender === 'm')) [a, b] = [b, a];
     if (!b) out.push(P(a)?.gender === 'w' ? `1 WIFE ${iid.get(a)}` : `1 HUSB ${iid.get(a)}`);
     else out.push(`1 HUSB ${iid.get(a)}`, `1 WIFE ${iid.get(b)}`);
-    const mr = b ? (marriageOf(P(a), b) || marriageOf(P(b), a)) : null;
+    const mr = b && !(o.share && (prot(P(a)) || prot(P(b)))) ? (marriageOf(P(a), b) || marriageOf(P(b), a)) : null;
     if (mr) { out.push('1 MARR'); if (mr.date) out.push(`2 DATE ${gedDate(mr.date)}`); if (mr.place) out.push(`2 PLAC ${tx(mr.place)}`); }
-    const ci = b ? coupleInfo(a, b) : {};
+    const ci = b && !(o.share && (prot(P(a)) || prot(P(b)))) ? coupleInfo(a, b) : {};
     if (ci.st === 'div' || ci.st === 'sep') { out.push(ci.st === 'div' ? '1 DIV' : '1 EVEN', ...(ci.st === 'sep' ? ['2 TYPE Separation'] : []), ...(ci.end ? [`2 DATE ${ci.end}`] : [])); }
     f.kids.forEach(c => out.push(`1 CHIL ${iid.get(c)}`));
   });
@@ -37800,6 +38435,7 @@ async function boot() {
   }
   load(true);
 }
+slWatch();
 boot();
 })();
 </script>
