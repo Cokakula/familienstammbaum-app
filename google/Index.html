@@ -224,6 +224,7 @@ html.lite .tab-new.hint .tn-c{animation:none}
 .btn.danger{color:var(--danger);background:transparent;border-color:var(--danger-soft)}
 .btn.danger-solid{background:var(--danger);color:#fff;border-color:transparent}
 .btn.block{width:100%}
+.btn>svg:where(:not(.ic)){width:20px;height:20px;flex:none}
 .btn.sm{min-height:42px;padding:0 16px;font-size:.9rem}
 .btn[disabled]{opacity:.55}
 .mini-btn{min-height:38px;padding:0 14px;border-radius:19px;border:1px solid var(--line);font-size:.84rem;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:var(--accent);text-decoration:none;background:var(--surface)}
@@ -249,7 +250,7 @@ body.has-full #app{visibility:hidden}
 .dlg-title{padding:2px 20px 8px;font-family:var(--font-display);font-size:1.3rem;line-height:1.2}
 .dlg-text{padding:0 20px 14px;color:var(--muted)}
 .dlg-form{padding:0 20px}
-.dlg-btns{display:flex;gap:10px;padding:10px 20px 6px}
+.dlg-btns{display:flex;flex-wrap:wrap;gap:10px;padding:10px 20px 6px}
 .dlg-btns .btn{flex:1}
 .dlg-sep{height:1px;background:var(--line);margin:6px 0}
 .opt{display:flex;align-items:center;gap:16px;width:100%;min-height:58px;padding:6px 20px;text-align:left;font-weight:500}
@@ -312,6 +313,8 @@ body.has-full #app{visibility:hidden}
 .field{display:flex;flex-direction:column;gap:6px;margin:14px 0 0}
 .field>label,.field>.lbl{font-size:.82rem;font-weight:600;color:var(--muted)}
 .field input,.field textarea{width:100%;min-height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:11px 14px}
+.field input[type=checkbox],.field input[type=radio]{width:22px;height:22px;min-height:0;padding:0;flex:none;accent-color:var(--accent)}
+.field select{width:100%;height:50px;border-radius:12px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 12px;box-sizing:border-box}
 .field textarea{min-height:92px;resize:vertical;line-height:1.4}
 .field .hint{font-size:.78rem;color:var(--muted)}
 .field.err input,.field.err textarea{border-color:var(--danger)}
@@ -995,6 +998,7 @@ html.fs-2 .row{min-height:66px}
 .ll-row.on{outline:2.5px solid var(--accent);outline-offset:1px;z-index:2}
 .ll-n{position:relative;z-index:1;display:block;white-space:nowrap;padding:0 9px;line-height:26px;font-size:.84rem;font-weight:700}
 .ll-n small{font-weight:500;opacity:.7}
+.ll-row.lft .ll-n{position:absolute;right:100%;top:0;padding:0 6px}
 .ll-ov{position:absolute;top:0;bottom:0;background:var(--warm);opacity:.55;border-radius:13px}
 .ll-info{padding:14px}
 .ll-head{display:flex;align-items:center;gap:10px}
@@ -1829,7 +1833,7 @@ html.dark .mg-banner{background:linear-gradient(135deg,#3a2f22,#3a2620)}html.dar
 .film-meta{text-align:center;color:var(--muted);font-size:.88rem;margin:8px 0 2px}
 .reise-yr{width:100%;margin:12px 0 4px;accent-color:var(--accent)}.reise-miss .linkish{background:none;border:0;padding:0;color:var(--accent);font:inherit;text-decoration:underline;cursor:pointer}
 .film .grow-btns+.grow-btns{margin-top:-4px}.film-ctl{flex-wrap:nowrap}.film-ctl .btn{flex:1 1 auto;justify-content:center;padding-left:10px;padding-right:10px;white-space:nowrap}
-.grow-btns{display:flex;gap:10px}.grow-btns .btn{flex:1}
+.grow-btns{display:flex;flex-wrap:wrap;gap:10px}.grow-btns .btn{flex:1 1 auto}
 .rec-note{display:flex;align-items:center;gap:8px;margin:0;font-weight:600;color:var(--accent)}
 .rec-dot{width:10px;height:10px;border-radius:50%;background:#D33;animation:recBlink 1s infinite}
 @keyframes recBlink{50%{opacity:.25}}
@@ -2655,7 +2659,7 @@ html[data-theme="dark"] .kb-txt p,html[data-theme="dark"] .kb-page h3{color:var(
 
 /* 70 · Vorschau-Blatt im Baum */
 .layer.peek{top:auto;left:0;right:0;bottom:0;height:auto;background:none;pointer-events:none;animation:none}
-.pk-sheet{pointer-events:auto;margin:0 auto;max-width:560px;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.18);padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:pkup .26s cubic-bezier(.2,.8,.2,1);transition:transform .22s cubic-bezier(.2,.8,.2,1);touch-action:none}
+.pk-sheet{pointer-events:auto;margin:0 auto;width:100%;max-width:560px;background:var(--surface);border-radius:24px 24px 0 0;box-shadow:0 -8px 28px rgba(0,0,0,.18);padding:8px 16px calc(14px + env(safe-area-inset-bottom));animation:pkup .26s cubic-bezier(.2,.8,.2,1);transition:transform .22s cubic-bezier(.2,.8,.2,1);touch-action:none}
 @keyframes pkup{from{transform:translateY(100%)}to{transform:none}}
 .pk-grab{width:42px;height:5px;border-radius:3px;background:var(--line);margin:0 auto 10px}
 .pk-top{display:flex;align-items:flex-start;gap:12px}
@@ -2670,6 +2674,10 @@ html[data-theme="dark"] .kb-txt p,html[data-theme="dark"] .kb-page h3{color:var(
 .pk-b svg{width:22px;height:22px;color:var(--accent)}
 .pk-b.pk-main{background:var(--accent);color:#fff}
 .pk-b.pk-main svg{color:#fff}
+.pk-add{display:grid;grid-template-columns:repeat(2,1fr);gap:6px;margin-top:8px}
+.pk-add[data-n="3"]{grid-template-columns:repeat(3,auto)}
+.pk-ab{display:inline-flex;align-items:center;justify-content:center;gap:5px;min-height:44px;padding:0 10px;border-radius:22px;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:.82rem;font-weight:600;white-space:nowrap}
+.pk-ab svg{width:16px;height:16px;color:var(--accent);flex:none}
 .pk-hint{margin:8px 0 0;text-align:center;color:var(--muted);font-size:.74rem}
 html.lite .pk-sheet{animation:none}
 /* 73 · Seitenfarben */
@@ -3456,6 +3464,7 @@ html.lite .glow,html.lite .glow .av,html.lite .glow .ic{animation:none!important
 .gnode{position:absolute;display:flex;flex-direction:column;align-items:center;background:none;border:0;padding:0;font:inherit;color:var(--muted);cursor:pointer;opacity:.8;-webkit-tap-highlight-color:transparent}
 .gnode .gn-c{display:flex;align-items:center;justify-content:center;border-radius:50%;border:2px dashed currentColor;flex:none;background:color-mix(in srgb,var(--bg) 70%,transparent)}
 .gnode .gn-c .ic{width:20px;height:20px}
+.gnode.ro{cursor:default;pointer-events:none}
 .gnode .gn-t{display:flex;flex-direction:column;align-items:center;min-width:0;max-width:100%}
 .gnode .gn-w{font-weight:600;font-size:.82rem;margin-top:6px;line-height:1.2}
 .gnode .gn-s{font-size:.7rem;line-height:1.25;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -3821,7 +3830,7 @@ body.pa-dragging,body.pa-dragging *{cursor:grabbing!important;user-select:none}
 .sl-t{display:block;margin-top:3px;font-size:.9rem}
 .sl-rs{display:flex;flex-wrap:wrap;gap:6px 16px}
 .sl-rs .check{margin:0}
-.sl-q,.layer .sl-q{width:100%;margin:0 0 10px;box-sizing:border-box}
+.sl-q,.layer .sl-q{width:100%;margin:0 0 10px;box-sizing:border-box;height:48px;border-radius:24px;border:1px solid var(--line);background:var(--surface);color:var(--ink);font:inherit;padding:0 18px}
 .rl-a.done{border-color:#2E9E6B55}
 .rl-a.done.r-n{opacity:.62}
 .bw-head{display:flex;align-items:center;gap:12px;padding:12px 14px}
@@ -4707,7 +4716,7 @@ function lifeScope(pid, scope) {
   const ids = new Set([pid]);
   ancestorsDist(pid).forEach((d, x) => ids.add(x));
   descendantsOf(pid).forEach(x => ids.add(typeof x === 'string' ? x : x.id));
-  if (scope === 'fam') { parentsOf(P(pid)).forEach(q => q && childrenOf(q.id).forEach(c => ids.add(c.id))); partnersOf(P(pid)).forEach(q => ids.add(q.id)); }
+  if (scope === 'fam') { siblingsOf(P(pid)).forEach(c => ids.add(c.id)); partnersOf(P(pid)).forEach(q => ids.add(q.id)); }
   return [...ids].map(P).filter(Boolean);
 }
 function overlapYears(a, b) {
@@ -4746,7 +4755,7 @@ function openLifelines(pid) {
     const bars = ppl.map(({ p, s }, i) => {
       const x = (s.b - minY) * PX, end = s.d != null ? s.d : Math.min(now, s.b + 70), w = Math.max(10, (end - s.b) * PX);
       const ov = selP && p.id !== sel ? overlapYears(selP, p) : null;
-      return `<button type="button" class="ll-row${p.id === sel ? ' on' : ''}${s.open ? ' open' : ''}${s.alive ? ' alive' : ''}" style="top:${i * 34 + 30}px;left:${x}px;width:${w}px;--h:${hue(p)}" data-lsel="${esc(p.id)}">
+      return `<button type="button" class="ll-row${w < callName(p).length * 8.4 + 58 && x + callName(p).length * 8.4 + 58 > width ? ' lft' : ''}${p.id === sel ? ' on' : ''}${s.open ? ' open' : ''}${s.alive ? ' alive' : ''}" style="top:${i * 34 + 30}px;left:${x}px;width:${w}px;--h:${hue(p)}" data-lsel="${esc(p.id)}">
         ${ov ? `<span class="ll-ov" style="left:${(ov.s - s.b) * PX}px;width:${ov.n * PX}px"></span>` : ''}<span class="ll-n">${esc(callName(p))} <small>${s.b}–${s.d != null && !s.alive ? s.d : s.alive ? '' : '?'}</small></span></button>`;
     }).join('');
     const ticks = []; for (let y = minY; y <= maxY; y += 10) ticks.push(`<span class="ll-tick${y % 50 === 0 ? ' big' : ''}" style="left:${(y - minY) * PX}px">${y % 20 === 0 || PX * 10 > 60 ? y : ''}</span>`);
@@ -5653,7 +5662,7 @@ function layoutFamilies(key) {
     const oy = x.off - minOff, keys = [];
     x.L.nodes.forEach((n, k) => { const id = String(k).split('#')[0]; let key = id; if (nodes.has(key)) { key = `${id}#${i}`; dups.add(key); } nodes.set(key, { x: n.x + x.dx, y: n.y + oy }); keys.push(key); });
     fparts.push({ keys, fam: fm.byId.get(x.root) || null });
-    svg += `<g transform="translate(${x.dx},${oy})">${x.L.links.map(d => `<path class="ln" d="${d}"/>`).join('')}${x.L.couples.join('')}</g>`;
+    svg += `<g transform="translate(${x.dx},${oy})">${x.L.links.map(lnSvg).join('')}${x.L.couples.join('')}</g>`;
     h = Math.max(h, x.L.h + oy);
     const f = fm.byId.get(x.root);
     labels.push({ x: x.dx, y: oy, t: famLabel(f), hue: f ? f.hue : -1 });
@@ -8390,6 +8399,9 @@ const APP_FEATS = [
   { id: 'relgrid', d: '2026-11-29', ic: () => ICN_RG,
     t: ['Wer ist was für wen?', 'Kush është çka për kë?', 'Who is what to whom?'],
     x: ['Ein Raster für mehrere Personen: In jeder Zelle steht, was die eine für die andere ist, auf Albanisch und Deutsch, zum Anhören.', 'Një tabelë për disa persona: në çdo kuti shkruhet çka është njëri për tjetrin, shqip dhe gjermanisht, për ta dëgju.', 'A grid for several people: each cell shows what one is to the other, in Albanian and English, to listen to.'] },
+  { id: 'geschwister', d: '2026-12-22', ok: () => S.canWrite && !S.friendMode && !simpleOn(), ic: () => I.people,
+    t: ['Geschwister von Vater und Mutter', 'Vëllezërit e motrat e babës dhe të nanës', 'Your parents’ brothers and sisters'],
+    x: ['Vater oder Mutter antippen und «Geschwister» wählen: Tante und Onkel lassen sich jetzt auch eintragen, wenn die Grosseltern noch fehlen. Trägst du die Grosseltern später ein, gelten sie gleich für alle Geschwister. Im Baum stehen die Knöpfe direkt im Blatt, das beim Antippen aufgeht.', 'Prek babën ose nanën dhe zgjidh «Vëlla/motër»: axhën, hallën, dajën e tezen mund t’i shtosh edhe kur gjyshërit mungojnë ende. Kur i shton gjyshërit më vonë, vlejnë për të gjithë.', 'Tap your father or mother and choose «Sibling»: aunts and uncles can now be added even if the grandparents are still missing. When you add the grandparents later, they apply to all siblings at once.'] },
   { id: 'belege', d: '2026-12-19', ok: () => !S.friendMode && !simpleOn(), ic: () => I.shield,
     t: ['Belegt oder vermutet? Und Briefe ans Archiv', 'E dëshmuar apo e hamendur? Dhe letra arkivave', 'Proven or guessed? And letters to archives'],
     x: ['Jede Angabe zeigt jetzt, worauf sie beruht: belegt, wahrscheinlich oder Vermutung. Dazu ein Suchprotokoll («auch nichts gefunden ist wertvoll»), die Seite «Sackgasse knacken» für Personen ohne Eltern, fertige Briefe an Zivilstandsämter und Archive, und eine GEDCOM-Datei zum Teilen, in der Lebende geschützt sind.', 'Çdo e dhënë tregon ku mbështetet: e dëshmuar, ka gjasa ose hamendje. Me protokoll kërkimi, faqen «Thyej murin», letra për arkivat dhe GEDCOM për ndarje.', 'Every item now shows what it rests on: confirmed, likely or hypothesis. Plus a search log, a «break the brick wall» page, ready-made letters to archives, and a GEDCOM to share with living people protected.'] },
@@ -8573,6 +8585,7 @@ async function appNewsGo(id) {
     case 'pcmehr': return openPosterDesigner();
     case 'pctasten': return kbHelp();
     case 'pcbuch': return act(() => openBookDesigner());
+    case 'geschwister': { const me = P(myPersonId()), q = me && parentsOf(me).filter(Boolean)[0]; return openPerson((q || me || P(firstPersonId())).id); }
     case 'belege': return openCert();
     case 'pruefen': return openPlaus();
     case 'abend': return openAbend();
@@ -8977,10 +8990,14 @@ function bdnSets(tid) {
     par(me).forEach(x => { close.add(x); par(x).forEach(g => close.add(g)); ch(x).forEach(s => close.add(s)); });
     prt(me).forEach(x => close.add(x));
     ch(me).forEach(c => { close.add(c); ch(c).forEach(g => close.add(g)); });
+    const mates = id => { const k = (byId.get(id) || {}).sg; return k ? ppl.filter(q => q.sg === k && q.id !== id).map(q => q.id) : []; };   /* 381 */
+    mates(me).forEach(x => close.add(x));
     close.delete(me);
     const wide = new Set(close);
     par(me).forEach(pp => par(pp).forEach(gp => ch(gp).forEach(au => { if (au === pp || par(me).includes(au)) return; wide.add(au); prt(au).forEach(x => wide.add(x)); ch(au).forEach(c => wide.add(c)); })));
     par(me).forEach(pp => ch(pp).forEach(s => { if (s !== me) ch(s).forEach(n => wide.add(n)); }));
+    par(me).forEach(pp => mates(pp).forEach(au => { wide.add(au); prt(au).forEach(x => wide.add(x)); ch(au).forEach(c => wide.add(c)); }));
+    mates(me).forEach(s => ch(s).forEach(n => wide.add(n)));
     wide.delete(me);
     out = { me, close, wide };
   }
@@ -11104,12 +11121,15 @@ function dnaCache() {
   if (DNA_C.src !== S.people || DNA_C.dna !== S.dna) DNA_C = { src: S.people, dna: S.dna, y: new Map(), mt: new Map(), anc: new Map(), lines: null };
   return DNA_C;
 }
+/* 381 · Endet eine Linie bei Geschwistern ohne eingetragene Eltern, steht eines von ihnen für alle */
+function dnaRep(p, g) { const l = p ? sgMates(p) : []; return l.length ? [p, ...l].sort((a, b) => (b.gender === g) - (a.gender === g) || byBirth(a, b))[0].id : ''; }
 /* Vaterlinie: der oberste Mann über die Väter. Frauen gehören zur Linie ihres Vaters (tragen selbst kein Y). */
 function yKey(id) {
   const c = dnaCache(); if (c.y.has(id)) return c.y.get(id);
   const p = P(id); let k = null;
   let cur = p ? (isM(p) ? p : dnaFather(p)) : null; const seen = new Set();
   while (cur && !seen.has(cur.id)) { seen.add(cur.id); k = cur.id; cur = dnaFather(cur); }
+  k = dnaRep(P(k || id), 'm') || k;
   c.y.set(id, k); return k;
 }
 /* Mutterlinie: die oberste Frau über die Mütter (jede Person hat die mtDNA ihrer Mutter) */
@@ -11117,6 +11137,7 @@ function mtKey(id) {
   const c = dnaCache(); if (c.mt.has(id)) return c.mt.get(id);
   let cur = P(id), k = null; const seen = new Set();
   while (cur && !seen.has(cur.id)) { seen.add(cur.id); k = cur.id; cur = dnaMother(cur); }
+  k = dnaRep(P(k || id), 'w') || k;
   c.mt.set(id, k); return k;
 }
 function dnaHapClean(h) { return String(h || '').replace(/\s+/g, ' ').trim().slice(0, 32); }
@@ -11302,7 +11323,7 @@ function dnaRelName(lo, hi, half) {
 function dnaAncMap(id) {
   const c = dnaCache(); if (c.anc.has(id)) return c.anc.get(id);
   const m = new Map([[id, 0]]), q = [id];
-  while (q.length) { const x = q.shift(); for (const y of dnaParentIds(P(x))) if (!m.has(y)) { m.set(y, m.get(x) + 1); q.push(y); } }
+  while (q.length) { const x = q.shift(), sv = sgId(P(x)); for (const y of [...dnaParentIds(P(x)), ...(sv ? [sv] : [])]) if (!m.has(y)) { m.set(y, m.get(x) + 1); q.push(y); } }
   c.anc.set(id, m); return m;
 }
 function dnaShareChild(x, y) { return childrenOf(x).some(ch => { const ps = dnaParentIds(ch); return ps.includes(x) && ps.includes(y); }); }
@@ -11324,7 +11345,7 @@ function dnaRelation(a, b) {
     const ca = pathKid(A, ga), cb = pathKid(B, gb);
     const oa = ca ? dnaParentIds(ca).filter(z => z !== x) : [], ob = cb ? dnaParentIds(cb).filter(z => z !== x) : [];
     const half = oa.length > 0 && ob.length > 0 && !oa.some(z => ob.includes(z));
-    units.push({ lo, hi, half, unsure: !half, ids: [x] });
+    units.push({ lo, hi, half, unsure: !half && !String(x).startsWith('s:'), ids: [x] });
   }
   if (!units.length) return null;
   const sc = units.map(u => scmOf(u.lo, u.hi, u.half));
@@ -13424,6 +13445,7 @@ function fpHypo(rel, st, fn) {
   const saved = S.people, tmp = new Map(saved);
   const v = { id: FP_ID, firstName: st.first || '', lastName: st.last || '', gender: st.gender || '', parentIds: (st.parentIds || []).filter(x => saved.has(x)).slice(0, 2), partnerIds: (st.partnerIds || []).filter(x => saved.has(x)) };
   if (rel.kind === 'parent') { const pp = (a.parentIds || []).filter(x => saved.has(x)); if (pp.length < 2) tmp.set(a.id, Object.assign({}, a, { parentIds: [...pp, FP_ID] })); }
+  if (rel.kind === 'sibling' && !v.parentIds.length && !(a.parentIds || []).some(x => saved.has(x))) { v.sg = a.sg || '__sg'; if (!a.sg) tmp.set(a.id, Object.assign({}, a, { sg: v.sg })); }
   if (rel.kind === 'partner') { if (!v.partnerIds.includes(a.id)) v.partnerIds.push(a.id); tmp.set(a.id, Object.assign({}, a, { partnerIds: [...new Set([...(a.partnerIds || []), FP_ID])] })); }
   tmp.set(FP_ID, v);
   S.people = tmp;
@@ -13451,7 +13473,7 @@ function fpRender(rel, st) {
     const words = r ? [...new Set([r.de, r.sq && r.sq !== r.de ? r.sq : ''].filter(Boolean))] : [];
     const who = v.firstName || wkL('Die neue Person', 'Personi i ri', 'The new person');
     const line = r ? (me === myPersonId() ? wkL(`${who} ist für dich: ${words.join(' · ')}`, `${who} është për ty: ${words.join(' · ')}`, `${who} is your ${words.join(' · ')}`) : wkL(`${who} ist für ${callName(meP)}: ${words.join(' · ')}`, `${who} është për ${callName(meP)}: ${words.join(' · ')}`, `${who} is ${callName(meP)}'s ${words.join(' · ')}`)) : '';
-    return `<div class="fp-tree">${top.length ? row(top) : ''}${bot.length ? `<span class="fp-line"></span>${row(bot, bot.more)}` : ''}</div>${line ? `<p class="fp-label">${I.spark}<span translate="no">${esc(line)}</span></p>` : ''}`;
+    return `<div class="fp-tree">${top.length ? row(top) : ''}${bot.length ? `${top.length ? '<span class="fp-line"></span>' : ''}${row(bot, bot.more)}` : ''}</div>${line ? `<p class="fp-label">${I.spark}<span translate="no">${esc(line)}</span></p>` : ''}`;
   });
 }
 /* Im Formular: Vorschau oben, neu bei jeder Eingabe (leicht verzögert) */
@@ -14591,24 +14613,28 @@ const GHOST_MAP = new Map();
 let ghDown = null, ghFired = 0;
 function ghostsWanted() { return LS.get('ghosts') !== '0'; }
 function ghostsOn() { return ghostsWanted() && !!S.canWrite && ['nach', 'beide', 'vor'].includes(S.treeMode) && !(typeof simpleOn === 'function' && simpleOn()); }
-function ghostPlan(subj) {
+function ghostPlan(subj, sgOnly, mode = S.treeMode) {
   const ghosts = new Map(), patch = new Map();
   const live = p => (p && p.parentIds || []).filter(x => S.people.has(x));
   const addTo = (pid, gid) => { if (!patch.has(pid)) patch.set(pid, []); if (!patch.get(pid).includes(gid)) patch.get(pid).push(gid); };
   const both = pid => {
     const p = P(pid); if (!p || live(p).length) return;
-    [['f', 'm'], ['m', 'w']].forEach(([t, g]) => { const id = `g:${t}:${pid}`; ghosts.set(id, { id, t, of: pid, gender: g }); addTo(pid, id); });
+    const grp = [p, ...sgMates(p).filter(q => !live(q).length)].sort(byBirth);   /* 381 · Geschwister ohne Eltern teilen sich die Plätze */
+    if (sgOnly && grp.length < 2) return;
+    [['f', 'm'], ['m', 'w']].forEach(([t, g]) => { const id = `g:${t}:${grp[0].id}`; ghosts.set(id, { id, t, of: grp[0].id, gender: g, kids: grp.map(q => q.id) }); grp.forEach(q => addTo(q.id, id)); });
   };
+  if (sgOnly === 'all') { for (const p of S.people.values()) if (p.sg) both(p.id); return { ghosts, patch }; }
   /* Beide Eltern fehlen: ganz oben (Nachkommen) bzw. bei den Vorfahren bis zur 4. Generation */
-  if (S.treeMode === 'nach') both(subj);
+  if (['nach', 'leben', 'sonne'].includes(mode)) both(subj);
   else {
     const seen = new Map([[subj, 0]]), q = [subj];
     while (q.length) {
       const x = q.shift(), d = seen.get(x), ps = live(P(x));
-      if (!ps.length) { if (S.treeMode === 'vor' || d > 0) both(x); continue; }
+      if (!ps.length) { if (mode === 'vor' || d > 0 || sgId(P(x))) both(x); continue; }
       if (d < 4) ps.forEach(y => { if (!seen.has(y)) { seen.set(y, d + 1); q.push(y); } });
     }
   }
+  if (sgOnly) return { ghosts, patch };
   /* Nur ein Elternteil eingetragen: ein gemeinsamer Platz neben diesem Elternteil für alle seine Kinder ohne zweiten */
   for (const p of S.people.values()) {
     const ps = live(p); if (ps.length !== 1) continue;
@@ -14619,17 +14645,20 @@ function ghostPlan(subj) {
   return { ghosts, patch };
 }
 /* Baum mit Platzhaltern berechnen (mk = Layout-Funktion) */
-function withGhosts(subj, mk) {
+function withGhosts(subj, mk, poster = '') {
   GHOST_MAP.clear();
-  if (!ghostsOn()) return mk(subj);
-  const plan = ghostPlan(subj);
+  /* 381 · Ohne leere Plätze (abgeschaltet, nur Ansehen, andere Ansichten) nur dort, wo sie Geschwister verbinden */
+  const mode = poster || S.treeMode, sgOnly = !poster && ghostsOn() ? '' : mode === 'alle' ? 'all' : 'top';
+  if (sgOnly && (mode === 'vor' || !sgAny())) return mk(subj);
+  const plan = ghostPlan(subj, sgOnly, mode);
   if (!plan.ghosts.size) return mk(subj);
   const real = S.people, aug = new Map(real);
-  plan.ghosts.forEach(g => aug.set(g.id, { id: g.id, treeId: S.treeId, firstName: '', lastName: '', gender: g.gender, parentIds: [], partnerIds: g.t === 'o' ? [g.of] : [], ghost: true, createdAt: 0 }));
+  plan.ghosts.forEach(g => aug.set(g.id, { id: g.id, treeId: S.treeId, firstName: '', lastName: g.t === 'f' ? bornLast(real.get(g.of)) : '', fis: g.t === 'f' ? (real.get(g.of) || {}).fis || '' : '', gender: g.gender, parentIds: [], partnerIds: g.t === 'o' ? [g.of] : [], ghost: true, createdAt: 0 }));
   plan.patch.forEach((ids, pid) => { const p = real.get(pid); aug.set(pid, Object.assign({}, p, { parentIds: [...(p.parentIds || []), ...ids] })); });
   let lay;
   S.people = aug;
-  try { lay = mk(S.treeMode === 'nach' && plan.ghosts.has('g:f:' + subj) ? 'g:f:' + subj : subj); }
+  const top = ['nach', 'leben', 'sonne'].includes(mode) && (plan.patch.get(subj) || []).find(x => x.startsWith('g:f:'));
+  try { lay = mk(top || subj); }
   finally { S.people = real; }
   lay.ghosts = new Map();
   [...lay.nodes.keys()].forEach(k => {
@@ -14638,6 +14667,10 @@ function withGhosts(subj, mk) {
   });
   if (String(lay.rootId || '').startsWith('g:')) lay.rootId = subj;
   if (lay.dups) [...lay.dups].forEach(k => { if (String(k).startsWith('g:')) lay.dups.delete(k); });
+  if (lay.parts) lay.parts.forEach(x => { if (x.keys) x.keys = x.keys.filter(k => !String(k).startsWith('g:')); });
+  if (lay.fams) { lay.fams = famMap(); lay.parts.forEach(x => { x.fam = x.fam ? lay.fams.byKey.get(x.fam.k) || null : null; }); }
+  if (lay.gens) [...lay.gens.keys()].forEach(k => { if (String(k).startsWith('g:')) lay.gens.delete(k); });
+  if (poster) { const cut = t => String(t || '').replace(/<path class="cp gh"[^>]*\/>/g, ''); lay.couples = (lay.couples || []).map(cut); if (lay.svgExtra) lay.svgExtra = cut(lay.svgExtra); }
   return lay;
 }
 function isGhostId(id) { return String(id || '').startsWith('g:'); }
@@ -14646,7 +14679,7 @@ function ghostWord(g) {
   return gg === 'm' ? DL('Vater', 'Baba', 'Father') : gg === 'w' ? DL('Mutter', 'Nana', 'Mother') : DL('Elternteil', 'Prindi', 'Parent');
 }
 function ghostWho(g) {
-  const names = g.t === 'o' ? g.kids.map(P).filter(Boolean).map(callName) : [callName(P(g.of))];
+  const names = g.kids && g.kids.length ? g.kids.map(P).filter(Boolean).map(callName) : [callName(P(g.of))];
   const s = names.length > 2 ? `${names.slice(0, 2).join(', ')} …` : names.join(', ');
   return uiLang() === 'sq' ? `(${s})` : DL('von ', '', 'of ') + s;
 }
@@ -14655,36 +14688,38 @@ function ghostNodeHtml({ pos, g }, tst) {
   const sz = tst === 'compact' ? 22 : tst === 'card' ? 34 : Math.max(36, Math.round(AV_R * 1.7));
   const word = ghostWord(g), who = ghostWho(g);
   const top = tst === 'round' || tst === 'polaroid' ? `margin-top:${Math.max(0, AV_CY - sz / 2)}px;` : '';
+  if (!S.canWrite || (typeof simpleOn === 'function' && simpleOn())) return `<div class="gnode ro st-${tst}" translate="no" style="left:${pos.x + PAD}px;top:${pos.y + PAD}px;width:${NODE_W}px;height:${NODE_H}px"><span class="gn-c" style="width:${sz}px;height:${sz}px;${top}">?</span><span class="gn-t"><span class="gn-w">${esc(word)}</span><span class="gn-s">${esc(wkL('noch unbekannt', 'ende i panjohur', 'not known yet'))}</span></span></div>`;
   return `<button type="button" class="gnode st-${tst}" data-ghost="${esc(g.id)}" translate="no" style="left:${pos.x + PAD}px;top:${pos.y + PAD}px;width:${NODE_W}px;height:${NODE_H}px" aria-label="${esc(DL(`${word} ${who} hinzufügen`, `Shto: ${word} ${who}`, `Add ${word.toLowerCase()} ${who}`))}"><span class="gn-c" style="width:${sz}px;height:${sz}px;${top}">${I.plus}</span><span class="gn-t"><span class="gn-w">${esc(word)}</span><span class="gn-s">${esc(who)}</span></span></button>`;
 }
 /* Antippen (nicht beim Verschieben des Baums) */
 function ghostBind(vp) {
   if (!vp || vp._ghostBound) return; vp._ghostBound = 1;
   let vpTouches = 0;
-  vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') vpTouches++; const g = e.target.closest('.gnode'); ghDown = g && vpTouches <= 1 ? { id: g.dataset.ghost, x: e.clientX, y: e.clientY, n: e.pointerId } : null; }, true);
+  vp.addEventListener('pointerdown', e => { if (e.pointerType === 'touch') vpTouches++; const g = e.target.closest('.gnode[data-ghost]'); ghDown = g && vpTouches <= 1 ? { id: g.dataset.ghost, x: e.clientX, y: e.clientY, n: e.pointerId } : null; }, true);
   ['pointerup', 'pointercancel'].forEach(t => vp.addEventListener(t, e => { if (e.pointerType === 'touch') setTimeout(() => { vpTouches = Math.max(0, vpTouches - 1); }, 0); }, true));
   vp.addEventListener('pointerup', e => {
     const d = ghDown; ghDown = null; if (!d || d.n !== e.pointerId) return;
     /* Der Baum hält den Zeiger fest (pointer capture), darum zählt nur, wo es angefangen hat und wie weit es ging */
-    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 12 && !(e.pointerType === 'touch' && vpTouches > 1)) { ghFired = Date.now(); act(() => ghostTap(d.id)); }
+    if (Math.hypot(e.clientX - d.x, e.clientY - d.y) < 12 && !(e.pointerType === 'touch' && vpTouches > 1)) { ghFired = Date.now(); tapGuard(); act(() => ghostTap(d.id)); }
   }, true);
   vp.addEventListener('pointercancel', () => { ghDown = null; }, true);
-  vp.addEventListener('click', e => { const g = e.target.closest('.gnode'); if (!g || Date.now() - ghFired < 900) return; if (e.detail === 0) act(() => ghostTap(g.dataset.ghost)); });
+  vp.addEventListener('click', e => { const g = e.target.closest('.gnode[data-ghost]'); if (!g || Date.now() - ghFired < 900) return; if (e.detail === 0) act(() => ghostTap(g.dataset.ghost)); });
 }
 async function ghostTap(id) {
   const g = GHOST_MAP.get(id); if (!g || !S.canWrite) return;
   const of = P(g.of); if (!of) return;
   if (g.t === 'f' || g.t === 'm') {
     const gg = g.t === 'f' ? 'm' : 'w', preset = { gender: gg };
-    if (gg === 'm') preset.lastName = of.lastName || '';
+    const who = (g.kids || [of.id]).map(P).filter(Boolean).map(callName).join(', ');
+    if (gg === 'm') preset.lastName = bornLast(of);
     const note = smartPreset(of, 'parent', gg, preset);
-    const wasRoot = S.treeMode === 'nach' && treeSubject() === of.id;
-    const rid = await personForm({ preset, title: gg === 'm' ? `Vater von ${callName(of)}` : `Mutter von ${callName(of)}`, rel: { pid: of.id, kind: 'parent' }, note });
+    const wasRoot = S.treeMode === 'nach' && (g.kids || [of.id]).includes(treeSubject());
+    const rid = await personForm({ preset, title: gg === 'm' ? `Vater von ${who}` : `Mutter von ${who}`, rel: { pid: of.id, kind: 'parent' }, note });
     if (!rid) return;
     linkRelative(of.id, 'parent', rid, true);
     if (wasRoot) { S.nachRoot = rid; S.centerTarget = rid; S.centeredFor = null; }
     renderMain();
-    toast(DL(`${callName(P(rid))} ist jetzt ${gg === 'm' ? 'Vater' : 'Mutter'} von ${callName(of)}`, `${callName(P(rid))} tash është ${gg === 'm' ? 'baba' : 'nana'} e ${callName(of)}`, `${callName(P(rid))} is now the ${gg === 'm' ? 'father' : 'mother'} of ${callName(of)}`));
+    toast(DL(`${callName(P(rid))} ist jetzt ${gg === 'm' ? 'Vater' : 'Mutter'} von ${who}`, `${callName(P(rid))} tash është ${gg === 'm' ? 'baba' : 'nana'} e ${who}`, `${callName(P(rid))} is now the ${gg === 'm' ? 'father' : 'mother'} of ${who}`));
     return;
   }
   /* Zweiter Elternteil für Kinder, bei denen nur einer eingetragen ist */
@@ -16035,9 +16070,10 @@ function hlSides(me) {
   const p = P(me), out = new Map(); if (!p) return out;
   const par = parentsOf(p).filter(Boolean), fa = par.find(isM), mo = par.find(isW);
   const up = id => { const s = new Set(), st = [id]; while (st.length) { const x = st.pop(); parentsOf(P(x)).filter(Boolean).forEach(q => { if (!s.has(q.id)) { s.add(q.id); st.push(q.id); } }); } return s; };
-  const side = (pp, k) => { if (!pp) return; const anc = up(pp.id); anc.add(pp.id); anc.forEach(a => { if (!out.has(a)) out.set(a, k); descendantsOf(a).forEach(d => { if (!out.has(d)) out.set(d, k); }); }); };
+  const side = (pp, k) => { if (!pp) return; const anc = up(pp.id); anc.add(pp.id); [...anc].forEach(a => sgMates(P(a)).forEach(q => anc.add(q.id))); anc.forEach(a => { if (!out.has(a)) out.set(a, k); descendantsOf(a).forEach(d => { if (!out.has(d)) out.set(d, k); }); }); };
   /* zuerst die eigenen Geschwister und Nachkommen (gehören zu beiden Seiten) */
   const sib = new Set(); if (fa && mo) childrenOf(fa.id).forEach(c => { if (childrenOf(mo.id).some(x => x.id === c.id)) sib.add(c.id); });
+  sgMates(p).forEach(q => sib.add(q.id));
   sib.forEach(id => { out.set(id, 'n'); descendantsOf(id).forEach(d => out.set(d, 'n')); });
   descendantsOf(me).forEach(d => out.set(d, 'n'));
   out.set(me, 'i');
@@ -17187,14 +17223,14 @@ function flPreset(pid, kind) {
   const anc = [...ancestorsDist(pid).keys()];
   const set = new Set(anc);
   if (kind === 'fam') {
-    anc.forEach(a => descendantsOf(a).forEach(x => set.add(x)));
+    anc.forEach(a => { descendantsOf(a).forEach(x => set.add(x)); sgMates(P(a)).forEach(q => { set.add(q.id); descendantsOf(q.id).forEach(x => set.add(x)); }); });
     [...set].forEach(x => partnersOf(P(x)).forEach(q => set.add(q.id)));
   }
   /* Reihenfolge nach Nähe, damit bei sehr grossen Familien die Nächsten drin sind */
   const order = [], seen = new Set([pid]), q = [pid];
   while (q.length) {
     const x = q.shift(); order.push(x); const p = P(x);
-    [...(p?.parentIds || []), ...(p?.partnerIds || []), ...childrenOf(x).map(c => c.id)].forEach(y => { if (set.has(y) && !seen.has(y)) { seen.add(y); q.push(y); } });
+    [...(p?.parentIds || []), ...(p?.partnerIds || []), ...childrenOf(x).map(c => c.id), ...sgMates(p).map(c => c.id)].forEach(y => { if (set.has(y) && !seen.has(y)) { seen.add(y); q.push(y); } });
   }
   return order.slice(0, FL_MAX);
 }
@@ -19688,17 +19724,17 @@ function starPath(cx, cy, r) { return starD(cx, cy, r); }
 function holDecoSvg(kind) {
   let seed = 11; const rnd = () => { seed = (seed * 1664525 + 1013904223) >>> 0; return seed / 4294967296; };
   if (kind === 'indep') {
-    let s = ''; for (let i = 0; i < 16; i++) { const x = 4 + rnd() * 92, y = 8 + rnd() * 74, r = 3 + rnd() * 4, gold = i % 3 !== 0; s += `<path class="hd-tw" style="animation-delay:${(rnd() * 2.4).toFixed(2)}s" d="${starPath(x, y, r)}" fill="${gold ? '#D0A650' : '#2B55B5'}"/>`; }
-    return `<svg class="hol-deco-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+    let s = ''; for (let i = 0; i < 16; i++) { const x = 4 + rnd() * 92, y = 8 + rnd() * 74, r = 3 + rnd() * 4, gold = i % 3 !== 0; s += `<svg x="${x.toFixed(1)}%" y="${y.toFixed(1)}%" overflow="visible"><path class="hd-tw" style="animation-delay:${(rnd() * 2.4).toFixed(2)}s" d="${starPath(0, 0, r)}" fill="${gold ? '#D0A650' : '#2B55B5'}"/></svg>`; }
+    return `<svg class="hol-deco-svg" aria-hidden="true">${s}</svg>`;
   }
   if (kind === 'xmas') {
-    let s = ''; for (let i = 0; i < 22; i++) { const x = rnd() * 100, r = 1.2 + rnd() * 1.8; s += `<circle class="hd-snow" style="animation-delay:-${(rnd() * 9).toFixed(2)}s;animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${x.toFixed(1)}" cy="-6" r="${r.toFixed(2)}"/>`; }
-    return `<svg class="hol-deco-svg" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">${s}</svg>`;
+    let s = ''; for (let i = 0; i < 22; i++) { const x = rnd() * 100, r = 1.2 + rnd() * 1.8; s += `<circle class="hd-snow" style="animation-delay:-${(rnd() * 9).toFixed(2)}s;animation-duration:${(7 + rnd() * 6).toFixed(1)}s" cx="${x.toFixed(1)}%" cy="-6" r="${r.toFixed(2)}"/>`; }
+    return `<svg class="hol-deco-svg" aria-hidden="true">${s}</svg>`;
   }
   if (kind === 'easter') {
     const egg = (x, rot, c1, c2) => `<g class="hd-egg" transform="translate(${x} 2) rotate(${rot} 7 12) scale(.58)"><path d="M12 2c7 0 12 13 12 22a12 12 0 0 1-24 0c0-9 5-22 12-22z" fill="${c1}" stroke="rgba(0,0,0,.12)" stroke-width="1"/><path d="M1.5 22c3.5 2.5 7 2.5 10.5 0s7-2.5 10.5 0" fill="none" stroke="${c2}" stroke-width="2.6"/><circle cx="8" cy="14" r="1.8" fill="${c2}"/><circle cx="16" cy="14" r="1.8" fill="${c2}"/></g>`;
     const cols = [['#F2A7B6', '#fff'], ['#9FD3E8', '#F7E08A'], ['#F7D56B', '#E07A5F'], ['#B5E0A6', '#fff'], ['#C9B3F0', '#fff'], ['#FFB27A', '#fff']];
-    return `<svg class="hol-deco-svg eggs" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true">${[86, 132, 180, 228, 276, 318].map((x, i) => egg(x, i % 2 ? 9 : -9, cols[i][0], cols[i][1])).join('')}</svg>`;
+    return `<svg class="hol-deco-svg eggs" viewBox="0 0 400 24" preserveAspectRatio="xMidYMax meet" aria-hidden="true">${[86, 132, 180, 228, 276, 318].map((x, i) => egg(x, i % 2 ? 9 : -9, cols[i][0], cols[i][1])).join('')}</svg>`;
   }
   return '';
 }
@@ -20267,7 +20303,7 @@ function npKinds(pid) {
   const k = [['child', 'w', wkL('Tochter', 'Çikë', 'Daughter')], ['child', 'm', wkL('Sohn', 'Djalë', 'Son')], ['partner', '', wkL('Partner/in', 'Partner/e', 'Partner')]];
   if (par.length < 2 && !pg.includes('w')) k.push(['parent', 'w', wkL('Mutter', 'Nanë', 'Mother')]);
   if (par.length < 2 && !pg.includes('m')) k.push(['parent', 'm', wkL('Vater', 'Babë', 'Father')]);
-  if (par.length) k.push(['sibling', 'w', wkL('Schwester', 'Motër', 'Sister')], ['sibling', 'm', wkL('Bruder', 'Vëlla', 'Brother')]);
+  k.push(['sibling', 'w', wkL('Schwester', 'Motër', 'Sister')], ['sibling', 'm', wkL('Bruder', 'Vëlla', 'Brother')]);
   return k;
 }
 function npAnchor() { return myPersonId() || homeId() || null; }
@@ -21796,7 +21832,7 @@ function pcDrawBorder(st) {
  */
 function linkKind(child, pid) { const c = typeof child === 'string' ? P(child) : child; const k = c && c.pk && c.pk[pid]; return k && (k.t === 'a' || k.t === 'f') ? k : null; }
 function isFosterLink(child, pid) { const k = linkKind(child, pid); return !!(k && k.t === 'f'); }
-function bloodParentIds(p) { return (p?.parentIds || []).filter(x => S.people.has(x) && !(p.pk && p.pk[x] && p.pk[x].t === 'f')); }
+function bloodParentIds(p) { const r = (p?.parentIds || []).filter(x => S.people.has(x) && !(p.pk && p.pk[x] && p.pk[x].t === 'f')), v = sgId(p); if (v) r.push(v); return r; }
 function coupleInfo(a, b) { const pa = P(a), pb = P(b); return (pa && pa.marriages && pa.marriages[b]) || (pb && pb.marriages && pb.marriages[a]) || {}; }
 function coupleEnded(a, b) { const s = coupleInfo(a, b).st; return s === 'div' || s === 'sep'; }
 const yrOf = d => { const m = /(\d{4})/.exec(String(d || '')); return m ? m[1] : ''; };
@@ -22487,6 +22523,7 @@ function treePeek(id) {
         ${n ? `<button type="button" class="pk-b" data-pk="photos">${I.photos}<span>${wkL('Fotos', 'Foto', 'Photos')} ${n}</span></button>` : ''}
         <button type="button" class="pk-b pk-main" data-pk="full">${I.chevR}<span>${wkL('Profil', 'Profili', 'Profile')}</span></button>
       </div>
+      ${S.canWrite && !S.friendMode ? `<div class="pk-add" data-n="${(p.parentIds || []).filter(x => S.people.has(x)).length < 2 ? 4 : 3}" role="group" aria-label="${esc(wkL('Verwandte hinzufügen', 'Shto të afërm', 'Add relatives'))}">${[['sibling', wkL('Geschwister', 'Vëlla/motër', 'Sibling')], ['child', wkL('Kind', 'Fëmijë', 'Child')], ['partner', wkL('Partner/in', 'Partner/e', 'Partner')], ...((p.parentIds || []).filter(x => S.people.has(x)).length < 2 ? [['parent', wkL('Elternteil', 'Prind', 'Parent')]] : [])].map(([k, l]) => `<button type="button" class="pk-ab" data-pkadd="${k}">${I.plus}<span>${esc(l)}</span></button>`).join('')}</div>` : ''}
       <p class="pk-hint">${esc(wkL('Nach oben wischen für das ganze Profil', 'Rrëshqit lart për profilin e plotë', 'Swipe up for the full profile'))}</p>
     </div>`;
   };
@@ -22495,7 +22532,8 @@ function treePeek(id) {
     closeLayer(L).then(() => { openPerson(id); if (jump) setTimeout(() => { const t = layers[layers.length - 1]; if (t && t.kind !== 'peek') pcardJump(t, jump); }, 380); });
   };
   L.el.addEventListener('click', e => {
-    const b = e.target.closest('[data-pk]'); if (!b) return;
+    const b = e.target.closest('[data-pk],[data-pkadd]'); if (!b) return;
+    if (b.dataset.pkadd) return act(() => addRelative(L.id, b.dataset.pkadd));
     if (b.dataset.pk === 'close') return closeLayer(L);
     if (b.dataset.pk === 'full') return full();
     if (b.dataset.pk === 'photos') return full('photos');
@@ -23725,14 +23763,18 @@ function pdOnly(root, gens, hidden, keep) {
   if (!gens && !hidden.size) return null;
   const only = new Set([root]); const st = [[root, 0]];
   while (st.length) { const [id, g] = st.pop(); if (gens && g >= gens - 1) continue; childrenOf(id).forEach(k => { if (only.has(k.id)) return; if (hidden.has(k.id)) { if (keep) only.add(k.id); return; } only.add(k.id); st.push([k.id, g + 1]); }); }
+  [...only].forEach(id => { if (hidden.has(id)) return; const mit = q => { if (S.people.has(q) && !hidden.has(q)) only.add(q); }; partnersOf(P(id)).forEach(q => mit(q.id)); childrenOf(id).forEach(k => { if (only.has(k.id)) (k.parentIds || []).forEach(mit); }); });
   return only;
+}
+function pdLay(o, keep) {
+  const mk = o.mode === 'vor' ? layoutAncestors : o.mode === 'beide' ? layoutBothSides : o.mode === 'leben' ? id => layoutLifeTree(id) : o.mode === 'sonne' ? layoutSun : id => layoutDescendants(id, null, pdOnly(id, o.gens && id !== o.subj ? o.gens + 1 : o.gens, o.hidden, keep));
+  return withGhosts(o.subj, mk, ['vor', 'beide', 'leben', 'sonne'].includes(o.mode) ? o.mode : 'nach');
 }
 function pdLayout(o, keep = true) {
   setNodeGeom(o.mode === 'leben' ? ltGeom() : 'round');
   NODE_H += nodeInfoLines('round') * 13;
   try {
-    const s = o.subj;
-    const lay = o.mode === 'vor' ? layoutAncestors(s) : o.mode === 'beide' ? layoutBothSides(s) : o.mode === 'leben' ? layoutLifeTree(s) : o.mode === 'sonne' ? layoutSun(s) : layoutDescendants(s, null, pdOnly(s, o.gens, o.hidden, keep));
+    const lay = pdLay(o, keep);
     const geo = { NODE_W, NODE_H, AV_R, AV_CY };
     return { lay, geo, np: new Set([...lay.nodes.keys()].map(k => String(k).split('#')[0])).size };
   } finally { setNodeGeom(effTreeStyle()); }
@@ -23843,7 +23885,7 @@ async function openPosterDesigner() {
       let blob;
       setNodeGeom(o.mode === 'leben' ? ltGeom() : 'round'); NODE_H += nodeInfoLines('round') * 13;
       try {
-        const s = o.subj, lay = o.mode === 'vor' ? layoutAncestors(s) : o.mode === 'beide' ? layoutBothSides(s) : o.mode === 'leben' ? layoutLifeTree(s) : o.mode === 'sonne' ? layoutSun(s) : layoutDescendants(s, null, pdOnly(s, o.gens, o.hidden));
+        const lay = pdLay(o);
         const HEAD = 110, W = lay.w + PAD * 2, H = lay.h + PAD * 2 + HEAD, col = PD_COLORS[o.color] || PD_COLORS.green;
         blob = await buildPosterPdf(lay, o.title, o.sub || pdAutoSub(o, r), { page: pdPage(o, W, H), accent: col.accent, branch: col.branch, noPhotos: !o.photos });
       } finally { hideBusy(); setNodeGeom(effTreeStyle()); }
@@ -23990,6 +24032,7 @@ function pvCore(p) {
   par(p.id).forEach(x => { out.add(x); par(x).forEach(g => out.add(g)); kids(x).forEach(s => out.add(s)); });
   ((p.partnerIds || []).filter(id => S.people.has(id))).forEach(x => out.add(x));
   kids(p.id).forEach(c => { out.add(c); kids(c).forEach(g => out.add(g)); });
+  sgMates(p).forEach(q => out.add(q.id));
   out.delete(p.id); return out;
 }
 function pvFamLabel(f) { return f && f.k ? wkL(`Familie ${f.name}`, `Familja ${f.name}`, `${f.name} family`) : ''; }
@@ -25386,6 +25429,7 @@ function relSteps(a, b) {
     const px = P(x), py = P(y);
     if ((px.parentIds || []).includes(y)) return 'parent';
     if ((py.parentIds || []).includes(x)) return 'child';
+    if (px.sg && px.sg === py.sg) return 'sib';
     return 'partner';
   };
   const st = [];
@@ -25884,8 +25928,8 @@ function sayParse(text) {
 function sayLastName(rel, g) {
   const a = P(rel.of); if (!a) return '';
   if (rel.kind === 'child') { if (isM(a)) return a.lastName || ''; const pa = partnersOf(a).filter(q => S.people.has(q.id) && isM(q)); return pa.length === 1 ? pa[0].lastName || '' : a.lastName || ''; }
-  if (rel.kind === 'sibling') return a.lastName || '';
-  if (rel.kind === 'parent' && g === 'm') return a.lastName || '';
+  if (rel.kind === 'sibling') return bornLast(a);
+  if (rel.kind === 'parent' && g === 'm') return bornLast(a);
   return '';
 }
 const SAY_KIND_L = { child: ['Kind von', 'Fëmija i', 'Child of'], parent: ['Elternteil von', 'Prind i', 'Parent of'], sibling: ['Geschwister von', 'Vëlla/motër e', 'Sibling of'], partner: ['Partner/in von', 'Partner/e e', 'Partner of'] };
@@ -25914,7 +25958,6 @@ function sayPlan(pr, pickRel, pickSubj) {
   if (plan.rel) {
     const a = P(plan.rel.of);
     if (plan.rel.kind === 'parent' && a && (a.parentIds || []).filter(x => S.people.has(x)).length >= 2) plan.warn.push(wkL(`${callName(a)} hat schon zwei Elternteile.`, `${callName(a)} ka tashmë dy prindër.`, `${callName(a)} already has two parents.`));
-    if (plan.rel.kind === 'sibling' && a && !(a.parentIds || []).filter(x => S.people.has(x)).length) plan.warn.push(wkL(`Bei ${callName(a)} sind noch keine Eltern eingetragen. Als Geschwister verknüpft wird erst mit den Eltern.`, `Te ${callName(a)} ende s'ka prindër. Si vëlla/motër lidhet vetëm me prindërit.`, `${callName(a)} has no parents yet; siblings are linked through parents.`));
   }
   plan.ok = true;
   return plan;
@@ -25969,6 +26012,7 @@ function sayApply(plan) {
   if (a && plan.rel.kind === 'partner') data.partnerIds = [a.id];
   const id = savePersonData(null, data, null);
   if (a && plan.rel.kind === 'parent') linkRelative(a.id, 'parent', id, true);
+  if (a && plan.rel.kind === 'sibling' && !data.parentIds.length) linkRelative(a.id, 'sibling', id, true);
   changed(); return id;
 }
 const SAY_EX = () => uiLang() === 'sq' ? ['Liri është vajza e Artës, lindi më 3.3.2024 në Prizren, 3,2 kg', 'Bekimi jeton në Bazel', 'Gjyshi Rexhep vdiq më 1988 në Gjakovë'] : isEn() ? ['Liri is the daughter of Arta, born 3.3.2024 in Prizren, 3.2 kg', 'Bekim lives in Basel', 'Rexhep died 1988 in Gjakova'] : ['Liri ist die Tochter von Arta, geboren 3.3.2024 in Prizren, 3,2 kg', 'Bekim wohnt in Basel', 'Rexhep ist 1988 in Gjakova gestorben'];
@@ -27174,7 +27218,7 @@ function kinDistances(from) {
   d.set(from, 0); const q = [from];
   while (q.length) {
     const id = q.shift(), p = P(id), k = d.get(id);
-    const nb = [...(p.parentIds || []), ...childrenOf(id).map(c => c.id), ...(p.partnerIds || [])];
+    const nb = [...(p.parentIds || []), ...childrenOf(id).map(c => c.id), ...(p.partnerIds || []), ...sgMates(p).map(c => c.id)];
     nb.forEach(x => { if (S.people.has(x) && !d.has(x)) { d.set(x, k + 1); q.push(x); } });
   }
   return d;
@@ -27399,8 +27443,9 @@ function smartPreset(p, kind, g, preset) {
     if (lw && (lw.place || lw.iso)) { if (lw.place) preset.livePlace = lw.place; if (lw.iso) preset.liveCountry = (WELT_NAMES[lw.iso] || [lw.land])[0]; else if (lw.land) preset.liveCountry = lw.land; took.push(wkL('Wohnort', 'Vendbanimi', 'place of residence')); }
   }
   if (kind === 'sibling' && (preset.parentIds || []).length) took.unshift(wkL('Eltern verbunden', 'Prindërit të lidhur', 'parents linked'));
-  if (!took.length) return '';
-  return wkL(`Von ${callName(src)} übernommen: ${took.join(', ')}. Bei Bedarf einfach ändern.`, `Marrë nga ${callName(src)}: ${took.join(', ')}. Ndrysho nëse duhet.`, `Taken from ${callName(src)}: ${took.join(', ')}. Just change it if needed.`);
+  const later = kind === 'sibling' && !(preset.parentIds || []).some(x => S.people.has(x)) ? wkL(`Die Eltern von ${callName(p)} fehlen noch, das macht nichts: Du kannst sie später ergänzen.`, `Prindërit e ${callName(p)} mungojnë ende, s'prish punë: mund t'i shtosh më vonë.`, `${callName(p)}'s parents are still missing, that is fine: you can add them later.`) : '';
+  if (!took.length) return later;
+  return [wkL(`Von ${callName(src)} übernommen: ${took.join(', ')}. Bei Bedarf einfach ändern.`, `Marrë nga ${callName(src)}: ${took.join(', ')}. Ndrysho nëse duhet.`, `Taken from ${callName(src)}: ${took.join(', ')}. Just change it if needed.`), later].filter(Boolean).join(' ');
 }
 
 /* Übernommenen Wohnort nicht stehen lassen, wenn nur das Land bzw. nur der Ort geändert wird */
@@ -29095,6 +29140,12 @@ const ICN10 = {
   sibs: '<svg class="ic" viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="7" r="2.6" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="9" r="2.3" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="19" cy="11.5" r="2" fill="none" stroke="currentColor" stroke-width="2"/><path d="M1.5 20c0-4 1.6-7 3.5-7s3.5 3 3.5 7M9 20c0-3.2 1.3-5.6 3-5.6s3 2.4 3 5.6M16.3 20c0-2.5 1.2-4.4 2.7-4.4s2.7 1.9 2.7 4.4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',
 };
 function treeDockHtml() { return `<div class="tree-dock" id="treeDock"><div class="tree-panel" id="treePanel" hidden></div><div class="tree-tools" id="treeTools"></div></div>`; }
+/* Tippen im Baum wirkt beim Loslassen. Den Klick, den das Handy gleich danach noch schickt, abfangen,
+   sonst landet er auf einem Knopf im Fenster, das eben aufgegangen ist. */
+function tapGuard() {
+  const h = e => { document.removeEventListener('click', h, true); if (e.isTrusted && e.detail) { e.preventDefault(); e.stopImmediatePropagation(); } };
+  document.addEventListener('click', h, true); setTimeout(() => document.removeEventListener('click', h, true), 350);
+}
 function treeTap(id) { if (tmTap(id)) return; glowSeen('p:' + id); if (S.pathMode) return showPath(id); if (peekOn()) return treePeek(id); openPerson(id); }
 function nodeKeyOf(id) { if (!S.lay) return null; let k2 = null; for (const k of S.lay.nodes.keys()) { if (String(k).split('#')[0] !== id) continue; if (!(S.lay.dups && S.lay.dups.has(k))) return k; if (k2 == null) k2 = k; } return k2; }
 function nodeCenter(k) { const n = S.lay.nodes.get(k); return { x: n.x + PAD + NODE_W / 2, y: n.y + PAD + (AV_R ? AV_CY : NODE_H / 2) }; }
@@ -29164,6 +29215,7 @@ function paintPanel() {
 function edgeD(kp, k, idA, idB) {
   const a = nodeCenter(kp), b = nodeCenter(k);
   const pc = (P(idB).parentIds || []).includes(idA) || (P(idA).parentIds || []).includes(idB);
+  if (!S.lay.sun && !pc && P(idA).sg && P(idA).sg === P(idB).sg) { const yt = (Math.min(a.y, b.y) - (AV_R ? AV_CY : NODE_H / 2) - 26).toFixed(1); return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}V${yt}H${b.x.toFixed(1)}V${b.y.toFixed(1)}`; }   /* 381 */
   if (S.lay.sun || !pc || Math.abs(a.y - b.y) < 2) return `M${a.x.toFixed(1)} ${a.y.toFixed(1)}L${b.x.toFixed(1)} ${b.y.toFixed(1)}`;
   const up = a.y < b.y ? kp : k, lo = a.y < b.y ? k : kp, ub = S.lay.nodes.get(up).y + PAD + NODE_H, lt = S.lay.nodes.get(lo).y + PAD;
   const ym = (lt > ub ? (ub + lt) / 2 : (a.y + b.y) / 2).toFixed(1);
@@ -29333,7 +29385,7 @@ function tmMenu(id, x, y) {
     h += row('child', I.plus, wkL(`Kind von ${nm} hinzufügen`, `Shto fëmijë të ${nm}`, `Add child of ${nm}`));
     if ((p.parentIds || []).filter(x => S.people.has(x)).length < 2) h += row('parent', I.plus, wkL(`Elternteil von ${nm} hinzufügen`, `Shto prind të ${nm}`, `Add parent of ${nm}`));
     h += row('partner', I.plus, wkL(`Partner/in von ${nm} hinzufügen`, `Shto partner/e të ${nm}`, `Add partner of ${nm}`));
-    if ((p.parentIds || []).some(x => S.people.has(x))) h += row('sibling', I.plus, wkL(`Geschwister von ${nm} hinzufügen`, `Shto vëlla/motër të ${nm}`, `Add sibling of ${nm}`));
+    h += row('sibling', I.plus, wkL(`Geschwister von ${nm} hinzufügen`, `Shto vëlla/motër të ${nm}`, `Add sibling of ${nm}`));
     h += row('connect', I.link, wkL('Verbinden mit …', 'Lidh me …', 'Connect with …'));
   }
   h += sep + row('core', I.people, wkL('Kernfamilie hervorheben', 'Thekso familjen e ngushtë', 'Highlight close family'));
@@ -29393,8 +29445,10 @@ function tmWhy(a, b, kind) {
   }
   if (kind === 'partner' && arePartners(a, b)) return wkL('sind schon ein Paar', 'janë tashmë çift', 'already a couple');
   if (kind === 'sibling') {
-    if (!live(pb.parentIds).length && !live(pa.parentIds).length) return wkL('bei beiden sind keine Eltern eingetragen', 'asnjëri nuk ka prindër', 'neither has parents');
     if (siblingsOf(pa).some(s => s.id === b)) return wkL('sind schon Geschwister', 'janë tashmë vëllezër/motra', 'already siblings');
+    if (descendantsOf(a).has(b) || descendantsOf(b).has(a)) return wkL('ist ein Nachkomme', 'është pasardhës', 'is a descendant');
+    if (arePartners(a, b)) return wkL('sind schon ein Paar', 'janë tashmë çift', 'already a couple');
+    if (live(pa.parentIds).length >= 2 && live(pb.parentIds).length >= 2 && !live(pa.parentIds).some(x => live(pb.parentIds).includes(x))) return wkL('haben verschiedene Eltern', 'kanë prindër të ndryshëm', 'have different parents');
   }
   return '';
 }
@@ -29414,7 +29468,7 @@ async function tmDrop(a, b) {
   if (v === 'child') linkRelative(b, 'child', a);
   else if (v === 'parent') linkRelative(b, 'parent', a);
   else if (v === 'partner') linkRelative(a, 'partner', b);
-  else if (v === 'sibling') { if ((pb.parentIds || []).some(x => S.people.has(x))) linkRelative(b, 'sibling', a); else linkRelative(a, 'sibling', b); }
+  else if (v === 'sibling') { if ((pb.parentIds || []).some(x => S.people.has(x)) && (pa.parentIds || []).filter(x => S.people.has(x)).length < 2) linkRelative(b, 'sibling', a); else linkRelative(a, 'sibling', b); }
   S.focusId = a; renderMain();
 }
 /* Ziehen: auf dem Bild einer Person mit der Maus drücken und auf eine andere Person ziehen */
@@ -30612,7 +30666,7 @@ async function wxPlaceDlg() {
 /* Abstand im Stammbaum (Eltern/Kinder 1, Partner 1.6), wie bei «Wie sind wir verwandt?» */
 function kinDists(a) {
   const dist = new Map([[a, 0]]), done = new Set();
-  const nb = id => { const p = P(id); const out = []; (p.parentIds || []).forEach(x => { if (S.people.has(x)) out.push([x, 1]); }); childrenOf(id).forEach(c => out.push([c.id, 1])); partnersOf(p).forEach(q => out.push([q.id, 1.6])); return out; };
+  const nb = id => { const p = P(id); const out = []; (p.parentIds || []).forEach(x => { if (S.people.has(x)) out.push([x, 1]); }); childrenOf(id).forEach(c => out.push([c.id, 1])); partnersOf(p).forEach(q => out.push([q.id, 1.6])); sgMates(p).forEach(q => out.push([q.id, 2])); return out; };
   for (;;) {
     let u = null, du = Infinity;
     for (const [k, v] of dist) if (!done.has(k) && v < du) { u = k; du = v; }
@@ -32178,10 +32232,54 @@ function childrenOf(id) {
 function partnersOf(p) { return (p?.partnerIds || []).map(P).filter(Boolean); }
 function arePartners(a, b) { return (P(a)?.partnerIds || []).includes(b) || (P(b)?.partnerIds || []).includes(a); }
 function siblingsOf(p) {
-  const ps = (p.parentIds || []).filter(x => S.people.has(x)); if (!ps.length) return [];
-  const set = new Map();
+  const ps = (p.parentIds || []).filter(x => S.people.has(x)), mates = sgMates(p); if (!ps.length && !mates.length) return [];
+  const set = new Map(mates.map(c => [c.id, c]));
   ps.forEach(q => childrenOf(q).forEach(c => { if (c.id !== p.id) set.set(c.id, c); }));
   return [...set.values()].sort(byBirth);
+}
+/* 381 · Geschwister, deren Eltern (noch) nicht eingetragen sind: gemeinsames Zeichen «sg» in der Person.
+ * Für die Verwandtschaft zählt es wie ein gemeinsamer, namenloser Elternteil («s:…»), im Baum stehen dort die leeren Plätze.
+ * Sobald jemand von ihnen Eltern bekommt, bekommen sie alle, und das Zeichen verschwindet (sgSettle).
+ */
+let sgCache = { src: null, map: new Map() };
+function sgMap() {
+  if (sgCache.src !== S.people) {
+    const m = new Map();
+    for (const p of S.people.values()) if (p.sg) { if (!m.has(p.sg)) m.set(p.sg, []); m.get(p.sg).push(p); }
+    sgCache = { src: S.people, map: m };
+  }
+  return sgCache.map;
+}
+function sgMates(p) { return p && p.sg ? (sgMap().get(p.sg) || []).filter(q => q.id !== p.id) : []; }
+function sgId(p) { return sgMates(p).length ? 's:' + p.sg : ''; }
+function sgAny() { for (const l of sgMap().values()) if (l.length > 1) return true; return false; }
+function sgLink(a, b) {
+  const pa = G.people.get(a), pb = G.people.get(b); if (!pa || !pb || a === b) return;
+  const k = pa.sg || pb.sg || 'sg' + newId(), old = pb.sg && pb.sg !== k ? pb.sg : '';
+  for (const q of [...G.people.values()]) if (q.treeId === pa.treeId && q.sg !== k && (q.id === a || q.id === b || (old && q.sg === old))) put('people', { ...q, sg: k, updatedAt: Date.now() });
+}
+function sgSettle() {
+  if (!S.canWrite) return;
+  const by = new Map();
+  for (const p of G.people.values()) if (p.sg) { const k = p.treeId + '|' + p.sg; if (!by.has(k)) by.set(k, []); by.get(k).push(p); }
+  by.forEach(list => {
+    const live = p => (p.parentIds || []).filter(x => G.people.has(x));
+    if (!list.some(p => live(p).length)) return;
+    const src = [...list].sort((x, y) => live(y).length - live(x).length)[0], all = [...new Set(list.flatMap(live))], ids = all.length <= 2 ? all : live(src), got = [];
+    list.forEach(p => {
+      const { sg, ...rest } = p, cur = live(p), next = [...new Set([...cur, ...ids])].filter(x => x !== p.id);
+      if (next.length <= 2 && next.length > cur.length) { rest.parentIds = next; if (!cur.length) got.push(callName(p)); }
+      put('people', { ...rest, updatedAt: Date.now() });
+    });
+    if (got.length) setTimeout(() => toast(wkL(`Auch bei ${got.join(', ')} eingetragen.`, `U shënua edhe te ${got.join(', ')}.`, `Also entered for ${got.join(', ')}.`)), 1500);
+  });
+}
+/* Nachname der Herkunftsfamilie: bei verheirateten Frauen der Geburtsname (unbekannt = leer, nie der Name des Mannes) */
+function bornLast(p) {
+  if (!p) return '';
+  if (p.birthName) return p.birthName;
+  if (isW(p) && partnersOf(p).some(q => q.lastName && q.lastName === p.lastName)) return '';
+  return p.lastName || '';
 }
 let ancCache = { src: null, map: new Map() };
 function ancestorsDist(id) {
@@ -32703,7 +32801,7 @@ function rebuild() {
   if (typeof pvOverlay === 'function') pvOverlay();
   markSeen();
 }
-function changed() { rebuild(); scheduleRender(); flushSoon(); flSoon(); frSyncSoon(); }
+function changed() { sgSettle(); rebuild(); scheduleRender(); flushSoon(); flSoon(); frSyncSoon(); }
 async function upd(id, patch) { const c = G.people.get(id); if (!c) { const fr = G.friends.get(id); if (fr) { put('friends', { ...fr, ...patch }); changed(); } return; } if (histDiff(histSnap(c), histSnap({ ...c, ...patch })).length) recordHistory(c); put('people', { ...c, ...patch, updatedAt: Date.now() }); changed(); }
 async function updPhoto(id, patch) { const c = G.photos.get(id); if (!c) return; put('photos', { ...c, ...patch }); changed(); }
 async function updTree(patch, id = S.treeId) { const c = G.trees.get(id); if (!c) return; put('trees', { ...c, ...patch }); changed(); }
@@ -33327,7 +33425,7 @@ function renderTreeView(main) {
   const subj = treeSubject();
   const sp = P(subj);
   if (S.famOnly === undefined) S.famOnly = LS.get('famOnly') || null;
-  const lay = S.treeMode === 'alle' ? layoutFamilies(S.famOnly) : S.treeMode === 'vor' ? withGhosts(subj, layoutAncestors) : S.treeMode === 'beide' ? withGhosts(subj, layoutBothSides) : S.treeMode === 'leben' ? layoutLifeTree(subj) : S.treeMode === 'sonne' ? layoutSun(subj) : withGhosts(subj, layoutDescendants);
+  const lay = S.treeMode === 'alle' ? withGhosts(subj, () => layoutFamilies(S.famOnly)) : S.treeMode === 'vor' ? withGhosts(subj, layoutAncestors) : S.treeMode === 'beide' ? withGhosts(subj, layoutBothSides) : S.treeMode === 'leben' ? withGhosts(subj, id => layoutLifeTree(id)) : S.treeMode === 'sonne' ? withGhosts(subj, layoutSun) : withGhosts(subj, layoutDescendants);
   if (S.treeMode === 'alle') { const fo = lay.fams && lay.famKey != null ? lay.fams.byKey.get(lay.famKey) : null; $('#treePersonChip').innerHTML = `${fo ? `<span class="fam-dot" style="--fh:${fo.hue < 0 ? 0 : fo.hue}"></span>` : I.people}<span>${esc(fo ? famLabel(fo) : 'Alle Familien')}</span>${I.chevD}`; }
   else $('#treePersonChip').innerHTML = `${avatar(sp, 34)}<span>${S.treeMode === 'vor' ? 'Von' : S.treeMode === 'beide' ? 'Familie von' : 'Ab'} ${esc(fullName(sp))}</span>${I.chevD}`;
   paintFamLegend(lay);
@@ -33472,8 +33570,8 @@ function bindTree() {
     const single = pts.size === 1;
     pts.delete(e.pointerId);
     clearTimeout(lpTimer);
-    if (single && !moved && downFz && e.type === 'pointerup') { const j = +downFz.dataset.fz; downFz = null; fzGo(j); }
-    if (single && !moved && downNode && e.type === 'pointerup' && !lpFired) { const id = downNode.dataset.id; downNode = null; treeTap(id); }
+    if (single && !moved && downFz && e.type === 'pointerup') { const j = +downFz.dataset.fz; downFz = null; tapGuard(); fzGo(j); }
+    if (single && !moved && downNode && e.type === 'pointerup' && !lpFired) { const id = downNode.dataset.id; downNode = null; tapGuard(); treeTap(id); }
     if (lpFired && !pts.size) setTimeout(() => { lpFired = false; }, 50);
     if (pts.size === 1) { const [p] = [...pts.values()]; start = { x: p.x, y: p.y, tx: S.T.x, ty: S.T.y }; }
     if (!pts.size) { start = null; if (tRaf) { cancelAnimationFrame(tRaf); tRaf = 0; applyT(false); } setTreeMoving(false); }
@@ -33655,7 +33753,7 @@ function renderPersonSheet(L) {
   };
   const fam = grp('Eltern', parents, 'parent', 'Elternteil', parents.length < 2)
     + grp('Partner/in', partners, 'partner', 'Partner/in', true)
-    + grp('Geschwister', sibs, 'sibling', 'Geschwister', parents.length > 0)
+    + grp('Geschwister', sibs, 'sibling', 'Geschwister', true)
     + grp('Kinder', kids, 'child', 'Kind', true);
 
   const heroAv = `<button type="button" class="hero-av" data-act="hero" aria-label="${photos.length ? 'Fotos ansehen' : S.canWrite ? 'Foto hinzufügen' : 'Profilbild'}">${avatar(p, 124)}${!photos.length && S.canWrite ? `<span class="cam">${I.camera}</span>` : ''}</button>`;
@@ -33910,7 +34008,7 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
     paintGender();
     const slot = (q, attr, i, word) => `<div class="slot">${avatar(q, 42)}<span class="t">${esc(fullName(q))}<small>${esc(word)}</small></span><button type="button" class="icon-btn" ${attr}="${i}" aria-label="${esc(fullName(q))} entfernen">${I.close}</button></div>`;
     const paintSlots = () => {
-      f('#f-parents').innerHTML = v.parentIds.map((x, i) => `<div class="slot-wrap">${slot(P(x), 'data-rm-parent', i, gw(P(x), 'Vater', 'Mutter', 'Elternteil'))}${pkFieldHtml(v, x)}</div>`).join('') + (v.parentIds.length < 2 ? `<button type="button" class="slot empty" data-act="add-parent">${I.plus} Elternteil wählen</button>` : '');
+      f('#f-parents').innerHTML = v.parentIds.map((x, i) => `<div class="slot-wrap">${slot(P(x), 'data-rm-parent', i, gw(P(x), 'Vater', 'Mutter', 'Elternteil'))}${pkFieldHtml(v, x)}</div>`).join('') + (v.parentIds.length < 2 ? `<button type="button" class="slot empty" data-act="add-parent">${I.plus} Elternteil wählen</button>` : '') + (prev && !v.sgOff && !v.parentIds.length && sgMates(prev).length ? `<div class="slot" data-sgslot>${avatar(sgMates(prev)[0], 42)}<span class="t">${esc(sgMates(prev).map(callName).join(', '))}<small>${esc(wkL('Geschwister, Eltern noch nicht eingetragen', 'Vëllezër/motra, prindërit ende pa u shënuar', 'Siblings, parents not entered yet'))}</small></span><button type="button" class="icon-btn" data-act="sg-off" aria-label="${esc(wkL('Verbindung lösen', 'Zgjidh lidhjen', 'Remove link'))}">${I.close}</button></div>` : '');
       f('#f-partners').innerHTML = v.partnerIds.map((x, i) => { const m = v.marriages[x] || {}; return `<div class="slot-wrap">${slot(P(x), 'data-rm-partner', i, gw(P(x), 'Partner', 'Partnerin', 'Partner/in'))}<div class="marr"><span class="marr-ic">${I.rings}</span><input data-md="${esc(x)}" inputmode="decimal" autocomplete="off" placeholder="Hochzeit TT.MM.JJJJ" aria-label="Hochzeitsdatum mit ${esc(callName(P(x)))}" value="${esc(toInput(m.date) || m.date || '')}"><input data-mp="${esc(x)}" autocomplete="off" autocapitalize="words" placeholder="Ort" aria-label="Hochzeitsort" value="${esc(m.place || '')}"></div>${stFieldHtml(m, x)}</div>`; }).join('') + `<button type="button" class="slot empty" data-act="add-partner">${I.plus} Partner/in wählen</button>`;
     };
     paintSlots();
@@ -33965,6 +34063,7 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
         if (m.st) { marriages[q].st = m.st; if ((m.st === 'div' || m.st === 'sep') && m.end) marriages[q].end = m.end; }
       }
       const data = { firstName: first, lastName: last, birthName: val('#f-bname'), nickname: val('#f-nick'), gender: v.gender || '', birthDate: bd, birthPlace: val('#f-bp'), birthCountry: val('#f-bc'), livePlace: val('#f-lp'), liveCountry: val('#f-lc'), originPlace: val('#f-or'), fis: val('#f-fis'), deceased: dec, deathDate: dd || '', deathPlace: dec ? val('#f-dp') : '', grave: dec ? val('#f-gr') : '', graveGeo: gg || '', originGeo: v.originGeo || '', addressGeo: v.addressGeo || '', marriages, job: val('#f-job'), employer: val('#f-emp'), phone: val('#f-ph'), email: val('#f-em'), address: f('#f-ad').value.trim(), notes: f('#f-no').value.trim(), parentIds: v.parentIds.filter(x => S.people.has(x)), pk: Object.fromEntries(Object.entries(v.pk || {}).filter(([k, o]) => v.parentIds.includes(k) && o && (o.t === 'a' || o.t === 'f')).map(([k, o]) => [k, o.y ? { t: o.t, y: o.y } : { t: o.t }])), partnerIds: v.partnerIds.filter(x => S.people.has(x)), birthTime: val('#f-bt'), birthWeight: bw || 0, birthLength: bl || 0 };
+      if (id && v.sgOff && G.people.get(id).sg) { const { sg, ...rest } = G.people.get(id); put('people', rest); }
       L.result = savePersonData(id, data, prev);
       const newParts = id ? data.partnerIds.filter(x => !((prev && prev.partnerIds) || []).includes(x)) : [];
       if (newParts.length) setTimeout(async () => { for (const q of newParts) await offerSharedChildren(id, q); }, 450);
@@ -33983,6 +34082,7 @@ function personForm({ id = null, preset = {}, title = '', rel = null, note = '' 
         case 'geo-gr': return act(async () => { const g = await pickOnMap({ title: 'Grab auf der Karte', start: geoPair(parseGeo(f('#f-gg').value) || ''), query: f('#f-gr').value.trim() }); if (g !== undefined) f('#f-gg').value = g; });
         case 'geo-or': case 'geo-ad': return act(async () => { const k = b.dataset.act === 'geo-or' ? 'originGeo' : 'addressGeo'; const q = (b.dataset.act === 'geo-or' ? f('#f-or').value : f('#f-ad').value).replace(/\s*\n\s*/g, ', ').trim(); const g = await pickOnMap({ title: b.dataset.act === 'geo-or' ? 'Herkunftsort' : 'Wohnort', start: geoPair(v[k]) || (k === 'originGeo' ? placeGeo(f('#f-or').value) : null), query: q }); if (g !== undefined) { v[k] = g; paintGeo(); } });
         case 'add-parent': return act(async () => { const ex = new Set([id, ...v.parentIds].filter(Boolean)); if (id) descendantsOf(id).forEach(x => ex.add(x)); const r = await pickPerson({ title: 'Elternteil wählen', exclude: ex }); if (r && v.parentIds.length < 2) { v.parentIds.push(r); paintSlots(); } });
+        case 'sg-off': v.sgOff = true; return paintSlots();
         case 'add-partner': return act(async () => { const r = await pickPerson({ title: 'Partner/in wählen', exclude: new Set([id, ...v.partnerIds].filter(Boolean)) }); if (r) { v.partnerIds.push(r); paintSlots(); } });
       }
     });
@@ -34046,6 +34146,8 @@ async function addRelative(pid, kind) {
   const titles = { parent: `Elternteil von ${nm}`, partner: `Partner/in von ${nm}`, child: `Kind von ${nm}`, sibling: `Geschwister von ${nm}` };
   const opts = kind === 'parent'
     ? [{ label: 'Neuer Vater', value: 'new:m', icon: I.plus }, { label: 'Neue Mutter', value: 'new:w', icon: I.plus }, { label: 'Vorhandene Person wählen', sub: 'Jemand, der schon im Stammbaum ist', value: 'pick', icon: I.people }]
+    : kind === 'sibling'
+    ? [{ label: wkL('Neue Schwester', 'Motër e re', 'New sister'), value: 'new:w', icon: I.plus }, { label: wkL('Neuer Bruder', 'Vëlla i ri', 'New brother'), value: 'new:m', icon: I.plus }, { label: 'Vorhandene Person wählen', sub: 'Jemand, der schon im Stammbaum ist', value: 'pick', icon: I.people }]
     : [{ label: 'Neue Person anlegen', value: 'new:', icon: I.plus }, { label: 'Vorhandene Person wählen', sub: 'Jemand, der schon im Stammbaum ist', value: 'pick', icon: I.people }];
   if (kind === 'child' && S.canWrite) opts.unshift({ label: 'Neues Baby', sub: 'Mit Uhrzeit, Gewicht, Grösse und Geburtskarte', value: 'baby', icon: ICN7.baby });
   const choice = await actionSheet(titles[kind], opts);
@@ -34056,7 +34158,7 @@ async function addRelative(pid, kind) {
     if (kind === 'parent') { (p.parentIds || []).forEach(x => ex.add(x)); descendantsOf(pid).forEach(x => ex.add(x)); }
     if (kind === 'partner') (p.partnerIds || []).forEach(x => ex.add(x));
     if (kind === 'child') { childrenOf(pid).forEach(c => ex.add(c.id)); ancestorsDist(pid).forEach((d, x) => ex.add(x)); }
-    if (kind === 'sibling') siblingsOf(p).forEach(s => ex.add(s.id));
+    if (kind === 'sibling') { siblingsOf(p).forEach(s => ex.add(s.id)); ancestorsDist(pid).forEach((d, x) => ex.add(x)); descendantsOf(pid).forEach(x => ex.add(x)); (p.partnerIds || []).forEach(x => ex.add(x)); }
     const rid = await pickPerson({ title: titles[kind], exclude: ex });
     if (!rid) return;
     linkRelative(pid, kind, rid);
@@ -34070,9 +34172,9 @@ async function addRelNew(pid, kind, g, named = {}) {
   const nm = callName(p);
   const titles = { partner: `Partner/in von ${nm}`, child: `Kind von ${nm}`, sibling: `Geschwister von ${nm}` };
   const preset = { gender: g };
-  if (kind === 'parent' && g === 'm') preset.lastName = p.lastName || '';
+  if (kind === 'parent' && g === 'm') preset.lastName = bornLast(p);
   if (kind === 'child') { const parts = (p.partnerIds || []).filter(x => S.people.has(x)); preset.parentIds = [pid, ...(parts.length === 1 ? parts : [])]; preset.lastName = p.lastName || ''; }
-  if (kind === 'sibling') { preset.parentIds = [...(p.parentIds || [])]; preset.lastName = p.lastName || ''; }
+  if (kind === 'sibling') { preset.parentIds = [...(p.parentIds || [])]; preset.lastName = bornLast(p); }
   if (kind === 'partner') preset.partnerIds = [pid];
   const note = smartPreset(p, kind, g, preset);
   if (named.firstName) preset.firstName = named.firstName;
@@ -34080,6 +34182,7 @@ async function addRelNew(pid, kind, g, named = {}) {
   const ft = { parent: g === 'm' ? `Vater von ${nm}` : g === 'w' ? `Mutter von ${nm}` : `Elternteil von ${nm}`, partner: titles.partner, child: titles.child, sibling: titles.sibling }[kind];
   const rid = await personForm({ preset, title: ft, rel: { pid, kind }, note });
   if (rid && kind === 'parent') linkRelative(pid, 'parent', rid, true);
+  if (rid && kind === 'sibling' && !((P(pid) || {}).parentIds || []).some(x => S.people.has(x))) linkRelative(pid, 'sibling', rid, true);
   if (rid && kind === 'partner') await offerSharedChildren(pid, rid);
   return rid;
 }
@@ -34100,9 +34203,15 @@ function linkRelative(pid, kind, rid, quiet) {
     cur.push(pid); put('people', { ...r, parentIds: cur, updatedAt: Date.now() }); rebuild();
     if (cur.length === 2 && !arePartners(cur[0], cur[1])) { addPartnerRef(cur[0], cur[1]); addPartnerRef(cur[1], cur[0]); }
   } else if (kind === 'sibling') {
-    const cur = live(r.parentIds);
-    for (const q of live(p.parentIds)) if (!cur.includes(q) && cur.length < 2) cur.push(q);
-    put('people', { ...r, parentIds: cur, updatedAt: Date.now() });
+    const cur = live(r.parentIds), mine = live(p.parentIds);
+    if (!cur.length && !mine.length) sgLink(pid, rid);                       /* 381 · beide ohne Eltern */
+    else if (!mine.length) put('people', { ...p, parentIds: cur, updatedAt: Date.now() });
+    else {
+      const add = mine.filter(q => !cur.includes(q) && q !== rid);
+      if (cur.length >= 2 && !mine.some(q => cur.includes(q))) { toast(wkL(`${fullName(r)} hat schon andere Eltern eingetragen.`, `${fullName(r)} ka tashmë prindër të tjerë.`, `${fullName(r)} already has other parents.`)); return; }
+      for (const q of add) if (cur.length < 2) cur.push(q);
+      put('people', { ...r, parentIds: cur, updatedAt: Date.now() });
+    }
   }
   changed();
   if (!quiet) toast('Verknüpft');
@@ -34118,9 +34227,12 @@ async function deletePerson(id) {
     photos: [...G.photos.values()].filter(ph => (ph.personIds || []).includes(id)).map(ph => ph.id),
     home: !!(t0 && t0.homePersonId === id),
   };
+  /* 381 · War das der einzige Elternteil, bleiben die Kinder untereinander Geschwister */
+  const orphans = links.kids.map(k => G.people.get(k)).filter(q => q && !(q.parentIds || []).some(x => x !== id && G.people.has(x))), osg = orphans.length > 1 ? 'sg' + newId() : '';
   for (const q of [...G.people.values()]) {
     if (q.id === id) continue;
     const patch = {};
+    if (osg && orphans.some(o => o.id === q.id)) patch.sg = osg;
     if ((q.parentIds || []).includes(id)) patch.parentIds = q.parentIds.filter(x => x !== id);
     if ((q.partnerIds || []).includes(id)) patch.partnerIds = q.partnerIds.filter(x => x !== id);
     if (Object.keys(patch).length) put('people', { ...q, ...patch, updatedAt: Date.now() });
@@ -35067,7 +35179,7 @@ function openNews() {
 function kinPath(a, b) {
   if (!S.people.has(a) || !S.people.has(b)) return null;
   const dist = new Map([[a, 0]]), prev = new Map(), done = new Set();
-  const nb = id => { const p = P(id); const out = []; (p.parentIds || []).forEach(x => { if (S.people.has(x)) out.push([x, 1]); }); childrenOf(id).forEach(c => out.push([c.id, 1])); partnersOf(p).forEach(q => out.push([q.id, 1.6])); return out; };
+  const nb = id => { const p = P(id); const out = []; (p.parentIds || []).forEach(x => { if (S.people.has(x)) out.push([x, 1]); }); childrenOf(id).forEach(c => out.push([c.id, 1])); partnersOf(p).forEach(q => out.push([q.id, 1.6])); sgMates(p).forEach(q => out.push([q.id, 2])); return out; };
   for (;;) {
     let u = null, du = Infinity;
     for (const [k, v] of dist) if (!done.has(k) && v < du) { u = k; du = v; }
@@ -35129,6 +35241,7 @@ function stepWord(x, y) {
   const px = P(x), py = P(y);
   if ((py.parentIds || []).includes(x)) return gw(py, 'Sohn', 'Tochter', 'Kind');
   if ((px.parentIds || []).includes(y)) return gw(py, 'Vater', 'Mutter', 'Elternteil');
+  if (px.sg && px.sg === py.sg) return gw(py, 'Bruder', 'Schwester', 'Geschwister');
   return gw(py, 'Partner', 'Partnerin', 'Partner/in');
 }
 
@@ -35473,7 +35586,10 @@ async function mergePeople(aId, bId, pick) {
   m.partnerIds = [...new Set([...(a.partnerIds || []), ...(b.partnerIds || [])])].filter(x => S.people.has(x) && x !== aId && x !== bId);
   m.marriages = Object.assign({}, b.marriages || {}, a.marriages || {}); delete m.marriages[aId]; delete m.marriages[bId];
   if (!m.avatarPhotoId && b.avatarPhotoId) m.avatarPhotoId = b.avatarPhotoId;
+  if (!m.sg && b.sg) m.sg = b.sg;
   keep('people', a); keep('people', b);
+  /* 381 · Geschwister ohne Eltern: beide Gruppen werden eine; Eltern der einen gelten auch für die anderen */
+  for (const q of [...G.people.values()]) if (q.id !== aId && q.id !== bId && q.sg && (q.sg === a.sg || q.sg === b.sg)) { keep('people', q); if (q.sg !== m.sg) put('people', { ...q, sg: m.sg }); }
   for (const q of [...G.people.values()]) {
     if (q.id === aId || q.id === bId) continue;
     const pi = q.parentIds || [], pa = q.partnerIds || [], mm = q.marriages || {};
@@ -37365,6 +37481,7 @@ function buildGedcom(o = {}) {
   const key = ids => [...ids].sort().join('+');
   ppl.forEach(p => { const ps = (p.parentIds || []).filter(x => iid.has(x)); if (ps.length) { const k = key(ps); if (!fams.has(k)) fams.set(k, { ids: ps, kids: [] }); fams.get(k).kids.push(p.id); } });
   ppl.forEach(p => (p.partnerIds || []).forEach(q => { if (!iid.has(q)) return; const k = key([p.id, q]); if (!fams.has(k)) fams.set(k, { ids: [p.id, q], kids: [] }); }));
+  sgMap().forEach((l, k) => { const kids = l.filter(p => iid.has(p.id) && !(p.parentIds || []).some(x => iid.has(x))).map(p => p.id); if (kids.length > 1) fams.set('sg:' + k, { ids: [], kids }); });   /* 381 · Familie ohne Eltern */
   const fid = new Map([...fams.keys()].map((k, i) => [k, `@F${i + 1}@`]));
   const tx = s => String(s || '').replace(/@/g, '@@');
   const multi = (lvl, tag, s) => { const lines = String(s).split(/\r?\n/); return [`${lvl} ${tag} ${tx(lines[0])}`, ...lines.slice(1).map(l => `${lvl + 1} CONT ${tx(l)}`)]; };
@@ -37397,7 +37514,8 @@ function buildGedcom(o = {}) {
     out.push(`0 ${fid.get(k)} FAM`);
     let [a, b] = f.ids;
     if (b && (P(a)?.gender === 'w' || P(b)?.gender === 'm')) [a, b] = [b, a];
-    if (!b) out.push(P(a)?.gender === 'w' ? `1 WIFE ${iid.get(a)}` : `1 HUSB ${iid.get(a)}`);
+    if (!a) { /* Eltern nicht eingetragen */ }
+    else if (!b) out.push(P(a)?.gender === 'w' ? `1 WIFE ${iid.get(a)}` : `1 HUSB ${iid.get(a)}`);
     else out.push(`1 HUSB ${iid.get(a)}`, `1 WIFE ${iid.get(b)}`);
     const mr = b && !(o.share && (prot(P(a)) || prot(P(b)))) ? (marriageOf(P(a), b) || marriageOf(P(b), a)) : null;
     if (mr) { out.push('1 MARR'); if (mr.date) out.push(`2 DATE ${gedDate(mr.date)}`); if (mr.place) out.push(`2 PLAC ${tx(mr.place)}`); }
@@ -37812,7 +37930,7 @@ async function exportPoster() {
   let blob;
   showBusy('Poster wird erstellt …');
   try {
-    const lay = S.treeMode === 'vor' ? layoutAncestors(subj) : S.treeMode === 'beide' ? layoutBothSides(subj) : S.treeMode === 'leben' ? layoutLifeTree(subj) : S.treeMode === 'sonne' ? layoutSun(subj) : layoutDescendants(subj);
+    const lay = pdLay({ mode: S.treeMode, subj, gens: 0, hidden: new Set() });
     const np = new Set([...lay.nodes.keys()].map(k => String(k).split('#')[0])).size;
     blob = await buildPosterPdf(lay, t?.name || 'Familienstammbaum', isEn() ? `${({ vor: 'Ancestors of', beide: 'Family of', leben: 'Tree of life from', sonne: 'Sun view from' })[S.treeMode] || 'Descendants of'} ${fullName(P(subj))} · ${np} ${np === 1 ? 'person' : 'people'}` : `${S.treeMode === 'vor' ? 'Vorfahren von' : S.treeMode === 'beide' ? 'Familie von' : S.treeMode === 'leben' ? 'Lebensbaum ab' : S.treeMode === 'sonne' ? 'Sonnen-Ansicht ab' : 'Nachkommen ab'} ${fullName(P(subj))} · ${np} Personen`);
   }
@@ -37822,7 +37940,7 @@ async function exportPoster() {
 }
 
 /* ---------- Geburtstage als Kalenderdatei (.ics), z.B. fürs iPhone ---------- */
-function icsEsc(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
+function icsEsc(t) { return String(t || '').replace(/\\/g, '\\\\').replace(/;/g, '\\;').replace(/,/g, '\\,').replace(/\r?\n/g, '\\n'); }
 function icsFold(line) { const b = new TextEncoder().encode(line); if (b.length <= 74) return line; const out = []; let cur = '', len = 0; for (const ch of line) { const l = new TextEncoder().encode(ch).length; if (len + l > (out.length ? 73 : 74)) { out.push(cur); cur = ''; len = 0; } cur += ch; len += l; } out.push(cur); return out.join('\r\n '); }
 function buildIcs(withWed, withMem, withHol) {
   const t = curTree(); const now = new Date(); const ref = refId();
@@ -37989,6 +38107,7 @@ async function importGedcom(file, zipFiles) {
       });
     });
   });
+  fam.forEach(f => { if (ids.get(f.h) || ids.get(f.w)) return; const ks = f.kids.map(k => ppl.get(ids.get(k))).filter(c => c && !c.parentIds.length && !c.sg); if (ks.length > 1) { const k = 'sg' + newId(); ks.forEach(c => { c.sg = k; }); } });   /* 381 */
   showBusy(`${ppl.size} Personen werden verschlüsselt …`);
   try {
     ppl.forEach(p => put('people', p));
